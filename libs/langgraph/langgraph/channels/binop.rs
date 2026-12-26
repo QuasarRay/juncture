@@ -1,6 +1,6 @@
 use pyo3::{
     prelude::*,
-    types::{PyAny, PyType},
+    types::{PyAny, PyTuple, PyType},
 };
 
 fn decode_overwrite<'py>(
@@ -58,13 +58,14 @@ fn binary_operator_update<'py>(
     channel: Bound<'py, PyAny>,
     values: Bound<'py, PyAny>,
     operator: Bound<'py, PyAny>,
-    overwrite_type: Bound<'py, PyType>,
-    dict_type: Bound<'py, PyType>,
-    overwrite_key: Bound<'py, PyAny>,
+    overwrite_helpers: Bound<'py, PyTuple>,
     missing: Bound<'py, PyAny>,
     invalid_update_error: Bound<'py, PyType>,
     error_message: String,
 ) -> PyResult<bool> {
+    let overwrite_type = overwrite_helpers.get_item(0)?.cast_into::<PyType>()?;
+    let dict_type = overwrite_helpers.get_item(1)?.cast_into::<PyType>()?;
+    let overwrite_key = overwrite_helpers.get_item(2)?;
     let update_count = values.len()?;
     if update_count == 0 {
         return Ok(false);
