@@ -135,6 +135,10 @@ def _get_overwrite(value: Any) -> tuple[bool, Any]:
       `Overwrite` semantics intact across JSON boundaries that strip dataclass
       types.
     """
+    import sys
+    native = sys.modules.get("_langgraph_native")
+    if native is not None:
+        return native.binary_operator_get_overwrite(value, Overwrite, dict, OVERWRITE)
     if isinstance(value, Overwrite):
         return True, value.value
     if isinstance(value, dict):
@@ -270,7 +274,9 @@ class BinaryOperatorAggregate(Generic[Value], BaseChannel[Value, Value, Value]):
             self,
             values,
             self.operator,
-            _get_overwrite,
+            Overwrite,
+            dict,
+            OVERWRITE,
             MISSING,
             InvalidUpdateError,
             message,
