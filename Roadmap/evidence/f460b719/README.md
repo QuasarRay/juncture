@@ -18,6 +18,8 @@ The upstream `langgraph-checkpoint-conformance` package self-test passed on this
 
 The upstream `langgraph-sdk` CPython 3.12 normal lane passed **711 tests** with 55 integration cases deselected and one warning. Its integration lane passed **55 tests**, six warnings and zero failures or skips against the four local graph fixtures on `langgraph-api==0.20.1`. The 22 non-reconnect supplemental program assignments also passed. S013 and S014 remain open: their stream-close probes exceeded 60 seconds after closing the shared stream at cursors 16 and 0, respectively. Their logs and the passing program logs are indexed in [sdk-programs](sdk-programs/README.md).
 
+The upstream `langgraph-cli` unit suite passed **779 tests** with 549 warnings, and its template integration suite passed **5 tests** with one warning. The unit run used a temporary `docker-compose --version --short` shim reporting `2.27.0`, because that executable is absent in this environment. No Compose deployment was exercised.
+
 The native workspace checks passed: `cargo metadata --locked`, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, and `cargo doc --workspace --no-deps --locked`. `cargo test --workspace --all-targets --locked` also passed but found zero Rust unit tests; the external native-contract and upstream pytest reports supply the behavioral coverage for this slice.
 
 | Report | File | Bytes | SHA-256 |
@@ -35,6 +37,8 @@ The native workspace checks passed: `cargo metadata --locked`, `cargo fmt --all 
 | Checkpoint conformance self-test · CPython 3.12 | [checkpoint-conformance-native-cp312.xml](checkpoint-conformance-native-cp312.xml) | 334 | `d81a706f6208afb95b1d4a443370e3472859d81d167667e0d4eac0c82a49dafa` |
 | SDK normal · CPython 3.12 | [sdk-normal-cp312.xml](sdk-normal-cp312.xml) | 92018 | `9d771437efe879c3fc5d322e812ccbf68b38aa324d958569f108d0a43b767807` |
 | SDK integration · CPython 3.12 | [sdk-integration-cp312.xml](sdk-integration-cp312.xml) | 6082 | `3a765e2047f13f7c4495f14b4d4c1f325342bc874da19694e9771821e8ecf2e1` |
+| CLI unit · CPython 3.12 | [cli-unit-cp312.xml](cli-unit-cp312.xml) | 111545 | `e256245982f5c42059a7c75a050db268d411aecc88667231240570a03476d5ab` |
+| CLI templates · CPython 3.12 | [cli-templates-cp312.xml](cli-templates-cp312.xml) | 851 | `ee572225d905913108d963aec8215832207bf33afe1f3388883305532e1913be` |
 
 ## Remaining gates
 
