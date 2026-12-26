@@ -29,13 +29,38 @@ Current candidate pair:
 - `parity/stage.py` stages committed tests and project metadata without the Python package source. The exact core suite passes against the installed wheel on Python 3.11–3.14 with default pytest import mode, source shadowing excluded and `JUNCTURE_NATIVE_LIBRARY` unset: **3,524 passed, 43 skipped, 354 warnings on each interpreter**. The 58 recorded snapshots passed on each run. `NO_DOCKER=true` was set, so service-gated cases remain unverified.
 - The roadmap checks pass: nine identity-regression tests, and `guide.py check --render` verifies 23,717 prompts, 3,359 pytest definitions and the four-interpreter collection counts.
 
+## Additional exact-pair suite runs
+
+The following source tests were staged from the pinned LangGraph commit with the package source removed, then run against the current candidate package and the exact paired CPython 3.12 core wheel. Service-backed suites used disposable local Redis/PostgreSQL containers where required.
+
+| Suite | Result | Environment / boundary |
+| --- | --- | --- |
+| `langgraph-checkpoint` | 303 passed | Local Redis service |
+| `langgraph-checkpoint-postgres` | 436 passed | Local pgvector/PostgreSQL service |
+| `langgraph-checkpoint-sqlite` | 194 passed, 1 skipped | Local SQLite |
+| `langgraph-checkpoint-conformance` pytest package | 1 passed | Package test entrypoint only; callback profile matrix remains open |
+| `langgraph-prebuilt` | 461 passed | Local PostgreSQL service |
+| `langgraph-cli` | 784 passed | A temporary `docker-compose --version --short` capability shim returned 2.27.0; this verifies CLI generation and behavior tests, not a Compose deployment |
+| `langgraph-sdk` normal lane | 711 passed, 55 deselected | Local API integration cases excluded from this lane |
+| `langgraph-sdk` integration lane | 55 passed | In-memory local `langgraph dev` API server, current candidate core wheel |
+
+The expanded service-enabled core suite passed on the exact CPython 3.12 wheel: **6,024 passed, 4 skipped, 587 warnings** in 559.06 seconds. Redis, PostgreSQL and the local API server were ready before the run. There were no failures. The four skip reasons still need reconciliation against the upstream skip inventory. Core focused tests for messages and channels pass: 92 passed, 1 warning. The remote graph tests that initially raced API startup pass after starting the API server first: 2 passed.
+
+The unchanged SDK cancellation, concurrency, extensions, helpers, lifecycle, messages, subgraphs, tools, update-state, values, and WebSocket programs passed both async and sync halves on Python 3.13 (S001–S012, S015–S024). Cancellation terminated without iterator errors and persisted `interrupted`; concurrency yielded distinct thread IDs and expected results; values produced the expected snapshots and final `['streamed', 'tool', 'asked', 'sub']` items; lifecycle observed an interrupt and completed the same expected final items after response; messages produced one `Hello, world!` stream in each mode; tools returned the expected `search` result; extensions observed five progress events in the required order; helpers returned the graph tree and reused the same projection object; subgraphs observed the expected one child on `deep_agent`; update-state changed the interrupted value to `patched`; WebSocket streams produced the expected snapshots and final items. The run imported the SDK from candidate `libs/sdk-py` and `langgraph.graph.message` from the matching CPython 3.13 wheel. S013–S014 remain open: the unchanged reconnect program timed out after dropping the shared stream at cursor 0 with both candidate and pinned-reference client/server processes; the sync half was not reached.
+
+## Pytest skip reconciliation and supplemental probes
+
+The four service-enabled core skips were confirmed directly with `pytest -q -rs`: `test_invoke_with_all_valid_types` is marked “Purely for type checking”; `test_nested_tracing` is marked “This test times out in CI”; `test_langgraph_cloud_integration` is marked for manual LangSmith Deployment testing; and `test_delta_channel_benchmark` is marked for manual benchmark execution. No service skip was hidden in this run.
+
+The `ty check tests/test_type_checking.py` supplemental probe passes when pointed at the isolated CPython 3.12 environment. The nested tracing body was run against candidate and pinned-reference Python source; both fail in the same mock-call parse (`JSONDecodeError` while parsing `data`). The deployment body was also run directly against a local candidate API server, with both candidate and pinned-reference client source; both fail at the unchanged `async for remote_pregel.astream_events(...)` expression because the method returns a coroutine. The reconnect program timed out after closing the shared stream at cursor 0 against both candidate and pinned-reference SDK/API workers. These are recorded as unresolved upstream-baseline failures, not candidate passes. The complete delta benchmark passed across all ten InMemory and ten PostgreSQL scenarios (five channel/frequency cases at 100 and 500 turns each). An earlier memory-only attempt used a rejected passwordless URI and is not included in that result.
+
 ## Open gates
 
 - The complete Rust projection is not implemented. The native inventory requires 190 Rust module projections, seven library manifests, one workspace manifest and one lockfile. The current native tree has nine `.rs` files and eleven relevant files total.
 - The latest paired static native audit reports 904 differences, mostly missing projected owners and workspace/package manifests.
 - Most LangGraph runtime owners still execute the upstream Python implementation. The passing core suite proves behavior for the current candidate and native channel slices; it does not establish native execution for every runtime test.
 - The external core wheel builder is implemented and verified on CPython 3.11–3.14/Linux. Ordinary package build targets and source-install builds are not integrated yet; other distributions and platforms remain open.
-- Full package, interpreter, downstream SDK, CLI, JavaScript, conformance, live API, database and deployment matrices are not complete on this candidate pair. Docker and external service lanes need the exact disposable services prescribed by the runbook.
+- The package suites listed above are verified on the stated lanes, but full package and interpreter matrices are not complete. The SDK's 55 API integration tests and the completed SDK integration programs used the local in-memory development server; the licensed API Docker stack was unavailable without `LANGSMITH_API_KEY` or `LANGGRAPH_CLOUD_LICENSE_KEY`. The CLI suite used only the compatibility shim noted above. JavaScript, full conformance callback profiles, the remaining eight SDK program assignments and deployment lanes remain open. The service-enabled core suite has been run only on Python 3.12; its four skips need explicit reconciliation.
 - API and repository identity are not signed off. Dynamic, downstream, platform-specific and native API probes remain open, as do most of the 23,717 assignable roadmap prompts.
 
 ## Next work
