@@ -169,6 +169,38 @@ class BinaryOperatorAggregate(Generic[Value], BaseChannel[Value, Value, Value]):
     __slots__ = ("value", "operator", "_indexed_reducer", "_idx")
 
     def __init__(self, typ: type[Value], operator: Callable[[Value, Value], Value]):
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+
+        name = "_langgraph_native"
+        if name not in sys.modules:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                library = next(
+                    (
+                        str(Path(__file__).with_name(f"{name}{suffix}"))
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is None:
+                raise ImportError("Juncture native extension is not installed")
+            spec = importlib.util.spec_from_file_location(name, library)
+            if spec is None or spec.loader is None:
+                raise ImportError(
+                    f"Cannot load Juncture native extension from {library}"
+                )
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            try:
+                spec.loader.exec_module(module)
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
         super().__init__(typ)
         self.operator = operator
         self._indexed_reducer: Any = _get_indexed_reducer(operator)
@@ -224,29 +256,25 @@ class BinaryOperatorAggregate(Generic[Value], BaseChannel[Value, Value, Value]):
         return empty
 
     def update(self, values: Sequence[Value]) -> bool:
-        if not values:
-            return False
         if self._idx is not None:
+            if not values:
+                return False
             return self._update_indexed(values)
-        if self.value is MISSING:
-            self.value = values[0]
-            values = values[1:]
-        seen_overwrite: bool = False
-        for value in values:
-            is_overwrite, overwrite_value = _get_overwrite(value)
-            if is_overwrite:
-                if seen_overwrite:
-                    msg = create_error_message(
-                        message="Can receive only one Overwrite value per super-step.",
-                        error_code=ErrorCode.INVALID_CONCURRENT_GRAPH_UPDATE,
-                    )
-                    raise InvalidUpdateError(msg)
-                self.value = overwrite_value
-                seen_overwrite = True
-                continue
-            if not seen_overwrite:
-                self.value = self.operator(self.value, value)
-        return True
+        import sys
+
+        message = create_error_message(
+            message="Can receive only one Overwrite value per super-step.",
+            error_code=ErrorCode.INVALID_CONCURRENT_GRAPH_UPDATE,
+        )
+        return sys.modules["_langgraph_native"].binary_operator_update(
+            self,
+            values,
+            self.operator,
+            _get_overwrite,
+            MISSING,
+            InvalidUpdateError,
+            message,
+        )
 
     def _update_indexed(self, values: Sequence[Value]) -> bool:
         cache = self._idx
@@ -304,12 +332,20 @@ class BinaryOperatorAggregate(Generic[Value], BaseChannel[Value, Value, Value]):
         return True
 
     def get(self) -> Value:
-        if self.value is MISSING:
-            raise EmptyChannelError()
-        return self.value
+        import sys
+
+        return sys.modules["_langgraph_native"].binary_operator_get(
+            self.value, MISSING, EmptyChannelError
+        )
 
     def is_available(self) -> bool:
-        return self.value is not MISSING
+        import sys
+
+        return sys.modules["_langgraph_native"].binary_operator_is_available(
+            self.value, MISSING
+        )
 
     def checkpoint(self) -> Value:
-        return self.value
+        import sys
+
+        return sys.modules["_langgraph_native"].binary_operator_checkpoint(self.value)
