@@ -17,6 +17,38 @@ class NamedBarrierValue(Generic[Value], BaseChannel[Value, Value, set[Value]]):
     seen: set[Value]
 
     def __init__(self, typ: type[Value], names: set[Value]) -> None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+
+        name = "_langgraph_native"
+        if name not in sys.modules:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                library = next(
+                    (
+                        str(Path(__file__).with_name(f"{name}{suffix}"))
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is None:
+                raise ImportError("Juncture native extension is not installed")
+            spec = importlib.util.spec_from_file_location(name, library)
+            if spec is None or spec.loader is None:
+                raise ImportError(
+                    f"Cannot load Juncture native extension from {library}"
+                )
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            try:
+                spec.loader.exec_module(module)
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
         super().__init__(typ)
         self.names = names
         self.seen: set[str] = set()
@@ -42,7 +74,9 @@ class NamedBarrierValue(Generic[Value], BaseChannel[Value, Value, set[Value]]):
         return empty
 
     def checkpoint(self) -> set[Value]:
-        return self.seen
+        import sys
+
+        return sys.modules["_langgraph_native"].named_barrier_checkpoint(self.seen)
 
     def from_checkpoint(self, checkpoint: set[Value]) -> Self:
         empty = self.__class__(self.typ, self.names)
@@ -52,31 +86,32 @@ class NamedBarrierValue(Generic[Value], BaseChannel[Value, Value, set[Value]]):
         return empty
 
     def update(self, values: Sequence[Value]) -> bool:
-        updated = False
-        for value in values:
-            if value in self.names:
-                if value not in self.seen:
-                    self.seen.add(value)
-                    updated = True
-            else:
-                raise InvalidUpdateError(
-                    f"At key '{self.key}': Value {value} not in {self.names}"
-                )
-        return updated
+        import sys
+
+        return sys.modules["_langgraph_native"].named_barrier_update(
+            self, values, self.names, InvalidUpdateError
+        )
 
     def get(self) -> Value:
-        if self.seen != self.names:
-            raise EmptyChannelError()
-        return None
+        import sys
+
+        return sys.modules["_langgraph_native"].named_barrier_get(
+            self.seen, self.names, False, False, EmptyChannelError
+        )
 
     def is_available(self) -> bool:
-        return self.seen == self.names
+        import sys
+
+        return sys.modules["_langgraph_native"].named_barrier_is_available(
+            self.seen, self.names, False, False
+        )
 
     def consume(self) -> bool:
-        if self.seen == self.names:
-            self.seen = set()
-            return True
-        return False
+        import sys
+
+        return sys.modules["_langgraph_native"].named_barrier_consume(
+            self, self.names, False
+        )
 
 
 class NamedBarrierValueAfterFinish(
@@ -90,6 +125,38 @@ class NamedBarrierValueAfterFinish(
     seen: set[Value]
 
     def __init__(self, typ: type[Value], names: set[Value]) -> None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+
+        name = "_langgraph_native"
+        if name not in sys.modules:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                library = next(
+                    (
+                        str(Path(__file__).with_name(f"{name}{suffix}"))
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is None:
+                raise ImportError("Juncture native extension is not installed")
+            spec = importlib.util.spec_from_file_location(name, library)
+            if spec is None or spec.loader is None:
+                raise ImportError(
+                    f"Cannot load Juncture native extension from {library}"
+                )
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            try:
+                spec.loader.exec_module(module)
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
         super().__init__(typ)
         self.names = names
         self.seen: set[str] = set()
@@ -120,7 +187,11 @@ class NamedBarrierValueAfterFinish(
         return empty
 
     def checkpoint(self) -> tuple[set[Value], bool]:
-        return (self.seen, self.finished)
+        import sys
+
+        return sys.modules["_langgraph_native"].named_barrier_after_finish_checkpoint(
+            self.seen, self.finished
+        )
 
     def from_checkpoint(self, checkpoint: tuple[set[Value], bool]) -> Self:
         empty = self.__class__(self.typ, self.names)
@@ -130,36 +201,34 @@ class NamedBarrierValueAfterFinish(
         return empty
 
     def update(self, values: Sequence[Value]) -> bool:
-        updated = False
-        for value in values:
-            if value in self.names:
-                if value not in self.seen:
-                    self.seen.add(value)
-                    updated = True
-            else:
-                raise InvalidUpdateError(
-                    f"At key '{self.key}': Value {value} not in {self.names}"
-                )
-        return updated
+        import sys
+
+        return sys.modules["_langgraph_native"].named_barrier_update(
+            self, values, self.names, InvalidUpdateError
+        )
 
     def get(self) -> Value:
-        if not self.finished or self.seen != self.names:
-            raise EmptyChannelError()
-        return None
+        import sys
+
+        return sys.modules["_langgraph_native"].named_barrier_get(
+            self.seen, self.names, self.finished, True, EmptyChannelError
+        )
 
     def is_available(self) -> bool:
-        return self.finished and self.seen == self.names
+        import sys
+
+        return sys.modules["_langgraph_native"].named_barrier_is_available(
+            self.seen, self.names, self.finished, True
+        )
 
     def consume(self) -> bool:
-        if self.finished and self.seen == self.names:
-            self.finished = False
-            self.seen = set()
-            return True
-        return False
+        import sys
+
+        return sys.modules["_langgraph_native"].named_barrier_consume(
+            self, self.names, True
+        )
 
     def finish(self) -> bool:
-        if not self.finished and self.seen == self.names:
-            self.finished = True
-            return True
-        else:
-            return False
+        import sys
+
+        return sys.modules["_langgraph_native"].named_barrier_finish(self, self.names)
