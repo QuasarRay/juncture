@@ -4,7 +4,7 @@ Candidate `f460b71977b32d493cbddf42359b6224d20f1764` has the same 714-path tree 
 
 The paired builder staged the root workspace manifest, root lockfile and `libs/langgraph` from the exact native commit, then built offline for CPython 3.12.16 with Rust 1.97.0 and Cargo 1.97.0. The resulting `_langgraph_native` payload SHA-256 is `313e3f83c42d876672ebddc188c88c8d338a65812188dba10d5b5dbc054e5af6`. A separate probe confirmed that importing `LastValue` without the native payload fails closed with `ImportError`.
 
-With that artifact loaded, the 20 native-contract probes passed, the unchanged upstream `tests/test_channels.py` passed all 39 tests, and the full no-service `langgraph` core selection passed **3,524 tests** with 43 skips and 354 warnings. All 58 core snapshots passed. The core JUnit report records 3,567 outcomes, zero failures and zero errors. The service-dependent PostgreSQL and remote graph cases were skipped in this no-service run.
+With that artifact loaded, the 20 native-contract probes passed, the unchanged upstream `tests/test_channels.py` passed all 39 tests, and the full no-service `langgraph` core selection passed **3,524 tests** with 43 skips and 354 warnings. All 58 core snapshots passed. A second full run used Redis 7 (`sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe`), PostgreSQL 16 (`pgvector/pgvector`, `sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30`) and the staged example API (`langgraph-api==0.20.1`) at `http://127.0.0.1:2024`; it passed **6,024 tests**, skipped four named manual or CI-only cases and emitted 587 warnings in 644 seconds. It also passed all 58 snapshots. Both full core runs had zero failures and zero errors. The service report confirms the PostgreSQL and remote graph cases ran on this native pair.
 
 The native workspace checks passed: `cargo metadata --locked`, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, and `cargo doc --workspace --no-deps --locked`. `cargo test --workspace --all-targets --locked` also passed but found zero Rust unit tests; the external native-contract and upstream pytest reports supply the behavioral coverage for this slice.
 
@@ -14,7 +14,8 @@ The native workspace checks passed: `cargo metadata --locked`, `cargo fmt --all 
 | Native contract · CPython 3.12 | [native-contract-cp312.xml](native-contract-cp312.xml) | 2986 | `b7b6dfd0c6edb04f48459924c5464397493943f3c8caac8edd54dfdcb1a382ef` |
 | Upstream channels · CPython 3.12 | [channels-native-cp312.xml](channels-native-cp312.xml) | 4456 | `6904a810ac077f8eaabd8d542d7f3af44dfc268b560d145a85e1ace2e6424061` |
 | Core no-service · CPython 3.12 | [core-native-cp312.xml](core-native-cp312.xml) | 473360 | `a4f27b2b109a64013800c2a3d8a75da5f863141e76059727cc4489347080de5e` |
+| Core services · CPython 3.12 | [core-service-native-cp312.xml](core-service-native-cp312.xml) | 793424 | `72d61a9eee5c52a695addd52878792a9921c54682ee274ac92b7653a891b64d3` |
 
 ## Remaining gates
 
-This evidence does not close service-backed core tests, other interpreter or platform builds, the remaining 180 Rust modules and six package manifests, downstream suites on the new native pair, the extended conformance fixture, full API parity or repository-layout identity.
+This evidence does not close other-interpreter or platform builds, the remaining 180 Rust modules and six package manifests, downstream suites on the new native pair, the extended conformance fixture, full API parity or repository-layout identity.

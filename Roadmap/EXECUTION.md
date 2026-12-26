@@ -19,9 +19,11 @@ The current native-pair reports are in [evidence/f460b719](evidence/f460b719/REA
 ## Verified on the latest pair
 
 - `parity/pair.py build` staged the root workspace and exact `libs/langgraph` input, built offline for CPython 3.12.16 and verified its receipt. The native payload SHA-256 is `313e3f83c42d876672ebddc188c88c8d338a65812188dba10d5b5dbc054e5af6`.
-- With that payload loaded, the 20 native-contract cases pass; the unchanged upstream `tests/test_channels.py` passes **39 tests**; and the full no-service `langgraph` core selection passes **3,524 tests, 43 skipped, 354 warnings**, with all 58 snapshots passing. JUnit records 3,567 outcomes, zero failures and zero errors. The service-dependent cases remain open for this pair.
+- With that payload loaded, the 20 native-contract cases pass; the unchanged upstream `tests/test_channels.py` passes **39 tests**; and the full no-service `langgraph` core selection passes **3,524 tests, 43 skipped, 354 warnings**, with all 58 snapshots passing. JUnit records 3,567 outcomes, zero failures and zero errors.
+- With Redis 7, PostgreSQL 16 and the staged example API at `127.0.0.1:2024` running, the full `langgraph` core selection passes **6,024 tests, 4 skipped, 587 warnings** in 644 seconds with the native payload loaded. All 58 snapshots passed, and JUnit records zero failures and errors. The four skips are the manual benchmark, licensed deployment, CI-timeout tracing case and type-check-only case.
 - The missing-payload probe fails closed with `ImportError: Juncture native extension is not installed`.
 - The native workspace passes `cargo metadata --locked`, `cargo fmt --all -- --check`, Clippy with warnings denied and `cargo doc --workspace --no-deps --locked`. `cargo test --workspace --all-targets --locked` passes with **0 Rust unit tests**; behavioral coverage for this slice comes from the native-contract and upstream pytest runs.
+- The control harness regressions pass **7 tests** across the archive boundary and conformance comparator probes. Ruff format/check passes for the changed pairing helper.
 
 ## Evidence on the preceding pair
 
