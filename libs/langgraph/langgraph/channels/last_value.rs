@@ -7,6 +7,8 @@ use pyo3::{
 
 #[path = "ephemeral_value.rs"]
 mod ephemeral_value;
+#[path = "topic.rs"]
+mod topic;
 #[path = "untracked_value.rs"]
 mod untracked_value;
 
@@ -155,6 +157,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     ephemeral_value::register(module)?;
     untracked_value::register(module)?;
+    topic::register(module)?;
     Ok(())
 }
 
