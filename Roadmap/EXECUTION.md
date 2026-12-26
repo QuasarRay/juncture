@@ -4,33 +4,51 @@ Pinned reference: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
 The requested full test, API and repository parity goal is **not complete**. This record separates evidence for the latest exact pair from earlier results and lists the remaining gates.
 
-The current native-pair reports are in [evidence/f460b719](evidence/f460b719/README.md). Broader package and conformance evidence for the preceding candidate pair is retained in [evidence/24ac63ef](evidence/24ac63ef/README.md).
+The focused reports for the current native pair are in [evidence/6274aad](evidence/6274aad/README.md). The preceding pair's broader package and conformance evidence is retained in [evidence/f460b719](evidence/f460b719/README.md); older evidence is in [evidence/24ac63ef](evidence/24ac63ef/README.md).
 
-## Latest exact candidate/native pair
+## Current exact candidate/native pair
+
+- Candidate: `6274aad01f8c4b4f3ccdb9f3bd6694efdf5bf1bd`
+- Native source: `6795ac84e797d51684c9db0bde32d7a8c6c658b4`
+- Candidate tree: `40e8c8f6aaf286c56d5db9542a083a88d2ce781b`
+- Native tree: `20b205ac2488f5f118e397cf44c978b47c7a6953`
+- The candidate retains the 714-path LangGraph layout and `Roadmap/identity.py --rev 6274aad01f8c4b4f3ccdb9f3bd6694efdf5bf1bd` reports zero static candidate differences.
+- `parity/pair.py inspect` and `parity/pair.py verify` confirm the candidate's second parent, `Native-Source` trailer and CPython 3.12.16 build receipt.
+- The paired native audit reports **900 static differences**, down from 901. The native source tree still lacks most projected modules and package manifests.
+
+## Verified on the current pair
+
+- `parity/pair.py build` built the exact pair for CPython 3.12.16. The native payload SHA-256 is `2d4b58fd05f819c4a5f79d5e46e07cd62f976e651f29a5b5de81f50c2ccd57cc`.
+- The unchanged upstream `test_channels.py`, `test_channels_transcript.py` and `test_pregel_transcript.py` pass: **409 passed**, one warning. This includes synchronous and asynchronous transcript graph flows.
+- The native contract suite passes **21 tests**, one warning. Its added profile assertion observes calls to the Rust `transcript_first_change` entry point.
+- Rust formatting, workspace tests, Clippy with warnings denied and documentation build pass. Cargo reports zero Rust unit tests. Ruff and `ty check` pass for the changed Python module.
+- Evidence and receipt: [current pair reports](evidence/6274aad/README.md).
+
+## Preceding exact candidate/native pair (broader suite evidence)
 
 - Candidate: `f460b71977b32d493cbddf42359b6224d20f1764`
 - Native source: `33becdcdadde9e084e8f41ec4b818be6bc6330db`
 - Candidate tree: `a48fb7e0455f911698b7327bc99f1c6ebe5abedf`
 - Native tree: `3f3e0d326c64b2f3184619ccddfafdc2583cd30e`
-- The candidate tree has 714 paths and `Roadmap/identity.py --rev HEAD` reports zero static candidate differences against the pinned LangGraph tree.
+- The candidate tree has 714 paths and `Roadmap/identity.py --rev f460b71977b32d493cbddf42359b6224d20f1764` reports zero static candidate differences against the pinned LangGraph tree.
 - `parity/pair.py inspect` confirms the candidate's second parent and `Native-Source` trailer both identify the native commit above.
 - The paired native audit reports **901 static differences**. The root Cargo workspace and lockfile are in place, but the Rust projection and six package manifests are incomplete.
 
-## Verified on the latest pair
+## Verified on the preceding pair
 
 - `parity/pair.py build` staged the root workspace and exact `libs/langgraph` input, built offline for CPython 3.12.16 and verified its receipt. The native payload SHA-256 is `313e3f83c42d876672ebddc188c88c8d338a65812188dba10d5b5dbc054e5af6`.
 - With that payload loaded, the 20 native-contract cases pass; the unchanged upstream `tests/test_channels.py` passes **39 tests**; and the full no-service `langgraph` core selection passes **3,524 tests, 43 skipped, 354 warnings**, with all 58 snapshots passing. JUnit records 3,567 outcomes, zero failures and zero errors.
 - The full no-service `langgraph` core selection also passes on CPython 3.11.18, 3.13.18 and 3.14.10 on this exact pair: **3,524 passed, 43 skipped, 354 warnings** and all 58 snapshots on each interpreter. Each native build receipt was verified against this candidate/native pair.
 - With Redis 7, PostgreSQL 16 and the staged example API at `127.0.0.1:2024` running, the full `langgraph` core selection passes **6,024 tests, 4 skipped, 587 warnings** in 644 seconds with the native payload loaded. All 58 snapshots passed, and JUnit records zero failures and errors. The four skips are the manual benchmark, licensed deployment, CI-timeout tracing case and type-check-only case.
-- The full upstream `langgraph-prebuilt` suite passes on this exact pair with the native payload loaded and disposable Redis 7 and PostgreSQL 16 services: **461 passed**, 202 warnings, all 16 snapshots passed, zero failures or errors in 22.75 seconds. Its JUnit report is indexed in the current-pair evidence directory.
-- The full upstream `langgraph-checkpoint-sqlite` suite passes on this exact pair with the native payload loaded and candidate core, checkpoint and SDK packages on the import path: **197 passed**, zero skips, failures or errors, 19 warnings in 49.80 seconds. The TTL refresh case passed on retry after one timing-sensitive initial failure; its JUnit report is indexed in current-pair evidence.
-- The full upstream `langgraph-checkpoint` suite passes on this exact pair with the native payload loaded and disposable Redis 7: **303 passed**, zero skips, failures or errors, one warning in 191.12 seconds. All three intentional invalid-host cases ran; the JUnit report is indexed in current-pair evidence.
-- The full upstream `langgraph-checkpoint-postgres` suite passes on both supported database versions with the native payload loaded: PostgreSQL 15.20 and PostgreSQL 16.16 each pass **436 tests**, zero skips, failures or errors, six warnings. The two JUnit reports are indexed separately in current-pair evidence.
+- The full upstream `langgraph-prebuilt` suite passes on this preceding pair with the native payload loaded and disposable Redis 7 and PostgreSQL 16 services: **461 passed**, 202 warnings, all 16 snapshots passed, zero failures or errors in 22.75 seconds. Its JUnit report is indexed in the f460b719 evidence directory.
+- The full upstream `langgraph-checkpoint-sqlite` suite passes on this preceding pair with the native payload loaded and candidate core, checkpoint and SDK packages on the import path: **197 passed**, zero skips, failures or errors, 19 warnings in 49.80 seconds. The TTL refresh case passed on retry after one timing-sensitive initial failure; its JUnit report is indexed in f460b719 evidence.
+- The full upstream `langgraph-checkpoint` suite passes on this preceding pair with the native payload loaded and disposable Redis 7: **303 passed**, zero skips, failures or errors, one warning in 191.12 seconds. All three intentional invalid-host cases ran; the JUnit report is indexed in f460b719 evidence.
+- The full upstream `langgraph-checkpoint-postgres` suite passes on both supported database versions with the native payload loaded: PostgreSQL 15.20 and PostgreSQL 16.16 each pass **436 tests**, zero skips, failures or errors, six warnings. The two JUnit reports are indexed separately in f460b719 evidence.
 - The upstream `langgraph-checkpoint-conformance` package self-test passes on this exact pair (**1 passed**, one warning). It exercises the memory-saver pytest wrapper; the complete profile and extended-fixture matrix remains open.
-- The product `--all` alias passed all four CPython 3.12.16 profiles on the current candidate and pinned LangGraph trees: memory **120**, SQLite **69**, PostgreSQL 15.20 **77** and PostgreSQL 16.16 **77** callbacks per side. The comparator reconciled the exact inventory, events, capabilities, module owners, database metadata and source identities for all **343 callbacks** per side. Evidence is indexed in the [memory](evidence/f460b719/product-all-memory/README.md), [SQLite](evidence/f460b719/product-all-sqlite/README.md), [PostgreSQL 15](evidence/f460b719/product-all-postgres15/README.md) and [PostgreSQL 16](evidence/f460b719/product-all-postgres16/README.md) profiles.
+- The product `--all` alias passed all four CPython 3.12.16 profiles on candidate `f460b719` and the pinned LangGraph tree: memory **120**, SQLite **69**, PostgreSQL 15.20 **77** and PostgreSQL 16.16 **77** callbacks per side. The comparator reconciled the exact inventory, events, capabilities, module owners, database metadata and source identities for all **343 callbacks** per side. Evidence is indexed in the [memory](evidence/f460b719/product-all-memory/README.md), [SQLite](evidence/f460b719/product-all-sqlite/README.md), [PostgreSQL 15](evidence/f460b719/product-all-postgres15/README.md) and [PostgreSQL 16](evidence/f460b719/product-all-postgres16/README.md) profiles.
 - The control comparator regression suite passes **8 tests**, and Ruff passes for the changed conformance helpers. The aggregate baseline runner invoked all **163 unique extended C rows** on both candidate and pinned oracle, with PostgreSQL repeated on 15.20 and 16.16. Every per-ID outcome matched. The PostgreSQL baseline has one assertion failure on C426 (`expected invalid, got None`); memory and SQLite have no unexpected failures. These are product probes only: all comparisons explicitly record `extended_profile_passed: false`, and each extended-profile command exits nonzero. Reports are indexed in [extended-baseline](evidence/f460b719/extended-baseline/README.md).
 - The upstream `langgraph-sdk` normal lane passes **711 tests** with 55 integration cases deselected and one warning. The API integration lane passes **55 tests**, six warnings, zero skips or failures against the four local graph fixtures on `langgraph-api==0.20.1`.
-- Of the 24 supplemental SDK program assignments, the 22 non-reconnect halves pass. S013 and S014 still exceed 60 seconds after closing the shared stream at cursor 16 and cursor 0; the prior-pair run also timed out on both candidate and pinned reference. Logs are indexed in current-pair evidence.
+- Of the 24 supplemental SDK program assignments, the 22 non-reconnect halves pass. S013 and S014 still exceed 60 seconds after closing the shared stream at cursor 16 and cursor 0; the prior-pair run also timed out on both candidate and pinned reference. Logs are indexed in f460b719 evidence.
 - The upstream `langgraph-cli` unit suite passes **779 tests** and its template integration suite passes **5 tests**. The unit run used a temporary `docker-compose --version --short` shim reporting 2.27.0 because the separate executable is absent; no Compose deployment was run.
 - The missing-payload probe fails closed with `ImportError: Juncture native extension is not installed`.
 - The native workspace passes `cargo metadata --locked`, `cargo fmt --all -- --check`, Clippy with warnings denied and `cargo doc --workspace --no-deps --locked`. `cargo test --workspace --all-targets --locked` passes with **0 Rust unit tests**; behavioral coverage for this slice comes from the native-contract and upstream pytest runs.
@@ -38,7 +56,7 @@ The current native-pair reports are in [evidence/f460b719](evidence/f460b719/REA
 
 ## Evidence on the preceding pair
 
-The reports below were collected on candidate `24ac63ef053792a1d5f285f1384807ae4992d7e9` and native source `5fe9b1a6c926e382b899cd93a12bd3683d647a50`. They use the same candidate tree as the current pair, but precede the current native workspace revision. Keep their source identities visible when using those results.
+The reports below were collected on candidate `24ac63ef053792a1d5f285f1384807ae4992d7e9` and native source `5fe9b1a6c926e382b899cd93a12bd3683d647a50`. They are older than both exact pairs above and do not close any current-pair gate. Keep their source identities visible when using those results.
 
 - `parity/pair.py` stages the immutable native commit, builds offline for a selected interpreter and records both Git identities and the binary digest. Receipt verification and tampered-revision rejection were also exercised.
 - `parity/wheels.py` built and validated Linux wheels for CPython 3.11–3.14. Each wheel has an interpreter-specific tag, an adjacent native payload and valid `RECORD` hashes. No-dependency installs load the native payload with `JUNCTURE_NATIVE_LIBRARY` unset.
@@ -99,10 +117,10 @@ On previous pair `666e71d`, the 22 non-reconnect SDK program assignments passed 
 
 ## Open gates
 
-- The complete Rust projection is not implemented. The inventory requires 190 Rust module projections, seven library manifests, one workspace manifest and one lockfile. The native tree currently has ten `.rs` files and thirteen relevant files total.
-- The paired native audit reports 901 static differences, mostly missing projected owners and workspace/package manifests. Although the Python candidate statically matches all 714 reference paths and declarations, repository identity is not complete until the native source projection and required root files match too.
+- The complete Rust projection is not implemented. The inventory requires 190 Rust module projections, seven library manifests, one workspace manifest and one lockfile. The current native tree has eleven `.rs` files and fourteen relevant files total.
+- The current paired native audit reports 900 static differences, mostly missing projected owners and workspace/package manifests. Although the Python candidate statically matches all 714 reference paths and declarations, repository identity is not complete until the native source projection and required root files match too.
 - Most runtime owners still execute the Python implementation. Passing the listed tests does not establish native execution for every runtime test or public API.
-- Current-pair downstream package lanes beyond core, prebuilt, checkpoint, checkpoint-sqlite, checkpoint-postgres, conformance self-test, SDK normal/integration and CLI unit/template suites, the isolated Rust-backed extended fixture and remaining C rows, SDK reconnect, CLI Compose deployment workflow, licensed deployment tests and cross-platform wheel tests are open. The four baseline probes do not count as extended passes. The full core no-service lane is verified on CPython 3.11–3.14; the complete core service lane and downstream package lanes listed above are verified on CPython 3.12. The pinned `libs/sdk-js` subtree contains only a README redirect to the separate LangGraph.js project; that external repository's tests are outside the current pin.
+- On the current pair `6274aad`, the full core no-service and service lanes, other interpreter lanes and downstream package suites have not yet been rerun. The broader results above belong to the preceding exact pair `f460b719` and do not close current-pair gates. Across the project, the isolated Rust-backed extended fixture and remaining C rows, SDK reconnect, CLI Compose deployment workflow, licensed deployment tests and cross-platform wheel tests remain open. The four baseline probes do not count as extended passes. The pinned `libs/sdk-js` subtree contains only a README redirect to the separate LangGraph.js project; that external repository's tests are outside the current pin.
 - The external wheel builder is verified on Linux CPython 3.11–3.14 only. Ordinary package builds, source installs and other target platforms are not integrated or verified.
 - The roadmap inventories 8,976 pytest items plus supplemental runners. Most of the 23,717 assignable engineering prompts remain open. No full-suite or identical-API/layout claim is justified.
 

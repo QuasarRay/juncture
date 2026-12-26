@@ -4,11 +4,11 @@ import sys
 import pytest
 from langchain_core.callbacks import AsyncCallbackManager, CallbackManager
 from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
-from langgraph._internal._constants import OVERWRITE
 from langgraph._internal._config import (
     get_async_callback_manager_for_config,
     get_callback_manager_for_config,
 )
+from langgraph._internal._constants import OVERWRITE
 from langgraph._internal._typing import MISSING
 from langgraph.channels.any_value import AnyValue
 from langgraph.channels.binop import BinaryOperatorAggregate, _get_overwrite
@@ -20,6 +20,7 @@ from langgraph.channels.named_barrier_value import (
     NamedBarrierValueAfterFinish,
 )
 from langgraph.channels.topic import Topic
+from langgraph.channels.transcript import TranscriptChannel
 from langgraph.channels.untracked_value import UntrackedValue
 from langgraph.errors import EmptyChannelError, InvalidUpdateError
 from langgraph.graph.message import REMOVE_ALL_MESSAGES, add_messages
@@ -572,3 +573,25 @@ def test_callback_manager_configuration_runs_through_native():
     assert reused.inheritable_tags == ["base", "config", "extra"]
     assert reused.inheritable_metadata == {"base": "value", "call": "value"}
     assert native_count() == before + 3
+
+
+def test_transcript_change_scan_runs_through_native():
+    channel = TranscriptChannel(list)
+    original = HumanMessage(content="same", id="message-1")
+    equal_copy = HumanMessage(content="same", id="message-1")
+    channel._log = [original]
+    before = native_count()
+
+    assert channel._first_change([equal_copy]) == (None, [(0, original, equal_copy)])
+    assert native_count() == before + 1
+
+    changed = HumanMessage(content="changed", id="message-1")
+    assert channel._first_change([changed]) == (0, [])
+    assert native_count() == before + 2
+
+    appended = HumanMessage(content="appended", id="message-2")
+    assert channel._first_change([original, appended]) == (1, [])
+    assert native_count() == before + 3
+
+    assert channel._first_change([original]) == (None, [])
+    assert native_count() == before + 4
