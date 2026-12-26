@@ -9,6 +9,8 @@ use pyo3::{
 mod binop;
 #[path = "ephemeral_value.rs"]
 mod ephemeral_value;
+#[path = "named_barrier_value.rs"]
+mod named_barrier_value;
 #[path = "topic.rs"]
 mod topic;
 #[path = "untracked_value.rs"]
@@ -161,6 +163,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     untracked_value::register(module)?;
     topic::register(module)?;
     binop::register(module)?;
+    named_barrier_value::register(module)?;
     Ok(())
 }
 
