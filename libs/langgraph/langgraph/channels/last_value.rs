@@ -2,7 +2,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use pyo3::{
     prelude::*,
-    types::{PyAny, PyType},
+    types::{PyAny, PyTuple, PyType},
 };
 
 static OPERATION_COUNT: AtomicU64 = AtomicU64::new(0);
@@ -20,8 +20,7 @@ fn last_value_update<'py>(
 ) -> PyResult<(Py<PyAny>, bool)> {
     record_operation();
 
-    let update_count = values.len()?;
-    match update_count {
+    match values.len()? {
         0 => Ok((current.unbind(), false)),
         1 => Ok((values.get_item(-1)?.unbind(), true)),
         _ => Err(PyErr::from_type(invalid_update_error, (error_message,))),
@@ -43,10 +42,112 @@ fn last_value_get<'py>(
     Ok(value.unbind())
 }
 
+#[pyfunction]
+fn last_value_after_finish_update<'py>(
+    value: Bound<'py, PyAny>,
+    finished: bool,
+    values: Bound<'py, PyAny>,
+) -> PyResult<(Py<PyAny>, bool, bool)> {
+    record_operation();
+
+    if values.is_empty()? {
+        return Ok((value.unbind(), finished, false));
+    }
+
+    Ok((values.get_item(-1)?.unbind(), false, true))
+}
+
+#[pyfunction]
+fn last_value_after_finish_consume<'py>(
+    value: Bound<'py, PyAny>,
+    finished: bool,
+    missing: Bound<'py, PyAny>,
+) -> (Py<PyAny>, bool, bool) {
+    record_operation();
+
+    if finished {
+        (missing.unbind(), false, true)
+    } else {
+        (value.unbind(), finished, false)
+    }
+}
+
+#[pyfunction]
+fn last_value_after_finish_finish<'py>(
+    value: Bound<'py, PyAny>,
+    finished: bool,
+    missing: Bound<'py, PyAny>,
+) -> (bool, bool) {
+    record_operation();
+
+    if finished || value.is(&missing) {
+        (finished, false)
+    } else {
+        (true, true)
+    }
+}
+
+#[pyfunction]
+fn last_value_after_finish_get<'py>(
+    value: Bound<'py, PyAny>,
+    finished: bool,
+    missing: Bound<'py, PyAny>,
+    empty_channel_error: Bound<'py, PyType>,
+) -> PyResult<Py<PyAny>> {
+    record_operation();
+
+    if value.is(&missing) || !finished {
+        return Err(PyErr::from_type(empty_channel_error, ()));
+    }
+
+    Ok(value.unbind())
+}
+
+#[pyfunction]
+fn last_value_after_finish_is_available(
+    value: Bound<'_, PyAny>,
+    finished: bool,
+    missing: Bound<'_, PyAny>,
+) -> bool {
+    record_operation();
+    finished && !value.is(&missing)
+}
+
+#[pyfunction]
+fn last_value_after_finish_checkpoint<'py>(
+    value: Bound<'py, PyAny>,
+    finished: bool,
+    missing: Bound<'py, PyAny>,
+) -> PyResult<Py<PyAny>> {
+    record_operation();
+
+    if value.is(&missing) {
+        return Ok(missing.unbind());
+    }
+
+    let py = value.py();
+    let finished_value = finished.into_pyobject(py)?.to_owned().into_any();
+    Ok(PyTuple::new(py, [value, finished_value])?
+        .into_any()
+        .unbind())
+}
+
 #[pymodule]
 fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(last_value_update, module)?)?;
     module.add_function(wrap_pyfunction!(last_value_get, module)?)?;
+    module.add_function(wrap_pyfunction!(last_value_after_finish_update, module)?)?;
+    module.add_function(wrap_pyfunction!(last_value_after_finish_consume, module)?)?;
+    module.add_function(wrap_pyfunction!(last_value_after_finish_finish, module)?)?;
+    module.add_function(wrap_pyfunction!(last_value_after_finish_get, module)?)?;
+    module.add_function(wrap_pyfunction!(
+        last_value_after_finish_is_available,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        last_value_after_finish_checkpoint,
+        module
+    )?)?;
     Ok(())
 }
 
