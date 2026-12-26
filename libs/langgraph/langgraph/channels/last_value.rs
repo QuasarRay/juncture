@@ -11,6 +11,8 @@ mod binop;
 mod delta;
 #[path = "ephemeral_value.rs"]
 mod ephemeral_value;
+#[path = "../graph/message.rs"]
+mod message;
 #[path = "named_barrier_value.rs"]
 mod named_barrier_value;
 #[path = "topic.rs"]
@@ -147,5 +149,6 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     named_barrier_value::register(module)?;
     any_value::register(module)?;
     delta::register(module)?;
+    message::register(module)?;
     Ok(())
 }
