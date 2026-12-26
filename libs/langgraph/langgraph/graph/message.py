@@ -198,10 +198,42 @@ def add_messages(
     if not isinstance(right, list):
         right = [right]  # type: ignore[assignment]
 
+    import importlib.machinery
+    import importlib.util
+    import os
+    import sys
+    from pathlib import Path
+
+    name = "_langgraph_native"
+    if name not in sys.modules:
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            native_dir = Path(__file__).parents[1] / "channels"
+            library = next(
+                (
+                    str(native_dir / f"{name}{suffix}")
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is None:
+            raise ImportError("Juncture native extension is not installed")
+        spec = importlib.util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+
     # coerce to message
     left = _coerce_to_messages(left)
     right = _coerce_to_messages(right)
-    merged = _native_module().add_messages_merge(
+    merged = sys.modules[name].add_messages_merge(
         left, right, RemoveMessage, REMOVE_ALL_MESSAGES, uuid.uuid4, str, ValueError
     )
 
@@ -311,7 +343,39 @@ def _add_messages_indexed(
     if not isinstance(right, list):
         right = [right]  # type: ignore[assignment]
     right = _coerce_to_messages(right)
-    return _native_module().add_messages_indexed(
+    import importlib.machinery
+    import importlib.util
+    import os
+    import sys
+    from pathlib import Path
+
+    name = "_langgraph_native"
+    if name not in sys.modules:
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            native_dir = Path(__file__).parents[1] / "channels"
+            library = next(
+                (
+                    str(native_dir / f"{name}{suffix}")
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is None:
+            raise ImportError("Juncture native extension is not installed")
+        spec = importlib.util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+
+    return sys.modules[name].add_messages_indexed(
         left,
         right,
         cached,
@@ -344,41 +408,6 @@ def _coerce_to_messages(messages: list) -> list[Any]:
         message_chunk_to_message(cast(BaseMessageChunk, m))
         for m in convert_to_messages(messages)
     ]
-
-
-def _native_module() -> Any:
-    import importlib.machinery
-    import importlib.util
-    import os
-    import sys
-    from pathlib import Path
-
-    name = "_langgraph_native"
-    if name not in sys.modules:
-        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
-        if library is None:
-            native_dir = Path(__file__).parents[1] / "channels"
-            library = next(
-                (
-                    str(native_dir / f"{name}{suffix}")
-                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                    if (native_dir / f"{name}{suffix}").is_file()
-                ),
-                None,
-            )
-        if library is None:
-            raise ImportError("Juncture native extension is not installed")
-        spec = importlib.util.spec_from_file_location(name, library)
-        if spec is None or spec.loader is None:
-            raise ImportError(f"Cannot load Juncture native extension from {library}")
-        module = importlib.util.module_from_spec(spec)
-        sys.modules[name] = module
-        try:
-            spec.loader.exec_module(module)
-        except BaseException:
-            sys.modules.pop(name, None)
-            raise
-    return sys.modules[name]
 
 
 @deprecated(
