@@ -6,6 +6,8 @@ The paired builder staged the root workspace manifest, root lockfile and `libs/l
 
 With that artifact loaded, the 20 native-contract probes passed, the unchanged upstream `tests/test_channels.py` passed all 39 tests, and the full no-service `langgraph` core selection passed **3,524 tests** with 43 skips and 354 warnings. All 58 core snapshots passed. A second full run used Redis 7 (`sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe`), PostgreSQL 16 (`pgvector/pgvector`, `sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30`) and the staged example API (`langgraph-api==0.20.1`) at `http://127.0.0.1:2024`; it passed **6,024 tests**, skipped four named manual or CI-only cases and emitted 587 warnings in 644 seconds. It also passed all 58 snapshots. Both full core runs had zero failures and zero errors. The service report confirms the PostgreSQL and remote graph cases ran on this native pair.
 
+The full no-service core selection also passed on CPython 3.11.18, 3.13.18 and 3.14.10 on this exact pair. Each interpreter passed **3,524 tests**, skipped the same 43 service/manual/CI-only cases, emitted 354 warnings and passed all 58 snapshots. Each interpreter-specific native build receipt was verified against the candidate and native commits before the run.
+
 The full upstream `langgraph-prebuilt` suite also passed on this exact pair with the native payload loaded and disposable Redis 7 and PostgreSQL 16 services: **461 passed**, 202 warnings, all 16 snapshots passed, zero failures or errors in 22.75 seconds. The PostgreSQL-backed parameter cases were included. The initial service attempt had PostgreSQL unavailable and is excluded; the recorded report is from the subsequent correctly provisioned run.
 
 The full upstream `langgraph-checkpoint-sqlite` suite passed on this exact pair with the native payload loaded and candidate core, checkpoint and SDK packages on the import path: **197 passed**, zero skips, failures or errors, 19 warnings in 49.80 seconds. The time-sensitive `test_async_asearch_refresh_ttl` case passed on its first retry after one scheduling-sensitive initial failure.
@@ -25,9 +27,15 @@ The native workspace checks passed: `cargo metadata --locked`, `cargo fmt --all 
 | Report | File | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
 | Paired build receipt · CPython 3.12 | [pair-build-cp312.json](pair-build-cp312.json) | 675 | `85c3bd741138f098a53e5018a5f4a4cfc5cb558fe8b018dcf2fc63a9920bef2d` |
+| Paired build receipt · CPython 3.11 | [pair-build-cp311.json](pair-build-cp311.json) | 681 | `b9a2d573198dced5497932ffd8a2772f7a112d473619b5e376e571bf42683e0f` |
+| Paired build receipt · CPython 3.13 | [pair-build-cp313.json](pair-build-cp313.json) | 681 | `8cebd882f2ff6279cc721ca8031d00b9f85add629700b1d8039b8b50429145cd` |
+| Paired build receipt · CPython 3.14 | [pair-build-cp314.json](pair-build-cp314.json) | 617 | `10069859f8ab3355fdde8a92b56f0a8f07e5ab9d8c7fe2c628319cc0fdce7f15` |
 | Native contract · CPython 3.12 | [native-contract-cp312.xml](native-contract-cp312.xml) | 2986 | `b7b6dfd0c6edb04f48459924c5464397493943f3c8caac8edd54dfdcb1a382ef` |
 | Upstream channels · CPython 3.12 | [channels-native-cp312.xml](channels-native-cp312.xml) | 4456 | `6904a810ac077f8eaabd8d542d7f3af44dfc268b560d145a85e1ace2e6424061` |
 | Core no-service · CPython 3.12 | [core-native-cp312.xml](core-native-cp312.xml) | 473360 | `a4f27b2b109a64013800c2a3d8a75da5f863141e76059727cc4489347080de5e` |
+| Core no-service · CPython 3.11 | [core-native-cp311.xml](core-native-cp311.xml) | 473360 | `4daa04a28f1c7fa45579ecef9a295724d3492e3b5f5c3da6f8338bc80c6218c6` |
+| Core no-service · CPython 3.13 | [core-native-cp313.xml](core-native-cp313.xml) | 473360 | `accc0fd2a83097c96309e1f11b4c3e85ceaf4a569c2da15d7503299b266e54c4` |
+| Core no-service · CPython 3.14 | [core-native-cp314.xml](core-native-cp314.xml) | 473360 | `dd513380b53a31cdda2a949c5226c4dcb765b02bf267fd88fdef5e30fa0ea8cb` |
 | Core services · CPython 3.12 | [core-service-native-cp312.xml](core-service-native-cp312.xml) | 793424 | `72d61a9eee5c52a695addd52878792a9921c54682ee274ac92b7653a891b64d3` |
 | Prebuilt services · CPython 3.12 | [prebuilt-native-service-cp312.xml](prebuilt-native-service-cp312.xml) | 59213 | `3f2c53bca124e234cf9e67f92dcbe6c4c9c31ae75fafa9e230ec769164a8afe2` |
 | Checkpoint SQLite · CPython 3.12 | [checkpoint-sqlite-native-cp312.xml](checkpoint-sqlite-native-cp312.xml) | 22126 | `17ef30fb46bb17a57579a1b3bad19b199e70c6237872903bf9ec3c562498d758` |

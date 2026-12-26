@@ -1,0 +1,13 @@
+{
+  "artifact_path": "/tmp/juncture_langgraph_native_33becdc_cp314.so",
+  "artifact_sha256": "ebfeaeebb949a824ba9b9c1c2c586a364174ed40d32357d7b82c46710335ea81",
+  "candidate_commit": "f460b71977b32d493cbddf42359b6224d20f1764",
+  "candidate_tree": "a48fb7e0455f911698b7327bc99f1c6ebe5abedf",
+  "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+  "library": "langgraph",
+  "native_commit": "33becdcdadde9e084e8f41ec4b818be6bc6330db",
+  "native_tree": "3f3e0d326c64b2f3184619ccddfafdc2583cd30e",
+  "python": "/usr/bin/python3.14",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "schema": "juncture-native-build-v1"
+}
