@@ -81,6 +81,38 @@ class DeltaChannel(Generic[Value], BaseChannel[Any, Any, Any]):
             raise ValueError(
                 f"snapshot_frequency must be a positive int, got {snapshot_frequency}"
             )
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+
+        name = "_langgraph_native"
+        if name not in sys.modules:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                library = next(
+                    (
+                        str(Path(__file__).with_name(f"{name}{suffix}"))
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is None:
+                raise ImportError("Juncture native extension is not installed")
+            spec = importlib.util.spec_from_file_location(name, library)
+            if spec is None or spec.loader is None:
+                raise ImportError(
+                    f"Cannot load Juncture native extension from {library}"
+                )
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            try:
+                spec.loader.exec_module(module)
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
         if typ is None:
             typ = list  # type: ignore[assignment]  # placeholder; overridden by _is_field_channel
         super().__init__(typ)
@@ -155,6 +187,13 @@ class DeltaChannel(Generic[Value], BaseChannel[Any, Any, Any]):
         the reset point: its value becomes the new base and only writes
         after it are passed to the reducer.
         """
+        if self._idx is None:
+            import sys
+
+            sys.modules["_langgraph_native"].delta_replay_writes(
+                self, writes, self.reducer, _get_overwrite, _copy.copy, self.typ
+            )
+            return
         values = [v for _, _, v in writes]
         if not values:
             return
@@ -182,31 +221,30 @@ class DeltaChannel(Generic[Value], BaseChannel[Any, Any, Any]):
         self.value = self.reducer(base, remaining) if remaining else base
 
     def update(self, values: Sequence[Any]) -> bool:
-        if not values:
-            return False
-        overwrite_idx: int | None = None
-        for i, v in enumerate(values):
-            is_ow, _ = _get_overwrite(v)
-            if is_ow:
-                if overwrite_idx is not None:
-                    msg = create_error_message(
-                        message="Can receive only one Overwrite value per super-step.",
-                        error_code=ErrorCode.INVALID_CONCURRENT_GRAPH_UPDATE,
-                    )
-                    raise InvalidUpdateError(msg)
-                overwrite_idx = i
-        if overwrite_idx is not None:
-            _, overwrite_value = _get_overwrite(values[overwrite_idx])
-            self.value = (
-                _copy.copy(overwrite_value)
-                if overwrite_value is not None
-                else self.typ()
-            )
-            if self._idx is not None:
-                self._idx.invalidate()
-            return True
-        base = self.typ() if self.value is MISSING else self.value
         if self._idx is not None:
+            if not values:
+                return False
+            overwrite_idx: int | None = None
+            for i, v in enumerate(values):
+                is_ow, _ = _get_overwrite(v)
+                if is_ow:
+                    if overwrite_idx is not None:
+                        msg = create_error_message(
+                            message="Can receive only one Overwrite value per super-step.",
+                            error_code=ErrorCode.INVALID_CONCURRENT_GRAPH_UPDATE,
+                        )
+                        raise InvalidUpdateError(msg)
+                    overwrite_idx = i
+            if overwrite_idx is not None:
+                _, overwrite_value = _get_overwrite(values[overwrite_idx])
+                self.value = (
+                    _copy.copy(overwrite_value)
+                    if overwrite_value is not None
+                    else self.typ()
+                )
+                self._idx.invalidate()
+                return True
+            base = self.typ() if self.value is MISSING else self.value
             try:
                 result, new_index, new_obj_ids = self._indexed_reducer(
                     base, values, self._idx.take_working(base)
@@ -216,17 +254,36 @@ class DeltaChannel(Generic[Value], BaseChannel[Any, Any, Any]):
                 raise
             self.value = result
             self._idx.store(result, new_index, new_obj_ids)
-        else:
-            self.value = self.reducer(base, list(values))
-        return True
+            return True
+        import sys
+
+        message = create_error_message(
+            message="Can receive only one Overwrite value per super-step.",
+            error_code=ErrorCode.INVALID_CONCURRENT_GRAPH_UPDATE,
+        )
+        return sys.modules["_langgraph_native"].delta_update(
+            self,
+            values,
+            self.reducer,
+            _get_overwrite,
+            _copy.copy,
+            self.typ,
+            MISSING,
+            InvalidUpdateError,
+            message,
+        )
 
     def get(self) -> Any:
-        if self.value is MISSING:
-            raise EmptyChannelError()
-        return self.value
+        import sys
+
+        return sys.modules["_langgraph_native"].delta_get(
+            self.value, MISSING, EmptyChannelError
+        )
 
     def is_available(self) -> bool:
-        return self.value is not MISSING
+        import sys
+
+        return sys.modules["_langgraph_native"].delta_is_available(self.value, MISSING)
 
     def checkpoint(self) -> Any:
         """Return stored representation: always `MISSING`.
@@ -237,4 +294,6 @@ class DeltaChannel(Generic[Value], BaseChannel[Any, Any, Any]):
         in `channel_values`; reconstruction walks ancestor writes via the
         saver's `get_delta_channel_history`.
         """
-        return MISSING
+        import sys
+
+        return sys.modules["_langgraph_native"].delta_checkpoint(MISSING)
