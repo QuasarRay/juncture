@@ -1,0 +1,14 @@
+{
+  "backend": "memory",
+  "baseline_case_count": 23,
+  "baseline_outcomes_match": true,
+  "baseline_probe_complete": true,
+  "candidate_commit": "f460b71977b32d493cbddf42359b6224d20f1764",
+  "candidate_report_sha256": "e05e0a811bc37de387cb3fa6418e57eb92c4d94a38872e140bdf2c05be0dd4ea",
+  "case": null,
+  "extended_profile_passed": false,
+  "id": null,
+  "oracle_commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "oracle_report_sha256": "ac8db6a6926c4a81c51f561b51843132138ae74efb38184bcbcfada4dd559af4",
+  "profile": "extended"
+}

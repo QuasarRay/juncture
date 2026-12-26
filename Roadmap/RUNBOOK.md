@@ -165,7 +165,7 @@ do
 done
 ```
 
-The control runner accepts `--all` for the product profile. Until the separate test-only Rust-backed fixture exists, `--profile extended --all` exits with an explicit blocker; exact extended IDs can be probed against the unmodified product to record inherited behavior, but those probes do not count as extended passes.
+The control runner accepts `--all` for the product profile. `--profile extended --all` invokes every exact row against the unmodified product, writes a baseline-only report, and exits nonzero because the separate test-only Rust-backed fixture is still missing. A baseline comparison can establish that candidate and oracle fail or skip the same cases; it cannot count as an extended pass.
 
 ## Manual and conditional cases
 

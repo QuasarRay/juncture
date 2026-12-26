@@ -68,6 +68,24 @@ def inventory_case(identifier: str) -> tuple[str, str, str, str]:
     return row["lane"], profile, capability, name
 
 
+def expected_extended_cases(backend: str) -> dict[str, str]:
+    path = ROOT / "Roadmap" / "inventory" / "other.tsv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = csv.DictReader(stream, delimiter="\t")
+        result = {}
+        for row in rows:
+            if (
+                row["track"] != "07"
+                or row["lane"] != backend
+                or row["check"].startswith("Product callback.")
+            ):
+                continue
+            result[row["id"]] = row["case"]
+    if not result:
+        raise ConformanceMismatch(f"no extended conformance rows for {backend}")
+    return result
+
+
 def observed_cases(report: dict[str, Any]) -> Counter[tuple[str, str]]:
     events = report.get("events")
     if not isinstance(events, list):
@@ -175,23 +193,62 @@ def compare(candidate_path: Path, oracle_path: Path) -> dict[str, Any]:
     if candidate.get("backend_metadata") != oracle.get("backend_metadata"):
         raise ConformanceMismatch("candidate and oracle backend metadata differ")
     if candidate.get("profile") == "extended":
-        identifier = candidate.get("id")
-        if identifier != oracle.get("id") or not isinstance(identifier, str):
-            raise ConformanceMismatch("candidate and oracle extended IDs differ")
-        backend, profile, capability, name = inventory_case(identifier)
-        if backend != candidate.get("backend") or profile != "extended":
-            raise ConformanceMismatch(f"{identifier} is not an extended row")
-        expected_case = f"{capability}::{name}"
-        if (
-            candidate.get("case") != expected_case
-            or oracle.get("case") != expected_case
-        ):
-            raise ConformanceMismatch(f"{identifier} resolved to a different case")
-        if candidate.get("outcome") != oracle.get("outcome"):
-            raise ConformanceMismatch(f"{identifier} baseline outcomes differ")
-        for field in ("exception_type", "exception_message"):
-            if candidate.get(field) != oracle.get(field):
-                raise ConformanceMismatch(f"{identifier} {field} differs")
+        expected = expected_extended_cases(backend)
+        if "cases" in candidate or "cases" in oracle:
+            candidate_cases = candidate.get("cases")
+            oracle_cases = oracle.get("cases")
+            if not isinstance(candidate_cases, list) or not isinstance(
+                oracle_cases, list
+            ):
+                raise ConformanceMismatch("both extended reports need a case list")
+            candidate_by_id = {item.get("id"): item for item in candidate_cases}
+            oracle_by_id = {item.get("id"): item for item in oracle_cases}
+            if (
+                len(candidate_by_id) != len(candidate_cases)
+                or len(oracle_by_id) != len(oracle_cases)
+                or set(candidate_by_id) != set(expected)
+                or set(oracle_by_id) != set(expected)
+            ):
+                raise ConformanceMismatch("extended case inventory is incomplete")
+            for identifier, expected_case in expected.items():
+                left = candidate_by_id[identifier]
+                right = oracle_by_id[identifier]
+                if (
+                    left.get("case") != expected_case
+                    or right.get("case") != expected_case
+                ):
+                    raise ConformanceMismatch(
+                        f"{identifier} resolved to a different case"
+                    )
+                for field in ("outcome", "exception_type", "exception_message"):
+                    if left.get(field) != right.get(field):
+                        raise ConformanceMismatch(f"{identifier} {field} differs")
+            if candidate.get("baseline_probe_complete") != oracle.get(
+                "baseline_probe_complete"
+            ):
+                raise ConformanceMismatch("aggregate baseline probe status differs")
+            identifier = None
+            expected_case = None
+            baseline_outcomes_match = True
+        else:
+            identifier = candidate.get("id")
+            if identifier != oracle.get("id") or not isinstance(identifier, str):
+                raise ConformanceMismatch("candidate and oracle extended IDs differ")
+            case_backend, profile, capability, name = inventory_case(identifier)
+            if case_backend != backend or profile != "extended":
+                raise ConformanceMismatch(f"{identifier} is not an extended row")
+            expected_case = f"{capability}::{name}"
+            if (
+                candidate.get("case") != expected_case
+                or oracle.get("case") != expected_case
+            ):
+                raise ConformanceMismatch(f"{identifier} resolved to a different case")
+            if candidate.get("outcome") != oracle.get("outcome"):
+                raise ConformanceMismatch(f"{identifier} baseline outcomes differ")
+            for field in ("exception_type", "exception_message"):
+                if candidate.get(field) != oracle.get(field):
+                    raise ConformanceMismatch(f"{identifier} {field} differs")
+            baseline_outcomes_match = True
         if (
             candidate.get("extended_profile_passed") is not False
             or oracle.get("extended_profile_passed") is not False
@@ -204,7 +261,9 @@ def compare(candidate_path: Path, oracle_path: Path) -> dict[str, Any]:
             "profile": "extended",
             "id": identifier,
             "case": expected_case,
-            "baseline_outcomes_match": True,
+            "baseline_case_count": len(expected) if identifier is None else 1,
+            "baseline_probe_complete": candidate.get("baseline_probe_complete"),
+            "baseline_outcomes_match": baseline_outcomes_match,
             "extended_profile_passed": False,
             "candidate_commit": candidate["source_commit"],
             "oracle_commit": oracle["source_commit"],

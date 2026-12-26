@@ -37,7 +37,7 @@ EXTENDED_UNSUPPORTED = {
     "delete_for_runs": NotImplementedError,
     "copy_thread": NotImplementedError,
     "prune": NotImplementedError,
-    "transcript": TypeError,
+    "transcript": (NotImplementedError, TypeError),
 }
 TRANSCRIPT_UNSUPPORTED_MESSAGE = "this checkpointer does not store transcripts"
 
@@ -119,6 +119,30 @@ def inventory_case(identifier: str) -> tuple[str, str, str, str]:
         raise ValueError(f"invalid conformance inventory row: {identifier}")
     profile = "product" if row["check"].startswith("Product callback.") else "extended"
     return row["lane"], profile, capability, name
+
+
+def inventory_cases(backend: str, profile: str) -> list[tuple[str, str, str]]:
+    inventory = (
+        Path(__file__).resolve().parents[1] / "Roadmap" / "inventory" / "other.tsv"
+    )
+    with inventory.open(encoding="utf-8", newline="") as stream:
+        rows = csv.DictReader(stream, delimiter="\t")
+        selected = []
+        for row in rows:
+            row_profile = (
+                "product"
+                if row["check"].startswith("Product callback.")
+                else "extended"
+            )
+            if row["track"] != "07" or row["lane"] != backend or row_profile != profile:
+                continue
+            capability, separator, name = row["case"].partition("::")
+            if not separator:
+                raise ValueError(f"invalid conformance inventory row: {row['id']}")
+            selected.append((row["id"], capability, name))
+    if not selected:
+        raise ValueError(f"no {profile} conformance cases for backend {backend}")
+    return selected
 
 
 def case_function(capability: str, name: str) -> Callable[..., Any]:
@@ -266,8 +290,10 @@ async def run_extended_case(
     try:
         result = await run_selected_case(root, backend, capability, name)
     except expected_exception as error:
-        if capability == "transcript" and TRANSCRIPT_UNSUPPORTED_MESSAGE not in str(
-            error
+        if (
+            capability == "transcript"
+            and isinstance(error, TypeError)
+            and TRANSCRIPT_UNSUPPORTED_MESSAGE not in str(error)
         ):
             raise RuntimeError(
                 f"{capability}::{name} raised an unexpected TypeError: {error}"
@@ -286,6 +312,41 @@ async def run_extended_case(
     result["extended_profile_passed"] = False
     result["note"] = "product probe only; isolated extended fixture is not installed"
     return result
+
+
+async def run_extended_all_probe(root: Path, backend: str) -> dict[str, Any]:
+    case_results = []
+    for identifier, capability, name in inventory_cases(backend, "extended"):
+        try:
+            result = await run_extended_case(root, backend, capability, name)
+        except Exception as error:  # noqa: BLE001 - keep the remaining cases visible
+            result = {
+                "case": f"{capability}::{name}",
+                "outcome": "unexpected_error",
+                "exception_type": type(error).__name__,
+                "exception_message": str(error),
+                "extended_profile_passed": False,
+                "note": "product probe only; isolated extended fixture is not installed",
+            }
+        result["id"] = identifier
+        case_results.append(result)
+    counts: dict[str, int] = {}
+    for result in case_results:
+        outcome = result["outcome"]
+        counts[outcome] = counts.get(outcome, 0) + 1
+    return {
+        "baseline_probe_complete": all(
+            result["outcome"] in {"inherited_unsupported", "passed"}
+            for result in case_results
+        ),
+        "case_count": len(case_results),
+        "case_outcomes": counts,
+        "cases": case_results,
+        "extended_profile_passed": False,
+        "module_origins": module_origins(root, backend),
+        "backend_metadata": await backend_metadata(backend),
+        "note": "product baseline probes only; isolated extended fixture is not installed",
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -339,12 +400,12 @@ def main(argv: list[str] | None = None) -> int:
                 result["id"] = identifier
         else:
             if args.profile == "extended" and args.all:
-                raise ValueError(
-                    "extended --all requires the isolated test-only Rust-backed fixture"
-                )
-            if args.profile != "product":
-                raise ValueError("--profile extended requires an exact --id")
-            result = asyncio.run(run_product(source_root, args.backend))
+                result = asyncio.run(run_extended_all_probe(source_root, args.backend))
+                capability = name = ""
+            elif args.profile != "product":
+                raise ValueError("--profile extended requires an exact --id or --all")
+            else:
+                result = asyncio.run(run_product(source_root, args.backend))
         output = {**provenance, "backend": args.backend, "profile": args.profile}
         output["python"] = {
             "executable": sys.executable,

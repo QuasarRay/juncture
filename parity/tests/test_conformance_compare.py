@@ -12,6 +12,7 @@ from parity.conformance import prepare_source
 from parity.conformance_compare import (
     ConformanceMismatch,
     compare,
+    expected_extended_cases,
     inventory_case,
     reconcile_callbacks,
     reconcile_capabilities,
@@ -78,17 +79,34 @@ def test_extended_inventory_resolves_an_inherited_case() -> None:
     )
 
 
-def test_extended_all_requires_the_isolated_fixture(
+def test_extended_all_records_product_baseline_without_claiming_a_pass(
     capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
 ) -> None:
     root = Path(os.environ["JUNCTURE_CANDIDATE_ROOT"])
+    evidence = tmp_path / "extended-memory.json"
 
     result = conformance_main(
-        ["--candidate", str(root), "--profile", "extended", "--all"]
+        [
+            "--candidate",
+            str(root),
+            "--backend",
+            "memory",
+            "--profile",
+            "extended",
+            "--all",
+            "--output",
+            str(evidence),
+        ]
     )
 
-    assert result == 2
-    assert "isolated test-only Rust-backed fixture" in capsys.readouterr().err
+    assert result == 1
+    capsys.readouterr()
+    report = json.loads(evidence.read_text(encoding="utf-8"))
+    assert report["case_count"] == 23
+    assert report["baseline_probe_complete"] is True
+    assert report["case_outcomes"] == {"inherited_unsupported": 22, "passed": 1}
+    assert report["extended_profile_passed"] is False
 
 
 def test_extended_baseline_comparison_never_counts_as_a_profile_pass(
@@ -145,5 +163,57 @@ def test_extended_baseline_comparison_never_counts_as_a_profile_pass(
 
     result = compare(paths["candidate"], paths["oracle"])
 
+    assert result["baseline_outcomes_match"] is True
+    assert result["extended_profile_passed"] is False
+
+
+def test_extended_aggregate_reconciles_every_inventory_id(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    paths = {}
+    expected = expected_extended_cases("memory")
+    for side in ("candidate", "oracle"):
+        root = tmp_path / side
+        root.mkdir()
+        report = {
+            "source_side": side,
+            "source_root": str(root),
+            "source_commit": f"{side}-commit",
+            "source_tree": f"{side}-tree",
+            "backend": "memory",
+            "profile": "extended",
+            "python": {"version": "3.12.16"},
+            "backend_metadata": {"backend": "memory"},
+            "module_origins": {"saver": "source-relative"},
+            "baseline_probe_complete": True,
+            "extended_profile_passed": False,
+            "cases": [
+                {
+                    "id": identifier,
+                    "case": case,
+                    "outcome": "inherited_unsupported",
+                    "exception_type": "NotImplementedError",
+                    "exception_message": "",
+                }
+                for identifier, case in expected.items()
+            ],
+        }
+        path = tmp_path / f"{side}-aggregate.json"
+        path.write_text(json.dumps(report), encoding="utf-8")
+        paths[side] = path
+
+    monkeypatch.setattr(
+        "parity.conformance_compare.source_is_current",
+        lambda report, side: Path(report["source_root"]),
+    )
+    monkeypatch.setattr(
+        "parity.conformance_compare.normalized_origins",
+        lambda report, root: {"saver": "langgraph/checkpoint/memory.py"},
+    )
+
+    result = compare(paths["candidate"], paths["oracle"])
+
+    assert result["baseline_case_count"] == 23
+    assert result["baseline_probe_complete"] is True
     assert result["baseline_outcomes_match"] is True
     assert result["extended_profile_passed"] is False
