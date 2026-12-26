@@ -32,6 +32,38 @@ class Topic(
     __slots__ = ("values", "accumulate")
 
     def __init__(self, typ: type[Value], accumulate: bool = False) -> None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+
+        name = "_langgraph_native"
+        if name not in sys.modules:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                library = next(
+                    (
+                        str(Path(__file__).with_name(f"{name}{suffix}"))
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is None:
+                raise ImportError("Juncture native extension is not installed")
+            spec = importlib.util.spec_from_file_location(name, library)
+            if spec is None or spec.loader is None:
+                raise ImportError(
+                    f"Cannot load Juncture native extension from {library}"
+                )
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            try:
+                spec.loader.exec_module(module)
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
         super().__init__(typ)
         # attrs
         self.accumulate = accumulate
@@ -59,7 +91,9 @@ class Topic(
         return empty
 
     def checkpoint(self) -> list[Value]:
-        return self.values
+        import sys
+
+        return sys.modules["_langgraph_native"].topic_checkpoint(self.values)
 
     def from_checkpoint(self, checkpoint: list[Value]) -> Self:
         empty = self.__class__(self.typ, self.accumulate)
@@ -73,20 +107,21 @@ class Topic(
         return empty
 
     def update(self, values: Sequence[Value | list[Value]]) -> bool:
-        updated = False
-        if not self.accumulate:
-            updated = bool(self.values)
-            self.values = list[Value]()
-        if flat_values := tuple(_flatten(values)):
-            updated = True
-            self.values.extend(flat_values)
+        import sys
+
+        self.values, updated = sys.modules["_langgraph_native"].topic_update(
+            self.values, values, self.accumulate
+        )
         return updated
 
     def get(self) -> Sequence[Value]:
-        if self.values:
-            return list(self.values)
-        else:
-            raise EmptyChannelError
+        import sys
+
+        return sys.modules["_langgraph_native"].topic_get(
+            self.values, EmptyChannelError
+        )
 
     def is_available(self) -> bool:
-        return bool(self.values)
+        import sys
+
+        return sys.modules["_langgraph_native"].topic_is_available(self.values)
