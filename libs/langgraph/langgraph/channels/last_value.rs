@@ -5,9 +5,12 @@ use pyo3::{
     types::{PyAny, PyTuple, PyType},
 };
 
+#[path = "ephemeral_value.rs"]
+mod ephemeral_value;
+
 static OPERATION_COUNT: AtomicU64 = AtomicU64::new(0);
 
-fn record_operation() {
+pub(crate) fn record_operation() {
     OPERATION_COUNT.fetch_add(1, Ordering::Relaxed);
 }
 
@@ -148,6 +151,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
         last_value_after_finish_checkpoint,
         module
     )?)?;
+    ephemeral_value::register(module)?;
     Ok(())
 }
 
