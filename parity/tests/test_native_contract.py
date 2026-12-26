@@ -2,7 +2,9 @@ import operator
 import sys
 
 import pytest
+from langchain_core.callbacks import AsyncCallbackManager
 from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
+from langgraph._internal._config import get_async_callback_manager_for_config
 from langgraph._internal._typing import MISSING
 from langgraph.channels.any_value import AnyValue
 from langgraph.channels.binop import BinaryOperatorAggregate
@@ -485,3 +487,37 @@ def test_add_messages_indexed_runs_through_native_and_preserves_cache_contract()
     assert reset_index is None
     assert reset_obj_ids is None
     assert native_count() == before + 9
+
+
+def test_async_callback_manager_configuration_runs_through_native():
+    before = native_count()
+
+    manager = get_async_callback_manager_for_config(
+        {"callbacks": None}, tags=["x", "y"]
+    )
+    assert isinstance(manager, AsyncCallbackManager)
+    assert manager.inheritable_tags == ["x", "y"]
+    assert native_count() == before + 1
+
+    merged = get_async_callback_manager_for_config(
+        {"callbacks": None, "tags": ["a"]}, tags=["b"]
+    )
+    assert isinstance(merged, AsyncCallbackManager)
+    assert merged.inheritable_tags == ["a", "b"]
+    assert native_count() == before + 2
+
+    existing = AsyncCallbackManager.configure(
+        inheritable_tags=["base"], inheritable_metadata={"base": "value"}
+    )
+    reused = get_async_callback_manager_for_config(
+        {
+            "callbacks": existing,
+            "tags": ["config"],
+            "metadata": {"call": "value"},
+        },
+        tags=["extra"],
+    )
+    assert reused is existing
+    assert reused.inheritable_tags == ["base", "config", "extra"]
+    assert reused.inheritable_metadata == {"base": "value", "call": "value"}
+    assert native_count() == before + 3
