@@ -99,10 +99,18 @@ def write_json(path: Path, record: dict[str, Any]) -> None:
 
 
 def archive_library(
-    root: Path, native: str, library_dir: str, destination: Path
+    root: Path,
+    native: str,
+    library_dir: str,
+    destination: Path,
+    *,
+    include_workspace: bool = False,
 ) -> None:
+    paths = [library_dir]
+    if include_workspace:
+        paths = ["Cargo.toml", "Cargo.lock", *paths]
     result = subprocess.run(
-        ["git", "-C", str(root), "archive", "--format=tar", native, library_dir],
+        ["git", "-C", str(root), "archive", "--format=tar", native, *paths],
         check=False,
         capture_output=True,
     )
@@ -110,6 +118,10 @@ def archive_library(
         detail = result.stderr.decode("utf-8", errors="replace").strip()
         raise PairError(f"could not stage native sources: {detail}")
     expected_prefix = PurePosixPath(library_dir)
+    workspace_files = {
+        PurePosixPath("Cargo.toml"),
+        PurePosixPath("Cargo.lock"),
+    }
     with tarfile.open(fileobj=io.BytesIO(result.stdout), mode="r:") as archive:
         members = archive.getmembers()
         if not members:
@@ -123,10 +135,13 @@ def archive_library(
             is_expected_path = (
                 name.parts[: len(expected_prefix.parts)] == expected_prefix.parts
             )
+            is_workspace_file = (
+                include_workspace and member.isfile() and name in workspace_files
+            )
             if (
                 name.is_absolute()
                 or ".." in name.parts
-                or not (is_expected_directory or is_expected_path)
+                or not (is_expected_directory or is_expected_path or is_workspace_file)
             ):
                 raise PairError(f"unsafe archive path: {member.name}")
             if not (member.isdir() or member.isfile()):
@@ -168,9 +183,15 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
 
     with tempfile.TemporaryDirectory(prefix="juncture-pair-") as temporary:
         stage = Path(temporary)
-        archive_library(root, pair["native_commit"], library_dir, stage)
+        archive_library(
+            root,
+            pair["native_commit"],
+            library_dir,
+            stage,
+            include_workspace=True,
+        )
         manifest = stage / library_dir / "Cargo.toml"
-        lockfile = stage / library_dir / "Cargo.lock"
+        lockfile = stage / "Cargo.lock"
         if not manifest.is_file() or not lockfile.is_file():
             raise PairError(f"paired native crate is incomplete: {library_dir}")
 
