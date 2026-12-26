@@ -368,7 +368,7 @@ def test_delta_channel_contract_runs_through_native():
         is None
     )
     assert channel.get() == ["base", "z"]
-    assert native_count() == before + 12
+    assert native_count() == before + 23
 
 
 @pytest.mark.parametrize(
