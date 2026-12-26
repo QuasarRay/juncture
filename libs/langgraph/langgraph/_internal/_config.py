@@ -296,32 +296,41 @@ def get_async_callback_manager_for_config(
     Returns:
         AsyncCallbackManager: The async callback manager.
     """
-    from langchain_core.callbacks.manager import AsyncCallbackManager
+    import importlib.machinery
+    import importlib.util
+    import os
+    import sys
+    from pathlib import Path
 
-    # merge tags
-    all_tags = config.get("tags")
-    if all_tags is not None and tags is not None:
-        all_tags = [*all_tags, *tags]
-    elif tags is not None:
-        all_tags = list(tags)
-    # use existing callbacks if they exist
-    if (callbacks := config.get("callbacks")) and isinstance(
-        callbacks, AsyncCallbackManager
-    ):
-        if all_tags:
-            callbacks.add_tags(all_tags)
-        if metadata := config.get("metadata"):
-            callbacks.add_metadata(metadata)
-        manager = callbacks
-    else:
-        # otherwise create a new manager
-        manager = AsyncCallbackManager.configure(
-            inheritable_callbacks=config.get("callbacks"),
-            inheritable_tags=all_tags,
-            inheritable_metadata=config.get("metadata"),
-            langsmith_inheritable_metadata=_get_tracing_metadata_defaults(config),
-        )
-    return manager
+    name = "_langgraph_native"
+    if name not in sys.modules:
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            native_dir = Path(__file__).parents[1] / "channels"
+            library = next(
+                (
+                    str(native_dir / f"{name}{suffix}")
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is None:
+            raise ImportError("Juncture native extension is not installed")
+        spec = importlib.util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+
+    return sys.modules[name].get_async_callback_manager_for_config(
+        config, tags, AsyncCallbackManager, _get_tracing_metadata_defaults
+    )
 
 
 def _is_not_empty(value: Any) -> bool:
