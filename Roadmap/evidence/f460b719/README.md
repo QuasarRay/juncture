@@ -16,6 +16,8 @@ The full upstream `langgraph-checkpoint-postgres` suite passed against both supp
 
 The upstream `langgraph-checkpoint-conformance` package self-test passed on this pair: **1 passed**, one upstream warning, zero failures or errors. This is the memory-saver pytest wrapper; it does not close the separately tracked full callback and extended-fixture matrix.
 
+The upstream `langgraph-sdk` CPython 3.12 normal lane passed **711 tests** with 55 integration cases deselected and one warning. Its integration lane passed **55 tests**, six warnings and zero failures or skips against the four local graph fixtures on `langgraph-api==0.20.1`. The 22 non-reconnect supplemental program assignments also passed. S013 and S014 remain open: their stream-close probes exceeded 60 seconds after closing the shared stream at cursors 16 and 0, respectively. Their logs and the passing program logs are indexed in [sdk-programs](sdk-programs/README.md).
+
 The native workspace checks passed: `cargo metadata --locked`, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, and `cargo doc --workspace --no-deps --locked`. `cargo test --workspace --all-targets --locked` also passed but found zero Rust unit tests; the external native-contract and upstream pytest reports supply the behavioral coverage for this slice.
 
 | Report | File | Bytes | SHA-256 |
@@ -31,6 +33,8 @@ The native workspace checks passed: `cargo metadata --locked`, `cargo fmt --all 
 | Checkpoint PostgreSQL 15 · CPython 3.12 | [checkpoint-postgres15-native-cp312.xml](checkpoint-postgres15-native-cp312.xml) | 49674 | `f20fde019a50619965461250a2b97c1100a09cfc455da23580e1dcf8565051c1` |
 | Checkpoint PostgreSQL 16 · CPython 3.12 | [checkpoint-postgres16-native-cp312.xml](checkpoint-postgres16-native-cp312.xml) | 49674 | `e543fbe0679323d1fff121757cdf59c8eef39830e1befa05ffb5d6e8e05522fd` |
 | Checkpoint conformance self-test · CPython 3.12 | [checkpoint-conformance-native-cp312.xml](checkpoint-conformance-native-cp312.xml) | 334 | `d81a706f6208afb95b1d4a443370e3472859d81d167667e0d4eac0c82a49dafa` |
+| SDK normal · CPython 3.12 | [sdk-normal-cp312.xml](sdk-normal-cp312.xml) | 92018 | `9d771437efe879c3fc5d322e812ccbf68b38aa324d958569f108d0a43b767807` |
+| SDK integration · CPython 3.12 | [sdk-integration-cp312.xml](sdk-integration-cp312.xml) | 6082 | `3a765e2047f13f7c4495f14b4d4c1f325342bc874da19694e9771821e8ecf2e1` |
 
 ## Remaining gates
 
