@@ -1,0 +1,12 @@
+{
+  "backend": "sqlite",
+  "baseline_outcomes_match": true,
+  "candidate_commit": "f460b71977b32d493cbddf42359b6224d20f1764",
+  "candidate_report_sha256": "6d40a043f1e597cd8f1d1f77aa9d26a2b8f79dda15df1aa7a872fcfd55a0f8e9",
+  "case": "transcript::test_message_ids_round_trip",
+  "extended_profile_passed": false,
+  "id": "C278",
+  "oracle_commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "oracle_report_sha256": "5a4edc43f1e59e14e7746c8380e5f1112a2e24fff79f2982d6cf6fcb313bac60",
+  "profile": "extended"
+}

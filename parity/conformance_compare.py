@@ -1,4 +1,4 @@
-"""Compare product conformance reports from separate oracle and candidate runs."""
+"""Compare separate oracle and candidate conformance evidence."""
 
 from __future__ import annotations
 
@@ -48,6 +48,24 @@ def expected_cases(backend: str) -> Counter[tuple[str, str]]:
     if not result:
         raise ConformanceMismatch(f"no product callback rows for backend {backend}")
     return result
+
+
+def inventory_case(identifier: str) -> tuple[str, str, str, str]:
+    path = ROOT / "Roadmap" / "inventory" / "other.tsv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = [
+            row
+            for row in csv.DictReader(stream, delimiter="\t")
+            if row["id"] == identifier
+        ]
+    if len(rows) != 1 or not identifier.startswith("C"):
+        raise ConformanceMismatch(f"unknown conformance ID: {identifier}")
+    row = rows[0]
+    capability, separator, name = row["case"].partition("::")
+    if not separator or row["track"] != "07":
+        raise ConformanceMismatch(f"invalid conformance inventory row: {identifier}")
+    profile = "product" if row["check"].startswith("Product callback.") else "extended"
+    return row["lane"], profile, capability, name
 
 
 def observed_cases(report: dict[str, Any]) -> Counter[tuple[str, str]]:
@@ -141,8 +159,8 @@ def compare(candidate_path: Path, oracle_path: Path) -> dict[str, Any]:
     backend = candidate.get("backend")
     if not isinstance(backend, str) or oracle.get("backend") != backend:
         raise ConformanceMismatch("candidate and oracle backends differ")
-    if candidate.get("profile") != "product" or oracle.get("profile") != "product":
-        raise ConformanceMismatch("only product profile reports can be compared")
+    if candidate.get("profile") != oracle.get("profile"):
+        raise ConformanceMismatch("candidate and oracle profiles differ")
     if candidate.get("python", {}).get("version") != oracle.get("python", {}).get(
         "version"
     ):
@@ -156,6 +174,49 @@ def compare(candidate_path: Path, oracle_path: Path) -> dict[str, Any]:
         raise ConformanceMismatch("candidate and oracle module owners differ")
     if candidate.get("backend_metadata") != oracle.get("backend_metadata"):
         raise ConformanceMismatch("candidate and oracle backend metadata differ")
+    if candidate.get("profile") == "extended":
+        identifier = candidate.get("id")
+        if identifier != oracle.get("id") or not isinstance(identifier, str):
+            raise ConformanceMismatch("candidate and oracle extended IDs differ")
+        backend, profile, capability, name = inventory_case(identifier)
+        if backend != candidate.get("backend") or profile != "extended":
+            raise ConformanceMismatch(f"{identifier} is not an extended row")
+        expected_case = f"{capability}::{name}"
+        if (
+            candidate.get("case") != expected_case
+            or oracle.get("case") != expected_case
+        ):
+            raise ConformanceMismatch(f"{identifier} resolved to a different case")
+        if candidate.get("outcome") != oracle.get("outcome"):
+            raise ConformanceMismatch(f"{identifier} baseline outcomes differ")
+        for field in ("exception_type", "exception_message"):
+            if candidate.get(field) != oracle.get(field):
+                raise ConformanceMismatch(f"{identifier} {field} differs")
+        if (
+            candidate.get("extended_profile_passed") is not False
+            or oracle.get("extended_profile_passed") is not False
+        ):
+            raise ConformanceMismatch(
+                "an inherited-baseline probe cannot count as an extended profile pass"
+            )
+        return {
+            "backend": backend,
+            "profile": "extended",
+            "id": identifier,
+            "case": expected_case,
+            "baseline_outcomes_match": True,
+            "extended_profile_passed": False,
+            "candidate_commit": candidate["source_commit"],
+            "oracle_commit": oracle["source_commit"],
+            "candidate_report_sha256": hashlib.sha256(
+                candidate_path.read_bytes()
+            ).hexdigest(),
+            "oracle_report_sha256": hashlib.sha256(
+                oracle_path.read_bytes()
+            ).hexdigest(),
+        }
+    if candidate.get("profile") != "product":
+        raise ConformanceMismatch(f"unknown profile: {candidate.get('profile')}")
     candidate_report = candidate.get("report")
     oracle_report = oracle.get("report")
     if not isinstance(candidate_report, dict) or not isinstance(oracle_report, dict):
@@ -213,17 +274,17 @@ def main(argv: list[str] | None = None) -> int:
         print(rendered, end="")
     else:
         args.output.resolve().write_text(rendered, encoding="utf-8")
-        print(
-            json.dumps(
-                {
-                    "evidence": str(args.output.resolve()),
-                    "sha256": hashlib.sha256(rendered.encode()).hexdigest(),
-                    "backend": result["backend"],
-                    "callback_count": result["callback_count"],
-                },
-                sort_keys=True,
-            )
-        )
+        summary = {
+            "evidence": str(args.output.resolve()),
+            "sha256": hashlib.sha256(rendered.encode()).hexdigest(),
+            "backend": result["backend"],
+            "profile": result["profile"],
+        }
+        if "callback_count" in result:
+            summary["callback_count"] = result["callback_count"]
+        if "case" in result:
+            summary["case"] = result["case"]
+        print(json.dumps(summary, sort_keys=True))
     return 0
 
 

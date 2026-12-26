@@ -18,6 +18,10 @@ The full upstream `langgraph-checkpoint-postgres` suite passed against both supp
 
 The upstream `langgraph-checkpoint-conformance` package self-test passed on this pair: **1 passed**, one upstream warning, zero failures or errors. This is the memory-saver pytest wrapper; it does not close the separately tracked full callback and extended-fixture matrix.
 
+The product `--all` alias passed the complete memory profile on both exact source trees: 120 expected callbacks on the candidate and pinned oracle, reconciled by the comparator. See [product-all-memory](product-all-memory/README.md). SQLite and PostgreSQL aggregate reruns remain separately tracked.
+
+Four extended-profile IDs have matching exact-case inherited-baseline probes against the pinned oracle. See [extended-baseline](extended-baseline/README.md). These probes intentionally remain red for the extended profile because no isolated test-only fixture over paired Rust storage is installed.
+
 The upstream `langgraph-sdk` CPython 3.12 normal lane passed **711 tests** with 55 integration cases deselected and one warning. Its integration lane passed **55 tests**, six warnings and zero failures or skips against the four local graph fixtures on `langgraph-api==0.20.1`. The 22 non-reconnect supplemental program assignments also passed. S013 and S014 remain open: their stream-close probes exceeded 60 seconds after closing the shared stream at cursors 16 and 0, respectively. Their logs and the passing program logs are indexed in [sdk-programs](sdk-programs/README.md).
 
 The upstream `langgraph-cli` unit suite passed **779 tests** with 549 warnings, and its template integration suite passed **5 tests** with one warning. The unit run used a temporary `docker-compose --version --short` shim reporting `2.27.0`, because that executable is absent in this environment. No Compose deployment was exercised.

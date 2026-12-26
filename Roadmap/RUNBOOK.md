@@ -165,6 +165,8 @@ do
 done
 ```
 
+The control runner accepts `--all` for the product profile. Until the separate test-only Rust-backed fixture exists, `--profile extended --all` exits with an explicit blocker; exact extended IDs can be probed against the unmodified product to record inherited behavior, but those probes do not count as extended passes.
+
 ## Manual and conditional cases
 
 The [pytest ledger](inventory/pytest.tsv) marks four unconditional skips and 50 skipif items. Evaluate each skipif at runtime before counting any actual skip. Record actual reasons and run the applicable interpreter or service variant. These include the Pydantic v1 and 3.14 restrictions, the core version guard, the remote server and PostgreSQL. Reconcile runtime skips from fixtures too. Keep original markers unchanged.

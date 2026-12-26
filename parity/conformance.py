@@ -33,6 +33,14 @@ CAPABILITIES = (
     "transcript",
 )
 
+EXTENDED_UNSUPPORTED = {
+    "delete_for_runs": NotImplementedError,
+    "copy_thread": NotImplementedError,
+    "prune": NotImplementedError,
+    "transcript": TypeError,
+}
+TRANSCRIPT_UNSUPPORTED_MESSAGE = "this checkpointer does not store transcripts"
+
 
 def git_value(root: Path, *args: str) -> str:
     result = subprocess.run(
@@ -249,6 +257,37 @@ async def run_selected_case(
     }
 
 
+async def run_extended_case(
+    root: Path, backend: str, capability: str, name: str
+) -> dict[str, Any]:
+    expected_exception = EXTENDED_UNSUPPORTED.get(capability)
+    if expected_exception is None:
+        raise ValueError(f"no extended expectation for capability: {capability}")
+    try:
+        result = await run_selected_case(root, backend, capability, name)
+    except expected_exception as error:
+        if capability == "transcript" and TRANSCRIPT_UNSUPPORTED_MESSAGE not in str(
+            error
+        ):
+            raise RuntimeError(
+                f"{capability}::{name} raised an unexpected TypeError: {error}"
+            ) from error
+        return {
+            "case": f"{capability}::{name}",
+            "outcome": "inherited_unsupported",
+            "exception_type": type(error).__name__,
+            "exception_message": str(error),
+            "extended_profile_passed": False,
+            "note": "product probe only; isolated extended fixture is not installed",
+            "module_origins": module_origins(root, backend),
+            "backend_metadata": await backend_metadata(backend),
+        }
+    result["outcome"] = "passed"
+    result["extended_profile_passed"] = False
+    result["note"] = "product probe only; isolated extended fixture is not installed"
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     source_group = parser.add_mutually_exclusive_group(required=True)
@@ -257,17 +296,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--backend", choices=("memory", "sqlite", "postgres"), default="memory"
     )
-    parser.add_argument("--profile", choices=("product",), default="product")
+    parser.add_argument("--profile", choices=("product", "extended"), default="product")
     parser.add_argument(
         "--id", help="Run the exact C ID in Roadmap/inventory/other.tsv"
     )
     parser.add_argument("--case", help="Run exactly CAPABILITY::TEST_NAME")
+    parser.add_argument("--all", action="store_true", help="Run the complete profile")
     parser.add_argument("--output", type=Path, help="Write the full JSON evidence")
     args = parser.parse_args(argv)
     try:
         source_side = "oracle" if args.oracle is not None else "candidate"
         source_root = args.oracle if args.oracle is not None else args.candidate
         provenance = prepare_source(source_root, source_side)
+        if args.all and (args.id or args.case):
+            raise ValueError("--all cannot be combined with --id or --case")
         identifier = None
         if args.id:
             if args.case:
@@ -277,24 +319,31 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError(
                     f"{args.id} requires backend={backend} profile={profile}"
                 )
-            if profile != "product":
-                raise ValueError(
-                    "extended conformance fixtures are not implemented yet"
-                )
             identifier = args.id
         elif args.case:
+            if args.profile != "product":
+                raise ValueError("--case only supports the product profile")
             capability, separator, name = args.case.partition("::")
             if not separator or not capability or not name:
                 raise ValueError("--case must be CAPABILITY::TEST_NAME")
         else:
             capability = name = ""
         if args.id or args.case:
+            case_runner = (
+                run_extended_case if args.profile == "extended" else run_selected_case
+            )
             result = asyncio.run(
-                run_selected_case(source_root, args.backend, capability, name)
+                case_runner(source_root, args.backend, capability, name)
             )
             if identifier is not None:
                 result["id"] = identifier
         else:
+            if args.profile == "extended" and args.all:
+                raise ValueError(
+                    "extended --all requires the isolated test-only Rust-backed fixture"
+                )
+            if args.profile != "product":
+                raise ValueError("--profile extended requires an exact --id")
             result = asyncio.run(run_product(source_root, args.backend))
         output = {**provenance, "backend": args.backend, "profile": args.profile}
         output["python"] = {
@@ -309,7 +358,10 @@ def main(argv: list[str] | None = None) -> int:
         ValueError,
         subprocess.SubprocessError,
     ) as error:
-        print(f"conformance runner error: {error}", file=sys.stderr)
+        print(
+            f"conformance runner error: {type(error).__name__}: {error!r}",
+            file=sys.stderr,
+        )
         return 2
 
     rendered = json.dumps(output, indent=2, sort_keys=True) + "\n"
@@ -331,6 +383,8 @@ def main(argv: list[str] | None = None) -> int:
                 sort_keys=True,
             )
         )
+    if output.get("extended_profile_passed") is False:
+        return 1
     report = output.get("report")
     if report is not None and report["conformance_level"] == "NONE":
         return 1

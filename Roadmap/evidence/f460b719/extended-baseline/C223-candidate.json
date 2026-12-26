@@ -1,0 +1,27 @@
+{
+  "backend": "memory",
+  "backend_metadata": {
+    "backend": "memory"
+  },
+  "case": "prune::test_prune_keep_latest_single_thread",
+  "exception_message": "",
+  "exception_type": "NotImplementedError",
+  "extended_profile_passed": false,
+  "id": "C223",
+  "module_origins": {
+    "langgraph.checkpoint.base": "/home/astral/AI/.worktrees/juncture-langgraph-identity/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+    "langgraph.checkpoint.conformance.validate": "/home/astral/AI/.worktrees/juncture-langgraph-identity/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+    "langgraph.checkpoint.memory": "/home/astral/AI/.worktrees/juncture-langgraph-identity/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+  },
+  "note": "product probe only; isolated extended fixture is not installed",
+  "outcome": "inherited_unsupported",
+  "profile": "extended",
+  "python": {
+    "executable": "/home/astral/AI/.worktrees/juncture-langgraph-identity/libs/checkpoint-postgres/.venv/bin/python",
+    "version": "3.12.16"
+  },
+  "source_commit": "f460b71977b32d493cbddf42359b6224d20f1764",
+  "source_root": "/home/astral/AI/.worktrees/juncture-langgraph-identity",
+  "source_side": "candidate",
+  "source_tree": "a48fb7e0455f911698b7327bc99f1c6ebe5abedf"
+}
