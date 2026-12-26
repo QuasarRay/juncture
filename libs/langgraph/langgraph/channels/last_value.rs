@@ -7,6 +7,8 @@ use pyo3::{
 mod any_value;
 #[path = "binop.rs"]
 mod binop;
+#[path = "../_internal/_config.rs"]
+mod config;
 #[path = "delta.rs"]
 mod delta;
 #[path = "ephemeral_value.rs"]
@@ -150,5 +152,6 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     any_value::register(module)?;
     delta::register(module)?;
     message::register(module)?;
+    config::register(module)?;
     Ok(())
 }
