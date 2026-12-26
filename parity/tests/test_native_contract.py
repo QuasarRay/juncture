@@ -2,9 +2,12 @@ import operator
 import sys
 
 import pytest
-from langchain_core.callbacks import AsyncCallbackManager
+from langchain_core.callbacks import AsyncCallbackManager, CallbackManager
 from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
-from langgraph._internal._config import get_async_callback_manager_for_config
+from langgraph._internal._config import (
+    get_async_callback_manager_for_config,
+    get_callback_manager_for_config,
+)
 from langgraph._internal._typing import MISSING
 from langgraph.channels.any_value import AnyValue
 from langgraph.channels.binop import BinaryOperatorAggregate
@@ -510,6 +513,38 @@ def test_async_callback_manager_configuration_runs_through_native():
         inheritable_tags=["base"], inheritable_metadata={"base": "value"}
     )
     reused = get_async_callback_manager_for_config(
+        {
+            "callbacks": existing,
+            "tags": ["config"],
+            "metadata": {"call": "value"},
+        },
+        tags=["extra"],
+    )
+    assert reused is existing
+    assert reused.inheritable_tags == ["base", "config", "extra"]
+    assert reused.inheritable_metadata == {"base": "value", "call": "value"}
+    assert native_count() == before + 3
+
+
+def test_callback_manager_configuration_runs_through_native():
+    before = native_count()
+
+    manager = get_callback_manager_for_config({"callbacks": None}, tags=["x", "y"])
+    assert isinstance(manager, CallbackManager)
+    assert manager.inheritable_tags == ["x", "y"]
+    assert native_count() == before + 1
+
+    merged = get_callback_manager_for_config(
+        {"callbacks": None, "tags": ["a"]}, tags=["b"]
+    )
+    assert isinstance(merged, CallbackManager)
+    assert merged.inheritable_tags == ["a", "b"]
+    assert native_count() == before + 2
+
+    existing = CallbackManager.configure(
+        inheritable_tags=["base"], inheritable_metadata={"base": "value"}
+    )
+    reused = get_callback_manager_for_config(
         {
             "callbacks": existing,
             "tags": ["config"],
