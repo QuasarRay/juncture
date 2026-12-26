@@ -192,54 +192,50 @@ def add_messages(
         ```
 
     """
-    remove_all_idx = None
     # coerce to list
     if not isinstance(left, list):
         left = [left]  # type: ignore[assignment]
     if not isinstance(right, list):
         right = [right]  # type: ignore[assignment]
+
+    import importlib.machinery
+    import importlib.util
+    import os
+    import sys
+    from pathlib import Path
+
+    name = "_langgraph_native"
+    if name not in sys.modules:
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            native_dir = Path(__file__).parents[1] / "channels"
+            library = next(
+                (
+                    str(native_dir / f"{name}{suffix}")
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is None:
+            raise ImportError("Juncture native extension is not installed")
+        spec = importlib.util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+
     # coerce to message
     left = _coerce_to_messages(left)
     right = _coerce_to_messages(right)
-    # assign missing ids
-    for idx, m in enumerate(right):
-        if m.id is None:
-            m.id = str(uuid.uuid4())
-        if isinstance(m, RemoveMessage) and m.id == REMOVE_ALL_MESSAGES:
-            remove_all_idx = idx
-
-    if remove_all_idx is not None:
-        for m in left:
-            if m.id is None:
-                m.id = str(uuid.uuid4())
-        return right[remove_all_idx + 1 :]
-
-    # merge
-    merged = left.copy()
-    if not right:
-        for m in merged:
-            if m.id is None:
-                m.id = str(uuid.uuid4())
-    elif len(right) * 4 < len(merged):
-        right_ids = {m.id for m in right}
-        merged_by_id: dict[str, int] = {}
-        for i, m in enumerate(merged):
-            mid = m.id
-            if mid is None:
-                mid = str(uuid.uuid4())
-                m.id = mid
-            if mid in right_ids:
-                merged_by_id[mid] = i
-        merged = _apply_right_indexed(merged, right, merged_by_id, update_index=False)
-    else:
-        merged_by_id = {}
-        for i, m in enumerate(merged):
-            mid = m.id
-            if mid is None:
-                mid = str(uuid.uuid4())
-                m.id = mid
-            merged_by_id[mid] = i
-        merged = _apply_right_indexed(merged, right, merged_by_id, update_index=False)
+    merged = sys.modules[name].add_messages_merge(
+        left, right, RemoveMessage, REMOVE_ALL_MESSAGES, uuid.uuid4, str, ValueError
+    )
 
     if format == "langchain-openai":
         merged = _format_messages(merged)
