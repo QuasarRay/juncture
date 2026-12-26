@@ -198,42 +198,10 @@ def add_messages(
     if not isinstance(right, list):
         right = [right]  # type: ignore[assignment]
 
-    import importlib.machinery
-    import importlib.util
-    import os
-    import sys
-    from pathlib import Path
-
-    name = "_langgraph_native"
-    if name not in sys.modules:
-        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
-        if library is None:
-            native_dir = Path(__file__).parents[1] / "channels"
-            library = next(
-                (
-                    str(native_dir / f"{name}{suffix}")
-                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                    if (native_dir / f"{name}{suffix}").is_file()
-                ),
-                None,
-            )
-        if library is None:
-            raise ImportError("Juncture native extension is not installed")
-        spec = importlib.util.spec_from_file_location(name, library)
-        if spec is None or spec.loader is None:
-            raise ImportError(f"Cannot load Juncture native extension from {library}")
-        module = importlib.util.module_from_spec(spec)
-        sys.modules[name] = module
-        try:
-            spec.loader.exec_module(module)
-        except BaseException:
-            sys.modules.pop(name, None)
-            raise
-
     # coerce to message
     left = _coerce_to_messages(left)
     right = _coerce_to_messages(right)
-    merged = sys.modules[name].add_messages_merge(
+    merged = _native_module().add_messages_merge(
         left, right, RemoveMessage, REMOVE_ALL_MESSAGES, uuid.uuid4, str, ValueError
     )
 
@@ -343,49 +311,19 @@ def _add_messages_indexed(
     if not isinstance(right, list):
         right = [right]  # type: ignore[assignment]
     right = _coerce_to_messages(right)
-
-    remove_all_idx = None
-    for idx, m in enumerate(right):
-        if m.id is None:
-            m.id = str(uuid.uuid4())
-        if isinstance(m, RemoveMessage) and m.id == REMOVE_ALL_MESSAGES:
-            remove_all_idx = idx
-
-    if cached is not None:
-        if remove_all_idx is not None:
-            return right[remove_all_idx + 1 :], None, None
-        if not right:
-            return cached
-        merged, index, obj_ids = cached
-        if _right_matches_index(merged, right, index, obj_ids):
-            merged = _apply_right_indexed(
-                merged, right, index, update_index=True, obj_ids=obj_ids
-            )
-            return merged, index, obj_ids
-
-    if not isinstance(left, list):
-        left = [left]  # type: ignore[assignment]
-    left = _coerce_to_messages(left)
-    if remove_all_idx is not None:
-        for m in left:
-            if m.id is None:
-                m.id = str(uuid.uuid4())
-        return right[remove_all_idx + 1 :], None, None
-
-    merged = left.copy()
-    index = {}
-    for i, m in enumerate(merged):
-        mid = m.id
-        if mid is None:
-            mid = str(uuid.uuid4())
-            m.id = mid
-        index[mid] = i
-    has_dups = len(index) < len(merged)
-    obj_ids = None if has_dups else {id(m) for m in merged}
-    merged = _apply_right_indexed(
-        merged, right, index, update_index=not has_dups, obj_ids=obj_ids
+    return _native_module().add_messages_indexed(
+        left,
+        right,
+        cached,
+        (
+            RemoveMessage,
+            REMOVE_ALL_MESSAGES,
+            uuid.uuid4,
+            str,
+            ValueError,
+            _coerce_to_messages,
+        ),
     )
-    return merged, None if has_dups else index, obj_ids
 
 
 add_messages._langgraph_indexed_reducer = _add_messages_indexed  # type: ignore[attr-defined]
@@ -406,6 +344,41 @@ def _coerce_to_messages(messages: list) -> list[Any]:
         message_chunk_to_message(cast(BaseMessageChunk, m))
         for m in convert_to_messages(messages)
     ]
+
+
+def _native_module() -> Any:
+    import importlib.machinery
+    import importlib.util
+    import os
+    import sys
+    from pathlib import Path
+
+    name = "_langgraph_native"
+    if name not in sys.modules:
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            native_dir = Path(__file__).parents[1] / "channels"
+            library = next(
+                (
+                    str(native_dir / f"{name}{suffix}")
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is None:
+            raise ImportError("Juncture native extension is not installed")
+        spec = importlib.util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+    return sys.modules[name]
 
 
 @deprecated(
