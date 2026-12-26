@@ -133,12 +133,17 @@ To exercise every capability assertion without changing the product, build an in
 
 For one case, resolve the exact callable in the relevant ALL_*_TESTS list, including generated transcript names. Await it with a fresh saver and verify cleanup. For the extended aggregate run all ten capabilities, all 143 callbacks once per backend, including the pointer and all 50 JSON transcripts. Keep evidence independent of the graph’s transcript pytest items and original wrappers. The extended profile runs all 429 C assignments on the three providers plus 143 for the second PostgreSQL version. The 266 detected product assignments also run in their corresponding product jobs.
 
-The future control commands run both sides for the product profile and only the candidate-backed fixture for the extended profile. The launcher must refuse a single undetected product case with the expected non-applicability report. Use `--all` for the detection proof.
+The current first slice runs the exact C001 row and the complete product memory profile from the candidate worktree. It verifies source origins and reconciles every callback against the inventory. SQLite, PostgreSQL, reference-side runs, the extended fixture and `--all` detection reporting remain open. The future control commands run both sides for the product profile and only the candidate-backed fixture for the extended profile. The launcher must refuse a single undetected product case with the expected non-applicability report. Use `--all` for the detection proof.
 
 ```bash
-python3 parity/conformance.py --backend memory --profile product --case put::test_put_returns_config
+python3 parity/conformance.py --candidate "$CANDIDATE" --backend memory --profile product --id C001
+python3 parity/conformance.py --candidate "$CANDIDATE" --backend memory --profile product
+```
+
+```bash
 for backend in memory sqlite postgres
 do
+  # Remaining matrix interface; do not treat it as implemented until verified.
   python3 parity/conformance.py --backend "$backend" --profile product --all
   python3 parity/conformance.py --backend "$backend" --profile extended --all
 done

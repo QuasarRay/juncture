@@ -28,6 +28,15 @@ SDK live integration used `langgraph-api==0.20.1`, `langchain==1.7.1`, `langchai
 | SDK normal · CPython 3.12 | [sdk-normal-cp312.xml](sdk-normal-cp312.xml) | 92018 | `1cf2e8b1a05d1bb05161b15937987217ef0ff30f651e1d0928457279d2dc6003` |
 | SDK live integration · CPython 3.12 | [sdk-integration-cp312.xml](sdk-integration-cp312.xml) | 6082 | `e40000869b544a72546f27ba0fe6013a694a2e7993ddc1dd9aab95e1c6055441` |
 
+## Checkpoint conformance
+
+The external runner used the candidate worktree at the exact pair above and checked module origins before reporting results. C001 passed by inventory ID, backend and product profile. The independent standard `validate()` run reported FULL for the memory saver, with 120 passed cases, zero failures, and exact reconciliation against all 120 memory product callback rows. It detected put, put_writes, get_tuple, list, delete_thread, delta_channel_history and transcript. It reported delete_for_runs, copy_thread and prune as undetected, with no case callbacks for those capabilities. The run exercises candidate Python source and does not establish native execution.
+
+| Report | File | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| C001 · memory product · CPython 3.12 | [conformance-C001-memory-product-cp312.json](conformance-C001-memory-product-cp312.json) | 1087 | `702420c93575c08d8703dae51ad8fe122ee31fad1ee654895fb70a5974607e67` |
+| Memory product profile · CPython 3.12 | [conformance-memory-product-cp312.json](conformance-memory-product-cp312.json) | 24539 | `28bdb5876099604394806be496b68052d22749b65db0804992e7797d0e4026df` |
+
 ## SDK program outcomes
 
 S001–S012 and S015–S024 passed (22 assignments). S013 `run_async` and S014 `run_sync` each reached the 60-second timeout guard during reconnect. Per-script console logs are in `sdk-programs/`; the two reconnect logs are incomplete because their processes were terminated by the guard.
