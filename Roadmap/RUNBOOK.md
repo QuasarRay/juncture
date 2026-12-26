@@ -1,13 +1,14 @@
 # Test and evidence procedure
 
-The [reader](guide.py), [inventory](inventory/pytest.tsv) and [collector](collect.py) exist now. Commands under `parity/`, candidate distributions, services and Rust probe targets below are specifications for future work in [STEPS](STEPS.md). Only upstream **collection** was performed for this roadmap. A count is never a passing result.
+The [reader](guide.py), [inventory](inventory/pytest.tsv), [collector](collect.py), [identity checks](identity.py), [regression tests](test_identity.py) and paired build/test tools under `parity/` exist now. Candidate execution evidence and open gates are tracked in [EXECUTION](EXECUTION.md). The current passing core-wheel matrix covers only the recorded candidate pair and Linux interpreters; a count or partial matrix is never a full-parity result.
 
 ## Reproduce the inventory today
 
-Run from the Juncture root on Linux. Use CPython 3.14 for the authoring tools to reproduce AST formatting. Reading a prompt uses only the standard library. Keep the two checkouts as siblings. `check` reads the local Git tree without network access. The optional collection command needs Git, tar, uv, the four interpreters or uv’s managed Python downloads and package access. It creates temporary workspaces and writes JSON and logs to a new directory. It does not start services or run test bodies.
+Run from the Juncture control checkout on Linux. Keep proposed parity/ work and evidence outside the final tree. Use CPython 3.14 for the authoring tools to reproduce AST formatting. Reading a prompt uses only the standard library. Keep the two checkouts as siblings. `check` reads the local Git tree without network access. The optional collection command needs Git, tar, uv, the four interpreters or uv’s managed Python downloads and package access. It creates temporary workspaces and writes JSON and logs to a new directory. It does not start services or run test bodies.
 
 ```bash
 python3 Roadmap/guide.py check
+python3 Roadmap/test_identity.py -v
 capture=$(mktemp -d)
 python3 Roadmap/collect.py "$capture"
 python3 Roadmap/guide.py compare "$capture"
@@ -17,12 +18,12 @@ For one version add `--python 3.12` to collect.py. The comparison reports only t
 
 The collector uses `uv sync --frozen --no-dev --group test`, except for `sdk-py` where it uses the dev group. Test-only SDK environments lacked starlette for the fake servers and LangGraph for the integration remote graph. For SQLite and PostgreSQL it adds the local core, prebuilt and SDK sources and falls back to core’s site-packages for optional dependencies. Preserve those imports in the candidate using the **corresponding wheels**. Never reuse reference PYTHONPATH. Set `NO_DOCKER=false` and `LANGGRAPH_TEST_FAST=0` before collection. Explicitly collect `tests` with strict markers and config, clearing the configured SDK exclusion. During collection only, tell Syrupy to warn about unused snapshots. Every library must exit zero with no collection errors or module skips.
 
-Use `python3 Roadmap/guide.py regenerate "$capture"` only to rebuild the generated tables, digest and packs from all four captures after reviewing any drift. Review the diff before adopting a new baseline. A future revision needs an explicit pin update, a new full-tree scan, a review of test entry points and adjusted count checks. Reconcile IDs by library and exact node string. Numbered IDs are stable **within this pin**. Preserve prior evidence under its original revision.
+Use `python3 Roadmap/guide.py regenerate "$capture"` only to rebuild the source-derived tables, digest and packs from all four captures after reviewing any drift. The historical native.tsv is checked against its digest and cannot be refreshed by pytest collection. Use the independent rustdoc comparison in IDENTITY. Review the diff before adopting a new baseline. A future revision needs an explicit pin update, a new full-tree scan, a review of test entry points and adjusted count checks. Reconcile IDs by library and exact node string. Numbered IDs are stable **within this pin**. Preserve prior evidence under its original revision.
 
 ## Future implementation loop
 
-1. Choose one prerequisite or test ID. Check the owning track, the original code and one relevant native spec. Use the complete test function as the oracle, including helpers and fixture teardown. A printed observation can be conditional or nested. Choose the first mismatch on the actual path.
-2. Stage two clean trees at identical relative paths. Use isolated Python executables and dependency environments, a fresh pytest cache and independent service data. Keep test modules, data, snapshots, markers and helper functions byte-identical. No xfail injection, monkeypatching the harness, edited expectations, result substitution or network fallback.
+1. Choose one path, declaration, native migration, prerequisite or test ID. Check its owning track and the original source. Resolve old specs against the exact upstream contract in [IDENTITY](IDENTITY.md). Use the complete test function as the oracle, including helpers and fixture teardown. A printed observation can be conditional or nested. Choose the first mismatch on the actual path.
+2. Use the actual separate checkouts at identical relative paths. Verify all candidate inputs independently before staging. A missing candidate file must fail without borrowing it from the reference. Use isolated Python executables and dependency environments, a fresh pytest cache and independent service data. Keep test modules, data, snapshots, markers and helper functions byte-identical. No xfail injection, monkeypatching the harness, edited expectations, result substitution or network fallback.
 3. Build the matching native and Python artifacts for the candidate. Verify wheel and import paths before collection, after test imports and inside child processes, xdist workers, launched CLIs and API graph workers. Disable hidden upstream editable sources and automatic project sync. Candidate commands use the staged environment’s Python directly. Never run `uv run` in an uncleared candidate tree where it can reinstall upstream.
 4. Execute the exact case against the oracle first. Capture failure type, expected value or ordered event sequence. Then run the candidate. When it fails at an earlier import, create one child assignment against that import and return to the exact same ID. If it already passes, check origin and adjacent cases and avoid speculative edits.
 5. For a real mismatch, add one minimal local regression. Observe the intended failure, update one responsible operation, format, rerun the regression and rebuild the wheel. Rerun the same ID, the full file and affected native crate. Keep a linked regression for the shared behavior. Parameter siblings that already pass need separate evidence and can reuse that regression.
@@ -30,7 +31,7 @@ Use `python3 Roadmap/guide.py regenerate "$capture"` only to rebuild the generat
 
 ### Target harness contract
 
-From Juncture, after 00 and 01, the first pair should look like this.
+From the control checkout, after the prerequisites in STEPS, the first pair should look like this.
 
 ```bash
 python3 parity/run.py --side oracle --python 3.12 --id P1767
@@ -40,13 +41,13 @@ python3 parity/run.py --side candidate --python 3.12 --file langgraph/tests/test
 
 Resolve an ID using the TSV **as tab-delimited CSV**. Preserve escaping, case and full parameter text. Invoke a list of arguments, never interpolate an ID into a shell. The three commands select 1, 1 and the full applicable file respectively. Use `python -m pytest -p parity.report -vv -ra --strict-markers --strict-config` plus the quoted selector in the staged library cwd. Install the reporting plugin as test infrastructure on both sides. Use `-m integration` for SDK integration. For partial Syrupy runs allow unused warnings only, then require a full frozen snapshot reconciliation. No snapshot-update option is allowed. Tag isolated probes separately from the acceptance run.
 
-Write one JSON Lines record per assignment, side, interpreter, backend, mode and attempt into an external artifact directory. Include raw framework logs scrubbed of sensitive data. This illustrative record is pending.
+Write one JSON Lines record per assignment, side, interpreter, backend, mode and attempt into an external artifact directory. Include raw framework logs scrubbed of sensitive data. This illustrative record is pending. Fill the identity fields for each run.
 
 ```json
-{"id":"P1767","side":"candidate","python":"3.12","lane":"core","backend":"local","attempt":1,"status":"pending","source_sha":"2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26","candidate_sha":null,"wheel_sha256":null,"node":"tests/test_channels.py::test_last_value","selected":null,"setup":null,"call":null,"teardown":null,"native_evidence":null,"artifacts":[]}
+{"id":"P1767","side":"candidate","python":"3.12","lane":"core","backend":"local","attempt":1,"status":"pending","source_sha":"2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26","candidate_sha":null,"native_sha":null,"control_sha":null,"file_id":"F0382","declarations":["A03326"],"wheel_sha256":null,"node":"tests/test_channels.py::test_last_value","selected":null,"setup":null,"call":null,"teardown":null,"native_evidence":null,"artifacts":[]}
 ```
 
-Also store lock hashes, service/image versions, OS, arguments, cwd, return code, fixture variants, source hashes, durations, expected and actual observations, worker identity, native entry or explicit boundary-only reason, and next blocked ID. Keep the exact pytest ID and side in every event. Store only secret names and redacted logs. Use `pending`, `running`, `pass`, `fail`, `blocked`, `upstream-skip` or `baseline-failure`. A blocked downstream job names its prerequisite. A changed implementation invalidates affected results. Final aggregation requires one consistent build per interpreter and mode.
+Also store lock hashes, service/image versions, OS, arguments, cwd, return code, fixture variants, source hashes, durations, expected and actual observations, worker identity, native entry or explicit boundary-only reason, and next blocked ID. Add the full native input revision, native source tree hash, control revision and relevant F, A, N or X rows. Keep the exact pytest ID and side in every pytest event. Store only secret names and redacted logs. Use `pending`, `running`, `pass`, `fail`, `blocked`, `upstream-skip` or `baseline-failure`. A blocked downstream job names its prerequisite. A changed implementation invalidates affected results. Final aggregation requires one consistent build per interpreter and mode.
 
 ## Matrix of upstream obligations
 
@@ -73,7 +74,7 @@ For this plan the four interpreter rows are mandatory for the full pytest matrix
 
 | Separate work | Minimum schedule proposed for release |
 | --- | --- |
-| C capabilities | 3.11, 3.12, 3.13 and 3.14 on memory, SQLite, PostgreSQL 15 and PostgreSQL 16. Require 572 callbacks per interpreter, 2,288 for the full candidate matrix. A C ID names an adapter and case. Expand each PostgreSQL ID for both versions. |
+| C capabilities | 3.11, 3.12, 3.13 and 3.14 on memory, SQLite, PostgreSQL 15 and PostgreSQL 16. Require 343 product callbacks per interpreter and 1,372 across versions per side. Separately require 572 extended callbacks per interpreter, 2,288 for the candidate matrix. A C ID names an adapter and case. Expand each PostgreSQL ID for both versions. |
 | M01 to M04 | 3.12 on the staged core environment, with the lint group for M01. Keep four separate outcomes. M04 owns the D rows. |
 | S programs | 3.13 client with the SDK stack’s 3.12 graph environment. Twelve process exits plus all 24 half-program checks. |
 | J and W | J runs once per pinned example toolchain. Record Node, Yarn, Jest and lock digest. W uses the exact versions in its rows. |
@@ -104,31 +105,44 @@ The SDK Dockerfile reinstalls upstream source from additional build contexts ove
 
 ## Checkpoint conformance
 
-The spec files are called by a registry. Running pytest directly over the spec directory does not supply their saver. For each of memory, SQLite and PostgreSQL, exercise the full adapter. Run PostgreSQL on both declared versions for release. Shallow-specific native behavior remains under its corresponding pytest variants.
+Run the original pytest wrappers unchanged. The two SQL wrappers request only delta history. The memory wrapper follows detection. Also use the real registry, unfiltered validate, fresh checkpointer_test factory, registered lifespan and ProgressCallbacks independently. Direct pytest discovery over the spec directory cannot provide those factories. Use both PostgreSQL versions and all four interpreters.
+
+### Product profile
+
+The reference detector compares the async implementation on the concrete type to BaseCheckpointSaver. The following masks were checked by importing the three pinned classes on CPython 3.12 and calling DetectedCapabilities.from_instance. Reconfirm them on actual connected instances. A dash means no detected capability. Compare the precise inherited method, available sync API and actual response. For each undetected capability require detected=False, passed=None, tests_skipped=1 and zero case callbacks. Never count that report as an executed case.
+
+| Capability | C assignments | InMemorySaver | AsyncSqliteSaver | AsyncPostgresSaver |
+| --- | --- | ---: | ---: | ---: |
+| put | C001–C051 | 17 | 17 | 17 |
+| put_writes | C052–C081 | 10 | 10 | 10 |
+| get_tuple | C082–C114 | 11 | 11 | 11 |
+| list | C115–C162 | 16 | 16 | 16 |
+| delete_thread | C163–C177 | 5 | 5 | 5 |
+| delete_for_runs | C178–C198 | — | — | — |
+| copy_thread | C199–C222 | — | — | — |
+| prune | C223–C246 | — | — | 8 |
+| delta_channel_history | C247–C276 | 10 | 10 | 10 |
+| transcript | C277–C429 | 51 | — | — |
+| **Product callbacks** | **266 across three providers** | **120** | **69** | **77** |
+
+For `--all`, collect exactly one callback per expected name and backend. Match every detection flag, skip count, test count, failure and cleanup. An extra override fails identity. A green passed_all() alone leaves this open. The 163 other C assignments check product absence or inherited behavior **and** require separate execution of the unchanged cases in the extended fixture. Shallow-specific behavior stays in its original pytest variants. With PostgreSQL repeated, 120 + 69 + 77 + 77 = 343 product callbacks per interpreter on each side.
+
+### Extended test profile
+
+To exercise every capability assertion without changing the product, build an independent test fixture in the control checkout only. Use a separate process, archive and package path. Implement the missing test-only operations over real paired Rust storage for the selected provider. Use the actual connections, transaction boundaries and histories. Never monkeypatch, override or replace the product during the product run. Do not manufacture callbacks, substitute expected values or install the extended fixture in a shipping wheel. An unchanged spec failure stays visible. Its result has no effect on which product methods must exist.
+
+For one case, resolve the exact callable in the relevant ALL_*_TESTS list, including generated transcript names. Await it with a fresh saver and verify cleanup. For the extended aggregate run all ten capabilities, all 143 callbacks once per backend, including the pointer and all 50 JSON transcripts. Keep evidence independent of the graph’s transcript pytest items and original wrappers. The extended profile runs all 429 C assignments on the three providers plus 143 for the second PostgreSQL version. The 266 detected product assignments also run in their corresponding product jobs.
+
+The future control commands run both sides for the product profile and only the candidate-backed fixture for the extended profile. The launcher must refuse a single undetected product case with the expected non-applicability report. Use `--all` for the detection proof.
 
 ```bash
-python3 parity/conformance.py --backend memory --case put::test_put_returns_config
-python3 parity/conformance.py --backend memory --all
-python3 parity/conformance.py --backend sqlite --all
-python3 parity/conformance.py --backend postgres --all
+python3 parity/conformance.py --backend memory --profile product --case put::test_put_returns_config
+for backend in memory sqlite postgres
+do
+  python3 parity/conformance.py --backend "$backend" --profile product --all
+  python3 parity/conformance.py --backend "$backend" --profile extended --all
+done
 ```
-
-For a single case, enter the registered lifespan and fresh factory, resolve the exact callable in the relevant ALL_*_TESTS list including generated names, await it, and verify cleanup. For `--all` use the untouched validate entry point and ProgressCallbacks. Require each expected name once, all capabilities detected, all passed true, no missing, skipped or failed results. Validate the callback multiset, the per-capability reports and the aggregate independently. A passing passed_all() by itself can hide undiscovered methods.
-
-| Capability | Cases per full saver | IDs across three adapters |
-| --- | ---: | --- |
-| put | 17 | C001–C051 |
-| put_writes | 10 | C052–C081 |
-| get_tuple | 11 | C082–C114 |
-| list | 16 | C115–C162 |
-| delete_thread | 5 | C163–C177 |
-| delete_for_runs | 7 | C178–C198 |
-| copy_thread | 8 | C199–C222 |
-| prune | 8 | C223–C246 |
-| delta_channel_history | 10 | C247–C276 |
-| transcript | 51 | C277–C429 |
-
-The first five capabilities are upstream base capabilities. The last five are optional upstream. This roadmap requires all ten for each full Juncture adapter to avoid omissions. Report the stricter target separately from the original wrappers. The memory wrapper runs only detected capabilities. At this pin the reference memory saver does not override delete_for_runs, copy_thread or prune. Its available cases therefore cover 120 names, below this plan’s stricter 143-case target. Both SQL wrappers request only delta history. For a missing reference capability the spec’s own assertions define the target. Include the standalone pointer case and all 50 JSON transcripts. Do not mix these with the graph’s separate transcript pytest cases.
 
 ## Manual and conditional cases
 
@@ -173,9 +187,9 @@ Record wrapper failures separately. The example’s `test:all` script calls an u
 | `bench/__main__.py` | L001–L004 are supplemental. The first-event condition compares the graph object with a tuple of string names. Confirm whether those names were actually registered. If absent, use separate probes of the sync and async latency helpers on sequential_1000 and pydantic_state_25x300. Leave the upstream runner unchanged. |
 | Documentation | E001–E011 mark Python docstrings with interactive examples. They are outside configured pytest collection. Test safe reproductions in isolation, record transcript syntax issues separately and keep them out of the pytest numerator. The 35 example notebooks have no discovered pytest definitions. |
 
-## Protect native Juncture
+## Historical checks and the replacement native gate
 
-Run from Juncture with the tooling and dependencies in its `.github/workflows/ci.yml`. Use the intended PostgreSQL 16 fixture via TEST_POSTGRES_URL. Require evidence that live tests executed. Check the new compatibility workspace separately with its lock, tests, formatting and Clippy. Verify both packaged bindings independently.
+The next block is the **historical baseline only**. Run in an isolated copy of Juncture at 6e71ee71, with that checkout’s own CI tools and disposable TEST_POSTGRES_URL on PostgreSQL 16. Record original failures. The old paths, workspace members, specs, features and APIs are inputs to migration and must disappear wherever they have no upstream owner. Never run these historical package selections as final-product requirements.
 
 ```bash
 cargo fmt --all -- --check
@@ -199,12 +213,39 @@ cargo check --target wasm32-unknown-unknown -p juncture-checkpoint --no-default-
 cargo check --manifest-path examples/wasm-example/Cargo.toml --target wasm32-unknown-unknown
 ```
 
-Use the repository’s pinned agent-spec 1.4.0 workflow. Review each affected flat spec, its bound scenarios, lint threshold 0.7, contract, lifecycle evidence, guard scan count, explanation and human acceptance. Preserve all 14 existing specs and 216 checklist items. Check default and single-feature builds separately. Inspect `cargo tree -e features -i serde_json` for preserve_order leakage. Keep warnings visible and leave stamping, archiving, staging and publishing to their authorized workflows.
+For the old checkout only, record the agent-spec 1.4.0 workflow, 14 specs and 216 checklist items. Classify each obligation as carried to an upstream behavior, superseded by a named upstream contract or retired with unrelated functionality. Preserve history and evidence in the control checkout. A conflicting old assertion must be documented and replaced with an upstream regression. A missing classification stays open.
+
+Build the paired Rust revision in a fresh external staging directory per 26.6. Run fmt, Clippy, locked builds, workspace tests, doc tests, rustdoc warnings, dependency and license review, MSRV, supported feature combinations and applicable target checks against the new owners. Compare `cargo metadata --no-deps --format-version 1` to the seven exact package names and their dependency graph. Inspect feature unification including serde_json ordering. Require real database evidence and the actual independent downstream probes from 28. Retain Wasm and other former target regressions as migration evidence where applicable. Never recreate an old package or expose an extra public feature to satisfy them.
+
+## Layout and API gates
+
+Use [the exact contract](IDENTITY.md), the [file ledger](inventory/layout.tsv), [source headers](inventory/surface.tsv) and [old public declarations](inventory/native.tsv). The static comparator and prompt audit are available now. CONTROL is the planning checkout, CANDIDATE is the independent default worktree and NATIVE_SHA is its verified native input. From CONTROL run the following.
+
+```bash
+git -C "$CANDIDATE" status --porcelain --untracked-files=all
+python3 Roadmap/identity.py "$CANDIDATE"
+python3 Roadmap/identity.py "$CANDIDATE" --native --rev "$NATIVE_SHA"
+python3 Roadmap/identity.py "$CANDIDATE" --paired
+python3 Roadmap/guide.py check --render
+```
+
+Require a clean worktree. Collect every exit status individually. Account for all changed root and notice blobs by digest and review. All other differences must be zero. Confirm the full clone, offline rebuild, immutable input linkage, package metadata and runtime inventories. For every applicable owner run the external surface and native consumer probes after implementing them. For example, use A03913 on each side and N0992 for an old-path negative control.
+
+```bash
+python3 parity/surface.py --side oracle --python 3.12 --id A03913
+python3 parity/surface.py --side candidate --python 3.12 --id A03913
+python3 parity/native.py --id N0992
+```
+
+Repeat the surface matrix on all four interpreters. Independently prove rejection of an added path, a wrong mode, a leaked alias, an altered overload/default, a changed return shape, the wrong native input, an extra capability and a missing report. A pristine reference checkout may pass static comparison. It must fail candidate provenance.
 
 ## Exit gate
 
+- [ ] Require exact paths and modes on the unfiltered default checkout, the full paired Rust source projection and a reproducible installation. Reconcile all F and X decisions, later additions, A and N assignments, import checks, runtime-only discoveries and every remaining consumer. Require no surplus names or unreviewed content differences.
+- [ ] Require identical constructors, methods, signatures, exports, types, defaults, error behavior, CLI and wire contracts with independent Rust, Python, packaging and negative evidence. Require completed migration and rollback checks.
+
 - [ ] Match the full collected ID multiset per applicable Python version and each declared job. No unknown or missing selectors, import errors, unexpected skips, xfails, empty selections, snapshot changes, hidden retries, unreported teardown failures or unverified origins.
 - [ ] Require passing setup, call and teardown for every applicable item. Report conditional and unconditional upstream skips by exact ID and reason. Require M01–M04 evidence. Never describe a skip or manual probe as a pytest pass.
-- [ ] Require all 143 conformance callbacks for each full adapter with the real services. Also require the original wrapper outcomes.
+- [ ] Require the unmodified product’s exact 120, 69 and 77 callback sets and all original wrappers. Require all 143 cases per extended fixture separately. No test-only extension may enter product evidence.
 - [ ] Verify all programs, Jest names, template responses, CLI builds and service starts, strict MsgPack, wheel checks and native gates. Reconcile independent supplemental measurements and examples in separate sections.
 - [ ] Store the candidate revision, toolchains, wheels, images, environment manifest, command logs, versions, timestamps, report hashes and failed negative controls. Check clean input trees. Distinguish an upstream failure, a candidate regression and an infrastructure block. Any unresolved required row precludes a full-parity claim.

@@ -2,6 +2,7 @@ import operator
 import sys
 
 import pytest
+from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
 
 from langgraph._internal._typing import MISSING
 from langgraph.channels.any_value import AnyValue
@@ -16,6 +17,7 @@ from langgraph.channels.named_barrier_value import (
 from langgraph.channels.topic import Topic
 from langgraph.channels.untracked_value import UntrackedValue
 from langgraph.errors import EmptyChannelError, InvalidUpdateError
+from langgraph.graph.message import REMOVE_ALL_MESSAGES, add_messages
 from langgraph.types import Overwrite
 
 _NATIVE_CALLS: list[str] = []
@@ -366,3 +368,39 @@ def test_native_values_preserve_identity_without_conflating_missing(value):
     assert channel.get() is value
     assert channel.checkpoint() is value
     assert native_count() == before + 3
+
+
+def test_add_messages_merge_runs_through_native_and_preserves_contract():
+    original = HumanMessage(content="old", id=None)
+    appended = HumanMessage(content="new", id=None)
+    base = [original]
+    before = native_count()
+
+    merged = add_messages(base, [appended])
+    assert merged is not base
+    assert merged == [original, appended]
+    assert isinstance(original.id, str)
+    assert isinstance(appended.id, str)
+    assert native_count() == before + 1
+
+    replacement = AIMessage(content="updated", id=original.id)
+    replaced = add_messages(merged, [replacement])
+    assert replaced[0] is replacement
+    assert replaced[1] is appended
+    assert native_count() == before + 2
+
+    with pytest.raises(
+        ValueError,
+        match=r"Attempting to delete a message with an ID that doesn't exist \('missing'\)",
+    ):
+        add_messages(replaced, [RemoveMessage(id="missing")])
+    assert native_count() == before + 3
+
+    tail = HumanMessage(content="after reset", id="tail")
+    reset = add_messages(
+        replaced,
+        [RemoveMessage(id=REMOVE_ALL_MESSAGES), tail],
+    )
+    assert reset == [tail]
+    assert reset[0] is tail
+    assert native_count() == before + 4
