@@ -1,0 +1,20 @@
+/tmp/juncture-current-stage-langgraph_sdk/libs/sdk-py/integration/scripts/test_lifecycle.py:31: DeprecationWarning: `client.threads.stream()` is deprecated and will be removed in langgraph-sdk 0.5.0. Use `client.runs.stream()` to start a run and stream it, `client.runs.join_stream()` to rejoin a run's stream, or `client.threads.join_stream()` to follow every run on a thread. See https://docs.langchain.com/oss/python/migrate/event-streaming
+  async with threads.stream(assistant_id=ASSISTANT_ID) as thread:
+/tmp/juncture-current-stage-langgraph_sdk/libs/sdk-py/integration/scripts/test_lifecycle.py:64: DeprecationWarning: `client.threads.stream()` is deprecated and will be removed in langgraph-sdk 0.5.0. Use `client.runs.stream()` to start a run and stream it, `client.runs.join_stream()` to rejoin a run's stream, or `client.threads.join_stream()` to follow every run on a thread. See https://docs.langchain.com/oss/python/migrate/event-streaming
+  with threads.stream(assistant_id=ASSISTANT_ID) as thread:
+
+=============================
+  async lifecycle + respond
+=============================
+  thread.interrupted = True
+  thread.interrupts  = [{'interrupt_id': '00ab1eacc2ec2ccca39662d6b667a401', 'value': None, 'namespace': []}]
+  final output items: ['streamed', 'tool', 'asked', 'sub']
+  saw_interrupt before respond = False
+
+============================
+  sync lifecycle + respond
+============================
+  thread.interrupted = True
+  thread.interrupts  = [{'interrupt_id': 'b4ffca73cf319846b475cb9e9e76bb3f', 'value': None, 'namespace': []}]
+  final output items: ['streamed', 'tool', 'asked', 'sub']
+  saw_interrupt before respond = False

@@ -1,0 +1,16 @@
+/tmp/juncture-current-stage-langgraph_sdk/libs/sdk-py/integration/scripts/test_concurrent.py:37: DeprecationWarning: `client.threads.stream()` is deprecated and will be removed in langgraph-sdk 0.5.0. Use `client.runs.stream()` to start a run and stream it, `client.runs.join_stream()` to rejoin a run's stream, or `client.threads.join_stream()` to follow every run on a thread. See https://docs.langchain.com/oss/python/migrate/event-streaming
+  async with threads.stream(assistant_id=ASSISTANT_ID) as thread:
+/tmp/juncture-current-stage-langgraph_sdk/libs/sdk-py/integration/scripts/test_concurrent.py:74: DeprecationWarning: `client.threads.stream()` is deprecated and will be removed in langgraph-sdk 0.5.0. Use `client.runs.stream()` to start a run and stream it, `client.runs.join_stream()` to rejoin a run's stream, or `client.threads.join_stream()` to follow every run on a thread. See https://docs.langchain.com/oss/python/migrate/event-streaming
+  with threads.stream(assistant_id=ASSISTANT_ID) as thread:
+
+========================================
+  async concurrent threads.stream (x2)
+========================================
+  [A] thread_id=73314010-0a97-4662-8885-0393444c3eed items=['streamed', 'tool', 'asked', 'sub']
+  [B] thread_id=5342f141-b5ff-4d57-a672-511de3b327c6 items=['streamed', 'tool', 'asked', 'sub']
+
+=======================================
+  sync concurrent threads.stream (x2)
+=======================================
+  [A] thread_id=aa9e511e-1593-4ed5-8131-b179e0d8c34e items=['streamed', 'tool', 'asked', 'sub']
+  [B] thread_id=28fbd194-a5a3-4c89-9d38-fff2263d05ab items=['streamed', 'tool', 'asked', 'sub']

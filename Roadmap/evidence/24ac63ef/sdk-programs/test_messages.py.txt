@@ -1,0 +1,16 @@
+/tmp/juncture-current-stage-langgraph_sdk/libs/sdk-py/integration/scripts/test_messages.py:37: DeprecationWarning: `client.threads.stream()` is deprecated and will be removed in langgraph-sdk 0.5.0. Use `client.runs.stream()` to start a run and stream it, `client.runs.join_stream()` to rejoin a run's stream, or `client.threads.join_stream()` to follow every run on a thread. See https://docs.langchain.com/oss/python/migrate/event-streaming
+  async with threads.stream(assistant_id=ASSISTANT_ID) as thread:
+/tmp/juncture-current-stage-langgraph_sdk/libs/sdk-py/integration/scripts/test_messages.py:60: DeprecationWarning: `client.threads.stream()` is deprecated and will be removed in langgraph-sdk 0.5.0. Use `client.runs.stream()` to start a run and stream it, `client.runs.join_stream()` to rejoin a run's stream, or `client.threads.join_stream()` to follow every run on a thread. See https://docs.langchain.com/oss/python/migrate/event-streaming
+  with threads.stream(assistant_id=ASSISTANT_ID) as thread:
+
+==================
+  async messages
+==================
+  total streams: 1
+  message lc_run--01a2b402-7707-7456-b41d-2e91af4167c9: 'Hello, world!'
+
+=================
+  sync messages
+=================
+  total streams: 1
+  message lc_run--01a2b402-7749-7383-9179-5e508750d0f3: 'Hello, world!'
