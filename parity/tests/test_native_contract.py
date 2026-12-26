@@ -4,13 +4,14 @@ import sys
 import pytest
 from langchain_core.callbacks import AsyncCallbackManager, CallbackManager
 from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
+from langgraph._internal._constants import OVERWRITE
 from langgraph._internal._config import (
     get_async_callback_manager_for_config,
     get_callback_manager_for_config,
 )
 from langgraph._internal._typing import MISSING
 from langgraph.channels.any_value import AnyValue
-from langgraph.channels.binop import BinaryOperatorAggregate
+from langgraph.channels.binop import BinaryOperatorAggregate, _get_overwrite
 from langgraph.channels.delta import DeltaChannel
 from langgraph.channels.ephemeral_value import EphemeralValue
 from langgraph.channels.last_value import LastValue, LastValueAfterFinish
@@ -238,6 +239,21 @@ def test_binary_operator_contract_runs_through_native():
     assert caught.value is failure
     assert partial.value == 1
     assert native_count() == before + 14
+
+
+def test_binary_operator_overwrite_decoder_runs_through_native():
+    channel = BinaryOperatorAggregate(int, operator.add)
+    before = native_count()
+
+    assert _get_overwrite(Overwrite(12)) == (True, 12)
+    assert _get_overwrite({OVERWRITE: 13}) == (True, 13)
+    assert _get_overwrite({"type": OVERWRITE, "value": 14}) == (True, 14)
+    assert _get_overwrite({"type": "human", "value": 15}) == (False, None)
+    assert native_count() == before + 4
+
+    assert channel.update([2, {OVERWRITE: 10}, 99]) is True
+    assert channel.get() == 10
+    assert native_count() == before + 6
 
 
 def test_named_barrier_contract_runs_through_native():
