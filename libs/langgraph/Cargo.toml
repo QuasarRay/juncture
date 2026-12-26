@@ -1,10 +1,11 @@
 [package]
-name = "langgraph-native"
-version = "0.1.0"
+name = "langgraph"
+version = "1.3.6"
 edition = "2024"
+rust-version = "1.88"
 
 [lib]
-name = "_langgraph_native"
+name = "langgraph"
 crate-type = ["cdylib"]
 path = "langgraph/channels/last_value.rs"
 
