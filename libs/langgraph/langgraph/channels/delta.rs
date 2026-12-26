@@ -15,7 +15,10 @@ fn sequence_to_list<'py>(
 }
 
 #[pyfunction]
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "The private PyO3 bridge mirrors the channel operation's inputs."
+)]
 fn delta_update<'py>(
     channel: Bound<'py, PyAny>,
     values: Bound<'py, PyAny>,
