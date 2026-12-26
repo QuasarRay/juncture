@@ -130,6 +130,38 @@ class TranscriptChannel(BaseChannel[list, Any, Any]):
         *,
         search_text: Callable[[Any], str | None] | None = _message_text,
     ) -> None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+
+        name = "_langgraph_native"
+        if name not in sys.modules:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                library = next(
+                    (
+                        str(Path(__file__).with_name(f"{name}{suffix}"))
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is None:
+                raise ImportError("Juncture native extension is not installed")
+            spec = importlib.util.spec_from_file_location(name, library)
+            if spec is None or spec.loader is None:
+                raise ImportError(
+                    f"Cannot load Juncture native extension from {library}"
+                )
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            try:
+                spec.loader.exec_module(module)
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
         super().__init__(typ)
         self._search_text = search_text
         self._value = []
@@ -343,19 +375,11 @@ class TranscriptChannel(BaseChannel[list, Any, Any]):
         """Index of the first position where `new` differs from `_log`, or `None`,
         and each `(index, old, new)` before it where `new` is an equal copy.
         """
-        old = self._log
-        resent = []
-        # `add_messages` keeps the old message objects it does not replace, so an
-        # identity check settles the common append case without comparing content.
-        if not all(map(operator.is_, old, new)):
-            for i, (a, b) in enumerate(zip(old, new)):
-                if a is not b:
-                    if self._differs(a, b):
-                        return i, resent
-                    resent.append((i, a, b))
-        if len(old) == len(new):
-            return None, resent
-        return min(len(old), len(new)), resent
+        import sys
+
+        return sys.modules["_langgraph_native"].transcript_first_change(
+            self._log, new, operator.is_, self._differs
+        )
 
     def _first_changed_in_place(self, written: dict[int, Any]) -> int | None:
         """Position of the first entry whose message was written back changed
