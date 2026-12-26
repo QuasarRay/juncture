@@ -23,6 +23,38 @@ class LastValue(Generic[Value], BaseChannel[Value, Value, Value]):
     value: Value | Any
 
     def __init__(self, typ: Any, key: str = "") -> None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+
+        name = "_langgraph_native"
+        if name not in sys.modules:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                library = next(
+                    (
+                        str(Path(__file__).with_name(f"{name}{suffix}"))
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is None:
+                raise ImportError("Juncture native extension is not installed")
+            spec = importlib.util.spec_from_file_location(name, library)
+            if spec is None or spec.loader is None:
+                raise ImportError(
+                    f"Cannot load Juncture native extension from {library}"
+                )
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            try:
+                spec.loader.exec_module(module)
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
         super().__init__(typ, key)
         self.value = MISSING
 
@@ -52,85 +84,23 @@ class LastValue(Generic[Value], BaseChannel[Value, Value, Value]):
         return empty
 
     def update(self, values: Sequence[Value]) -> bool:
+        import sys
+
         msg = create_error_message(
             message=f"At key '{self.key}': Can receive only one value per step. Use an Annotated key to handle multiple values.",
             error_code=ErrorCode.INVALID_CONCURRENT_GRAPH_UPDATE,
         )
-        import importlib.machinery
-        import importlib.util
-        import os
-        import sys
-        from pathlib import Path
-
-        name = "_langgraph_native"
-        native = sys.modules.get(name)
-        if native is None:
-            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
-            if library is None:
-                library = next(
-                    (
-                        str(Path(__file__).with_name(f"{name}{suffix}"))
-                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
-                    ),
-                    None,
-                )
-            if library is None:
-                raise ImportError("Juncture native extension is not installed")
-            spec = importlib.util.spec_from_file_location(name, library)
-            if spec is None or spec.loader is None:
-                raise ImportError(
-                    f"Cannot load Juncture native extension from {library}"
-                )
-            native = importlib.util.module_from_spec(spec)
-            sys.modules[name] = native
-            try:
-                spec.loader.exec_module(native)
-            except BaseException:
-                sys.modules.pop(name, None)
-                raise
-
-        self.value, changed = native.last_value_update(
+        self.value, changed = sys.modules["_langgraph_native"].last_value_update(
             self.value, values, InvalidUpdateError, msg
         )
         return changed
 
     def get(self) -> Value:
-        import importlib.machinery
-        import importlib.util
-        import os
         import sys
-        from pathlib import Path
 
-        name = "_langgraph_native"
-        native = sys.modules.get(name)
-        if native is None:
-            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
-            if library is None:
-                library = next(
-                    (
-                        str(Path(__file__).with_name(f"{name}{suffix}"))
-                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
-                    ),
-                    None,
-                )
-            if library is None:
-                raise ImportError("Juncture native extension is not installed")
-            spec = importlib.util.spec_from_file_location(name, library)
-            if spec is None or spec.loader is None:
-                raise ImportError(
-                    f"Cannot load Juncture native extension from {library}"
-                )
-            native = importlib.util.module_from_spec(spec)
-            sys.modules[name] = native
-            try:
-                spec.loader.exec_module(native)
-            except BaseException:
-                sys.modules.pop(name, None)
-                raise
-
-        return native.last_value_get(self.value, MISSING, EmptyChannelError)
+        return sys.modules["_langgraph_native"].last_value_get(
+            self.value, MISSING, EmptyChannelError
+        )
 
     def is_available(self) -> bool:
         return self.value is not MISSING
@@ -142,8 +112,7 @@ class LastValue(Generic[Value], BaseChannel[Value, Value, Value]):
 class LastValueAfterFinish(
     Generic[Value], BaseChannel[Value, Value, tuple[Value, bool]]
 ):
-    """Stores the last value received, but only made available after finish().
-    Once made available, clears the value."""
+    """Stores the last value received, can be read after finish(), then clears."""
 
     __slots__ = ("value", "finished")
 
@@ -151,6 +120,38 @@ class LastValueAfterFinish(
     finished: bool
 
     def __init__(self, typ: Any, key: str = "") -> None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+
+        name = "_langgraph_native"
+        if name not in sys.modules:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                library = next(
+                    (
+                        str(Path(__file__).with_name(f"{name}{suffix}"))
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is None:
+                raise ImportError("Juncture native extension is not installed")
+            spec = importlib.util.spec_from_file_location(name, library)
+            if spec is None or spec.loader is None:
+                raise ImportError(
+                    f"Cannot load Juncture native extension from {library}"
+                )
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            try:
+                spec.loader.exec_module(module)
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
         super().__init__(typ, key)
         self.value = MISSING
         self.finished = False
@@ -169,9 +170,11 @@ class LastValueAfterFinish(
         return self.typ
 
     def checkpoint(self) -> tuple[Value | Any, bool] | Any:
-        if self.value is MISSING:
-            return MISSING
-        return (self.value, self.finished)
+        import sys
+
+        return sys.modules["_langgraph_native"].last_value_after_finish_checkpoint(
+            self.value, self.finished, MISSING
+        )
 
     def from_checkpoint(self, checkpoint: tuple[Value | Any, bool] | Any) -> Self:
         empty = self.__class__(self.typ)
@@ -181,32 +184,39 @@ class LastValueAfterFinish(
         return empty
 
     def update(self, values: Sequence[Value | Any]) -> bool:
-        if len(values) == 0:
-            return False
+        import sys
 
-        self.finished = False
-        self.value = values[-1]
-        return True
+        self.value, self.finished, changed = sys.modules[
+            "_langgraph_native"
+        ].last_value_after_finish_update(self.value, self.finished, values)
+        return changed
 
     def consume(self) -> bool:
-        if self.finished:
-            self.finished = False
-            self.value = MISSING
-            return True
+        import sys
 
-        return False
+        self.value, self.finished, changed = sys.modules[
+            "_langgraph_native"
+        ].last_value_after_finish_consume(self.value, self.finished, MISSING)
+        return changed
 
     def finish(self) -> bool:
-        if not self.finished and self.value is not MISSING:
-            self.finished = True
-            return True
-        else:
-            return False
+        import sys
+
+        self.finished, changed = sys.modules[
+            "_langgraph_native"
+        ].last_value_after_finish_finish(self.value, self.finished, MISSING)
+        return changed
 
     def get(self) -> Value:
-        if self.value is MISSING or not self.finished:
-            raise EmptyChannelError()
-        return self.value
+        import sys
+
+        return sys.modules["_langgraph_native"].last_value_after_finish_get(
+            self.value, self.finished, MISSING, EmptyChannelError
+        )
 
     def is_available(self) -> bool:
-        return self.value is not MISSING and self.finished
+        import sys
+
+        return sys.modules["_langgraph_native"].last_value_after_finish_is_available(
+            self.value, self.finished, MISSING
+        )
