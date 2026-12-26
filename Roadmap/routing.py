@@ -1,101 +1,136 @@
-"""Editorial routing for the pinned LangGraph tree. A new suite needs a review."""
+"""Route IDs to the exact owner paths in the pinned monorepo."""
 
 import re
 
-CORE = "crates/juncture-core/src/"
-CP = "crates/juncture-checkpoint/src/"
-J = "crates/juncture/src/"
-SDK = "compat/sdk/src/"
-CLI = "compat/cli/src/"
+CORE = "libs/langgraph/langgraph/"
+CP = "libs/checkpoint/langgraph/checkpoint/"
+PRE = "libs/prebuilt/langgraph/prebuilt/"
+SDK = "libs/sdk-py/langgraph_sdk/"
+CLI = "libs/cli/langgraph_cli/"
+SAVERS = {
+    "memory": CP + "memory/__init__.py",
+    "postgres": "libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py",
+    "sqlite": "libs/checkpoint-sqlite/langgraph/checkpoint/sqlite/aio.py",
+}
+OPTIONAL = {
+    "delete_for_runs": (),
+    "copy_thread": (),
+    "prune": ("postgres",),
+    "delta_channel_history": tuple(SAVERS),
+    "transcript": ("memory",),
+}
+
+
+def detected(backend, capability):
+    return backend in OPTIONAL.get(capability, SAVERS)
 
 
 def route(lib, path, case):
     stem = path.split("/")[-1][5:-3]
     if lib == "checkpoint-conformance":
-        return "07", CP + "memory.rs"
+        return "07", SAVERS["memory"]
     if lib in ("checkpoint-sqlite", "checkpoint-postgres", "checkpoint"):
+        backend = lib.partition("-")[2] or "memory"
         if "store" in stem or stem == "ttl":
-            return "08", CORE + "store.rs"
-        if stem in ("jsonplus", "encrypted", "redis_cache"):
-            return "04", CP + ("cache.rs" if "cache" in stem else "serde.rs")
+            return "08", f"libs/{lib}/langgraph/store/{backend}/" + (
+                "aio.py" if "async" in stem else "__init__.py"
+            )
+        if stem in ("jsonplus", "encrypted"):
+            return "04", CP + f"serde/{stem}.py"
+        if stem == "redis_cache":
+            return "04", "libs/checkpoint/langgraph/cache/redis/__init__.py"
         if stem == "memory":
-            return "05", CP + "memory.rs"
-        return (
-            "07" if "conformance" in stem or stem == "prune" else "06"
-        ), CP + lib.split("-")[1] + ".rs"
+            return "05", SAVERS["memory"]
+        async_case = (
+            "async" in stem
+            or stem == "aiosqlite"
+            or "async" in case
+            or "conformance" in stem
+        )
+        owner = SAVERS[backend]
+        return ("07" if "conformance" in stem or stem == "prune" else "06"), (
+            owner if async_case else owner.replace("aio.py", "__init__.py")
+        )
     if lib == "prebuilt":
         if stem.startswith("react_agent") or stem == "deprecation":
-            return "18", J + "prebuilt/" + (
-                "agent_factory.rs" if "factory" in case else "react.rs"
-            )
-        area = (
-            "interceptor"
-            if "intercept" in stem + case or stem == "on_tool_call"
-            else "validation"
-            if "validation" in stem
-            else "transformer"
-            if "transformer" in stem
-            else "runtime"
-            if re.search("inject|runtime", case)
-            else "node"
-        )
-        return "17", J + "tools/" + area + ".rs"
+            return "18", PRE + "chat_agent_executor.py"
+        return "17", PRE + (
+            {
+                "validation_node": "tool_validator",
+                "tool_call_transformer": "_tool_call_transformer",
+            }.get(stem, "tool_node")
+        ) + ".py"
     if lib == "sdk-py":
         if "/integration/" in path:
             return "24", (
-                CORE + "graph/remote.rs"
+                CORE + "pregel/remote.py"
                 if "remote_graph" in stem
-                else SDK
-                + (
-                    "client.rs"
-                    if stem in ("assistants", "crons", "threads_crud", "store", "runs")
-                    else "stream.rs"
-                )
+                else SDK + "client.py"
             )
         if "/streaming/" in path or stem == "client_stream":
-            area = (
-                "transport"
-                if re.search(
-                    "transport|replay|client_stream|decoder|path_encoding", stem
-                )
-                else "buffer"
-                if "buffer" in stem or "subscription" in stem
-                else "stream"
-            )
-            return "20", SDK + area + ".rs"
-        return "19", SDK + ("serde.rs" if "serde" in stem else "client.rs")
+            for key, file in [
+                ("buffer", "multi_cursor_buffer"),
+                ("subscription", "subscription"),
+                ("decoder", "decoders"),
+                ("sync_controller", "sync_controller"),
+                ("transport", "transport/base"),
+                ("controller", "controller"),
+            ]:
+                if key in stem:
+                    return "20", SDK + "stream/" + file + ".py"
+            return "20", SDK + "stream/__init__.py"
+        if stem in ("auth", "encryption", "priority"):
+            return "19", SDK + stem + "/__init__.py"
+        if stem in ("cache", "errors"):
+            return "19", SDK + stem + ".py"
+        if stem in (
+            "assistants_client",
+            "crons_client",
+            "runs_client",
+            "threads_client",
+        ):
+            subject = stem.split("_")[0].replace("crons", "cron")
+            area = "_sync" if "sync" in case and "async" not in case else "_async"
+            return "19", SDK + area + "/" + subject + ".py"
+        return "19", SDK + ("schema.py" if "serde" in stem else "client.py")
     if lib == "cli":
         if "/integration_tests/" in path:
-            return "24", CLI + "templates.rs"
+            return "24", CLI + "templates.py"
         if re.search("deploy|host_backend|logs_helpers", stem) or (
             stem == "cli" and "deploy" in case
         ):
-            return "23", CLI + ("host.rs" if stem == "host_backend" else "deploy.rs")
-        return "22", CLI + (
-            "build.rs"
-            if stem in ("docker", "dependency_tracking", "image_reference", "archive")
-            else "templates.rs"
-            if stem == "templates"
-            else "config.rs"
-            if stem == "config"
-            else "commands.rs"
-        )
+            return "23", CLI + (
+                stem if stem in ("deployment_metrics", "host_backend") else "deploy"
+            ) + ".py"
+        return "22", CLI + stem + ".py"
     if lib != "langgraph":
         raise ValueError(lib)
     if stem in ("channels_transcript", "pregel_transcript"):
-        return "13", CORE + "state/messages.rs" if stem.startswith(
+        return "13", CORE + "channels/transcript.py" if stem.startswith(
             "channels"
-        ) else CORE + "pregel/loop_.rs"
+        ) else CORE + "pregel/_loop.py"
     if stem.startswith("delta_channel_") or (stem == "channels" and "delta" in case):
         return "12", CORE + (
-            "state/channel.rs" if stem == "channels" else "pregel/loop_.rs"
+            "channels/delta.py" if stem == "channels" else "pregel/_loop.py"
         )
     if stem in ("messages_state", "add_messages_index", "channels"):
-        return "02", CORE + (
-            "state/channel.rs" if stem == "channels" else "state/messages.rs"
-        )
+        if stem == "channels":
+            for key, mod in (
+                ("last_value", "last_value"),
+                ("binop", "binop"),
+                ("aggregate", "binop"),
+                ("named_barrier", "named_barrier_value"),
+                ("ephemeral", "ephemeral_value"),
+                ("topic", "topic"),
+                ("untracked", "untracked_value"),
+                ("any_value", "any_value"),
+            ):
+                if key in case:
+                    return "02", CORE + "channels/" + mod + ".py"
+            return "02", CORE + "channels/base.py"
+        return "02", CORE + "graph/message.py"
     if stem == "serde_allowlist":
-        return "04", CP + "serde.rs"
+        return "04", CP + "serde/jsonplus.py"
     if stem in (
         "state",
         "pydantic",
@@ -107,22 +142,20 @@ def route(lib, path, case):
         "config_async",
     ):
         return "03", CORE + (
-            "config.rs"
+            "_internal/_config.py"
             if stem in ("config_async", "utils")
-            else "node/into_node.rs"
+            else "_internal/_runnable.py"
             if stem == "runnable"
-            else "graph/builder.rs"
+            else "graph/state.py"
         )
     if stem.startswith("remote_graph"):
-        return "21", CORE + "graph/remote.rs"
+        return "21", CORE + "pregel/remote.py"
     if stem in ("trace_policy", "tracing_interops", "graph_callbacks"):
-        return "16", "crates/juncture-tracing/src/callback.rs"
+        return "16", CORE + "callbacks.py"
     if "stream" in stem or stem in ("pregel_debug", "interleave_arrival_order"):
-        return "15", CORE + "stream.rs"
+        return "15", CORE + "stream/run_stream.py"
     if stem.startswith(("subgraph", "time_travel", "parent_command")):
-        return "14", CORE + (
-            "subgraph.rs" if not stem.startswith("time") else "graph/compiled.rs"
-        )
+        return "14", CORE + "pregel/main.py"
     if stem.startswith("interrupt") or stem in (
         "strict_resume",
         "runtime",
@@ -130,48 +163,48 @@ def route(lib, path, case):
         "prune_postgres",
     ):
         return "11", CORE + (
-            "runtime.rs"
+            "runtime.py"
             if stem == "runtime"
-            else "interrupt/mod.rs"
+            else "types.py"
             if "interrupt" in stem or "resume" in stem
-            else "pregel/loop_.rs"
+            else "pregel/_loop.py"
         )
     if stem in ("retry", "runner_futures"):
-        return "10", CORE + "pregel/runner.rs"
+        return "10", CORE + "pregel/_runner.py"
     if stem == "algo":
-        return "09", CORE + "pregel/scheduler.rs"
+        return "09", CORE + "pregel/_algo.py"
     if stem in ("pregel", "pregel_async", "large_cases", "large_cases_async"):
         for pattern, num, file in [
             (
                 "subgraph|nested_graph|parent_command|time_travel|fork|replay",
                 "14",
-                "subgraph.rs",
+                "pregel/main.py",
             ),
-            ("interrupt|resume|breakpoint", "11", "interrupt/mod.rs"),
+            ("interrupt|resume|breakpoint", "11", "types.py"),
             (
                 "functional|_task_|_task$|entrypoint_decorator|_imp_|_func_",
                 "10",
-                "func/mod.rs",
+                "func/__init__.py",
             ),
-            ("retry|timeout|cancel|concurrency|futures", "10", "pregel/runner.rs"),
-            ("callback|trac(er|ing|e_)", "16", "observability.rs"),
-            ("stream|custom_writer|debug", "15", "stream.rs"),
+            ("retry|timeout|cancel|concurrency|futures", "10", "pregel/_runner.py"),
+            ("callback|trac(er|ing|e_)", "16", "callbacks.py"),
+            ("stream|custom_writer|debug", "15", "stream/run_stream.py"),
             (
                 "checkpoint|durability|history|update_state|state_update|_drain",
                 "11",
-                "pregel/loop_.rs",
+                "pregel/_loop.py",
             ),
-            ("tool|react_agent|prebuilt", "18", "prebuilt.rs"),
+            ("tool|react_agent|prebuilt", "18", "pregel/_tools.py"),
             (
                 "schema|config|validation|pydantic|_get_graph|xray",
                 "03",
-                "graph/builder.rs",
+                "graph/state.py",
             ),
-            ("send|_join|fan_|branch|edge|defer", "09", "pregel/scheduler.rs"),
+            ("send|_join|fan_|branch|edge|defer", "09", "pregel/_algo.py"),
         ]:
             if re.search(pattern, case):
                 return num, CORE + file
-        return "09", CORE + "pregel/loop_.rs"
+        return "09", CORE + "pregel/_loop.py"
     raise ValueError(path)
 
 
@@ -182,7 +215,7 @@ HINT = {
     "04": "Follow the actual tag or cache key through both directions. Keep allowlists, warnings and deletion boundaries observable.",
     "05": "Track the thread, namespace, parent and checkpoint ID separately. Read back through a fresh accessor.",
     "06": "Use the specified SQL driver and fixture. Check the persisted rows and schema through its real connection after commit.",
-    "07": "Record each capability callback. A missing override or an empty result set fails this gate.",
+    "07": "Match the exact upstream override set. Verify absent capabilities separately from the extended test-only run in RUNBOOK.",
     "08": "Compare ordered results and namespace isolation through the named store. Check filtering before limit and offset when present.",
     "09": "Trace one superstep at a time. Separate trigger selection, task path ordering, merged writes and the next frontier.",
     "10": "Record attempts, task identity and terminal outcome. Check cleanup on the original executor or event loop.",

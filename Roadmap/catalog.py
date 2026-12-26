@@ -11,7 +11,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 
 from collect import LIBS, ROOT, SOURCE, VERSIONS
-from routing import CP, HINT, route
+from routing import CORE, CP, HINT, SAVERS, SDK, detected, route
 
 SPEC = "libs/checkpoint-conformance/langgraph/checkpoint/conformance/spec/"
 BACKENDS = ("memory", "sqlite", "postgres")
@@ -236,9 +236,7 @@ def verify_cases(rows):
         lib, group = group_key(r)
         track, target = route(lib, group.split("::")[0], group.split("::")[-1])
         require(r["track"] == track and track in HINT, r["id"])
-        require(
-            target.startswith("compat/") or (ROOT.parent / target).is_file(), target
-        )
+        require((SOURCE / target).is_file(), target)
         require(set(r["versions"].split(",")) <= set(VERSIONS), r["id"])
     counts = [sum(v in r["versions"].split(",") for r in rows) for v in VERSIONS]
     require(counts == [8976, 8976, 8976, 8974], counts)
@@ -325,8 +323,13 @@ def conform():
                         "lane": saver,
                         "case": cap + "::" + name,
                         "source": loc,
-                        "target": CP + saver + ".rs",
-                        "check": text,
+                        "target": SAVERS[saver],
+                        "check": (
+                            "Product callback. "
+                            if detected(saver, cap)
+                            else "Product must leave this capability undetected. Check inherited behavior, then run this case only in the isolated extended harness. "
+                        )
+                        + text,
                     }
                 )
     return cases
@@ -385,7 +388,7 @@ def supplement():
                 "program",
                 f.stem + "::" + action,
                 f"{path}:{fn.lineno}-{fn.end_lineno}",
-                "compat/sdk/src/stream.rs",
+                SDK + "stream/__init__.py",
                 "Run the entire script. Verify this half and its cleanup. "
                 + compact(checks(fn)[-1][2]),
             )
@@ -410,7 +413,7 @@ def supplement():
                 str(f.relative_to(SOURCE))
                 + ":"
                 + str(data.count("\n", 0, m.start()) + 1),
-                "compat/node/src/lib.rs",
+                "libs/cli/js-examples/src/agent/graph.ts",
                 check,
             )
     wf = ".github/workflows/_integration_test.yml"
@@ -492,7 +495,7 @@ def supplement():
                 "pyperf",
                 expr.elts[0].value + suffix,
                 path + ":" + str(expr.lineno),
-                "crates/juncture-core/src/pregel/loop_.rs",
+                CORE + "pregel/_loop.py",
                 "Check one named result, correct graph size and sync or async path. Record samples.",
             )
     for expr in objects["compilation_benchmarks"].elts:
@@ -502,7 +505,7 @@ def supplement():
             "pyperf",
             expr.elts[0].value + "_compilation",
             path + ":" + str(expr.lineno),
-            "crates/juncture-core/src/graph/builder.rs",
+            CORE + "graph/state.py",
             "Require the named compile measurement on the declared builder.",
         )
     for node in tree(path).body:
@@ -517,7 +520,7 @@ def supplement():
                 "pyperf",
                 node.value.args[0].value,
                 path + ":" + str(node.lineno),
-                CP + "serde.rs",
+                CP + "serde/jsonplus.py",
                 "Check one allowlist result and deterministic membership before timing.",
             )
     for name in ast.literal_eval(objects["GRAPHS_FOR_1st_EVENT_LATENCY"]):
@@ -528,7 +531,7 @@ def supplement():
                 "supplemental",
                 name + "_first_event_latency" + suffix,
                 path + ":478",
-                "crates/juncture-core/src/stream.rs",
+                CORE + "stream/run_stream.py",
                 "Check registry first. If absent, time the named helper separately and record early close.",
             )
     path = "libs/langgraph/tests/test_delta_channel_benchmark.py"
@@ -552,7 +555,9 @@ def supplement():
                     saver,
                     scenario.elts[0].value + f" / {count} turns",
                     path + ":" + str(scenario.lineno),
-                    CP + ("memory" if saver == "InMemory" else "postgres") + ".rs",
+                    SAVERS["memory"]
+                    if saver == "InMemory"
+                    else SAVERS["postgres"].replace("aio.py", "__init__.py"),
                     "M04. Verify write/read time, storage and heap for frequencies "
                     + ast.unparse(scenario.elts[1])
                     + ".",
@@ -583,7 +588,7 @@ def supplement():
                     "doc example",
                     getattr(node, "name", "module"),
                     f"{path}:{value.lineno}-{value.end_lineno}",
-                    "compat/python/" + path.split("/", 2)[-1],
+                    path,
                     "Review one docstring. Reproduce its examples in isolation, logging any transcription fixes separately.",
                 )
     require(
@@ -761,7 +766,7 @@ def steps():
             require(key.startswith(number + ".") and key not in prompts, key)
             prompts[key] = task
     require(
-        len(prompts) == 202 and set(lines) == set(titles) and len(lines) == 26,
+        len(prompts) == 242 and set(lines) == set(titles) and len(lines) == 31,
         "Step mismatch",
     )
     return titles, prompts, lines
@@ -840,7 +845,7 @@ def books(rows, other, snaps):
         by_track[track].extend(
             [
                 f"### {r['id']} · {code(r['case'])} · {r['lane']}\n",
-                "Read " + code(r["source"]) + ". Start in " + code(r["target"]) + ".",
+                "Read " + code(r["source"]) + ". Inspect " + code(r["target"]) + ".",
                 "Check " + code(r["check"]) + ".\n",
             ]
         )
@@ -848,8 +853,8 @@ def books(rows, other, snaps):
         "# Prompt packs\n",
         (
             "Use the ID column in the [pytest table](inventory/pytest.tsv) or [separate runners](inventory/other.tsv). "
-            "Each ID is one assignment. Run `python3 Roadmap/guide.py show ID` from Juncture. "
-            "The first two tracks use [foundation prompts](STEPS.md). Import tasks have their own [index](inventory/imports.tsv).\n"
+            "Each ID is one assignment. Run `python3 Roadmap/guide.py show ID` from the control checkout. "
+            "Start with [the execution order](README.md). See the [foundation prompts](STEPS.md), [identity rules](IDENTITY.md), [path decisions](inventory/layout.tsv), [declarations](inventory/surface.tsv), [Rust migration](inventory/native.tsv) and [imports](inventory/imports.tsv).\n"
         ),
         "| Track | Pytest IDs | Other IDs |",
         "| --- | ---: | ---: |",
@@ -864,7 +869,7 @@ def books(rows, other, snaps):
             "[All packs](../PACKS.md) · [Foundations](../STEPS.md) · [Procedure](../RUNBOOK.md)\n",
             (
                 "Use one ID at a time. A range expands into separate prompts, one per exact parameter set. "
-                "Copy the full assignment using `python3 Roadmap/guide.py show ID` from Juncture. "
+                "Copy the full assignment using `python3 Roadmap/guide.py show ID` in the control checkout. Follow [the identity rules](../IDENTITY.md). Match the exact path under libs and its native projection. Treat fixtures as read-only. "
                 "An excerpt is a navigation aid. Keep the entire fixture and all assertions unchanged.\n"
             ),
             HINT.get(
@@ -887,7 +892,21 @@ def books(rows, other, snaps):
 
 def artifacts(rows):
     verify_cases(rows)
+    from identity import records as identity_records
+
+    identity_rows = identity_records()
     other = conform() + supplement()
+    for r in other:
+        require((SOURCE / r["target"]).exists(), r)
+    require(
+        Counter(
+            r["lane"]
+            for r in other
+            if r["id"].startswith("C") and detected(r["lane"], r["case"].split("::")[0])
+        )
+        == {"memory": 120, "sqlite": 69, "postgres": 77},
+        "Review detected capabilities",
+    )
     snaps = snapshots(rows)
     sources, imports = source_index(rows)
     files = books(rows, other, snaps)
@@ -899,6 +918,10 @@ def artifacts(rows):
         ("imports", list(imports[0]), imports),
     ]:
         files[f"inventory/{name}.tsv"] = tsv(fields, records)
+    identity_ids = []
+    for name, batch in identity_rows.items():
+        identity_ids.extend(r["id"] for r in batch)
+        files[f"inventory/{name}.tsv"] = tsv(list(batch[0]), batch)
     ids = {i["id"] for i in rows + other + imports}
     require(len(ids) == len(rows + other + imports), "Duplicate assignment")
     print(
@@ -911,5 +934,7 @@ def artifacts(rows):
         len(other),
         "non-pytest rows",
     )
-    print(len(ids) + len(steps()[1]), "assignable IDs including engineering steps")
+    todo = identity_ids + list(ids) + list(steps()[1])
+    require(len(todo) == len(set(todo)) == 23717, "Assignment coverage changed")
+    print(len(todo), "assignable IDs including engineering steps")
     return files

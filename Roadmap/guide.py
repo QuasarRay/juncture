@@ -30,13 +30,15 @@ from catalog import (
     steps,
 )
 from collect import check_source
-from routing import HINT
+from identity import FILES
+from identity_prompts import links, show_declaration, show_file, show_native
+from routing import HINT, detected
 
 
 def load():
     titles, prompts, lines = steps()
     index = {k: {"id": k, "track": k[:2], "case": v} for k, v in prompts.items()}
-    for name in ("pytest", "imports", "other"):
+    for name in ("pytest", "imports", "other", *FILES):
         for row in read(name):
             require(row["id"] not in index, row["id"])
             index[row["id"]] = row
@@ -44,6 +46,22 @@ def load():
 
 
 def label(r):
+    if "file_id" in r:
+        return (
+            r["module"]
+            + "."
+            + r["name"]
+            + " "
+            + r["kind"]
+            + " "
+            + r["path"]
+            + ":"
+            + r["line"]
+        )
+    if "crate" in r:
+        return r["name"] + " " + r["path"] + ":" + r["line"]
+    if "policy" in r:
+        return r["action"] + " " + r["path"] + " " + r["policy"] + " " + r["owner"]
     if "node" in r:
         return r["lib"] + "/" + r["node"]
     if "module" in r:
@@ -99,7 +117,7 @@ def show_pytest(r, py, point, apis, snapshots):
     print(
         "\nStart at",
         target,
-        "and the matching Python adapter. Check the first differing layer.",
+        "and its exact Rust projection. Check the first differing layer.",
     )
     for symbol in imported(path, fn)[:8]:
         if symbol in apis:
@@ -140,7 +158,7 @@ def show_pytest(r, py, point, apis, snapshots):
             print(field.strip())
         return
     print(f"""
-1. With the track 00 harness ready, run from Juncture
+1. With the track 00 harness ready, run in the control checkout
    python3 parity/run.py --side oracle --python {py} --id {key}
    python3 parity/run.py --side candidate --python {py} --id {key}
 2. If the item already passes with valid provenance, retain evidence and avoid a speculative edit. For one observed mismatch add or reuse a regression named parity_{key.lower()} in the owning Rust test target or parity/tests/test_{key.lower()}.py for binding-only behavior. Show the failing assertion first. Fix just its cause. Rebuild the affected wheel. Keep user code, fixtures, clocks, marks and snapshots intact.
@@ -165,7 +183,11 @@ def show_import(r):
             "Preserve this unchanged conformance import. Verify it resolves inside the pinned runner and that its saver comes from the candidate."
         )
     else:
-        print("Start at compat/python/" + r["reference"].split("/", 2)[-1] + ".")
+        print(
+            "Use the identical owner path",
+            r["reference"],
+            links()[0][r["reference"]]["id"],
+        )
         print(
             "Implement or expose just this symbol. Check the original module, re-export identity, type, defaults and introspected signature where applicable. Delegate runtime behavior to Rust. Never install a placeholder or import the reference implementation."
         )
@@ -185,7 +207,7 @@ def show_other(r):
     source = r["source"].split(":")[0]
     print(f"\nRead ../langgraph/{r['source']}. Lane {lane}.")
     print(
-        ("Use the staged working directory " if key[0] == "W" else "Start in ")
+        ("Use the staged working directory " if key[0] == "W" else "Inspect ")
         + r["target"]
         + "."
     )
@@ -211,11 +233,22 @@ def show_other(r):
         print(
             "Release gate on all four CPython versions. Repeat PostgreSQL rows on 15 and 16."
         )
-        print(f"""Use the adapter from 07.1 with a fresh disposable {lane} saver. Preserve the runner and all calls. Run
-  python3 parity/conformance.py --backend {lane} --case {cap}::{case}
-Add one regression for the earliest mismatch. Fix that operation and rerun. Then run
-  python3 parity/conformance.py --backend {lane} --all
-Check the named callback occurs once and passes. Keep the aggregate pending until every expected callback is present. If the oracle lacks the capability, use the unchanged spec as the expected behavior.""")
+        live = detected(lane, cap)
+        if live:
+            print(
+                "Exercise the unmodified product saver. Require this callback once, a passing result and a matching detected capability on the oracle."
+            )
+        else:
+            print(
+                "The original product leaves this method inherited. Verify equal method ownership, behavior, detected=False, passed=None and zero product callbacks for this capability. Any new override fails identity. Execute the full case separately with the test-only extension from 07.4–07.9. Its results cannot count as product passes."
+            )
+        profile = "product" if live else "extended"
+        print(f"""Use 07.1 with a fresh disposable {lane} saver. Preserve the registry and run in the control checkout
+  python3 parity/conformance.py --backend {lane} --profile {profile} --case {cap}::{case}
+Add one regression for the earliest mismatch. Fix that operation only in its designated profile. Rerun, then reconcile both reports
+  python3 parity/conformance.py --backend {lane} --profile product --all
+  python3 parity/conformance.py --backend {lane} --profile extended --all
+Require complete per-profile callback multisets and no leakage of test-only code into the product.""")
     elif key[0] == "S":
         print(
             "Use the isolated SDK stack and 3.13 candidate client. From staged libs/sdk-py run"
@@ -271,10 +304,16 @@ def show(row, titles, contexts, point, version):
     track = row.get("track", "01")
     require(point is None or "node" in row, "--point applies to a P ID")
     print(
-        f"## {key} · {titles[track]}\n\nWork from Juncture. Read Roadmap/DESIGN.md and Roadmap/RUNBOOK.md. Take only this assignment."
+        f"## {key} · {titles[track]}\n\nWork from the control checkout. Read Roadmap/IDENTITY.md, Roadmap/DESIGN.md and Roadmap/RUNBOOK.md. Take only this assignment. Keep parity/ outside the candidate. Commands under parity/ require their foundation steps. Every product path, name, default and export must match the pinned LangGraph owner. Forbid additional public aliases or alternate behavior modes."
     )
     print("Track", track, "in Roadmap/STEPS.md.", contexts[track])
-    if "node" in row:
+    if "file_id" in row:
+        show_declaration(row, version)
+    elif "crate" in row:
+        show_native(row)
+    elif "policy" in row:
+        show_file(row)
+    elif "node" in row:
         apis, snapshots = references()
         show_pytest(row, version, point, apis, snapshots)
     elif "module" in row:
@@ -294,13 +333,31 @@ def show(row, titles, contexts, point, version):
 
 def verify_prompts():
     titles, contexts, index = load()
-    require(len(index) == 10342, "Prompt count changed")
+    require(len(index) == 23717, "Prompt count changed")
     for key, row in index.items():
         out = io.StringIO()
         with redirect_stdout(out):
             show(row, titles, contexts, None, "3.12")
         body = out.getvalue()
         require(f"Return {key}," in body and len(body) > 500, key)
+        if "policy" not in row and "crate" not in row:
+            require(
+                not any(
+                    term in body
+                    for term in (
+                        "compat/python/",
+                        "compat/native/",
+                        "compat/Cargo.toml",
+                        "crates/juncture-",
+                        "juncture-sdk",
+                        "juncture-cli",
+                        "Keep existing CheckpointSaver implementers compiling",
+                    )
+                ),
+                f"Superseded destination in {key}",
+            )
+        if "path" in row:
+            require(row["path"] in body and row.get("name", "") in body, key)
         if "node" in row:
             require(row["node"] in body, key)
         if "reference" in row:
@@ -351,7 +408,9 @@ def audit(dest=None, write=False):
     print(
         "Verified source mapping, generated packs, registries, case digest and internal file links."
     )
-    print("This verifies planning coverage only. Candidate results remain unmeasured.")
+    print(
+        "This checks planning coverage only. See EXECUTION.md for candidate results and open gates."
+    )
 
 
 def main():

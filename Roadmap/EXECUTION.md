@@ -4,29 +4,29 @@ Pinned reference: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
 Current candidate pair:
 
-- Candidate: `18c522a9aa2921abcb2d5a89f66ca36e0c1c1772`
-- Native source: `8af0a355789275fddc98c1c6d67e710b5681c470`
-- Candidate tree hash: `85ced9e2c877440d21c789cdb35bbd1c48fccd6e`
-- Native tree: `c9f0a7044c57db65cab4d364f87d9db282bd4e80`
+- Candidate: `25ed65f1e176946452b862901e8cd9b7413ba61a`
+- Native source: `26ab46f5cc04f13f294a760da6656961abdcb94a`
+- Candidate tree hash: `5272e16eb74a61af2d93ee1948ad701133e514dd`
+- Native tree: `17a5a867d86cad98cfecc0e698bc1a92ed7416b2`
 - Candidate tree: 714 paths, matching the pinned LangGraph path set.
 - `Roadmap/identity.py` reports zero static candidate differences, including Python declarations and manifest tables.
 
 ## Verified
 
-- The native source contains eight Rust channel projections plus the Rust `add_messages` merge operation, the LangGraph crate manifest and its lockfile. Rust formatting, tests, Clippy with warnings denied, documentation generation and an offline build pass. The crate has no Rust unit tests yet; behavior is checked through the Python boundary.
+- The native source contains eight Rust channel projections plus the Rust `add_messages` merge and indexed-cache reducers, the LangGraph crate manifest and its lockfile. Rust formatting, tests, Clippy with warnings denied, documentation generation and an offline build pass. The crate has no Rust unit tests yet; behavior is checked through the Python boundary.
 - `parity/pair.py` verifies the candidate's second-parent and `Native-Source` trailer, stages native source from the immutable commit, builds offline for a selected Python interpreter, and records the binary digest. A clean staged build, receipt verification and tampered-revision rejection pass.
 - An external process (PID `328287`) loaded artifact SHA-256 `cb735025dabdcaed0a0011ae4c63e96b2fc5ec6955254bb426e975f7dfd529f1`; Python profiling observed `last_value_update` and `last_value_get`. With no library path or adjacent payload, construction raises `ImportError`.
 - `parity/wheels.py` built and validated CPython 3.11, 3.12, 3.13 and 3.14 wheels from the exact pair. Each wheel has an interpreter-specific `linux_x86_64` tag, the native payload beside the channel modules, and valid `RECORD` hashes. No-dependency installs for all four imported `LastValue` from the wheel and observed native calls with `JUNCTURE_NATIVE_LIBRARY` unset.
 
 | Python | Wheel tag | Wheel SHA-256 |
 | --- | --- | --- |
-| 3.11 | `cp311-cp311-linux_x86_64` | `a4deb2788cf856ce90c8ed327054dfd58bbbe8a415fe5a8696c55ca0439dc324` |
-| 3.12 | `cp312-cp312-linux_x86_64` | `2f614c164ef2538936bf846dd7a8afe785e57bf62c1d41e03587641e54102039` |
-| 3.13 | `cp313-cp313-linux_x86_64` | `353c6cea462ce8deec0ad5f257dbbc447bac6d347e99d1e6a6e29def63553fb5` |
-| 3.14 | `cp314-cp314-linux_x86_64` | `dea769fcf8d3ef8cb13c87619c21f68bbbe168635a55372ffe12abf461e557d9` |
-- Sixteen external native contract cases pass on every CPython wheel. They cover the eight channel operations, native call observation, sentinel/value identity, preserved Python reducer exceptions, and message merge ID assignment, replacement order, and removal behavior.
-- The pinned LangGraph core suite passes with the paired artifact and locked Python environment on Python 3.12: **3,524 passed, 43 skipped, 354 warnings**. `NO_DOCKER=true` was set; service-gated cases were skipped.
-- `parity/stage.py` stages committed tests and project metadata without the Python package source. The exact core suite passes against the installed wheel on Python 3.11–3.14 with default pytest import mode, source shadowing excluded and `JUNCTURE_NATIVE_LIBRARY` unset: **3,524 passed, 43 skipped, 354 warnings on each interpreter**. The 58 recorded snapshots passed on each run. `NO_DOCKER=true` was set, so service-gated cases remain unverified.
+| 3.11 | `cp311-cp311-linux_x86_64` | `6b8d3db0e9e2e189890c197ff9fd5d18661c4a00ceff6bf696e4cd12520c095d` |
+| 3.12 | `cp312-cp312-linux_x86_64` | `69236dd5bdf200c655f74b6118855bebe7d196482c470b8492735e75eb2f639b` |
+| 3.13 | `cp313-cp313-linux_x86_64` | `6c8505599345912aa9ebc966192d76e267b6da7315710ebf245471f6f48baa89` |
+| 3.14 | `cp314-cp314-linux_x86_64` | `af18568a4672c600bd5eb87c2dfa78e5c6b38641638ddce612626925b5a08240` |
+- Seventeen external native contract cases pass on all four final CPython wheels with `JUNCTURE_NATIVE_LIBRARY` unset. They cover the eight channel operations, native call observation, sentinel/value identity, preserved Python reducer exceptions, and both message reducers, including indexed cache reuse, invalidation, duplicate IDs, removal and reset behavior.
+- The final paired wheels pass the complete indexed-message and message-state test files on all four interpreters: **37 passed on each**. The CPython 3.12 wheel also passes the full core suite with services disabled: **3,524 passed, 43 skipped, 354 warnings**; all 58 snapshots pass. `NO_DOCKER=true` was set.
+- `parity/stage.py` stages committed tests and project metadata without the Python package source. The preceding pair also passed the full core suite on Python 3.11–3.14 with default pytest import mode, source shadowing excluded and `JUNCTURE_NATIVE_LIBRARY` unset: **3,524 passed, 43 skipped, 354 warnings on each interpreter**. Its 58 recorded snapshots passed on each run. The service-enabled core and downstream package results below are from that preceding pair.
 - The roadmap checks pass: nine identity-regression tests, and `guide.py check --render` verifies 23,717 prompts, 3,359 pytest definitions and the four-interpreter collection counts.
 
 ## Additional exact-pair suite runs
@@ -44,7 +44,7 @@ The following source tests were staged from the pinned LangGraph commit with the
 | `langgraph-sdk` normal lane | 711 passed, 55 deselected | Local API integration cases excluded from this lane |
 | `langgraph-sdk` integration lane | 55 passed | In-memory local `langgraph dev` API server, current candidate core wheel |
 
-The expanded service-enabled core suite passed on the exact CPython 3.12 wheel: **6,024 passed, 4 skipped, 587 warnings** in 559.06 seconds. Redis, PostgreSQL and the local API server were ready before the run. There were no failures. All four skips were matched to their unchanged upstream markers below. Core focused tests for messages and channels pass: 92 passed, 1 warning. The remote graph tests that initially raced API startup pass after starting the API server first: 2 passed.
+On the preceding pair, the expanded service-enabled core suite passed on the exact CPython 3.12 wheel: **6,024 passed, 4 skipped, 587 warnings** in 559.06 seconds. Redis, PostgreSQL and the local API server were ready before the run. There were no failures. All four skips were matched to their unchanged upstream markers below. Core focused tests for messages and channels pass: 92 passed, 1 warning. The remote graph tests that initially raced API startup pass after starting the API server first: 2 passed.
 
 The unchanged SDK cancellation, concurrency, extensions, helpers, lifecycle, messages, subgraphs, tools, update-state, values, and WebSocket programs passed both async and sync halves on Python 3.13 (S001–S012, S015–S024). Cancellation terminated without iterator errors and persisted `interrupted`; concurrency yielded distinct thread IDs and expected results; values produced the expected snapshots and final `['streamed', 'tool', 'asked', 'sub']` items; lifecycle observed an interrupt and completed the same expected final items after response; messages produced one `Hello, world!` stream in each mode; tools returned the expected `search` result; extensions observed five progress events in the required order; helpers returned the graph tree and reused the same projection object; subgraphs observed the expected one child on `deep_agent`; update-state changed the interrupted value to `patched`; WebSocket streams produced the expected snapshots and final items. The run imported the SDK from candidate `libs/sdk-py` and `langgraph.graph.message` from the matching CPython 3.13 wheel. S013–S014 remain open: the unchanged reconnect program timed out after dropping the shared stream at cursor 0 with both candidate and pinned-reference client/server processes; the sync half was not reached.
 
@@ -66,6 +66,6 @@ The `ty check tests/test_type_checking.py` supplemental probe passes when pointe
 ## Next work
 
 1. Integrate the paired build into the existing package build targets and verify a clean wheel installation with no environment-variable path.
-2. Finish the remaining channel and message-reducer operations, including indexed reducers, with one native call receipt per behavior slice.
+2. Finish the remaining channel operations with one native call receipt per behavior slice.
 3. Implement and verify the remaining state, scheduler, persistence, stream, SDK, CLI and deployment owners in track order.
 4. Run each upstream test inventory row and interpreter/service lane, reconcile skipped and blocked cases, then repeat the exact API, layout and pairing audits. Most of the 23,717 assignable prompts remain open.

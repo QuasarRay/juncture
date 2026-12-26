@@ -3,7 +3,6 @@ import sys
 
 import pytest
 from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
-
 from langgraph._internal._typing import MISSING
 from langgraph.channels.any_value import AnyValue
 from langgraph.channels.binop import BinaryOperatorAggregate
@@ -404,3 +403,85 @@ def test_add_messages_merge_runs_through_native_and_preserves_contract():
     assert reset == [tail]
     assert reset[0] is tail
     assert native_count() == before + 4
+
+
+def test_add_messages_indexed_runs_through_native_and_preserves_cache_contract():
+    indexed = add_messages._langgraph_indexed_reducer
+    original = HumanMessage(content="original", id="message-1")
+    second = AIMessage(content="second", id="message-2")
+    before = native_count()
+
+    merged, index, obj_ids = indexed([], [original])
+    assert merged == [original]
+    assert index == {"message-1": 0}
+    assert obj_ids == {id(original)}
+    assert native_count() == before + 1
+
+    cached = (merged, index, obj_ids)
+    replacement = AIMessage(content="replacement", id="message-1")
+    reused, reused_index, reused_obj_ids = indexed(
+        [object()], [replacement, second], cached
+    )
+    assert reused is merged
+    assert reused_index is index
+    assert reused_obj_ids is obj_ids
+    assert reused == [replacement, second]
+    assert reused_obj_ids == {id(replacement), id(second)}
+    assert native_count() == before + 2
+
+    removed, removed_index, removed_obj_ids = indexed(
+        [object()], [RemoveMessage(id="message-1")], cached
+    )
+    assert removed == [second]
+    assert removed_index == {"message-2": 0}
+    assert removed_obj_ids == {id(second)}
+    assert removed_index is index
+    assert removed_obj_ids is obj_ids
+    assert native_count() == before + 3
+
+    empty_cached = (removed, removed_index, removed_obj_ids)
+    empty_right = indexed([object()], [], empty_cached)
+    assert empty_right == empty_cached
+    assert empty_right is empty_cached
+    assert empty_right[0] is removed
+    assert native_count() == before + 4
+
+    with pytest.raises(
+        ValueError,
+        match=r"Attempting to delete a message with an ID that doesn't exist \('missing'\)",
+    ):
+        indexed([], [RemoveMessage(id="missing")])
+    assert native_count() == before + 5
+
+    changing = HumanMessage(content="changes ID", id="before")
+    stale, stale_index, stale_obj_ids = indexed([], [changing])
+    assert native_count() == before + 6
+    changing.id = "after"
+    rebuilt, rebuilt_index, rebuilt_obj_ids = indexed(
+        [], [changing], (stale, stale_index, stale_obj_ids)
+    )
+    assert rebuilt is not stale
+    assert rebuilt == [changing]
+    assert rebuilt_index == {"after": 0}
+    assert rebuilt_obj_ids == {id(changing)}
+    assert native_count() == before + 7
+
+    duplicate_left = [
+        HumanMessage(content="first duplicate", id="duplicate"),
+        AIMessage(content="second duplicate", id="duplicate"),
+    ]
+    duplicated, duplicate_index, duplicate_obj_ids = indexed(duplicate_left, [])
+    assert duplicated == duplicate_left
+    assert duplicate_index is None
+    assert duplicate_obj_ids is None
+    assert native_count() == before + 8
+
+    reset_tail = HumanMessage(content="after reset", id="reset-tail")
+    reset, reset_index, reset_obj_ids = indexed(
+        [HumanMessage(content="discarded", id=None)],
+        [RemoveMessage(id=REMOVE_ALL_MESSAGES), reset_tail],
+    )
+    assert reset == [reset_tail]
+    assert reset_index is None
+    assert reset_obj_ids is None
+    assert native_count() == before + 9

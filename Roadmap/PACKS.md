@@ -1,6 +1,6 @@
 # Prompt packs
 
-Use the ID column in the [pytest table](inventory/pytest.tsv) or [separate runners](inventory/other.tsv). Each ID is one assignment. Run `python3 Roadmap/guide.py show ID` from Juncture. The first two tracks use [foundation prompts](STEPS.md). Import tasks have their own [index](inventory/imports.tsv).
+Use the ID column in the [pytest table](inventory/pytest.tsv) or [separate runners](inventory/other.tsv). Each ID is one assignment. Run `python3 Roadmap/guide.py show ID` from the control checkout. Start with [the execution order](README.md). See the [foundation prompts](STEPS.md), [identity rules](IDENTITY.md), [path decisions](inventory/layout.tsv), [declarations](inventory/surface.tsv), [Rust migration](inventory/native.tsv) and [imports](inventory/imports.tsv).
 
 | Track | Pytest IDs | Other IDs |
 | --- | ---: | ---: |
@@ -9,7 +9,7 @@ Use the ID column in the [pytest table](inventory/pytest.tsv) or [separate runne
 | [04 · Serialization and caches](packs/04.md) | 171 | 0 |
 | [05 · Checkpoint records and memory](packs/05.md) | 27 | 0 |
 | [06 · SQLite and PostgreSQL](packs/06.md) | 99 | 0 |
-| [07 · All saver capabilities](packs/07.md) | 74 | 429 |
+| [07 · Exact saver capabilities and separate extended checks](packs/07.md) | 74 | 429 |
 | [08 · Stores, filters, vectors and TTL](packs/08.md) | 578 | 0 |
 | [09 · Pregel scheduling](packs/09.md) | 436 | 0 |
 | [10 · Tasks, functional API and retries](packs/10.md) | 361 | 0 |
