@@ -15,6 +15,7 @@ fn sequence_to_list<'py>(
 }
 
 #[pyfunction]
+#[allow(clippy::too_many_arguments)]
 fn delta_update<'py>(
     channel: Bound<'py, PyAny>,
     values: Bound<'py, PyAny>,

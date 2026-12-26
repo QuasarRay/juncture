@@ -5,7 +5,7 @@ use pyo3::{
 };
 
 fn sets_equal(seen: &Bound<'_, PyAny>, names: &Bound<'_, PyAny>) -> PyResult<bool> {
-    Ok(seen.rich_compare(names, CompareOp::Eq)?.is_truthy()?)
+    seen.rich_compare(names, CompareOp::Eq)?.is_truthy()
 }
 
 #[pyfunction]
