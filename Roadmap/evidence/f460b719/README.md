@@ -14,6 +14,8 @@ The full upstream `langgraph-checkpoint` suite passed on this exact pair with th
 
 The full upstream `langgraph-checkpoint-postgres` suite passed against both supported database versions on this exact pair with the native payload loaded. PostgreSQL 15.20 used `pgvector/pgvector:pg15` (`sha256:a5d6858530e7969de86f546e075b1abb7fb875d002a7b3053154576ab7811a1a`) and passed **436 tests** with six warnings in 168.74 seconds. PostgreSQL 16.16 used `pgvector/pgvector:pg16` (`sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30`) and passed **436 tests** with six warnings in 169.40 seconds. Both runs had zero skips, failures or errors.
 
+The upstream `langgraph-checkpoint-conformance` package self-test passed on this pair: **1 passed**, one upstream warning, zero failures or errors. This is the memory-saver pytest wrapper; it does not close the separately tracked full callback and extended-fixture matrix.
+
 The native workspace checks passed: `cargo metadata --locked`, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, and `cargo doc --workspace --no-deps --locked`. `cargo test --workspace --all-targets --locked` also passed but found zero Rust unit tests; the external native-contract and upstream pytest reports supply the behavioral coverage for this slice.
 
 | Report | File | Bytes | SHA-256 |
@@ -28,6 +30,7 @@ The native workspace checks passed: `cargo metadata --locked`, `cargo fmt --all 
 | Checkpoint · CPython 3.12 | [checkpoint-native-cp312-redis.xml](checkpoint-native-cp312-redis.xml) | 35718 | `f83defa4ea9284396ef04999048d0197d38075585c6009c8367e4212417bcc74` |
 | Checkpoint PostgreSQL 15 · CPython 3.12 | [checkpoint-postgres15-native-cp312.xml](checkpoint-postgres15-native-cp312.xml) | 49674 | `f20fde019a50619965461250a2b97c1100a09cfc455da23580e1dcf8565051c1` |
 | Checkpoint PostgreSQL 16 · CPython 3.12 | [checkpoint-postgres16-native-cp312.xml](checkpoint-postgres16-native-cp312.xml) | 49674 | `e543fbe0679323d1fff121757cdf59c8eef39830e1befa05ffb5d6e8e05522fd` |
+| Checkpoint conformance self-test · CPython 3.12 | [checkpoint-conformance-native-cp312.xml](checkpoint-conformance-native-cp312.xml) | 334 | `d81a706f6208afb95b1d4a443370e3472859d81d167667e0d4eac0c82a49dafa` |
 
 ## Remaining gates
 
