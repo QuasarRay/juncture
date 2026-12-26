@@ -1,7 +1,7 @@
-"""Run pinned checkpoint conformance cases against an installed candidate.
+"""Run pinned checkpoint conformance cases against one source checkout.
 
-The runner imports the pinned conformance specification from the candidate's
-own library tree. It never imports the reference checkout.
+The runner imports the pinned conformance specification from the selected
+source tree. Oracle and candidate runs use separate processes and imports.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ import hashlib
 import importlib
 import inspect
 import json
+import os
 import subprocess
 import sys
 from collections.abc import Callable
@@ -46,7 +47,7 @@ def git_value(root: Path, *args: str) -> str:
     return result.stdout.strip()
 
 
-def prepare_candidate(root: Path) -> dict[str, str]:
+def prepare_source(root: Path, side: str) -> dict[str, str]:
     root = root.resolve()
     if not (root / ".git").exists() and not (root / ".git").is_file():
         raise ValueError(f"not a candidate checkout: {root}")
@@ -57,23 +58,31 @@ def prepare_candidate(root: Path) -> dict[str, str]:
         "libs/langgraph",
         "libs/checkpoint",
         "libs/checkpoint-conformance",
+        "libs/checkpoint-postgres",
+        "libs/checkpoint-sqlite",
     ):
         path = str((root / relative).resolve())
         if path not in sys.path:
             sys.path.insert(0, path)
 
     return {
-        "candidate_root": str(root),
-        "candidate_commit": git_value(root, "rev-parse", "HEAD"),
-        "candidate_tree": git_value(root, "rev-parse", "HEAD^{tree}"),
+        "source_root": str(root),
+        "source_side": side,
+        "source_commit": git_value(root, "rev-parse", "HEAD"),
+        "source_tree": git_value(root, "rev-parse", "HEAD^{tree}"),
     }
 
 
-def module_origins(root: Path) -> dict[str, str]:
+def module_origins(root: Path, backend: str) -> dict[str, str]:
+    saver_module = {
+        "memory": "langgraph.checkpoint.memory",
+        "sqlite": "langgraph.checkpoint.sqlite.aio",
+        "postgres": "langgraph.checkpoint.postgres.aio",
+    }[backend]
     origins = {}
     for name in (
         "langgraph.checkpoint.base",
-        "langgraph.checkpoint.memory",
+        saver_module,
         "langgraph.checkpoint.conformance.validate",
     ):
         module = importlib.import_module(name)
@@ -124,14 +133,57 @@ def case_function(capability: str, name: str) -> Callable[..., Any]:
     return next(iter(matches.values()))
 
 
-def registered_memory_saver() -> Any:
+def registered_saver(backend: str) -> Any:
     from langgraph.checkpoint.conformance.initializer import checkpointer_test
-    from langgraph.checkpoint.memory import InMemorySaver
 
-    async def memory_factory():
-        yield InMemorySaver()
+    if backend == "memory":
+        from langgraph.checkpoint.memory import InMemorySaver
 
-    return checkpointer_test(name="InMemorySaver")(memory_factory)
+        async def memory_factory():
+            yield InMemorySaver()
+
+        return checkpointer_test(name="InMemorySaver")(memory_factory)
+
+    if backend == "sqlite":
+        from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
+
+        async def sqlite_factory():
+            async with AsyncSqliteSaver.from_conn_string(":memory:") as saver:
+                await saver.setup()
+                yield saver
+
+        return checkpointer_test(name="AsyncSqliteSaver")(sqlite_factory)
+
+    if backend == "postgres":
+        from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+
+        conn_string = os.environ.get("TEST_POSTGRES_URL")
+        if not conn_string:
+            raise ValueError("postgres backend requires TEST_POSTGRES_URL")
+
+        async def postgres_factory():
+            async with AsyncPostgresSaver.from_conn_string(conn_string) as saver:
+                await saver.setup()
+                yield saver
+
+        return checkpointer_test(name="AsyncPostgresSaver")(postgres_factory)
+
+    raise ValueError(f"unsupported backend: {backend}")
+
+
+async def backend_metadata(backend: str) -> dict[str, Any]:
+    if backend != "postgres":
+        return {"backend": backend}
+    from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+
+    conn_string = os.environ.get("TEST_POSTGRES_URL")
+    if not conn_string:
+        raise ValueError("postgres backend requires TEST_POSTGRES_URL")
+    async with AsyncPostgresSaver.from_conn_string(conn_string) as saver:
+        return {
+            "backend": backend,
+            "postgres_server_version_num": saver.conn.info.server_version,
+        }
 
 
 async def run_case(capability: str, name: str, saver: Any) -> None:
@@ -141,11 +193,11 @@ async def run_case(capability: str, name: str, saver: Any) -> None:
         await result
 
 
-async def run_product(root: Path) -> dict[str, Any]:
+async def run_product(root: Path, backend: str) -> dict[str, Any]:
     from langgraph.checkpoint.conformance.report import ProgressCallbacks
     from langgraph.checkpoint.conformance.validate import validate
 
-    registered = registered_memory_saver()
+    registered = registered_saver(backend)
     events: list[dict[str, Any]] = []
 
     def on_capability_start(name: str, detected: bool) -> None:
@@ -176,27 +228,35 @@ async def run_product(root: Path) -> dict[str, Any]:
     return {
         "report": report.to_dict(),
         "events": events,
-        "module_origins": module_origins(root),
+        "module_origins": module_origins(root, backend),
+        "backend_metadata": await backend_metadata(backend),
     }
 
 
-async def run_selected_case(root: Path, capability: str, name: str) -> dict[str, Any]:
+async def run_selected_case(
+    root: Path, backend: str, capability: str, name: str
+) -> dict[str, Any]:
     function = case_function(capability, name)
-    registered = registered_memory_saver()
+    registered = registered_saver(backend)
     async with registered.enter_lifespan(), registered.create() as saver:
         await run_case(capability, name, saver)
     return {
         "case": f"{capability}::{name}",
         "passed": True,
         "function": f"{function.__module__}.{function.__qualname__}",
-        "module_origins": module_origins(root),
+        "module_origins": module_origins(root, backend),
+        "backend_metadata": await backend_metadata(backend),
     }
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--candidate", required=True, type=Path)
-    parser.add_argument("--backend", choices=("memory",), default="memory")
+    source_group = parser.add_mutually_exclusive_group(required=True)
+    source_group.add_argument("--candidate", type=Path)
+    source_group.add_argument("--oracle", type=Path)
+    parser.add_argument(
+        "--backend", choices=("memory", "sqlite", "postgres"), default="memory"
+    )
     parser.add_argument("--profile", choices=("product",), default="product")
     parser.add_argument(
         "--id", help="Run the exact C ID in Roadmap/inventory/other.tsv"
@@ -205,7 +265,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, help="Write the full JSON evidence")
     args = parser.parse_args(argv)
     try:
-        provenance = prepare_candidate(args.candidate)
+        source_side = "oracle" if args.oracle is not None else "candidate"
+        source_root = args.oracle if args.oracle is not None else args.candidate
+        provenance = prepare_source(source_root, source_side)
         identifier = None
         if args.id:
             if args.case:
@@ -227,11 +289,13 @@ def main(argv: list[str] | None = None) -> int:
         else:
             capability = name = ""
         if args.id or args.case:
-            result = asyncio.run(run_selected_case(args.candidate, capability, name))
+            result = asyncio.run(
+                run_selected_case(source_root, args.backend, capability, name)
+            )
             if identifier is not None:
                 result["id"] = identifier
         else:
-            result = asyncio.run(run_product(args.candidate))
+            result = asyncio.run(run_product(source_root, args.backend))
         output = {**provenance, "backend": args.backend, "profile": args.profile}
         output["python"] = {
             "executable": sys.executable,
@@ -260,7 +324,8 @@ def main(argv: list[str] | None = None) -> int:
                 {
                     "evidence": str(destination),
                     "sha256": hashlib.sha256(rendered.encode()).hexdigest(),
-                    "candidate_commit": output["candidate_commit"],
+                    "source_commit": output["source_commit"],
+                    "source_side": output["source_side"],
                     "profile": output["profile"],
                 },
                 sort_keys=True,

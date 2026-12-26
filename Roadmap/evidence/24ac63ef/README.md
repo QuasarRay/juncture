@@ -30,12 +30,30 @@ SDK live integration used `langgraph-api==0.20.1`, `langchain==1.7.1`, `langchai
 
 ## Checkpoint conformance
 
-The external runner used the candidate worktree at the exact pair above and checked module origins before reporting results. C001 passed by inventory ID, backend and product profile. The independent standard `validate()` run reported FULL for the memory saver, with 120 passed cases, zero failures, and exact reconciliation against all 120 memory product callback rows. It detected put, put_writes, get_tuple, list, delete_thread, delta_channel_history and transcript. It reported delete_for_runs, copy_thread and prune as undetected, with no case callbacks for those capabilities. The run exercises candidate Python source and does not establish native execution.
+Separate CPython 3.12 processes ran the pinned LangGraph reference and Juncture candidate for exact C001, C002 and C003, then for each provider's full product profile. Both sides reported `FULL`; memory passed 120 callbacks, SQLite 69, PostgreSQL 15 77 and PostgreSQL 16 77, for 343 callbacks per side. Every callback reconciled exactly against the product rows in `Roadmap/inventory/other.tsv`. The comparator also confirmed matching module-owner paths, backend metadata, capability reports and callback events, while checking the oracle commit and both source trees. PostgreSQL server versions were 150020 and 160016. Four negative probes reject missing and duplicate callback rows and missing required or added unsupported overrides. These runs exercise Python saver code and do not establish native execution.
 
 | Report | File | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| C001 · memory product · CPython 3.12 | [conformance-C001-memory-product-cp312.json](conformance-C001-memory-product-cp312.json) | 1087 | `702420c93575c08d8703dae51ad8fe122ee31fad1ee654895fb70a5974607e67` |
-| Memory product profile · CPython 3.12 | [conformance-memory-product-cp312.json](conformance-memory-product-cp312.json) | 24539 | `28bdb5876099604394806be496b68052d22749b65db0804992e7797d0e4026df` |
+| C001 · memory · candidate | [conformance-C001-memory-product-cp312.json](conformance-C001-memory-product-cp312.json) | 1161 | `b4419449fb9af023095ec717248e52c9f9d0a65c6a038674db791b1db8a5c357` |
+| C001 · memory · oracle | [conformance-C001-memory-oracle-cp312.json](conformance-C001-memory-oracle-cp312.json) | 1042 | `5aef07c0f9401e66500b4b397e214f86a2bb022584d9c74674aaac1660061b8c` |
+| C002 · SQLite · candidate | [conformance-C002-sqlite-product-cp312.json](conformance-C002-sqlite-product-cp312.json) | 1162 | `33066f759bed02d8dc71ac7a3088aff126f7632d2324aeeb820cb7c4c31173ee` |
+| C002 · SQLite · oracle | [conformance-C002-sqlite-oracle-cp312.json](conformance-C002-sqlite-oracle-cp312.json) | 1043 | `fe5d97ca12a38fef2c1daf1c7fe21e81e3844855c6d5942bb2f2649ee9a95a6d` |
+| C003 · PostgreSQL 15 · candidate | [conformance-C003-postgres15-product-cp312.json](conformance-C003-postgres15-product-cp312.json) | 1217 | `6aa6c1170b192db37bd5d6fcf843cb8a1cb23a1740807c97ba0e6806041c3b17` |
+| C003 · PostgreSQL 15 · oracle | [conformance-C003-postgres15-oracle-cp312.json](conformance-C003-postgres15-oracle-cp312.json) | 1098 | `2a7b395062397f0b26d82ddcdea036c824e25811645c69487542d553ee701f30` |
+| C003 · PostgreSQL 16 · candidate | [conformance-C003-postgres16-product-cp312.json](conformance-C003-postgres16-product-cp312.json) | 1217 | `fbe7d1c516c90de3372951a5f87bc92069a08df5d88fb26ea7b290def460eac3` |
+| C003 · PostgreSQL 16 · oracle | [conformance-C003-postgres16-oracle-cp312.json](conformance-C003-postgres16-oracle-cp312.json) | 1098 | `6c8a0411680001c3805615de4d88d9109c42f5db4d31967812d37d9e6c521f9e` |
+| Memory product profile · candidate | [conformance-memory-product-cp312.json](conformance-memory-product-cp312.json) | 24613 | `7f36ab2da0a95af066bc73fdfbe366db187d3d7415ee7b68ead9b57582b88aaf` |
+| Memory product profile · oracle | [conformance-memory-oracle-cp312.json](conformance-memory-oracle-cp312.json) | 24494 | `bc63339057daba08a3642428a8937c36d75b89982ccf69831970e552c4125425` |
+| Memory parity · CPython 3.12 | [conformance-parity-memory-cp312.json](conformance-parity-memory-cp312.json) | 551 | `3d04a983daa3fa4920fcafd34da5eb9fd6b0d0a78b0ccb82648f51bdbc30c563` |
+| SQLite product profile · candidate | [conformance-sqlite-product-cp312.json](conformance-sqlite-product-cp312.json) | 15623 | `e311c96db484f7bc1a0992dfa909b4414e50ab1cf0d6975e006387766f279479` |
+| SQLite product profile · oracle | [conformance-sqlite-oracle-cp312.json](conformance-sqlite-oracle-cp312.json) | 15504 | `65f46638828e8545a07c1c37c47e8ffc253a4b3d1800b90eb9921adb73cf5c24` |
+| SQLite parity · CPython 3.12 | [conformance-parity-sqlite-cp312.json](conformance-parity-sqlite-cp312.json) | 550 | `9df7c13e331fc18309259734a70574fecc5bfbd72cc31d3fbd84a2a6f2fc4329` |
+| PostgreSQL 15 product profile · candidate | [conformance-postgres15-product-cp312.json](conformance-postgres15-product-cp312.json) | 16996 | `fa9d8f71035812ca6fa02ffe5ea4dafe484d540c41e75e06deddb4e25717ba45` |
+| PostgreSQL 15 product profile · oracle | [conformance-postgres15-oracle-cp312.json](conformance-postgres15-oracle-cp312.json) | 16877 | `10cbfa509ab7734a6f72cf2c56aee59380784fa445dc72397d1c5f82eb9a96c4` |
+| PostgreSQL 15 parity · CPython 3.12 | [conformance-parity-postgres15-cp312.json](conformance-parity-postgres15-cp312.json) | 597 | `f98bdd10a57de60aa677bdfba8b300e43f6abd21b3ea60f2b18d5e280dfb4af7` |
+| PostgreSQL 16 product profile · candidate | [conformance-postgres16-product-cp312.json](conformance-postgres16-product-cp312.json) | 16996 | `a01e898cfcd6dab44862335576433ff2f6332f2a8c7b099963b68204ca4c388d` |
+| PostgreSQL 16 product profile · oracle | [conformance-postgres16-oracle-cp312.json](conformance-postgres16-oracle-cp312.json) | 16877 | `18ad3ad8c7b8311ecb7baae0e83ddc7b490cd5373c9cf116321a0b2b3dc721e5` |
+| PostgreSQL 16 parity · CPython 3.12 | [conformance-parity-postgres16-cp312.json](conformance-parity-postgres16-cp312.json) | 597 | `704ee44e3ae4755aaf89e0003a9cd7beb98aadf3899efadb2c0b402e9c615d97` |
 
 ## SDK program outcomes
 
@@ -45,4 +63,4 @@ The M04 direct delta benchmark completed all 20 scenarios; see the [measured out
 
 ## Remaining gates
 
-This evidence does not close the 903-difference Rust projection audit, the full conformance callback profiles, remaining downstream or cross-platform suites, JavaScript Jest tests, CLI deployment workflow tests, SDK reconnect, or full API/repository identity.
+This evidence does not close the 903-difference Rust projection audit, conformance extended-fixture and remaining inherited/absence cases, other conformance interpreters, downstream or cross-platform suites, JavaScript Jest tests, CLI deployment workflow tests, SDK reconnect, or full API/repository identity.

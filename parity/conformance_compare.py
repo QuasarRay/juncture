@@ -1,0 +1,231 @@
+"""Compare product conformance reports from separate oracle and candidate runs."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+ORACLE_COMMIT = "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26"
+
+
+class ConformanceMismatch(RuntimeError):
+    """The two conformance runs do not describe the same product contract."""
+
+
+def load_report(path: Path) -> dict[str, Any]:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ConformanceMismatch(f"cannot read report {path}: {error}") from error
+    if not isinstance(value, dict):
+        raise ConformanceMismatch(f"report must contain a JSON object: {path}")
+    return value
+
+
+def expected_cases(backend: str) -> Counter[tuple[str, str]]:
+    path = ROOT / "Roadmap" / "inventory" / "other.tsv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = csv.DictReader(stream, delimiter="\t")
+        result = Counter()
+        for row in rows:
+            if (
+                row["track"] == "07"
+                and row["lane"] == backend
+                and row["check"].startswith("Product callback.")
+            ):
+                capability, separator, name = row["case"].partition("::")
+                if not separator:
+                    raise ConformanceMismatch(f"invalid C row: {row['id']}")
+                result[capability, name] += 1
+    if not result:
+        raise ConformanceMismatch(f"no product callback rows for backend {backend}")
+    return result
+
+
+def observed_cases(report: dict[str, Any]) -> Counter[tuple[str, str]]:
+    events = report.get("events")
+    if not isinstance(events, list):
+        raise ConformanceMismatch("conformance report has no event list")
+    result: Counter[tuple[str, str]] = Counter()
+    for event in events:
+        if not isinstance(event, dict) or event.get("event") != "test_result":
+            continue
+        if event.get("passed") is not True:
+            raise ConformanceMismatch(
+                f"case failed: {event.get('capability')}::{event.get('test')}"
+            )
+        result[event["capability"], event["test"]] += 1
+    return result
+
+
+def reconcile_callbacks(
+    expected: Counter[tuple[str, str]],
+    observed: Counter[tuple[str, str]],
+    side: str,
+) -> None:
+    if observed != expected:
+        raise ConformanceMismatch(
+            f"{side} callback inventory mismatch: missing={expected - observed}, "
+            f"extra={observed - expected}"
+        )
+
+
+def reconcile_capabilities(
+    expected: set[str], observed: set[str], context: str
+) -> None:
+    if observed != expected:
+        raise ConformanceMismatch(
+            f"{context} capability mismatch: missing={expected - observed}, "
+            f"extra={observed - expected}"
+        )
+
+
+def source_is_current(report: dict[str, Any], side: str) -> Path:
+    if report.get("source_side") != side:
+        raise ConformanceMismatch(f"expected {side} report")
+    root = Path(report["source_root"]).resolve()
+    actual_commit = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "HEAD"],
+        check=False,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    actual_tree = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "HEAD^{tree}"],
+        check=False,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    if actual_commit.returncode or actual_tree.returncode:
+        raise ConformanceMismatch(f"cannot verify {side} source identity: {root}")
+    if actual_commit.stdout.strip() != report.get("source_commit"):
+        raise ConformanceMismatch(f"{side} commit changed since report creation")
+    if actual_tree.stdout.strip() != report.get("source_tree"):
+        raise ConformanceMismatch(f"{side} tree changed since report creation")
+    if side == "oracle" and report.get("source_commit") != ORACLE_COMMIT:
+        raise ConformanceMismatch(
+            "oracle report is not from the pinned LangGraph commit"
+        )
+    return root
+
+
+def normalized_origins(report: dict[str, Any], root: Path) -> dict[str, str]:
+    origins = report.get("module_origins")
+    if not isinstance(origins, dict) or not origins:
+        raise ConformanceMismatch("report has no module-origin evidence")
+    normalized = {}
+    for name, value in origins.items():
+        path = Path(value).resolve()
+        try:
+            normalized[name] = path.relative_to(root).as_posix()
+        except ValueError as error:
+            raise ConformanceMismatch(
+                f"module origin escapes {root}: {name}={path}"
+            ) from error
+    return normalized
+
+
+def compare(candidate_path: Path, oracle_path: Path) -> dict[str, Any]:
+    candidate = load_report(candidate_path)
+    oracle = load_report(oracle_path)
+    backend = candidate.get("backend")
+    if not isinstance(backend, str) or oracle.get("backend") != backend:
+        raise ConformanceMismatch("candidate and oracle backends differ")
+    if candidate.get("profile") != "product" or oracle.get("profile") != "product":
+        raise ConformanceMismatch("only product profile reports can be compared")
+    if candidate.get("python", {}).get("version") != oracle.get("python", {}).get(
+        "version"
+    ):
+        raise ConformanceMismatch("candidate and oracle Python versions differ")
+
+    candidate_root = source_is_current(candidate, "candidate")
+    oracle_root = source_is_current(oracle, "oracle")
+    candidate_origins = normalized_origins(candidate, candidate_root)
+    oracle_origins = normalized_origins(oracle, oracle_root)
+    if candidate_origins != oracle_origins:
+        raise ConformanceMismatch("candidate and oracle module owners differ")
+    if candidate.get("backend_metadata") != oracle.get("backend_metadata"):
+        raise ConformanceMismatch("candidate and oracle backend metadata differ")
+    candidate_report = candidate.get("report")
+    oracle_report = oracle.get("report")
+    if not isinstance(candidate_report, dict) or not isinstance(oracle_report, dict):
+        raise ConformanceMismatch("conformance report is missing")
+    candidate_results = candidate_report.get("results", {})
+    oracle_results = oracle_report.get("results", {})
+    candidate_detected = {
+        name for name, result in candidate_results.items() if result.get("detected")
+    }
+    oracle_detected = {
+        name for name, result in oracle_results.items() if result.get("detected")
+    }
+    reconcile_capabilities(oracle_detected, candidate_detected, "candidate vs oracle")
+    if candidate_report != oracle_report:
+        raise ConformanceMismatch("capability detection or conformance results differ")
+    if candidate.get("events") != oracle.get("events"):
+        raise ConformanceMismatch("ProgressCallbacks differ")
+
+    expected = expected_cases(backend)
+    candidate_cases = observed_cases(candidate)
+    oracle_cases = observed_cases(oracle)
+    reconcile_callbacks(expected, candidate_cases, "candidate")
+    reconcile_callbacks(expected, oracle_cases, "oracle")
+
+    return {
+        "backend": backend,
+        "profile": "product",
+        "callback_count": sum(expected.values()),
+        "callbacks_reconciled": True,
+        "capabilities_and_events_match": True,
+        "backend_metadata": candidate["backend_metadata"],
+        "source_paths_match": True,
+        "candidate_commit": candidate["source_commit"],
+        "oracle_commit": oracle["source_commit"],
+        "candidate_report_sha256": hashlib.sha256(
+            candidate_path.read_bytes()
+        ).hexdigest(),
+        "oracle_report_sha256": hashlib.sha256(oracle_path.read_bytes()).hexdigest(),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate", required=True, type=Path)
+    parser.add_argument("--oracle", required=True, type=Path)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        result = compare(args.candidate, args.oracle)
+    except (ConformanceMismatch, OSError) as error:
+        print(f"conformance comparison failed: {error}", file=sys.stderr)
+        return 2
+    rendered = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    if args.output is None:
+        print(rendered, end="")
+    else:
+        args.output.resolve().write_text(rendered, encoding="utf-8")
+        print(
+            json.dumps(
+                {
+                    "evidence": str(args.output.resolve()),
+                    "sha256": hashlib.sha256(rendered.encode()).hexdigest(),
+                    "backend": result["backend"],
+                    "callback_count": result["callback_count"],
+                },
+                sort_keys=True,
+            )
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

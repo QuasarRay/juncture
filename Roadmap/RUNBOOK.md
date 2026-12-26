@@ -125,7 +125,7 @@ The reference detector compares the async implementation on the concrete type to
 | transcript | C277–C429 | 51 | — | — |
 | **Product callbacks** | **266 across three providers** | **120** | **69** | **77** |
 
-For `--all`, collect exactly one callback per expected name and backend. Match every detection flag, skip count, test count, failure and cleanup. An extra override fails identity. A green passed_all() alone leaves this open. The 163 other C assignments check product absence or inherited behavior **and** require separate execution of the unchanged cases in the extended fixture. Shallow-specific behavior stays in its original pytest variants. With PostgreSQL repeated, 120 + 69 + 77 + 77 = 343 product callbacks per interpreter on each side.
+For `--all`, collect exactly one callback per expected name and backend. Match every detection flag, skip count, test count, failure and cleanup. An extra override fails identity. A green passed_all() alone leaves this open. The 163 other C assignments check product absence or inherited behavior **and** require separate execution of the unchanged cases in the extended fixture. Shallow-specific behavior stays in its original pytest variants. With PostgreSQL repeated, 120 + 69 + 77 + 77 = 343 product callbacks per interpreter on each side. The CPython 3.12 reference and candidate product matrix is now recorded; re-run it for each additional supported interpreter.
 
 ### Extended test profile
 
@@ -133,11 +133,27 @@ To exercise every capability assertion without changing the product, build an in
 
 For one case, resolve the exact callable in the relevant ALL_*_TESTS list, including generated transcript names. Await it with a fresh saver and verify cleanup. For the extended aggregate run all ten capabilities, all 143 callbacks once per backend, including the pointer and all 50 JSON transcripts. Keep evidence independent of the graph’s transcript pytest items and original wrappers. The extended profile runs all 429 C assignments on the three providers plus 143 for the second PostgreSQL version. The 266 detected product assignments also run in their corresponding product jobs.
 
-The current first slice runs the exact C001 row and the complete product memory profile from the candidate worktree. It verifies source origins and reconciles every callback against the inventory. SQLite, PostgreSQL, reference-side runs, the extended fixture and `--all` detection reporting remain open. The future control commands run both sides for the product profile and only the candidate-backed fixture for the extended profile. The launcher must refuse a single undetected product case with the expected non-applicability report. Use `--all` for the detection proof.
+The CPython 3.12 product matrix is complete for separate pinned-reference and candidate source processes: memory, in-memory SQLite, PostgreSQL 15 and PostgreSQL 16, with 343 callbacks reconciled per side. `conformance_compare.py` verifies that each report still points to its recorded source tree, that the oracle is the pinned LangGraph commit, and that normalized module owners, backend metadata, capability reports, callback events and exact inventory callback counts match. Four negative probes cover missing and duplicate callbacks plus missing required and added unsupported overrides. Reports and comparator results are indexed in `evidence/24ac63ef/README.md`. The extended fixture, `--all` detection report and the other interpreters remain open. The product reports exercise Python saver implementations; they do not prove native execution.
+
+Run the runner once per source tree. It accepts either `--candidate` or `--oracle`; do not provide both in one run. Keep each full JSON report, then compare the pair. For PostgreSQL, point each process at a disposable server of the chosen version using `TEST_POSTGRES_URL`.
 
 ```bash
-python3 parity/conformance.py --candidate "$CANDIDATE" --backend memory --profile product --id C001
-python3 parity/conformance.py --candidate "$CANDIDATE" --backend memory --profile product
+python3 parity/conformance.py --candidate "$CANDIDATE" --backend memory --profile product --id C001 --output candidate-C001.json
+python3 parity/conformance.py --oracle "$ORACLE" --backend memory --profile product --id C001 --output oracle-C001.json
+python3 parity/conformance.py --candidate "$CANDIDATE" --backend memory --profile product --output candidate-memory.json
+python3 parity/conformance.py --oracle "$ORACLE" --backend memory --profile product --output oracle-memory.json
+python3 parity/conformance_compare.py --candidate candidate-memory.json --oracle oracle-memory.json --output memory-parity.json
+python3 parity/conformance.py --candidate "$CANDIDATE" --backend sqlite --profile product --id C002 --output candidate-C002.json
+python3 parity/conformance.py --oracle "$ORACLE" --backend sqlite --profile product --id C002 --output oracle-C002.json
+python3 parity/conformance.py --candidate "$CANDIDATE" --backend sqlite --profile product --output candidate-sqlite.json
+python3 parity/conformance.py --oracle "$ORACLE" --backend sqlite --profile product --output oracle-sqlite.json
+python3 parity/conformance_compare.py --candidate candidate-sqlite.json --oracle oracle-sqlite.json --output sqlite-parity.json
+# Set TEST_POSTGRES_URL to a disposable server, then repeat for PostgreSQL 15 and 16.
+python3 parity/conformance.py --candidate "$CANDIDATE" --backend postgres --profile product --id C003 --output candidate-C003.json
+python3 parity/conformance.py --oracle "$ORACLE" --backend postgres --profile product --id C003 --output oracle-C003.json
+python3 parity/conformance.py --candidate "$CANDIDATE" --backend postgres --profile product --output candidate-postgres.json
+python3 parity/conformance.py --oracle "$ORACLE" --backend postgres --profile product --output oracle-postgres.json
+python3 parity/conformance_compare.py --candidate candidate-postgres.json --oracle oracle-postgres.json --output postgres-parity.json
 ```
 
 ```bash

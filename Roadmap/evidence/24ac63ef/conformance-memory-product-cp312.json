@@ -1,8 +1,8 @@
 {
   "backend": "memory",
-  "candidate_commit": "24ac63ef053792a1d5f285f1384807ae4992d7e9",
-  "candidate_root": "/home/astral/AI/.worktrees/juncture-langgraph-identity",
-  "candidate_tree": "a48fb7e0455f911698b7327bc99f1c6ebe5abedf",
+  "backend_metadata": {
+    "backend": "memory"
+  },
   "events": [
     {
       "capability": "put",
@@ -990,5 +990,9 @@
         "tests_skipped": 0
       }
     }
-  }
+  },
+  "source_commit": "24ac63ef053792a1d5f285f1384807ae4992d7e9",
+  "source_root": "/home/astral/AI/.worktrees/juncture-langgraph-identity",
+  "source_side": "candidate",
+  "source_tree": "a48fb7e0455f911698b7327bc99f1c6ebe5abedf"
 }
