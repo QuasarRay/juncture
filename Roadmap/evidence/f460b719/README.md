@@ -18,7 +18,7 @@ The full upstream `langgraph-checkpoint-postgres` suite passed against both supp
 
 The upstream `langgraph-checkpoint-conformance` package self-test passed on this pair: **1 passed**, one upstream warning, zero failures or errors. This is the memory-saver pytest wrapper; it does not close the separately tracked full callback and extended-fixture matrix.
 
-The product `--all` alias passed the complete memory profile on both exact source trees: 120 expected callbacks on the candidate and pinned oracle, reconciled by the comparator. See [product-all-memory](product-all-memory/README.md). SQLite and PostgreSQL aggregate reruns remain separately tracked.
+The product `--all` alias passed all four CPython 3.12.16 profiles on both exact source trees: memory **120**, SQLite **69**, PostgreSQL 15.20 **77** and PostgreSQL 16.16 **77** callbacks. The comparator reconciled each report against the pinned oracle. See [memory](product-all-memory/README.md), [SQLite](product-all-sqlite/README.md), [PostgreSQL 15](product-all-postgres15/README.md) and [PostgreSQL 16](product-all-postgres16/README.md).
 
 Four extended-profile IDs have matching exact-case inherited-baseline probes against the pinned oracle. See [extended-baseline](extended-baseline/README.md). These probes intentionally remain red for the extended profile because no isolated test-only fixture over paired Rust storage is installed.
 
