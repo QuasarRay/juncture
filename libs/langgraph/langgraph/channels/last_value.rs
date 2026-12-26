@@ -7,6 +7,8 @@ use pyo3::{
 
 #[path = "ephemeral_value.rs"]
 mod ephemeral_value;
+#[path = "untracked_value.rs"]
+mod untracked_value;
 
 static OPERATION_COUNT: AtomicU64 = AtomicU64::new(0);
 
@@ -152,6 +154,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
         module
     )?)?;
     ephemeral_value::register(module)?;
+    untracked_value::register(module)?;
     Ok(())
 }
 
