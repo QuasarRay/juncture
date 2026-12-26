@@ -11,20 +11,36 @@ from typing import Any
 
 import pair
 
+SUITE_DIRS = {
+    **pair.LIBRARY_DIRS,
+    "langgraph-checkpoint-conformance": "libs/checkpoint-conformance",
+}
+PACKAGE_SOURCES = {
+    "langgraph": ("langgraph",),
+    "langgraph-checkpoint": ("langgraph",),
+    "langgraph-checkpoint-postgres": ("langgraph",),
+    "langgraph-checkpoint-sqlite": ("langgraph",),
+    "langgraph-checkpoint-conformance": ("langgraph",),
+    "langgraph-cli": ("langgraph_cli",),
+    "langgraph-prebuilt": ("langgraph",),
+    "langgraph-sdk": ("langgraph_sdk",),
+}
+
 
 def stage_tests(args: Any) -> dict[str, str]:
     candidate_root = Path(args.candidate).resolve()
     revision = pair.resolve_commit(candidate_root, args.revision)
-    library_dir = pair.LIBRARY_DIRS[args.library]
+    library_dir = SUITE_DIRS[args.library]
     destination = Path(args.destination).resolve()
     destination.mkdir(parents=True, exist_ok=False)
     pair.archive_library(candidate_root, revision, library_dir, destination)
     project = destination / library_dir
 
-    package_sources = project / "langgraph"
-    if not package_sources.is_dir():
-        raise pair.PairError(f"candidate package source is missing: {package_sources}")
-    shutil.rmtree(package_sources)
+    for package_source in PACKAGE_SOURCES[args.library]:
+        source = project / package_source
+        if not source.is_dir():
+            raise pair.PairError(f"candidate package source is missing: {source}")
+        shutil.rmtree(source)
 
     if not (project / "pyproject.toml").is_file() or not (project / "tests").is_dir():
         raise pair.PairError("staged project is missing its pyproject or tests")
@@ -40,9 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", required=True)
     parser.add_argument("--revision", default="HEAD")
-    parser.add_argument(
-        "--library", choices=sorted(pair.LIBRARY_DIRS), default="langgraph"
-    )
+    parser.add_argument("--library", choices=sorted(SUITE_DIRS), default="langgraph")
     parser.add_argument("--destination", required=True)
     args = parser.parse_args(argv)
     try:
