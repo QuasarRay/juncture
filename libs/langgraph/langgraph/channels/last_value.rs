@@ -5,6 +5,8 @@ use pyo3::{
     types::{PyAny, PyTuple, PyType},
 };
 
+#[path = "binop.rs"]
+mod binop;
 #[path = "ephemeral_value.rs"]
 mod ephemeral_value;
 #[path = "topic.rs"]
@@ -158,6 +160,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     ephemeral_value::register(module)?;
     untracked_value::register(module)?;
     topic::register(module)?;
+    binop::register(module)?;
     Ok(())
 }
 
