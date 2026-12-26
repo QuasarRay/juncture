@@ -7,6 +7,8 @@ use pyo3::{
 mod any_value;
 #[path = "binop.rs"]
 mod binop;
+#[path = "delta.rs"]
+mod delta;
 #[path = "ephemeral_value.rs"]
 mod ephemeral_value;
 #[path = "named_barrier_value.rs"]
@@ -144,5 +146,6 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     binop::register(module)?;
     named_barrier_value::register(module)?;
     any_value::register(module)?;
+    delta::register(module)?;
     Ok(())
 }
