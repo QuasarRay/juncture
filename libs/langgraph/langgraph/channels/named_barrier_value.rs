@@ -4,8 +4,6 @@ use pyo3::{
     types::{PyAny, PyTuple, PyType},
 };
 
-use super::record_operation;
-
 fn sets_equal(seen: &Bound<'_, PyAny>, names: &Bound<'_, PyAny>) -> PyResult<bool> {
     Ok(seen.rich_compare(names, CompareOp::Eq)?.is_truthy()?)
 }
@@ -17,8 +15,6 @@ fn named_barrier_update<'py>(
     names: Bound<'py, PyAny>,
     invalid_update_error: Bound<'py, PyType>,
 ) -> PyResult<bool> {
-    record_operation();
-
     let seen = channel.getattr("seen")?;
     let key: String = channel.getattr("key")?.extract()?;
     let mut updated = false;
@@ -43,7 +39,6 @@ fn named_barrier_update<'py>(
 
 #[pyfunction]
 fn named_barrier_checkpoint(seen: Bound<'_, PyAny>) -> Py<PyAny> {
-    record_operation();
     seen.unbind()
 }
 
@@ -52,7 +47,6 @@ fn named_barrier_after_finish_checkpoint<'py>(
     seen: Bound<'py, PyAny>,
     finished: bool,
 ) -> PyResult<Py<PyAny>> {
-    record_operation();
     let py = seen.py();
     let finished_value = finished.into_pyobject(py)?.to_owned().into_any();
     Ok(PyTuple::new(py, [seen, finished_value])?
@@ -68,7 +62,6 @@ fn named_barrier_get<'py>(
     require_finish: bool,
     empty_channel_error: Bound<'py, PyType>,
 ) -> PyResult<Py<PyAny>> {
-    record_operation();
     if (require_finish && !finished) || !sets_equal(&seen, &names)? {
         return Err(PyErr::from_type(empty_channel_error, ()));
     }
@@ -82,7 +75,6 @@ fn named_barrier_is_available(
     finished: bool,
     require_finish: bool,
 ) -> PyResult<bool> {
-    record_operation();
     Ok((!require_finish || finished) && sets_equal(&seen, &names)?)
 }
 
@@ -92,7 +84,6 @@ fn named_barrier_consume<'py>(
     names: Bound<'py, PyAny>,
     require_finish: bool,
 ) -> PyResult<bool> {
-    record_operation();
     let seen = channel.getattr("seen")?;
     let ready = (!require_finish || channel.getattr("finished")?.extract::<bool>()?)
         && sets_equal(&seen, &names)?;
@@ -113,7 +104,6 @@ fn named_barrier_finish<'py>(
     channel: Bound<'py, PyAny>,
     names: Bound<'py, PyAny>,
 ) -> PyResult<bool> {
-    record_operation();
     let finished: bool = channel.getattr("finished")?.extract()?;
     if finished || !sets_equal(&channel.getattr("seen")?, &names)? {
         return Ok(false);

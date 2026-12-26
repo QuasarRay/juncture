@@ -3,16 +3,12 @@ use pyo3::{
     types::{PyAny, PyList, PyType},
 };
 
-use super::record_operation;
-
 #[pyfunction]
 fn topic_update<'py>(
     current: Bound<'py, PyAny>,
     values: Bound<'py, PyAny>,
     accumulate: bool,
 ) -> PyResult<(Py<PyAny>, bool)> {
-    record_operation();
-
     let current = current.cast::<PyList>()?;
     let flattened = PyList::empty(values.py());
     for item in values.try_iter()? {
@@ -44,8 +40,6 @@ fn topic_get<'py>(
     values: Bound<'py, PyAny>,
     empty_channel_error: Bound<'py, PyType>,
 ) -> PyResult<Py<PyAny>> {
-    record_operation();
-
     let values = values.cast::<PyList>()?;
     if values.is_empty() {
         return Err(PyErr::from_type(empty_channel_error, ()));
@@ -58,13 +52,11 @@ fn topic_get<'py>(
 
 #[pyfunction]
 fn topic_is_available(values: Bound<'_, PyAny>) -> PyResult<bool> {
-    record_operation();
     Ok(values.len()? != 0)
 }
 
 #[pyfunction]
 fn topic_checkpoint(values: Bound<'_, PyAny>) -> Py<PyAny> {
-    record_operation();
     values.unbind()
 }
 

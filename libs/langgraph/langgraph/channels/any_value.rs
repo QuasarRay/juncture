@@ -3,16 +3,12 @@ use pyo3::{
     types::{PyAny, PyType},
 };
 
-use super::record_operation;
-
 #[pyfunction]
 fn any_value_update<'py>(
     current: Bound<'py, PyAny>,
     values: Bound<'py, PyAny>,
     missing: Bound<'py, PyAny>,
 ) -> PyResult<(Py<PyAny>, bool)> {
-    record_operation();
-
     let update_count = values.len()?;
     if update_count == 0 {
         if current.is(&missing) {
@@ -30,7 +26,6 @@ fn any_value_get<'py>(
     missing: Bound<'py, PyAny>,
     empty_channel_error: Bound<'py, PyType>,
 ) -> PyResult<Py<PyAny>> {
-    record_operation();
     if value.is(&missing) {
         return Err(PyErr::from_type(empty_channel_error, ()));
     }
@@ -39,13 +34,11 @@ fn any_value_get<'py>(
 
 #[pyfunction]
 fn any_value_is_available(value: Bound<'_, PyAny>, missing: Bound<'_, PyAny>) -> bool {
-    record_operation();
     !value.is(&missing)
 }
 
 #[pyfunction]
 fn any_value_checkpoint(value: Bound<'_, PyAny>) -> Py<PyAny> {
-    record_operation();
     value.unbind()
 }
 

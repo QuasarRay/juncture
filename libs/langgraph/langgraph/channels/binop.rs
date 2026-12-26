@@ -3,8 +3,6 @@ use pyo3::{
     types::{PyAny, PyType},
 };
 
-use super::record_operation;
-
 #[pyfunction]
 fn binary_operator_update<'py>(
     channel: Bound<'py, PyAny>,
@@ -15,8 +13,6 @@ fn binary_operator_update<'py>(
     invalid_update_error: Bound<'py, PyType>,
     error_message: String,
 ) -> PyResult<bool> {
-    record_operation();
-
     let update_count = values.len()?;
     if update_count == 0 {
         return Ok(false);
@@ -57,7 +53,6 @@ fn binary_operator_get<'py>(
     missing: Bound<'py, PyAny>,
     empty_channel_error: Bound<'py, PyType>,
 ) -> PyResult<Py<PyAny>> {
-    record_operation();
     if value.is(&missing) {
         return Err(PyErr::from_type(empty_channel_error, ()));
     }
@@ -66,13 +61,11 @@ fn binary_operator_get<'py>(
 
 #[pyfunction]
 fn binary_operator_is_available(value: Bound<'_, PyAny>, missing: Bound<'_, PyAny>) -> bool {
-    record_operation();
     !value.is(&missing)
 }
 
 #[pyfunction]
 fn binary_operator_checkpoint(value: Bound<'_, PyAny>) -> Py<PyAny> {
-    record_operation();
     value.unbind()
 }
 

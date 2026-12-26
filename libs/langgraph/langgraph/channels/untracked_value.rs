@@ -3,8 +3,6 @@ use pyo3::{
     types::{PyAny, PyType},
 };
 
-use super::record_operation;
-
 #[pyfunction]
 fn untracked_value_update<'py>(
     value: Bound<'py, PyAny>,
@@ -13,8 +11,6 @@ fn untracked_value_update<'py>(
     invalid_update_error: Bound<'py, PyType>,
     error_message: String,
 ) -> PyResult<(Py<PyAny>, bool)> {
-    record_operation();
-
     let update_count = values.len()?;
     if update_count == 0 {
         return Ok((value.unbind(), false));
@@ -33,8 +29,6 @@ fn untracked_value_get<'py>(
     missing: Bound<'py, PyAny>,
     empty_channel_error: Bound<'py, PyType>,
 ) -> PyResult<Py<PyAny>> {
-    record_operation();
-
     if value.is(&missing) {
         return Err(PyErr::from_type(empty_channel_error, ()));
     }
@@ -44,13 +38,11 @@ fn untracked_value_get<'py>(
 
 #[pyfunction]
 fn untracked_value_is_available(value: Bound<'_, PyAny>, missing: Bound<'_, PyAny>) -> bool {
-    record_operation();
     !value.is(&missing)
 }
 
 #[pyfunction]
 fn untracked_value_checkpoint(missing: Bound<'_, PyAny>) -> Py<PyAny> {
-    record_operation();
     missing.unbind()
 }
 

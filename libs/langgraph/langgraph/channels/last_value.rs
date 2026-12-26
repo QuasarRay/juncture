@@ -1,5 +1,3 @@
-use std::sync::atomic::{AtomicU64, Ordering};
-
 use pyo3::{
     prelude::*,
     types::{PyAny, PyTuple, PyType},
@@ -18,12 +16,6 @@ mod topic;
 #[path = "untracked_value.rs"]
 mod untracked_value;
 
-static OPERATION_COUNT: AtomicU64 = AtomicU64::new(0);
-
-pub(crate) fn record_operation() {
-    OPERATION_COUNT.fetch_add(1, Ordering::Relaxed);
-}
-
 #[pyfunction]
 fn last_value_update<'py>(
     current: Bound<'py, PyAny>,
@@ -31,8 +23,6 @@ fn last_value_update<'py>(
     invalid_update_error: Bound<'py, PyType>,
     error_message: String,
 ) -> PyResult<(Py<PyAny>, bool)> {
-    record_operation();
-
     match values.len()? {
         0 => Ok((current.unbind(), false)),
         1 => Ok((values.get_item(-1)?.unbind(), true)),
@@ -46,8 +36,6 @@ fn last_value_get<'py>(
     missing: Bound<'py, PyAny>,
     empty_channel_error: Bound<'py, PyType>,
 ) -> PyResult<Py<PyAny>> {
-    record_operation();
-
     if value.is(&missing) {
         return Err(PyErr::from_type(empty_channel_error, ()));
     }
@@ -61,8 +49,6 @@ fn last_value_after_finish_update<'py>(
     finished: bool,
     values: Bound<'py, PyAny>,
 ) -> PyResult<(Py<PyAny>, bool, bool)> {
-    record_operation();
-
     if values.is_empty()? {
         return Ok((value.unbind(), finished, false));
     }
@@ -76,8 +62,6 @@ fn last_value_after_finish_consume<'py>(
     finished: bool,
     missing: Bound<'py, PyAny>,
 ) -> (Py<PyAny>, bool, bool) {
-    record_operation();
-
     if finished {
         (missing.unbind(), false, true)
     } else {
@@ -91,8 +75,6 @@ fn last_value_after_finish_finish<'py>(
     finished: bool,
     missing: Bound<'py, PyAny>,
 ) -> (bool, bool) {
-    record_operation();
-
     if finished || value.is(&missing) {
         (finished, false)
     } else {
@@ -107,8 +89,6 @@ fn last_value_after_finish_get<'py>(
     missing: Bound<'py, PyAny>,
     empty_channel_error: Bound<'py, PyType>,
 ) -> PyResult<Py<PyAny>> {
-    record_operation();
-
     if value.is(&missing) || !finished {
         return Err(PyErr::from_type(empty_channel_error, ()));
     }
@@ -122,7 +102,6 @@ fn last_value_after_finish_is_available(
     finished: bool,
     missing: Bound<'_, PyAny>,
 ) -> bool {
-    record_operation();
     finished && !value.is(&missing)
 }
 
@@ -132,8 +111,6 @@ fn last_value_after_finish_checkpoint<'py>(
     finished: bool,
     missing: Bound<'py, PyAny>,
 ) -> PyResult<Py<PyAny>> {
-    record_operation();
-
     if value.is(&missing) {
         return Ok(missing.unbind());
     }
@@ -168,9 +145,4 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     named_barrier_value::register(module)?;
     any_value::register(module)?;
     Ok(())
-}
-
-#[unsafe(no_mangle)]
-pub extern "C" fn juncture_native_operation_count() -> u64 {
-    OPERATION_COUNT.load(Ordering::Relaxed)
 }
