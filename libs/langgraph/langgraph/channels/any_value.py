@@ -19,6 +19,38 @@ class AnyValue(Generic[Value], BaseChannel[Value, Value, Value]):
     value: Value | Any
 
     def __init__(self, typ: Any, key: str = "") -> None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+
+        name = "_langgraph_native"
+        if name not in sys.modules:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                library = next(
+                    (
+                        str(Path(__file__).with_name(f"{name}{suffix}"))
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is None:
+                raise ImportError("Juncture native extension is not installed")
+            spec = importlib.util.spec_from_file_location(name, library)
+            if spec is None or spec.loader is None:
+                raise ImportError(
+                    f"Cannot load Juncture native extension from {library}"
+                )
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            try:
+                spec.loader.exec_module(module)
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
         super().__init__(typ, key)
         self.value = MISSING
 
@@ -48,23 +80,28 @@ class AnyValue(Generic[Value], BaseChannel[Value, Value, Value]):
         return empty
 
     def update(self, values: Sequence[Value]) -> bool:
-        if len(values) == 0:
-            if self.value is MISSING:
-                return False
-            else:
-                self.value = MISSING
-                return True
+        import sys
 
-        self.value = values[-1]
-        return True
+        self.value, changed = sys.modules["_langgraph_native"].any_value_update(
+            self.value, values, MISSING
+        )
+        return changed
 
     def get(self) -> Value:
-        if self.value is MISSING:
-            raise EmptyChannelError()
-        return self.value
+        import sys
+
+        return sys.modules["_langgraph_native"].any_value_get(
+            self.value, MISSING, EmptyChannelError
+        )
 
     def is_available(self) -> bool:
-        return self.value is not MISSING
+        import sys
+
+        return sys.modules["_langgraph_native"].any_value_is_available(
+            self.value, MISSING
+        )
 
     def checkpoint(self) -> Value:
-        return self.value
+        import sys
+
+        return sys.modules["_langgraph_native"].any_value_checkpoint(self.value)
