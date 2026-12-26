@@ -1,0 +1,20 @@
+# Native paired runtime evidence
+
+Candidate `f460b71977b32d493cbddf42359b6224d20f1764` has the same 714-path tree `a48fb7e0455f911698b7327bc99f1c6ebe5abedf` as the preceding candidate. Its second parent and `Native-Source` trailer identify native commit `33becdcdadde9e084e8f41ec4b818be6bc6330db`, tree `3f3e0d326c64b2f3184619ccddfafdc2583cd30e`. `parity/pair.py inspect`, `parity/pair.py verify` and `Roadmap/identity.py --paired` confirmed the relationship. The native projection audit still reports 901 open differences.
+
+The paired builder staged the root workspace manifest, root lockfile and `libs/langgraph` from the exact native commit, then built offline for CPython 3.12.16 with Rust 1.97.0 and Cargo 1.97.0. The resulting `_langgraph_native` payload SHA-256 is `313e3f83c42d876672ebddc188c88c8d338a65812188dba10d5b5dbc054e5af6`. A separate probe confirmed that importing `LastValue` without the native payload fails closed with `ImportError`.
+
+With that artifact loaded, the 20 native-contract probes passed, the unchanged upstream `tests/test_channels.py` passed all 39 tests, and the full no-service `langgraph` core selection passed **3,524 tests** with 43 skips and 354 warnings. All 58 core snapshots passed. The core JUnit report records 3,567 outcomes, zero failures and zero errors. The service-dependent PostgreSQL and remote graph cases were skipped in this no-service run.
+
+The native workspace checks passed: `cargo metadata --locked`, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, and `cargo doc --workspace --no-deps --locked`. `cargo test --workspace --all-targets --locked` also passed but found zero Rust unit tests; the external native-contract and upstream pytest reports supply the behavioral coverage for this slice.
+
+| Report | File | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| Paired build receipt · CPython 3.12 | [pair-build-cp312.json](pair-build-cp312.json) | 675 | `85c3bd741138f098a53e5018a5f4a4cfc5cb558fe8b018dcf2fc63a9920bef2d` |
+| Native contract · CPython 3.12 | [native-contract-cp312.xml](native-contract-cp312.xml) | 2986 | `b7b6dfd0c6edb04f48459924c5464397493943f3c8caac8edd54dfdcb1a382ef` |
+| Upstream channels · CPython 3.12 | [channels-native-cp312.xml](channels-native-cp312.xml) | 4456 | `6904a810ac077f8eaabd8d542d7f3af44dfc268b560d145a85e1ace2e6424061` |
+| Core no-service · CPython 3.12 | [core-native-cp312.xml](core-native-cp312.xml) | 473360 | `a4f27b2b109a64013800c2a3d8a75da5f863141e76059727cc4489347080de5e` |
+
+## Remaining gates
+
+This evidence does not close service-backed core tests, other interpreter or platform builds, the remaining 180 Rust modules and six package manifests, downstream suites on the new native pair, the extended conformance fixture, full API parity or repository-layout identity.
