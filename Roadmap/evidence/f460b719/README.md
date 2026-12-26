@@ -6,6 +6,8 @@ The paired builder staged the root workspace manifest, root lockfile and `libs/l
 
 With that artifact loaded, the 20 native-contract probes passed, the unchanged upstream `tests/test_channels.py` passed all 39 tests, and the full no-service `langgraph` core selection passed **3,524 tests** with 43 skips and 354 warnings. All 58 core snapshots passed. A second full run used Redis 7 (`sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe`), PostgreSQL 16 (`pgvector/pgvector`, `sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30`) and the staged example API (`langgraph-api==0.20.1`) at `http://127.0.0.1:2024`; it passed **6,024 tests**, skipped four named manual or CI-only cases and emitted 587 warnings in 644 seconds. It also passed all 58 snapshots. Both full core runs had zero failures and zero errors. The service report confirms the PostgreSQL and remote graph cases ran on this native pair.
 
+The full upstream `langgraph-prebuilt` suite also passed on this exact pair with the native payload loaded and disposable Redis 7 and PostgreSQL 16 services: **461 passed**, 202 warnings, all 16 snapshots passed, zero failures or errors in 22.75 seconds. The PostgreSQL-backed parameter cases were included. The initial service attempt had PostgreSQL unavailable and is excluded; the recorded report is from the subsequent correctly provisioned run.
+
 The native workspace checks passed: `cargo metadata --locked`, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, and `cargo doc --workspace --no-deps --locked`. `cargo test --workspace --all-targets --locked` also passed but found zero Rust unit tests; the external native-contract and upstream pytest reports supply the behavioral coverage for this slice.
 
 | Report | File | Bytes | SHA-256 |
@@ -15,7 +17,8 @@ The native workspace checks passed: `cargo metadata --locked`, `cargo fmt --all 
 | Upstream channels · CPython 3.12 | [channels-native-cp312.xml](channels-native-cp312.xml) | 4456 | `6904a810ac077f8eaabd8d542d7f3af44dfc268b560d145a85e1ace2e6424061` |
 | Core no-service · CPython 3.12 | [core-native-cp312.xml](core-native-cp312.xml) | 473360 | `a4f27b2b109a64013800c2a3d8a75da5f863141e76059727cc4489347080de5e` |
 | Core services · CPython 3.12 | [core-service-native-cp312.xml](core-service-native-cp312.xml) | 793424 | `72d61a9eee5c52a695addd52878792a9921c54682ee274ac92b7653a891b64d3` |
+| Prebuilt services · CPython 3.12 | [prebuilt-native-service-cp312.xml](prebuilt-native-service-cp312.xml) | 59213 | `3f2c53bca124e234cf9e67f92dcbe6c4c9c31ae75fafa9e230ec769164a8afe2` |
 
 ## Remaining gates
 
-This evidence does not close other-interpreter or platform builds, the remaining 180 Rust modules and six package manifests, downstream suites on the new native pair, the extended conformance fixture, full API parity or repository-layout identity.
+This evidence does not close other-interpreter or platform builds, the remaining 180 Rust modules and six package manifests, other downstream suites on the new native pair, the extended conformance fixture, full API parity or repository-layout identity.
