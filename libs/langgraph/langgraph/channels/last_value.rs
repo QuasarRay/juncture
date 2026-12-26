@@ -19,6 +19,8 @@ mod message;
 mod named_barrier_value;
 #[path = "topic.rs"]
 mod topic;
+#[path = "transcript.rs"]
+mod transcript;
 #[path = "untracked_value.rs"]
 mod untracked_value;
 
@@ -147,6 +149,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     ephemeral_value::register(module)?;
     untracked_value::register(module)?;
     topic::register(module)?;
+    transcript::register(module)?;
     binop::register(module)?;
     named_barrier_value::register(module)?;
     any_value::register(module)?;
