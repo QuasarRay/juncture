@@ -52,22 +52,85 @@ class LastValue(Generic[Value], BaseChannel[Value, Value, Value]):
         return empty
 
     def update(self, values: Sequence[Value]) -> bool:
-        if len(values) == 0:
-            return False
-        if len(values) != 1:
-            msg = create_error_message(
-                message=f"At key '{self.key}': Can receive only one value per step. Use an Annotated key to handle multiple values.",
-                error_code=ErrorCode.INVALID_CONCURRENT_GRAPH_UPDATE,
-            )
-            raise InvalidUpdateError(msg)
+        msg = create_error_message(
+            message=f"At key '{self.key}': Can receive only one value per step. Use an Annotated key to handle multiple values.",
+            error_code=ErrorCode.INVALID_CONCURRENT_GRAPH_UPDATE,
+        )
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
 
-        self.value = values[-1]
-        return True
+        name = "_langgraph_native"
+        native = sys.modules.get(name)
+        if native is None:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                library = next(
+                    (
+                        str(Path(__file__).with_name(f"{name}{suffix}"))
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is None:
+                raise ImportError("Juncture native extension is not installed")
+            spec = importlib.util.spec_from_file_location(name, library)
+            if spec is None or spec.loader is None:
+                raise ImportError(
+                    f"Cannot load Juncture native extension from {library}"
+                )
+            native = importlib.util.module_from_spec(spec)
+            sys.modules[name] = native
+            try:
+                spec.loader.exec_module(native)
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
+
+        self.value, changed = native.last_value_update(
+            self.value, values, InvalidUpdateError, msg
+        )
+        return changed
 
     def get(self) -> Value:
-        if self.value is MISSING:
-            raise EmptyChannelError()
-        return self.value
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+
+        name = "_langgraph_native"
+        native = sys.modules.get(name)
+        if native is None:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                library = next(
+                    (
+                        str(Path(__file__).with_name(f"{name}{suffix}"))
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is None:
+                raise ImportError("Juncture native extension is not installed")
+            spec = importlib.util.spec_from_file_location(name, library)
+            if spec is None or spec.loader is None:
+                raise ImportError(
+                    f"Cannot load Juncture native extension from {library}"
+                )
+            native = importlib.util.module_from_spec(spec)
+            sys.modules[name] = native
+            try:
+                spec.loader.exec_module(native)
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
+
+        return native.last_value_get(self.value, MISSING, EmptyChannelError)
 
     def is_available(self) -> bool:
         return self.value is not MISSING
