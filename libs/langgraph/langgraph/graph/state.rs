@@ -1,8 +1,32 @@
 use pyo3::{
     exceptions::{PyIndexError, PyValueError},
     prelude::*,
-    types::{PyAny, PyModule, PyTuple},
+    types::{PyAny, PyList, PyModule, PyString, PyTuple},
 };
+use std::collections::HashSet;
+
+#[derive(Debug, PartialEq, Eq)]
+enum VisibleChannelNames {
+    Root,
+    Fields(Vec<String>),
+}
+
+fn project_visible_channel_names(
+    fields: Vec<String>,
+    managed_fields: &HashSet<String>,
+    root: &str,
+) -> VisibleChannelNames {
+    if fields.len() == 1 && fields[0] == root {
+        return VisibleChannelNames::Root;
+    }
+
+    VisibleChannelNames::Fields(
+        fields
+            .into_iter()
+            .filter(|field| !managed_fields.contains(field))
+            .collect(),
+    )
+}
 
 struct FieldTable<T> {
     fields: Vec<T>,
@@ -177,6 +201,29 @@ fn state_schema_is_valid(schema: Bound<'_, PyAny>) -> PyResult<bool> {
     Ok(args.len()? != 0)
 }
 
+/// Selects ordered public channel names for graph output and stream projection.
+#[pyfunction]
+fn state_visible_channel_names<'py>(
+    fields: Bound<'py, PyAny>,
+    managed_fields: Bound<'py, PyAny>,
+    root: &str,
+) -> PyResult<Py<PyAny>> {
+    let py = fields.py();
+    let fields = fields
+        .try_iter()?
+        .map(|field| field?.extract::<String>())
+        .collect::<PyResult<Vec<_>>>()?;
+    let managed_fields = managed_fields
+        .try_iter()?
+        .map(|field| field?.extract::<String>())
+        .collect::<PyResult<HashSet<_>>>()?;
+
+    match project_visible_channel_names(fields, &managed_fields, root) {
+        VisibleChannelNames::Root => Ok(PyString::new(py, root).into_any().unbind()),
+        VisibleChannelNames::Fields(fields) => Ok(PyList::new(py, fields)?.into_any().unbind()),
+    }
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_field_table, module)?)?;
     module.add_function(wrap_pyfunction!(state_unwrap_required_annotation, module)?)?;
@@ -184,12 +231,14 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_dataclass_field_default, module)?)?;
     module.add_function(wrap_pyfunction!(state_pydantic_json_schema, module)?)?;
     module.add_function(wrap_pyfunction!(state_schema_is_valid, module)?)?;
+    module.add_function(wrap_pyfunction!(state_visible_channel_names, module)?)?;
     Ok(())
 }
 
 #[cfg(test)]
 mod tests {
-    use super::FieldTable;
+    use super::{FieldTable, VisibleChannelNames, project_visible_channel_names};
+    use std::collections::HashSet;
 
     #[test]
     fn field_changes_are_not_limited_to_one_machine_word() {
@@ -207,5 +256,31 @@ mod tests {
         assert!(!table.mark_changed(64));
         assert!(!table.mark_changed(1200));
         assert_eq!(table.changed_indices().collect::<Vec<_>>(), vec![64]);
+    }
+
+    #[test]
+    fn visible_channel_projection_preserves_order_and_excludes_managed_fields() {
+        let fields = vec![
+            "public_a".to_owned(),
+            "private".to_owned(),
+            "public_b".to_owned(),
+        ];
+        let managed_fields = HashSet::from(["private".to_owned()]);
+
+        assert_eq!(
+            project_visible_channel_names(fields, &managed_fields, "__root__"),
+            VisibleChannelNames::Fields(vec!["public_a".to_owned(), "public_b".to_owned()])
+        );
+    }
+
+    #[test]
+    fn visible_single_root_channel_keeps_scalar_projection() {
+        let fields = vec!["__root__".to_owned()];
+        let managed_fields = HashSet::new();
+
+        assert_eq!(
+            project_visible_channel_names(fields, &managed_fields, "__root__"),
+            VisibleChannelNames::Root
+        );
     }
 }
