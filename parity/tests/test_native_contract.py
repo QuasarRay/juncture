@@ -4,6 +4,7 @@ import sys
 import pytest
 from langchain_core.callbacks import AsyncCallbackManager, CallbackManager
 from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
+from langgraph.checkpoint.serde.types import _TranscriptRef
 
 from langgraph._internal._config import (
     get_async_callback_manager_for_config,
@@ -743,3 +744,45 @@ def test_transcript_message_comparison_runs_through_native():
     with pytest.raises(KeyboardInterrupt):
         channel._differs(interrupted, InterruptedCompare())
     assert native_count() == before + 10
+
+
+def test_transcript_after_put_runs_through_native():
+    channel = TranscriptChannel(list)
+    channel.key = "messages"
+    channel._transcript_id = "transcript-1"
+    channel._log = [HumanMessage(content="first", id="message-1")]
+    channel._has_later_entries = True
+
+    first = _TranscriptRef("transcript-1", 1)
+    before = native_count()
+    channel.after_put(first)
+
+    assert native_count() == before + 1
+    assert channel._saved_id == "transcript-1"
+    assert channel._base == 1
+    assert channel._has_later_entries is False
+
+    channel._log.append(AIMessage(content="second", id="message-2"))
+    channel._has_later_entries = True
+    second = _TranscriptRef("transcript-1", 2)
+    before = native_count()
+    channel.after_put(second)
+
+    assert native_count() == before + 1
+    assert channel._saved_id == "transcript-1"
+    assert channel._base == 2
+    assert channel._has_later_entries is True
+
+    invalid = second._replace(head=3)
+    before = native_count()
+    with pytest.raises(ValueError) as caught:
+        channel.after_put(invalid)
+
+    assert native_count() == before + 1
+    assert str(caught.value) == (
+        f"Channel '{channel.key}' points at {channel._transcript_id!r} through "
+        f"{len(channel._log)}, not at {invalid}"
+    )
+    assert channel._saved_id == "transcript-1"
+    assert channel._base == 2
+    assert channel._has_later_entries is True
