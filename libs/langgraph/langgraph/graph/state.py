@@ -1211,9 +1211,12 @@ class StateGraph(Generic[StateT, ContextT, InputT, OutputT]):
         for name, spec in self.nodes.items():
             if spec.ends:
                 all_targets.update(spec.ends)
-        for target in all_targets:
-            if target not in self.nodes and target != END:
-                raise ValueError(f"Found edge ending at unknown node `{target}`")
+        if native is not None and hasattr(native, "state_validate_edge_targets"):
+            native.state_validate_edge_targets(self.nodes, all_targets, END)
+        else:
+            for target in all_targets:
+                if target not in self.nodes and target != END:
+                    raise ValueError(f"Found edge ending at unknown node `{target}`")
         # validate interrupts
         if interrupt:
             for node in interrupt:
