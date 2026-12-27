@@ -1,0 +1,13 @@
+{
+  "artifact_path": "/tmp/juncture_transcript4_recorded_cp314.so",
+  "artifact_sha256": "10cfdbe1a4b97f1d52eb9abbaf774dd898723ebfce90db715c99a2abb4a7ec52",
+  "candidate_commit": "4788946577c8839667973ad62f21c3f31b095de4",
+  "candidate_tree": "b2dd3cac7233642da5bb60f21405553e6c617a0f",
+  "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+  "library": "langgraph",
+  "native_commit": "fa107cd7d52a6ba5177817df14b64131bd53ed37",
+  "native_tree": "d9facbea25478649ea213bef6c1ad0184df8442e",
+  "python": "/usr/bin/python3.14",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "schema": "juncture-native-build-v1"
+}

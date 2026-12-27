@@ -4,6 +4,7 @@ import sys
 import pytest
 from langchain_core.callbacks import AsyncCallbackManager, CallbackManager
 from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
+
 from langgraph._internal._config import (
     get_async_callback_manager_for_config,
     get_callback_manager_for_config,
@@ -583,18 +584,18 @@ def test_transcript_change_scan_runs_through_native():
     before = native_count()
 
     assert channel._first_change([equal_copy]) == (None, [(0, original, equal_copy)])
-    assert native_count() == before + 1
+    assert native_count() == before + 2
 
     changed = HumanMessage(content="changed", id="message-1")
     assert channel._first_change([changed]) == (0, [])
-    assert native_count() == before + 2
+    assert native_count() == before + 4
 
     appended = HumanMessage(content="appended", id="message-2")
     assert channel._first_change([original, appended]) == (1, [])
-    assert native_count() == before + 3
+    assert native_count() == before + 5
 
     assert channel._first_change([original]) == (None, [])
-    assert native_count() == before + 4
+    assert native_count() == before + 6
 
 
 def test_transcript_in_place_scan_runs_through_native():
@@ -613,15 +614,15 @@ def test_transcript_in_place_scan_runs_through_native():
 
     second.content = "changed second"
     assert channel._first_changed_in_place({id(second): second}) == 1
-    assert native_count() == before + 2
+    assert native_count() == before + 3
 
     first.content = "changed first"
     assert channel._first_changed_in_place({id(second): second, id(first): first}) == 0
-    assert native_count() == before + 3
+    assert native_count() == before + 6
 
     untracked = HumanMessage(content="untracked", id="message-3")
     assert channel._first_changed_in_place({id(untracked): untracked}) is None
-    assert native_count() == before + 4
+    assert native_count() == before + 7
 
 
 def test_transcript_written_values_run_through_native():
@@ -649,3 +650,16 @@ def test_transcript_written_values_run_through_native():
     assert all(written[id(message)] is message for message in expected)
     # One transcript_written call and one native overwrite check per input.
     assert native_count() == before + 7
+
+
+def test_transcript_recorded_copy_lookup_runs_through_native():
+    channel = TranscriptChannel(list)
+    original = HumanMessage(content="written", id="message-1")
+    snapshot = HumanMessage(content="snapshot", id="message-1")
+    untracked = HumanMessage(content="untracked", id="message-2")
+    channel._copies = {id(original): (original, snapshot)}
+    before = native_count()
+
+    assert channel._recorded(original) is snapshot
+    assert channel._recorded(untracked) is untracked
+    assert native_count() == before + 2
