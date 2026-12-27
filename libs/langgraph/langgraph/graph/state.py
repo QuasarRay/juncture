@@ -129,23 +129,6 @@ def _warn_invalid_state_schema(schema: type[Any] | Any) -> None:
     )
 
 
-def _visible_channel_names(
-    schema: dict[str, BaseChannel | ManagedValueSpec],
-) -> str | list[str]:
-    import sys
-
-    fields = tuple(schema)
-    managed_fields = tuple(
-        key for key, value in schema.items() if is_managed_value(value)
-    )
-    native = sys.modules.get("_langgraph_native")
-    if native is not None and hasattr(native, "state_visible_channel_names"):
-        return native.state_visible_channel_names(fields, managed_fields, ROOT)
-
-    if len(fields) == 1 and fields[0] == ROOT:
-        return ROOT
-    return [key for key, value in schema.items() if not is_managed_value(value)]
-
 
 def _get_node_name(node: StateNode[Any, ContextT]) -> str:
     try:
@@ -1333,8 +1316,26 @@ class StateGraph(Generic[StateT, ContextT, InputT, OutputT]):
         )
 
         # prepare output channels
-        output_channels = _visible_channel_names(self.schemas[self.output_schema])
-        stream_channels = _visible_channel_names(self.channels)
+        import sys
+
+        channel_names: list[str | list[str]] = []
+        native = sys.modules.get("_langgraph_native")
+        for schema in (self.schemas[self.output_schema], self.channels):
+            fields = tuple(schema)
+            managed_fields = tuple(
+                key for key, value in schema.items() if is_managed_value(value)
+            )
+            if native is not None and hasattr(native, "state_visible_channel_names"):
+                channel_names.append(
+                    native.state_visible_channel_names(fields, managed_fields, ROOT)
+                )
+            elif len(fields) == 1 and fields[0] == ROOT:
+                channel_names.append(ROOT)
+            else:
+                channel_names.append(
+                    [key for key, value in schema.items() if not is_managed_value(value)]
+                )
+        output_channels, stream_channels = channel_names
         # Apply builder defaults to node specs. Per-node values always win.
         # Error-handler routing and cache_policy are only assigned to regular
         # nodes. Retry and timeout defaults also apply to error-handler nodes.
