@@ -27,6 +27,31 @@ fn config_has_explicit_checkpoint_coordinate<'py>(
     Ok(false)
 }
 
+#[pyfunction]
+fn config_merge_tags<'py>(
+    base_tags: Option<Bound<'py, PyAny>>,
+    new_tags: Bound<'py, PyAny>,
+    inherited_tags: Bound<'py, PyAny>,
+) -> PyResult<Py<PyAny>> {
+    let py = new_tags.py();
+    let merged = PyList::empty(py);
+    if let Some(base_tags) = base_tags {
+        for tag in base_tags.try_iter()? {
+            merged.append(tag?)?;
+        }
+    }
+    for tag in new_tags.try_iter()? {
+        let tag = tag?;
+        if !inherited_tags
+            .call_method1("__contains__", (&tag,))?
+            .is_truthy()?
+        {
+            merged.append(tag)?;
+        }
+    }
+    Ok(merged.into_any().unbind())
+}
+
 fn extend_tags<'py>(list: &Bound<'py, PyList>, tags: &Bound<'py, PyAny>) -> PyResult<()> {
     for tag in tags.try_iter()? {
         list.append(tag?)?;
@@ -111,6 +136,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
         config_has_explicit_checkpoint_coordinate,
         module
     )?)?;
+    module.add_function(wrap_pyfunction!(config_merge_tags, module)?)?;
     module.add_function(wrap_pyfunction!(get_callback_manager_for_config, module)?)?;
     module.add_function(wrap_pyfunction!(
         get_async_callback_manager_for_config,
