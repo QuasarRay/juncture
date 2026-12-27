@@ -1177,7 +1177,9 @@ class StateGraph(Generic[StateT, ContextT, InputT, OutputT]):
                 if source not in self.nodes and source != START:
                     raise ValueError(f"Found edge starting at unknown node '{source}'")
 
-        if START not in all_sources:
+        if native is not None and hasattr(native, "state_validate_entrypoint"):
+            native.state_validate_entrypoint(all_sources, START)
+        elif START not in all_sources:
             raise ValueError(
                 "Graph must have an entrypoint: add at least one edge from START to another node"
             )
