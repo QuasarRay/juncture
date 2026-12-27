@@ -1394,3 +1394,25 @@ def test_runnable_callable_signature_handles_coroutines_and_generators():
         "runnable_select_injected_arguments",
         "runnable_select_injected_arguments",
     ]
+
+
+def test_state_graph_unknown_edge_source_validation_runs_through_native():
+    from langgraph.graph import END, START, StateGraph
+    from typing_extensions import TypedDict
+
+    class State(TypedDict):
+        value: int
+
+    builder = StateGraph(State)
+    builder.add_node("start", lambda state: state)
+    builder.add_edge(START, "start")
+    builder.add_edge("unknown", "start")
+    builder.add_edge("start", END)
+
+    before = len(_NATIVE_CALLS)
+    with pytest.raises(
+        ValueError, match="Found edge starting at unknown node 'unknown'"
+    ):
+        builder.compile()
+
+    assert _NATIVE_CALLS[before:] == ["state_validate_sources"]

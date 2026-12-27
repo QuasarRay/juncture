@@ -4,23 +4,33 @@ Pinned reference: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
 The requested full test, API and repository parity goal is **not complete**. This record separates evidence for the latest exact pair from earlier results and lists the remaining gates.
 
-The latest exact pair's reports are indexed in [evidence/330f8ea](evidence/330f8ea/README.md). Earlier results remain useful history in [evidence/afe743d](evidence/afe743d/README.md), [evidence/da5b1d8](evidence/da5b1d8/README.md), [evidence/bc881a3](evidence/bc881a3/README.md), [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
+The latest exact pair's reports are indexed in [evidence/cd4b5c6](evidence/cd4b5c6/README.md). Earlier results remain useful history in [evidence/afe743d](evidence/afe743d/README.md), [evidence/da5b1d8](evidence/da5b1d8/README.md), [evidence/bc881a3](evidence/bc881a3/README.md), [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
 
 ## Current exact candidate/native pair
+
+- Candidate: cd4b5c68543c8d5e5a51503654d89813d182336b
+- Native source: 63c5c278b4de63858e15c294e06b1e3c630c41b4
+- Candidate tree: 85d21d66559798acfb562eb22c8c09c040676dd5
+- Native tree: db458641e25c5f125d210307883b1a15d0412be7
+- This pair implements the unknown-edge-source check in `StateGraph.validate()` through a private Rust helper. It is the first subcase of Roadmap 03.6; branch destinations, missing entrypoints and targets, reserved names, declared Command destinations and post-compile warnings remain open.
+- Native contract plus unchanged utility tests pass **106 tests**. The complete no-service `test_pregel.py` module passes **485 tests**, with all 40 snapshots passing. Pair inspection and the CPython 3.12 build receipt pass. Full API and repository parity remains incomplete.
+
+## Verified on the current pair
+
+- Native contract suite plus unchanged upstream `tests/test_utils.py`: **106 passed, 1 warning**. JUnit: [native and utilities](evidence/cd4b5c6/native-utils-cp312.xml).
+- The exact native contract and upstream `test_graph_validation` / `test_graph_validation_with_command` cases pass **3 tests**. JUnit: [graph validation](evidence/cd4b5c6/graph-validation-cp312.xml).
+- Full no-service `tests/test_pregel.py` on CPython 3.12.16: **485 passed, 28 warnings**, all 40 snapshots passed. JUnit: [Pregel module](evidence/cd4b5c6/pregel-no-service-cp312.xml).
+- Rust format, workspace tests (**3 passed**) and Clippy with warnings denied pass. Ruff check and Ruff format pass for the changed Python wrapper and native contract.
+- The paired native artifact and receipt are [native binary](evidence/cd4b5c6/native-cp312.so) and [build receipt](evidence/cd4b5c6/pair-build-cp312.json).
+- The full core suite and service lanes were not rerun on this pair. This subcase does not close Roadmap 03.6 or full parity.
+
+## Previous exact candidate/native pair (configuration merge parity)
 
 - Candidate: 330f8ea7e9cafe7abd553101d93cbf091adf180a
 - Native source: 76a32cfdce552440b83b077135383600f0490ee0
 - Candidate tree: f95cc54480401e2888a6b26fafb1bec2b68d5438
 - Native tree: 735125a7244070eace868ce77cf84a7eab384130
-- This pair closes Roadmap 03.5: tags, configurable values, all callback merge cases, metadata copying and the recursion-limit sentinel run through private Rust helpers with upstream behavior and signatures preserved.
-- Native contract plus unchanged utility tests pass **105 tests**. The full core no-service suite passes **3,524 tests**, skips 43 and passes all 58 snapshots. Pair inspection and the CPython 3.12 build receipt pass. Full API and repository parity remains incomplete.
-
-## Verified on the current pair
-
-- Native contract suite plus unchanged upstream `tests/test_utils.py`: **105 passed, 1 warning**. JUnit: [native and utilities](evidence/330f8ea/native-utils-cp312.xml).
-- Full core suite without services: **3,524 passed, 43 skipped, 358 warnings**; all 58 snapshots passed. JUnit: [core no-service](evidence/330f8ea/core-no-service-cp312.xml).
-- An isolated environment override check passed at `LANGGRAPH_DEFAULT_RECURSION_LIMIT=73`. Rust format, workspace tests (**3 passed**), Clippy with warnings denied, Ruff and Ruff format all pass. The paired native artifact and receipt are [native binary](evidence/330f8ea/native-cp312.so) and [build receipt](evidence/330f8ea/pair-build-cp312.json).
-- Other interpreter versions, service lanes, prebuilt, checkpoint, SDK, CLI, conformance, cross-platform and API identity gates still need current-pair evidence. The overall parity goal is not complete.
+- Tags, configurable values, callback merges, metadata copying and recursion-limit sentinel behavior run through private Rust helpers. Evidence: [exact pair 330f8ea](evidence/330f8ea/README.md).
 
 ## Previous exact candidate/native pair (explicit checkpoint coordinate reset)
 
