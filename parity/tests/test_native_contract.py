@@ -1442,3 +1442,140 @@ def test_state_graph_missing_entrypoint_validation_runs_through_native():
         "state_validate_sources",
         "state_validate_entrypoint",
     ]
+
+
+def test_state_graph_unknown_branch_target_validation_runs_through_native():
+    from langgraph.graph import START, StateGraph
+    from typing_extensions import TypedDict
+
+    class State(TypedDict):
+        value: int
+
+    def route(state: State) -> str:
+        return "missing"
+
+    builder = StateGraph(State)
+    builder.add_node("start", lambda state: state)
+    builder.add_edge(START, "start")
+    builder.add_conditional_edges("start", route, {"missing": "ghost"})
+
+    before = len(_NATIVE_CALLS)
+    with pytest.raises(
+        ValueError,
+        match="At 'start' node, 'route' branch found unknown target 'ghost'",
+    ):
+        builder.compile()
+
+    assert _NATIVE_CALLS[before:] == [
+        "state_validate_sources",
+        "state_validate_entrypoint",
+        "state_validate_branch_targets",
+    ]
+
+
+def test_state_graph_unknown_edge_target_validation_runs_through_native():
+    from langgraph.graph import START, StateGraph
+    from typing_extensions import TypedDict
+
+    class State(TypedDict):
+        value: int
+
+    builder = StateGraph(State)
+    builder.add_node("start", lambda state: state)
+    builder.add_edge(START, "start")
+    builder.add_edge("start", "ghost")
+
+    before = len(_NATIVE_CALLS)
+    with pytest.raises(ValueError, match="Found edge ending at unknown node `ghost`"):
+        builder.compile()
+
+    assert _NATIVE_CALLS[before:] == [
+        "state_validate_sources",
+        "state_validate_entrypoint",
+        "state_validate_edge_targets",
+    ]
+
+
+def test_state_graph_unknown_declared_command_target_validation_runs_through_native():
+    from typing import Literal
+
+    from langgraph.graph import START, StateGraph
+    from langgraph.types import Command
+    from typing_extensions import TypedDict
+
+    class State(TypedDict):
+        value: int
+
+    def node(state: State) -> Command[Literal["ghost"]]:
+        return Command(goto="ghost")
+
+    builder = StateGraph(State)
+    builder.add_node("start", node)
+    builder.add_edge(START, "start")
+
+    before = len(_NATIVE_CALLS)
+    with pytest.raises(ValueError, match="Found edge ending at unknown node `ghost`"):
+        builder.compile()
+
+    assert _NATIVE_CALLS[before:] == [
+        "state_validate_sources",
+        "state_validate_entrypoint",
+        "state_validate_edge_targets",
+    ]
+
+
+def test_state_graph_reserved_node_names_run_through_native():
+    from langgraph._internal._constants import NS_END, NS_SEP
+    from langgraph.graph import END, START, StateGraph
+    from typing_extensions import TypedDict
+
+    class State(TypedDict):
+        value: int
+
+    invalid_names = (
+        (START, f"Node `{START}` is reserved."),
+        (END, f"Node `{END}` is reserved."),
+        (
+            f"bad{NS_SEP}name",
+            f"'{NS_SEP}' is a reserved character and is not allowed in the node names.",
+        ),
+        (
+            f"bad{NS_END}name",
+            f"'{NS_END}' is a reserved character and is not allowed in the node names.",
+        ),
+    )
+
+    for name, expected in invalid_names:
+        builder = StateGraph(State)
+        before = len(_NATIVE_CALLS)
+        with pytest.raises(ValueError) as caught:
+            builder.add_node(name, lambda state: state)
+        assert str(caught.value) == expected
+        assert _NATIVE_CALLS[before:] == ["state_validate_node_name"]
+
+
+def test_state_graph_post_compile_mutations_keep_warning_messages(caplog):
+    from langgraph.graph import START, StateGraph
+    from typing_extensions import TypedDict
+
+    class State(TypedDict):
+        value: int
+
+    builder = StateGraph(State)
+    builder.add_node("start", lambda state: state)
+    builder.add_edge(START, "start")
+    builder.compile()
+
+    def route(state: State) -> str:
+        return "late"
+
+    with caplog.at_level(30, logger="langgraph.graph.state"):
+        builder.add_node("late", lambda state: state)
+        builder.add_edge("start", "late")
+        builder.add_conditional_edges("start", route, {"late": "late"})
+
+    assert [record.getMessage() for record in caplog.records] == [
+        "Adding a node to a graph that has already been compiled. This will not be reflected in the compiled graph.",
+        "Adding an edge to a graph that has already been compiled. This will not be reflected in the compiled graph.",
+        "Adding an edge to a graph that has already been compiled. This will not be reflected in the compiled graph.",
+    ]
