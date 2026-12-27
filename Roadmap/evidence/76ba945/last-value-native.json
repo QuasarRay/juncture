@@ -34,5 +34,47 @@
   },
   "warning": "AnyIO's pytest plugin imports the deprecated pytest CallSpec2 alias; this is an environment warning, not a test failure.",
   "temporary_build_artifact_removed": true,
-  "candidate_worktree_clean_after_run": true
+  "candidate_worktree_clean_after_run": true,
+  "channel_suite_by_python": [
+    {
+      "python": "3.11.18",
+      "native_artifact_sha256": "d25aa7f16daab98decb53c135d647cbbf6bc3fc8493d0746379afda2c6153ce1",
+      "junit": "test-channels-native-cp311.xml",
+      "passed": 39,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "python": "3.12.16",
+      "native_artifact_sha256": "461c7e3e42a97291ca1acbcb2d3a9ac64c56f67257fbc15664c84fa793ccedc4",
+      "junit": "test-channels-native-cp312.xml",
+      "passed": 39,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "python": "3.13.18",
+      "native_artifact_sha256": "fc93d62e69a1bb7f3fd87417a779f0892fb126dba89c74a7f8461a18ff38435b",
+      "junit": "test-channels-native-cp313.xml",
+      "passed": 39,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "python": "3.14.10",
+      "native_artifact_sha256": "d0e738f1fc0954cf6abf95b5ef0b518f39c159c22c360b800350517a74dafb34",
+      "junit": "test-channels-native-cp314.xml",
+      "passed": 39,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 1
+    }
+  ]
 }
