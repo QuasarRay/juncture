@@ -1,4 +1,4 @@
-# Roadmap 04.4 and 04.5 evidence
+# Roadmap 04.4, 04.5 and 04.6 evidence
 
 Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
@@ -24,6 +24,12 @@ Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 - The unchanged upstream `tests/test_encrypted.py` module passes **17 tests** on CPython 3.12.16. JUnit: [test-encrypted-cp312.xml](test-encrypted-cp312.xml).
 - The [encrypted serde contract](encrypted-serde-contract.py) compares pinned upstream, candidate Python fallback and candidate native behavior with test-only AES keys. It checks the `msgpack+aes` typed tag, successful UUID round-trip, rejection under a wrong key, strict-mode data fallback and explicit inner allowlist reconstruction. Results and failure details match.
 - The serializer uses LangGraph's existing PyCryptodome EAX interface and payload framing. The test evidence establishes behavior parity without adding a separate cipher mode or weakening the inner allowlist.
+
+## Roadmap 04.6: cache key and namespace contract
+
+- The [cache contract](cache-contract.py) exercises synchronous and asynchronous `get`/`set` and `clear` operations on `InMemoryCache` and `SqliteCache`. It checks equal user keys in separate namespaces, batched reads with a miss, a TTL entry while live and after expiry, selective namespace clearing, and full clearing.
+- The contract passes on pinned upstream, candidate Python fallback, and the paired native build. The unchanged upstream cache/Pregel selection (`test_delta_channel_node_cache.py` and `test_pregel.py -k cache`, with `NO_DOCKER=true`) passes **17 tests** on upstream and candidate. JUnit: [upstream](cache-core-upstream-cp312.xml), [candidate native](cache-core-cp312.xml).
+- The cache base, memory backend, SQLite backend, and delta-channel node-cache test files have byte-identical SHA-256 hashes in the pinned checkout and candidate; see [cache-source-hashes.txt](cache-source-hashes.txt). This pair needed no cache source edit; the candidate carries the same public types and implementation and now has direct sync/async backend evidence.
 
 ## Open gate
 

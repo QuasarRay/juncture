@@ -1,0 +1,17 @@
+Pinned upstream: /home/astral/AI/langgraph
+Candidate: /home/astral/AI/.worktrees/juncture-langgraph-transcript
+Algorithm: SHA-256
+
+libs/checkpoint/langgraph/cache/base/__init__.py
+B0DA57A4A15B6B67A266526F167AB7D34DD997DFD15CFBF6FCE0AE3FD02F5DD4
+
+libs/checkpoint/langgraph/cache/memory/__init__.py
+E447D0ED9719A0EE172A714E4F77D0B343A6E7DF2C9E38EFE939F2F88816A4AF
+
+libs/checkpoint-sqlite/langgraph/cache/sqlite/__init__.py
+4F6143204A0931BEF71BB6E12D25082CF6A0FAA8BD76F373B5ACD5219E9ABBB5
+
+libs/langgraph/tests/test_delta_channel_node_cache.py
+5190810523DB06926049A688DBC9B0746CA8B0A8A39B720B18834CB56A466306
+
+All four hashes match the pinned upstream and candidate copies.

@@ -12,13 +12,14 @@ The latest exact pair's reports are indexed in [evidence/cf79269](evidence/cf792
 - Native source: c70857036cc132ba19b66259b69d012597077571
 - Candidate tree: 67a03369445dcf60228f0757a2dbfc042a246cd4
 - Native tree: 66ae3fd75f0763e155f04d6049e4750806066a6e
-- This pair adds Rust-backed union type-argument extraction for graph schema allowlists. It proves PEP 604 and `typing.Union` traversal, keeps separate graph schemas isolated, and verifies the established encrypted serializer contract. Roadmap 04.4 remains open for its strict CPython 3.13 Pregel gate after Roadmap 09.
+- This pair adds Rust-backed union type-argument extraction for graph schema allowlists. It proves PEP 604 and `typing.Union` traversal, keeps separate graph schemas isolated, and verifies the established encrypted serializer contract. It also confirms memory and SQLite cache behavior against the pinned source. Roadmap 04.4 remains open for its strict CPython 3.13 Pregel gate after Roadmap 09.
 
 ## Verified on the current pair
 
 - Unchanged upstream `tests/test_serde_allowlist.py`: **12 passed** on CPython 3.12.16. JUnit: [serde allowlist](evidence/cf79269/serde-allowlist-cp312.xml).
 - The [graph allowlist contract](evidence/cf79269/graph-allowlist-contract.py) compares pinned upstream, candidate Python fallback and candidate native behavior for PEP 604 unions, `typing.Union` and graph isolation. All results match.
 - The unchanged upstream `tests/test_encrypted.py` module passes **17 tests**. The [encrypted serde contract](evidence/cf79269/encrypted-serde-contract.py) confirms the `msgpack+aes` tag, successful decryption, wrong-key failure and strict/explicit inner allowlist behavior with test keys; pinned upstream and both candidate paths agree.
+- Pinned upstream and candidate each pass **17 cache-selected tests** across `test_delta_channel_node_cache.py` and `test_pregel.py -k cache` with `NO_DOCKER=true`. The [cache contract](evidence/cf79269/cache-contract.py) separately passes sync and async memory/SQLite checks on upstream, candidate Python fallback and candidate native; namespace isolation, batches, misses, live/expired TTL and selective clear agree.
 - Rust format, workspace tests (**8 passed**) and Clippy with warnings denied pass. Ruff passes for the changed owner and contract. Pair inspection and CPython 3.12.16 build receipt verification pass.
 - The paired artifact and receipt are [native binary](evidence/cf79269/native-cp312.so) and [build receipt](evidence/cf79269/native-cp312.json). The strict CPython 3.13 Pregel gate is deferred until 09.1–09.10 are ready; full LangGraph test, API and repository parity remain incomplete.
 
