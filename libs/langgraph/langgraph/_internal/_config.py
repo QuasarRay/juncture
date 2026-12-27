@@ -156,6 +156,43 @@ def _merge_callbacks(base: Callbacks, new: Callbacks) -> Callbacks:
     raise NotImplementedError(f"Unsupported callback types: {type(base)}, {type(new)}")
 
 
+def _get_native_extension() -> Any | None:
+    """Load Juncture's extension when it is available."""
+    import importlib.machinery
+    import importlib.util
+    import os
+    import sys
+    from pathlib import Path
+
+    name = "_langgraph_native"
+    if name in sys.modules:
+        return sys.modules[name]
+    library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+    if library is None:
+        native_dir = Path(__file__).parents[1] / "channels"
+        library = next(
+            (
+                str(native_dir / f"{name}{suffix}")
+                for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                if (native_dir / f"{name}{suffix}").is_file()
+            ),
+            None,
+        )
+    if library is None:
+        return None
+    spec = importlib.util.spec_from_file_location(name, library)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load Juncture native extension from {library}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    try:
+        spec.loader.exec_module(module)
+    except BaseException:
+        sys.modules.pop(name, None)
+        raise
+    return module
+
+
 def merge_configs(*configs: RunnableConfig | None) -> RunnableConfig:
     """Merge multiple configs into one.
 
@@ -256,41 +293,12 @@ def get_callback_manager_for_config(
     Returns:
         CallbackManager: The callback manager.
     """
-    import importlib.machinery
-    import importlib.util
-    import os
-    import sys
-    from pathlib import Path
-
     from langchain_core.callbacks.manager import CallbackManager
 
-    name = "_langgraph_native"
-    if name not in sys.modules:
-        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
-        if library is None:
-            native_dir = Path(__file__).parents[1] / "channels"
-            library = next(
-                (
-                    str(native_dir / f"{name}{suffix}")
-                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                    if (native_dir / f"{name}{suffix}").is_file()
-                ),
-                None,
-            )
-        if library is None:
-            raise ImportError("Juncture native extension is not installed")
-        spec = importlib.util.spec_from_file_location(name, library)
-        if spec is None or spec.loader is None:
-            raise ImportError(f"Cannot load Juncture native extension from {library}")
-        module = importlib.util.module_from_spec(spec)
-        sys.modules[name] = module
-        try:
-            spec.loader.exec_module(module)
-        except BaseException:
-            sys.modules.pop(name, None)
-            raise
-
-    return sys.modules[name].get_callback_manager_for_config(
+    native = _get_native_extension()
+    if native is None:
+        raise ImportError("Juncture native extension is not installed")
+    return native.get_callback_manager_for_config(
         config, tags, CallbackManager, _get_tracing_metadata_defaults
     )
 
@@ -307,39 +315,10 @@ def get_async_callback_manager_for_config(
     Returns:
         AsyncCallbackManager: The async callback manager.
     """
-    import importlib.machinery
-    import importlib.util
-    import os
-    import sys
-    from pathlib import Path
-
-    name = "_langgraph_native"
-    if name not in sys.modules:
-        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
-        if library is None:
-            native_dir = Path(__file__).parents[1] / "channels"
-            library = next(
-                (
-                    str(native_dir / f"{name}{suffix}")
-                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                    if (native_dir / f"{name}{suffix}").is_file()
-                ),
-                None,
-            )
-        if library is None:
-            raise ImportError("Juncture native extension is not installed")
-        spec = importlib.util.spec_from_file_location(name, library)
-        if spec is None or spec.loader is None:
-            raise ImportError(f"Cannot load Juncture native extension from {library}")
-        module = importlib.util.module_from_spec(spec)
-        sys.modules[name] = module
-        try:
-            spec.loader.exec_module(module)
-        except BaseException:
-            sys.modules.pop(name, None)
-            raise
-
-    return sys.modules[name].get_async_callback_manager_for_config(
+    native = _get_native_extension()
+    if native is None:
+        raise ImportError("Juncture native extension is not installed")
+    return native.get_async_callback_manager_for_config(
         config, tags, AsyncCallbackManager, _get_tracing_metadata_defaults
     )
 
@@ -386,6 +365,7 @@ def ensure_config(*configs: RunnableConfig | None) -> RunnableConfig:
     # ambient one, since a child reusing the parent's thread id still addresses
     # its own root namespace, not the parent task's. Configs that only refine
     # other keys keep the ambient and shallow-merge over it below.
+    native = _get_native_extension()
     if empty.get(CONF):
         for config in configs:
             if config is None:
@@ -393,10 +373,17 @@ def ensure_config(*configs: RunnableConfig | None) -> RunnableConfig:
             explicit_configurable = config.get(CONF)
             if not explicit_configurable:
                 continue
-            if any(
-                _is_not_empty(explicit_configurable.get(k))
-                for k in _CHECKPOINT_COORDINATE_KEYS
-            ):
+            has_explicit_coordinates = (
+                native.config_has_explicit_checkpoint_coordinate(
+                    explicit_configurable, _CHECKPOINT_COORDINATE_KEYS
+                )
+                if native is not None
+                else any(
+                    _is_not_empty(explicit_configurable.get(k))
+                    for k in _CHECKPOINT_COORDINATE_KEYS
+                )
+            )
+            if has_explicit_coordinates:
                 empty[CONF] = {}
                 break
     for config in configs:
