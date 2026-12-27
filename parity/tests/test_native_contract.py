@@ -595,3 +595,30 @@ def test_transcript_change_scan_runs_through_native():
 
     assert channel._first_change([original]) == (None, [])
     assert native_count() == before + 4
+
+
+def test_transcript_in_place_scan_runs_through_native():
+    channel = TranscriptChannel(list)
+    first = HumanMessage(content="first", id="message-1")
+    second = HumanMessage(content="second", id="message-2")
+    channel._log = [first, second]
+    channel._copies = {
+        id(first): (first, HumanMessage(content="first", id="message-1")),
+        id(second): (second, HumanMessage(content="second", id="message-2")),
+    }
+    before = native_count()
+
+    assert channel._first_changed_in_place({}) is None
+    assert native_count() == before + 1
+
+    second.content = "changed second"
+    assert channel._first_changed_in_place({id(second): second}) == 1
+    assert native_count() == before + 2
+
+    first.content = "changed first"
+    assert channel._first_changed_in_place({id(second): second, id(first): first}) == 0
+    assert native_count() == before + 3
+
+    untracked = HumanMessage(content="untracked", id="message-3")
+    assert channel._first_changed_in_place({id(untracked): untracked}) is None
+    assert native_count() == before + 4
