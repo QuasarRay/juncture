@@ -4,7 +4,9 @@ import sys
 import pytest
 from langchain_core.callbacks import AsyncCallbackManager, CallbackManager
 from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
+from langchain_core.runnables.config import var_child_runnable_config
 from langgraph._internal._config import (
+    ensure_config,
     get_async_callback_manager_for_config,
     get_callback_manager_for_config,
 )
@@ -574,6 +576,28 @@ def test_callback_manager_configuration_runs_through_native():
     assert reused.inheritable_tags == ["base", "config", "extra"]
     assert reused.inheritable_metadata == {"base": "value", "call": "value"}
     assert native_count() == before + 3
+
+
+def test_explicit_thread_coordinate_clears_ambient_namespace_through_native():
+    ambient = {
+        "configurable": {
+            "thread_id": "parent",
+            "checkpoint_ns": "parent:task",
+            "checkpoint_id": "checkpoint-1",
+        }
+    }
+    explicit = {"configurable": {"thread_id": "child"}}
+    token = var_child_runnable_config.set(ambient)
+    before = native_count()
+    try:
+        merged = ensure_config(explicit)
+    finally:
+        var_child_runnable_config.reset(token)
+
+    assert merged["configurable"] == {"thread_id": "child"}
+    assert ambient["configurable"]["checkpoint_ns"] == "parent:task"
+    assert explicit == {"configurable": {"thread_id": "child"}}
+    assert native_count() == before + 1
 
 
 def test_transcript_change_scan_runs_through_native():
