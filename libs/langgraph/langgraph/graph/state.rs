@@ -126,10 +126,44 @@ fn state_select_binop_reducer<'py>(annotation: Bound<'py, PyAny>) -> PyResult<Py
     Ok(reducer.unbind())
 }
 
+#[pyfunction]
+fn state_dataclass_field_default<'py>(
+    name: &str,
+    schema: Bound<'py, PyAny>,
+) -> PyResult<(bool, Py<PyAny>)> {
+    let py = schema.py();
+    let dataclasses = PyModule::import(py, "dataclasses")?;
+    let fields = dataclasses.getattr("fields")?.call1((&schema,))?;
+    let missing = dataclasses.getattr("MISSING")?;
+    let ellipsis = PyModule::import(py, "builtins")?.getattr("Ellipsis")?;
+
+    for field in fields.try_iter()? {
+        let field = field?;
+        if field.getattr("name")?.extract::<String>()? != name {
+            continue;
+        }
+
+        let default = field.getattr("default")?;
+        if !default.is(&missing) && !default.is(&ellipsis) {
+            return Ok((true, default.unbind()));
+        }
+
+        let default_factory = field.getattr("default_factory")?;
+        if !default_factory.is(&missing) {
+            return Ok((true, default_factory.call0()?.unbind()));
+        }
+
+        return Ok((false, py.None()));
+    }
+
+    Ok((false, py.None()))
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_field_table, module)?)?;
     module.add_function(wrap_pyfunction!(state_unwrap_required_annotation, module)?)?;
     module.add_function(wrap_pyfunction!(state_select_binop_reducer, module)?)?;
+    module.add_function(wrap_pyfunction!(state_dataclass_field_default, module)?)?;
     Ok(())
 }
 
