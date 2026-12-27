@@ -179,6 +179,11 @@ fn config_merge_callback_managers<'py>(
     Ok(base.call_method1("merge", (new,))?.unbind())
 }
 
+#[pyfunction]
+fn config_copy_callbacks(value: Bound<'_, PyAny>) -> PyResult<Py<PyAny>> {
+    Ok(value.call_method0("copy")?.unbind())
+}
+
 fn extend_tags<'py>(list: &Bound<'py, PyList>, tags: &Bound<'py, PyAny>) -> PyResult<()> {
     for tag in tags.try_iter()? {
         list.append(tag?)?;
@@ -277,6 +282,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
         module
     )?)?;
     module.add_function(wrap_pyfunction!(config_merge_callback_managers, module)?)?;
+    module.add_function(wrap_pyfunction!(config_copy_callbacks, module)?)?;
     module.add_function(wrap_pyfunction!(get_callback_manager_for_config, module)?)?;
     module.add_function(wrap_pyfunction!(
         get_async_callback_manager_for_config,
