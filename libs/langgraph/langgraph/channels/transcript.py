@@ -413,14 +413,11 @@ class TranscriptChannel(BaseChannel[list, Any, Any]):
 
 def _written(values: Sequence[Any]) -> dict[int, Any]:
     """The objects one step's writes hold, by `id`."""
-    written = {}
-    for value in values:
-        is_overwrite, overwrite = _get_overwrite(value)
-        if is_overwrite:
-            value = overwrite
-        for m in value if isinstance(value, list) else (value,):
-            written[id(m)] = m
-    return written
+    import sys
+
+    return sys.modules["_langgraph_native"].transcript_written(
+        values, _get_overwrite, list, id
+    )
 
 
 def _reduce(value: Any, values: Sequence[Any]) -> Any:
