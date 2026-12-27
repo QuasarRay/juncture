@@ -393,9 +393,9 @@ class TranscriptChannel(BaseChannel[list, Any, Any]):
 
     def _recorded(self, m: Any) -> Any:
         """`m` as it was last written or loaded."""
-        recorded = self._copies.get(id(m))
-        # Missing only for a message listed twice that lost one of its positions.
-        return m if recorded is None else recorded[1]
+        import sys
+
+        return sys.modules["_langgraph_native"].transcript_recorded(self._copies, m, id)
 
     def _differs(self, old: Any, new: Any) -> bool:
         """Whether `new` differs from `old` as it was last written or loaded."""
