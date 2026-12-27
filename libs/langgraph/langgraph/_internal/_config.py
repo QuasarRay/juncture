@@ -397,11 +397,14 @@ def ensure_config(*configs: RunnableConfig | None) -> RunnableConfig:
                     # preserved when later configs (e.g. invoke-time) only
                     # specify a subset of keys like thread_id.
                     existing = empty.get(k)
-                    empty[k] = (
-                        {**cast(dict, existing), **cast(dict, v)}
-                        if existing
-                        else cast(dict, v).copy()
-                    )
+                    if native is not None:
+                        empty[k] = native.config_merge_configurable(existing, v)
+                    else:
+                        empty[k] = (
+                            {**cast(dict, existing), **cast(dict, v)}
+                            if existing
+                            else cast(dict, v).copy()
+                        )
                 elif k == "callbacks":
                     empty["callbacks"] = _merge_callbacks(
                         empty.get("callbacks"), cast(Callbacks, v)
