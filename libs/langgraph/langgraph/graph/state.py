@@ -2023,6 +2023,11 @@ def _get_json_schema(
     name: str,
 ) -> dict[str, Any]:
     if isclass(typ) and issubclass(typ, BaseModel):
+        import sys
+
+        native = sys.modules.get("_langgraph_native")
+        if native is not None:
+            return native.state_pydantic_json_schema(typ)
         return typ.model_json_schema()
     elif is_typeddict(typ):
         return TypeAdapter(typ).json_schema()
