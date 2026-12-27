@@ -330,15 +330,11 @@ class TranscriptChannel(BaseChannel[list, Any, Any]):
         Raises:
             ValueError: If `ref` is not the pointer `checkpoint()` gives now.
         """
-        if ref != (self._transcript_id, len(self._log)):
-            raise ValueError(
-                f"Channel '{self.key}' points at {self._transcript_id!r} through "
-                f"{len(self._log)}, not at {ref}"
-            )
-        if ref.transcript_id != self._saved_id:
-            self._has_later_entries = False
-        self._saved_id = ref.transcript_id
-        self._base = ref.head
+        import sys
+
+        sys.modules["_langgraph_native"].transcript_after_put(
+            self, ref, operator.ne
+        )
 
     def _record(
         self,
