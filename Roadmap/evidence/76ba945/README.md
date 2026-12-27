@@ -2,7 +2,7 @@
 
 Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
-Current-pair package results are in the [four-interpreter test matrix](test-matrix/README.md). Candidate path/API and Rust projection findings are in the [identity audit](identity-audit.md), with the [starting-path crosswalk](path-crosswalk.tsv) and [namespace wheel receipt](namespace-wheel-probe.json).
+Current-pair package results are in the [four-interpreter test matrix](test-matrix/README.md). Candidate path/API and Rust projection findings are in the [identity audit](identity-audit.md), with the [starting-path crosswalk](path-crosswalk.tsv), [namespace wheel receipt](namespace-wheel-probe.json), and [native LastValue test receipt](last-value-native.json).
 
 ## Exact source pair
 

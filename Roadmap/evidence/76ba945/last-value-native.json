@@ -1,0 +1,38 @@
+{
+  "candidate_revision": "76ba94590d56512edd65440aae468078aa216118",
+  "native_source_revision": "f06c0c94afb644cf5da4b6874551b206a643ba3d",
+  "python": "3.12.16",
+  "native_artifact": {
+    "kind": "temporary CPython extension",
+    "sha256": "461c7e3e42a97291ca1acbcb2d3a9ac64c56f67257fbc15664c84fa793ccedc4",
+    "loaded_through": "JUNCTURE_NATIVE_LIBRARY"
+  },
+  "environment": {
+    "sync": "uv sync --frozen --group test",
+    "cargo_target": "isolated temporary CARGO_TARGET_DIR",
+    "no_docker": false,
+    "langgraph_test_fast": "0",
+    "langsmith_tracing": false
+  },
+  "results": {
+    "P1767": {
+      "node": "tests/test_channels.py::test_last_value",
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": "test-last-value-native-cp312.xml"
+    },
+    "test_channels.py": {
+      "passed": 39,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "junit": "test-channels-native-cp312.xml"
+    }
+  },
+  "warning": "AnyIO's pytest plugin imports the deprecated pytest CallSpec2 alias; this is an environment warning, not a test failure.",
+  "temporary_build_artifact_removed": true,
+  "candidate_worktree_clean_after_run": true
+}
