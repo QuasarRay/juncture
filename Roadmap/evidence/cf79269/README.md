@@ -1,4 +1,4 @@
-# Roadmap 04.4 progress: graph schema union traversal
+# Roadmap 04.4 and 04.5 evidence
 
 Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
@@ -19,6 +19,12 @@ Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 - Rust format, workspace tests (**8 passed**) and Clippy with warnings denied pass. Ruff passes for the changed owner and contract. Pair inspection and build receipt verification pass.
 - The paired artifact and receipt are [native-cp312.so](native-cp312.so) and [native-cp312.json](native-cp312.json).
 
+## Roadmap 04.5: encrypted typed serde
+
+- The unchanged upstream `tests/test_encrypted.py` module passes **17 tests** on CPython 3.12.16. JUnit: [test-encrypted-cp312.xml](test-encrypted-cp312.xml).
+- The [encrypted serde contract](encrypted-serde-contract.py) compares pinned upstream, candidate Python fallback and candidate native behavior with test-only AES keys. It checks the `msgpack+aes` typed tag, successful UUID round-trip, rejection under a wrong key, strict-mode data fallback and explicit inner allowlist reconstruction. Results and failure details match.
+- The serializer uses LangGraph's existing PyCryptodome EAX interface and payload framing. The test evidence establishes behavior parity without adding a separate cipher mode or weakening the inner allowlist.
+
 ## Open gate
 
-Roadmap 04.4 remains open until the strict CPython 3.13 Pregel lane can be repeated after Roadmap 09 is ready. Track 09.1–09.10 are still unchecked. This evidence closes only the union and graph-scope subcase.
+Roadmap 04.4 remains open until the strict CPython 3.13 Pregel lane can be repeated after Roadmap 09 is ready. Track 09.1–09.10 are still unchecked. The 04.4 union and graph-scope subcase and the 04.5 encryption step are verified here.
