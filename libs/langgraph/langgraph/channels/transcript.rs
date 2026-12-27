@@ -197,6 +197,32 @@ fn transcript_after_put<'py>(
 }
 
 #[pyfunction]
+fn transcript_fork_plan<'py>(
+    k: usize,
+    base: usize,
+    has_later_entries: Bound<'py, PyAny>,
+    transcript_id: Bound<'py, PyAny>,
+    saved_id: Bound<'py, PyAny>,
+    less_than: Bound<'py, PyAny>,
+    equal: Bound<'py, PyAny>,
+) -> PyResult<(bool, Option<usize>)> {
+    let moves_base: bool = less_than.call1((k, base))?.extract()?;
+    let later_entry_conflict = if moves_base {
+        false
+    } else if has_later_entries.is_truthy()? {
+        equal.call1((&transcript_id, &saved_id))?.extract()?
+    } else {
+        false
+    };
+
+    if moves_base || later_entry_conflict {
+        Ok((true, Some(k.min(base))))
+    } else {
+        Ok((transcript_id.is_none(), None))
+    }
+}
+
+#[pyfunction]
 fn transcript_record<'py>(
     log: Bound<'py, PyAny>,
     copies: Bound<'py, PyAny>,
@@ -299,6 +325,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(transcript_recorded, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_differs, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_after_put, module)?)?;
+    module.add_function(wrap_pyfunction!(transcript_fork_plan, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_record, module)?)?;
     Ok(())
 }
