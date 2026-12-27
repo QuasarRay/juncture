@@ -1,0 +1,455 @@
+x_id	old_path	policy	owner_f_id	replacement_owner	native_ids	pytest_tracks	pytest_ids	test_basis	migration_track	status
+X0001	.claude/CLAUDE.md	archive	-	-	-	-	-	-	30	archived in control
+X0002	.claude/agents/rust-expert.md	archive	-	-	-	-	-	-	30	archived in control
+X0003	.claude/rules/cargo.md	archive	-	-	-	-	-	-	30	archived in control
+X0004	.claude/rules/rust-code-style.md	archive	-	-	-	-	-	-	30	archived in control
+X0005	.claude/rules/test_principle.md	archive	-	-	-	-	-	-	30	archived in control
+X0006	.claude/settings.json	archive	-	-	-	-	-	-	30	archived in control
+X0007	.claude/skills/agent-spec-authoring/SKILL.md	archive	-	-	-	-	-	-	30	archived in control
+X0008	.claude/skills/agent-spec-authoring/references/patterns.md	archive	-	-	-	-	-	-	30	archived in control
+X0009	.claude/skills/agent-spec-estimate/SKILL.md	archive	-	-	-	-	-	-	30	archived in control
+X0010	.claude/skills/agent-spec-estimate/references/examples.md	archive	-	-	-	-	-	-	30	archived in control
+X0011	.claude/skills/agent-spec-intent-compiler/SKILL.md	archive	-	-	-	-	-	-	30	archived in control
+X0012	.claude/skills/agent-spec-tool-first/SKILL.md	archive	-	-	-	-	-	-	30	archived in control
+X0013	.claude/skills/agent-spec-tool-first/references/commands.md	archive	-	-	-	-	-	-	30	archived in control
+X0014	.claude/skills/agent-spec-wiki/SKILL.md	archive	-	-	-	-	-	-	30	archived in control
+X0015	.claude/skills/rust-concurrency/SKILL.md	archive	-	-	-	-	-	-	30	archived in control
+X0016	.claude/skills/rust-concurrency/async-io/async-file-operations.md	archive	-	-	-	-	-	-	30	archived in control
+X0017	.claude/skills/rust-concurrency/async-io/async-network-programming.md	archive	-	-	-	-	-	-	30	archived in control
+X0018	.claude/skills/rust-concurrency/async/future-trait.md	archive	-	-	-	-	-	-	30	archived in control
+X0019	.claude/skills/rust-concurrency/async/tokio-sync.md	archive	-	-	-	-	-	-	30	archived in control
+X0020	.claude/skills/rust-concurrency/atomic/aba-problem.md	archive	-	-	-	-	-	-	30	archived in control
+X0021	.claude/skills/rust-concurrency/atomic/memory-ordering.md	archive	-	-	-	-	-	-	30	archived in control
+X0022	.claude/skills/rust-concurrency/basics/cell-types.md	archive	-	-	-	-	-	-	30	archived in control
+X0023	.claude/skills/rust-concurrency/basics/thread-fundamentals.md	archive	-	-	-	-	-	-	30	archived in control
+X0024	.claude/skills/rust-concurrency/channels/channel-selection.md	archive	-	-	-	-	-	-	30	archived in control
+X0025	.claude/skills/rust-concurrency/datastructures/concurrent-collections.md	archive	-	-	-	-	-	-	30	archived in control
+X0026	.claude/skills/rust-concurrency/datastructures/concurrent-map.md	archive	-	-	-	-	-	-	30	archived in control
+X0027	.claude/skills/rust-concurrency/datastructures/crossbeam-extras.md	archive	-	-	-	-	-	-	30	archived in control
+X0028	.claude/skills/rust-concurrency/datastructures/lockfree-queue.md	archive	-	-	-	-	-	-	30	archived in control
+X0029	.claude/skills/rust-concurrency/datastructures/memory-reclamation.md	archive	-	-	-	-	-	-	30	archived in control
+X0030	.claude/skills/rust-concurrency/debugging/concurrent-bugs.md	archive	-	-	-	-	-	-	30	archived in control
+X0031	.claude/skills/rust-concurrency/examples/async-web-server.rs	archive	-	-	-	-	-	-	30	archived in control
+X0032	.claude/skills/rust-concurrency/examples/atomic-counter.rs	archive	-	-	-	-	-	-	30	archived in control
+X0033	.claude/skills/rust-concurrency/examples/lock-free-queue.rs	archive	-	-	-	-	-	-	30	archived in control
+X0034	.claude/skills/rust-concurrency/patterns/concurrent-patterns.md	archive	-	-	-	-	-	-	30	archived in control
+X0035	.claude/skills/rust-concurrency/patterns/error-handling.md	archive	-	-	-	-	-	-	30	archived in control
+X0036	.claude/skills/rust-concurrency/performance/cache-optimization.md	archive	-	-	-	-	-	-	30	archived in control
+X0037	.claude/skills/rust-concurrency/performance/numa-programming.md	archive	-	-	-	-	-	-	30	archived in control
+X0038	.claude/skills/rust-concurrency/runtime/executor-design.md	archive	-	-	-	-	-	-	30	archived in control
+X0039	.claude/skills/rust-concurrency/sync/mutex-rwlock.md	archive	-	-	-	-	-	-	30	archived in control
+X0040	.claude/skills/rust-concurrency/sync/parking-lot.md	archive	-	-	-	-	-	-	30	archived in control
+X0041	.claude/skills/rust-concurrency/sync/std-sync-extras.md	archive	-	-	-	-	-	-	30	archived in control
+X0042	.claude/skills/rust-concurrency/templates/async/async-runtime-config.rs	archive	-	-	-	-	-	-	30	archived in control
+X0043	.claude/skills/rust-concurrency/templates/async/simple-executor.rs	archive	-	-	-	-	-	-	30	archived in control
+X0044	.claude/skills/rust-concurrency/templates/atomic/versioned-pointer.rs	archive	-	-	-	-	-	-	30	archived in control
+X0045	.claude/skills/rust-concurrency/templates/thread-pools/thread-pool-basic.rs	archive	-	-	-	-	-	-	30	archived in control
+X0046	.claude/skills/rust-concurrency/templates/thread-pools/thread-pool-work-stealing.rs	archive	-	-	-	-	-	-	30	archived in control
+X0047	.claude/skills/rust-concurrency/testing/stress-testing.md	archive	-	-	-	-	-	-	30	archived in control
+X0048	.claude/skills/rust-concurrency/threading/rayon-parallel.md	archive	-	-	-	-	-	-	30	archived in control
+X0049	.claude/skills/rust-concurrency/threading/thread-patterns.md	archive	-	-	-	-	-	-	30	archived in control
+X0050	.claude/skills/rust-concurrency/threading/work-stealing.md	archive	-	-	-	-	-	-	30	archived in control
+X0051	.claude/skills/rust-concurrency/timer/timer-patterns.md	archive	-	-	-	-	-	-	30	archived in control
+X0052	.claude/skills/rust-concurrency/tools/analysis/contention-analyzer.rs	archive	-	-	-	-	-	-	30	archived in control
+X0053	.claude/skills/rust-concurrency/tools/contention-analyzer.sh	archive	-	-	-	-	-	-	30	archived in control
+X0054	.claude/skills/rust-concurrency/tools/performance-benchmark.rs	archive	-	-	-	-	-	-	30	archived in control
+X0055	.claude/skills/rust-concurrency/tools/testing/async-test-framework.md	archive	-	-	-	-	-	-	30	archived in control
+X0056	.claude/skills/rust-concurrency/tools/testing/race-condition-detector.rs	archive	-	-	-	-	-	-	30	archived in control
+X0057	.claude/skills/rust-guidelines/00_quality_gates.md	archive	-	-	-	-	-	-	30	archived in control
+X0058	.claude/skills/rust-guidelines/01_ai_guidelines.md	archive	-	-	-	-	-	-	30	archived in control
+X0059	.claude/skills/rust-guidelines/02_application_guidelines.md	archive	-	-	-	-	-	-	30	archived in control
+X0060	.claude/skills/rust-guidelines/03_documentation_guidelines.md	archive	-	-	-	-	-	-	30	archived in control
+X0061	.claude/skills/rust-guidelines/04_ffi_guidelines.md	archive	-	-	-	-	-	-	30	archived in control
+X0062	.claude/skills/rust-guidelines/05_performance_guidelines.md	archive	-	-	-	-	-	-	30	archived in control
+X0063	.claude/skills/rust-guidelines/06_safety_guidelines.md	archive	-	-	-	-	-	-	30	archived in control
+X0064	.claude/skills/rust-guidelines/07_universal_guidelines.md	archive	-	-	-	-	-	-	30	archived in control
+X0065	.claude/skills/rust-guidelines/08_libraries_building_guidelines.md	archive	-	-	-	-	-	-	30	archived in control
+X0066	.claude/skills/rust-guidelines/09_libraries_interoperability_guidelines.md	archive	-	-	-	-	-	-	30	archived in control
+X0067	.claude/skills/rust-guidelines/10_libraries_resilience_guidelines.md	archive	-	-	-	-	-	-	30	archived in control
+X0068	.claude/skills/rust-guidelines/11_libraries_ux_guidelines.md	archive	-	-	-	-	-	-	30	archived in control
+X0069	.claude/skills/rust-guidelines/SKILL.md	archive	-	-	-	-	-	-	30	archived in control
+X0070	.claude/skills/rust-guidelines/references/anti_patterns.md	archive	-	-	-	-	-	-	30	archived in control
+X0071	.claude/skills/rust-hex-arch/SKILL.md	archive	-	-	-	-	-	-	30	archived in control
+X0072	.claude/skills/rust-hex-arch/application_bootstrap.md	archive	-	-	-	-	-	-	30	archived in control
+X0073	.claude/skills/rust-hex-arch/common_pitfalls_to_avoid.md	archive	-	-	-	-	-	-	30	archived in control
+X0074	.claude/skills/rust-hex-arch/database_migrations.md	archive	-	-	-	-	-	-	30	archived in control
+X0075	.claude/skills/rust-hex-arch/domain_error_handling.md	archive	-	-	-	-	-	-	30	archived in control
+X0076	.claude/skills/rust-hex-arch/domain_models_with_validation.md	archive	-	-	-	-	-	-	30	archived in control
+X0077	.claude/skills/rust-hex-arch/domain_traits.md	archive	-	-	-	-	-	-	30	archived in control
+X0078	.claude/skills/rust-hex-arch/essential_dependencies.md	archive	-	-	-	-	-	-	30	archived in control
+X0079	.claude/skills/rust-hex-arch/http_handler.md	archive	-	-	-	-	-	-	30	archived in control
+X0080	.claude/skills/rust-hex-arch/integration_testing_with_real_database.md	archive	-	-	-	-	-	-	30	archived in control
+X0081	.claude/skills/rust-hex-arch/multi_domain_testing.md	archive	-	-	-	-	-	-	30	archived in control
+X0082	.claude/skills/rust-hex-arch/profiling_techniques.md	archive	-	-	-	-	-	-	30	archived in control
+X0083	.claude/skills/rust-hex-arch/project_structure_setup.md	archive	-	-	-	-	-	-	30	archived in control
+X0084	.claude/skills/rust-hex-arch/repository_adapter_implementation.md	archive	-	-	-	-	-	-	30	archived in control
+X0085	.claude/skills/rust-hex-arch/service_implementation.md	archive	-	-	-	-	-	-	30	archived in control
+X0086	.claude/skills/rust-hex-arch/unit_testing_services_with_mocks.md	archive	-	-	-	-	-	-	30	archived in control
+X0087	.claude/skills/systematic-debugging/CREATION-LOG.md	archive	-	-	-	-	-	-	30	archived in control
+X0088	.claude/skills/systematic-debugging/SKILL.md	archive	-	-	-	-	-	-	30	archived in control
+X0089	.claude/skills/systematic-debugging/condition-based-waiting-example.ts	archive	-	-	-	-	-	-	30	archived in control
+X0090	.claude/skills/systematic-debugging/condition-based-waiting.md	archive	-	-	-	-	-	-	30	archived in control
+X0091	.claude/skills/systematic-debugging/defense-in-depth.md	archive	-	-	-	-	-	-	30	archived in control
+X0092	.claude/skills/systematic-debugging/find-polluter.sh	archive	-	-	-	-	-	-	30	archived in control
+X0093	.claude/skills/systematic-debugging/lang-go.md	archive	-	-	-	-	-	-	30	archived in control
+X0094	.claude/skills/systematic-debugging/lang-python.md	archive	-	-	-	-	-	-	30	archived in control
+X0095	.claude/skills/systematic-debugging/lang-rust.md	archive	-	-	-	-	-	-	30	archived in control
+X0096	.claude/skills/systematic-debugging/lang-typescript.md	archive	-	-	-	-	-	-	30	archived in control
+X0097	.claude/skills/systematic-debugging/root-cause-tracing.md	archive	-	-	-	-	-	-	30	archived in control
+X0098	.claude/skills/systematic-debugging/test-academic.md	archive	-	-	-	-	-	-	30	archived in control
+X0099	.claude/skills/systematic-debugging/test-pressure-1.md	archive	-	-	-	-	-	-	30	archived in control
+X0100	.claude/skills/systematic-debugging/test-pressure-2.md	archive	-	-	-	-	-	-	30	archived in control
+X0101	.claude/skills/systematic-debugging/test-pressure-3.md	archive	-	-	-	-	-	-	30	archived in control
+X0102	.env.example	retire	-	-	-	-	-	-	30	explicit retirement
+X0103	.mcp.json	retire	-	-	-	-	-	-	30	explicit retirement
+X0104	CLAUDE.md	archive	-	-	-	-	-	-	30	archived in control
+X0105	Cargo.lock	archive	-	-	-	-	-	-	30	archived in control
+X0106	Cargo.toml	archive	-	-	-	-	-	-	30	archived in control
+X0107	README.zh.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0108	Roadmap/DESIGN.md	control	-	-	-	-	-	-	30	control-only
+X0109	Roadmap/LANGGRAPH-JS-EXAMPLE-LICENSE	control	-	-	-	-	-	-	30	control-only
+X0110	Roadmap/LANGGRAPH-LICENSE	control	-	-	-	-	-	-	30	control-only
+X0111	Roadmap/PACKS.md	control	-	-	-	-	-	-	30	control-only
+X0112	Roadmap/README.md	control	-	-	-	-	-	-	30	control-only
+X0113	Roadmap/RUNBOOK.md	control	-	-	-	-	-	-	30	control-only
+X0114	Roadmap/STEPS.md	control	-	-	-	-	-	-	30	control-only
+X0115	Roadmap/catalog.py	control	-	-	-	-	-	-	30	control-only
+X0116	Roadmap/collect.py	control	-	-	-	-	-	-	30	control-only
+X0117	Roadmap/guide.py	control	-	-	-	-	-	-	30	control-only
+X0118	Roadmap/inventory/imports.tsv	control	-	-	-	-	-	-	30	control-only
+X0119	Roadmap/inventory/other.tsv	control	-	-	-	-	-	-	30	control-only
+X0120	Roadmap/inventory/pytest.sha256	control	-	-	-	-	-	-	30	control-only
+X0121	Roadmap/inventory/pytest.tsv	control	-	-	-	-	-	-	30	control-only
+X0122	Roadmap/inventory/snapshots.tsv	control	-	-	-	-	-	-	30	control-only
+X0123	Roadmap/inventory/sources.tsv	control	-	-	-	-	-	-	30	control-only
+X0124	Roadmap/packs/02.md	control	-	-	-	-	-	-	30	control-only
+X0125	Roadmap/packs/03.md	control	-	-	-	-	-	-	30	control-only
+X0126	Roadmap/packs/04.md	control	-	-	-	-	-	-	30	control-only
+X0127	Roadmap/packs/05.md	control	-	-	-	-	-	-	30	control-only
+X0128	Roadmap/packs/06.md	control	-	-	-	-	-	-	30	control-only
+X0129	Roadmap/packs/07.md	control	-	-	-	-	-	-	30	control-only
+X0130	Roadmap/packs/08.md	control	-	-	-	-	-	-	30	control-only
+X0131	Roadmap/packs/09.md	control	-	-	-	-	-	-	30	control-only
+X0132	Roadmap/packs/10.md	control	-	-	-	-	-	-	30	control-only
+X0133	Roadmap/packs/11.md	control	-	-	-	-	-	-	30	control-only
+X0134	Roadmap/packs/12.md	control	-	-	-	-	-	-	30	control-only
+X0135	Roadmap/packs/13.md	control	-	-	-	-	-	-	30	control-only
+X0136	Roadmap/packs/14.md	control	-	-	-	-	-	-	30	control-only
+X0137	Roadmap/packs/15.md	control	-	-	-	-	-	-	30	control-only
+X0138	Roadmap/packs/16.md	control	-	-	-	-	-	-	30	control-only
+X0139	Roadmap/packs/17.md	control	-	-	-	-	-	-	30	control-only
+X0140	Roadmap/packs/18.md	control	-	-	-	-	-	-	30	control-only
+X0141	Roadmap/packs/19.md	control	-	-	-	-	-	-	30	control-only
+X0142	Roadmap/packs/20.md	control	-	-	-	-	-	-	30	control-only
+X0143	Roadmap/packs/21.md	control	-	-	-	-	-	-	30	control-only
+X0144	Roadmap/packs/22.md	control	-	-	-	-	-	-	30	control-only
+X0145	Roadmap/packs/23.md	control	-	-	-	-	-	-	30	control-only
+X0146	Roadmap/packs/24.md	control	-	-	-	-	-	-	30	control-only
+X0147	Roadmap/packs/25.md	control	-	-	-	-	-	-	30	control-only
+X0148	Roadmap/routing.py	control	-	-	-	-	-	-	30	control-only
+X0149	asset/langfuse.png	retire	-	-	-	-	-	-	30	explicit retirement
+X0150	asset/local-dashboard-1.png	retire	-	-	-	-	-	-	30	explicit retirement
+X0151	asset/local-dashboard-2.png	retire	-	-	-	-	-	-	30	explicit retirement
+X0152	benchmarks/CLAUDE.md	archive	-	-	-	-	-	-	30	archived in control
+X0153	benchmarks/Cargo.toml	archive	-	-	-	-	-	-	30	archived in control
+X0154	benchmarks/README.md	archive	-	-	-	-	-	-	30	archived in control
+X0155	benchmarks/benches/checkpoint.rs	archive	-	-	-	-	-	-	30	archived in control
+X0156	benchmarks/benches/conditional_routing.rs	archive	-	-	-	-	-	-	30	archived in control
+X0157	benchmarks/benches/fanout.rs	archive	-	-	-	-	-	-	30	archived in control
+X0158	benchmarks/benches/sequential.rs	archive	-	-	-	-	-	-	30	archived in control
+X0159	benchmarks/benches/streaming.rs	archive	-	-	-	-	-	-	30	archived in control
+X0160	benchmarks/benches/wide_state.rs	archive	-	-	-	-	-	-	30	archived in control
+X0161	benchmarks/python/.python-version	archive	-	-	-	-	-	-	30	archived in control
+X0162	benchmarks/python/bench_utils.py	archive	-	-	-	-	-	-	30	archived in control
+X0163	benchmarks/python/checkpoint.py	archive	-	-	-	-	-	-	30	archived in control
+X0164	benchmarks/python/conditional_routing.py	archive	-	-	-	-	-	-	30	archived in control
+X0165	benchmarks/python/fanout.py	archive	-	-	-	-	-	-	30	archived in control
+X0166	benchmarks/python/pyproject.toml	archive	-	-	-	-	-	-	30	archived in control
+X0167	benchmarks/python/results_python_checkpoint.json	archive	-	-	-	-	-	-	30	archived in control
+X0168	benchmarks/python/results_python_conditional_routing.json	archive	-	-	-	-	-	-	30	archived in control
+X0169	benchmarks/python/results_python_fanout.json	archive	-	-	-	-	-	-	30	archived in control
+X0170	benchmarks/python/results_python_sequential.json	archive	-	-	-	-	-	-	30	archived in control
+X0171	benchmarks/python/results_python_streaming.json	archive	-	-	-	-	-	-	30	archived in control
+X0172	benchmarks/python/results_python_wide_state.json	archive	-	-	-	-	-	-	30	archived in control
+X0173	benchmarks/python/sequential.py	archive	-	-	-	-	-	-	30	archived in control
+X0174	benchmarks/python/streaming.py	archive	-	-	-	-	-	-	30	archived in control
+X0175	benchmarks/python/uv.lock	archive	-	-	-	-	-	-	30	archived in control
+X0176	benchmarks/python/wide_state.py	archive	-	-	-	-	-	-	30	archived in control
+X0177	benchmarks/results_rust.json	archive	-	-	-	-	-	-	30	archived in control
+X0178	benchmarks/scripts/compare.py	archive	-	-	-	-	-	-	30	archived in control
+X0179	benchmarks/scripts/run_all.sh	archive	-	-	-	-	-	-	30	archived in control
+X0180	benchmarks/src/bin/profile.rs	archive	-	-	-	-	-	-	30	archived in control
+X0181	benchmarks/src/lib.rs	archive	-	-	-	-	-	-	30	archived in control
+X0182	benchmarks/src/profiling.rs	archive	-	-	-	-	-	-	30	archived in control
+X0183	crates/juncture-checkpoint/CLAUDE.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0184	crates/juncture-checkpoint/Cargo.toml	retire	-	-	-	-	-	-	30	explicit retirement
+X0185	crates/juncture-checkpoint/README.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0186	crates/juncture-checkpoint/src/cache.rs	port	F0159	libs/checkpoint/langgraph/cache/base/__init__.py	N2575-N2585	03,04,09,10,11,14,15	P0171-P0186,P3951-P5705	router/imports	28	crosslinked
+X0187	crates/juncture-checkpoint/src/error.rs	port	F0163	libs/checkpoint/langgraph/checkpoint/base/__init__.py	N2586-N2609	03,04,05,06,07,09,10,11,12,13,14,15,17,18	P0001-P0017,P0144-P0170,P0305-P0327,P0435-P0523,P0722-P0743,P0787-P0795,P0803-P0811,P0930-P0937,P1777-P1952,P1964-P3045,P3070-P3094,P3116-P3274,P3294-P3316,P3321-P3380,P3448-P3924,P3951-P5705,P5828-P6071,P6111-P6129,P6731-P6859,P6879-P7662,P7793-P7929,P7961-P8179	router/imports	28	crosslinked
+X0188	crates/juncture-checkpoint/src/lib.rs	retire	-	-	N2610-N2627	-	-	-	30	explicit retirement
+X0189	crates/juncture-checkpoint/src/memory.rs	port	F0166	libs/checkpoint/langgraph/checkpoint/memory/__init__.py	N2628-N2633	02,03,05,07,09,10,11,12,13,14,15,16,18,21	P0144-P0170,P0304,P1722-P1735,P1738-P1902,P1963-P2125,P2835-P3069,P3095-P3391,P3419-P3429,P3749-P3877,P3951-P5705,P5716-P6071,P6130-P6167,P6216-P6324,P6334-P6382,P6419-P6601,P7663-P7677	router/imports	28	crosslinked
+X0190	crates/juncture-checkpoint/src/postgres.rs	port	F0109	libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py	N2634-N2639	06,07	P0305-P0327,P0434-P0523	router/imports	28	crosslinked
+X0191	crates/juncture-checkpoint/src/serde.rs	port	F0173	libs/checkpoint/langgraph/checkpoint/serde/jsonplus.py	N2640-N2667	03,04,05,09,10,11,14,15	P0001-P0170,P3445-P3447,P4969-P5705,P6216-P6324,P6383-P6394	router/imports	28	crosslinked
+X0192	crates/juncture-checkpoint/src/sqlite.rs	port	F0137	libs/checkpoint-sqlite/langgraph/checkpoint/sqlite/aio.py	N2668-N2674	06,07	P0741-P0743,P0783-P0802,P0805,P0930-P0937	router/imports	28	crosslinked
+X0193	crates/juncture-checkpoint/src/types.rs	port	F0163	libs/checkpoint/langgraph/checkpoint/base/__init__.py	N2675-N2703	03,04,05,06,07,09,10,11,12,13,14,15,17,18	P0001-P0017,P0144-P0170,P0305-P0327,P0435-P0523,P0722-P0743,P0787-P0795,P0803-P0811,P0930-P0937,P1777-P1952,P1964-P3045,P3070-P3094,P3116-P3274,P3294-P3316,P3321-P3380,P3448-P3924,P3951-P5705,P5828-P6071,P6111-P6129,P6731-P6859,P6879-P7662,P7793-P7929,P7961-P8179	router/imports	28	crosslinked
+X0194	crates/juncture-core/CLAUDE.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0195	crates/juncture-core/Cargo.toml	retire	-	-	-	-	-	-	30	explicit retirement
+X0196	crates/juncture-core/README.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0197	crates/juncture-core/src/checkpoint.rs	port	F0163	libs/checkpoint/langgraph/checkpoint/base/__init__.py	N0451-N0564	03,04,05,06,07,09,10,11,12,13,14,15,17,18	P0001-P0017,P0144-P0170,P0305-P0327,P0435-P0523,P0722-P0743,P0787-P0795,P0803-P0811,P0930-P0937,P1777-P1952,P1964-P3045,P3070-P3094,P3116-P3274,P3294-P3316,P3321-P3380,P3448-P3924,P3951-P5705,P5828-P6071,P6111-P6129,P6731-P6859,P6879-P7662,P7793-P7929,P7961-P8179	router/imports	28	crosslinked
+X0198	crates/juncture-core/src/client.rs	port	F0618	libs/sdk-py/langgraph_sdk/client.py	N0565-N0623	19,20,21,24	P6130-P6167,P8211-P8232,P8238-P8265,P8678-P8687,P8709-P8861,P8889-P8917,P8928-P8960,P8963-P8976	router/imports	28	crosslinked
+X0199	crates/juncture-core/src/command.rs	port	F0434	libs/langgraph/langgraph/types.py	N0624-N0672	02,03,09,10,11,12,13,14,15,16,17,18,21,24	P1722-P1735,P1738-P1952,P1964-P3045,P3062-P3112,P3275-P3429,P3445-P3924,P3949-P5705,P5716-P6331,P6465-P6555,P6731-P6859,P6879-P7689,P7691-P7697,P7758-P7929,P7961-P8194,P8233-P8237	router/imports	28	crosslinked
+X0200	crates/juncture-core/src/config.rs	port	F0362	libs/langgraph/langgraph/_internal/_config.py	N0673-N0746	03,11	P1903-P1962,P7698-P7749	router/imports	28	crosslinked
+X0201	crates/juncture-core/src/edge/compiled.rs	port	F0392	libs/langgraph/langgraph/graph/_branch.py	N0747-N0765	02,03,09,10,11,13,14,15	P1734,P1897,P3509-P3515,P3749-P3755,P3777-P3783,P3792-P3798,P3814-P3848,P3856-P3869,P3871-P3882,P3888-P3892,P3899-P3903,P3910-P3924,P3952,P3986,P3995-P4001,P4038,P4040-P4041,P4165-P4171,P4179,P4181,P4278-P4298,P4306-P4312,P4411-P4418,P4461,P4620-P4633,P4762,P4771-P4777,P4779-P4793,P4795,P4836,P4863-P4883,P4905-P4907,P4966-P4968,P5010-P5014,P5044,P5046-P5047,P5105,P5135-P5139,P5249-P5265,P5271-P5275,P5342-P5346,P5554-P5578,P5584-P5588,P5619,P5634-P5648,P5664-P5666,P5789-P5790,P6276,P6293,P6298,P6301,P6401,P6403,P7182-P7188,P7210-P7216,P7224-P7230,P7301-P7307,P7513-P7517,P7528-P7532	router/imports+source-scan:branch	28	crosslinked
+X0202	crates/juncture-core/src/edge/mod.rs	port	F0395	libs/langgraph/langgraph/graph/state.py	N0766-N0775	02,03,09,11,12,13,14,15,16,18	P1738-P1776,P1903-P1952,P3392-P3418,P3878-P3948,P4030,P4045,P4132,P4180-P4183,P4185-P4186,P4278-P4291,P4566,P4743-P4744,P4795,P4966-P4968,P5254-P5258,P5436,P5461,P5828-P6071,P6111-P6129,P6395-P6412,P6680-P6703,P6731-P6859,P7678-P7689,P7691-P7749	router/imports	28	crosslinked
+X0203	crates/juncture-core/src/edge/types.rs	port	F0392	libs/langgraph/langgraph/graph/_branch.py	N0776-N0801	02,03,09,10,11,13,14,15	P1734,P1897,P3509-P3515,P3749-P3755,P3777-P3783,P3792-P3798,P3814-P3848,P3856-P3869,P3871-P3882,P3888-P3892,P3899-P3903,P3910-P3924,P3952,P3986,P3995-P4001,P4038,P4040-P4041,P4165-P4171,P4179,P4181,P4278-P4298,P4306-P4312,P4411-P4418,P4461,P4620-P4633,P4762,P4771-P4777,P4779-P4793,P4795,P4836,P4863-P4883,P4905-P4907,P4966-P4968,P5010-P5014,P5044,P5046-P5047,P5105,P5135-P5139,P5249-P5265,P5271-P5275,P5342-P5346,P5554-P5578,P5584-P5588,P5619,P5634-P5648,P5664-P5666,P5789-P5790,P6276,P6293,P6298,P6301,P6401,P6403,P7182-P7188,P7210-P7216,P7224-P7230,P7301-P7307,P7513-P7517,P7528-P7532	router/imports+source-scan:branch	28	crosslinked
+X0204	crates/juncture-core/src/error.rs	port	F0389	libs/langgraph/langgraph/errors.py	N0802-N0893	02,03,09,10,11,12,13,14,15,17,21	P1722-P1735,P1738-P1902,P2126-P2834,P3392-P3418,P3644-P3748,P3951-P5705,P6130-P6167,P6216-P6324,P6334-P6382,P6465-P6521,P6556-P6628,P6704-P6859,P7663-P7677,P7961-P8179	router/imports	28	crosslinked
+X0205	crates/juncture-core/src/func/mod.rs	port	F0390	libs/langgraph/langgraph/func/__init__.py	N0894-N0910	03,09,10,11,14,15	P3392-P3418,P3448-P3643,P3951-P5705,P6111-P6129,P6216-P6324,P6465-P6521,P6680-P6703	router/imports	28	crosslinked
+X0206	crates/juncture-core/src/graph/builder.rs	port	F0395	libs/langgraph/langgraph/graph/state.py	N0911-N0985	02,03,09,11,12,13,14,15,16,18	P1738-P1776,P1903-P1952,P3392-P3418,P3878-P3948,P4030,P4045,P4132,P4180-P4183,P4185-P4186,P4278-P4291,P4566,P4743-P4744,P4795,P4966-P4968,P5254-P5258,P5436,P5461,P5828-P6071,P6111-P6129,P6395-P6412,P6680-P6703,P6731-P6859,P7678-P7689,P7691-P7749	router/imports	28	crosslinked
+X0207	crates/juncture-core/src/graph/compiled.rs	port	F0395	libs/langgraph/langgraph/graph/state.py	N0986-N1049	02,03,09,11,12,13,14,15,16,18	P1738-P1776,P1903-P1952,P3392-P3418,P3878-P3948,P4030,P4045,P4132,P4180-P4183,P4185-P4186,P4278-P4291,P4566,P4743-P4744,P4795,P4966-P4968,P5254-P5258,P5436,P5461,P5828-P6071,P6111-P6129,P6395-P6412,P6680-P6703,P6731-P6859,P7678-P7689,P7691-P7749	router/imports	28	crosslinked
+X0208	crates/juncture-core/src/graph/mod.rs	port	F0391	libs/langgraph/langgraph/graph/__init__.py	N1050-N1076	02,03,06,09,10,11,12,13,14,15,16,17,18,21	P0305-P0327,P0784-P0786,P0796-P0802,P1722-P1735,P1738-P1902,P1953-P3094,P3116-P3444,P3448-P5705,P5716-P6110,P6130-P6167,P6216-P6324,P6334-P6382,P6419-P7749,P7793-P7929,P7946-P8179	router/imports	28	crosslinked
+X0209	crates/juncture-core/src/graph/remote.rs	port	F0423	libs/langgraph/langgraph/pregel/remote.py	N1077-N1086	03,21,24	P3392-P3418,P6130-P6215,P8233-P8237	router/imports	28	crosslinked
+X0210	crates/juncture-core/src/graph/topology.rs	port	F0405	libs/langgraph/langgraph/pregel/_draw.py	N1087-N1110	03,09,10,11,14,18,21	P3749-P3755,P3792-P3798,P3813,P3849-P3855,P3871-P3877,P4041-P4043,P4180-P4183,P4257-P4284,P4306-P4312,P4411,P4461,P4521,P4543,P4565,P4762,P4778,P4794,P4966-P4968,P5105,P5254-P5258,P5347-P5351,P5579-P5583,P6140,P6154	router/imports+source-scan:visualization	28	crosslinked
+X0211	crates/juncture-core/src/interrupt/context.rs	port	F0371	libs/langgraph/langgraph/_internal/_scratchpad.py	N1111-N1116	11	P4919-P4925,P5675-P5679	router/imports+source-scan:scratchpad	28	crosslinked
+X0212	crates/juncture-core/src/interrupt/mod.rs	port	F0434	libs/langgraph/langgraph/types.py	N1117-N1157	02,03,09,10,11,12,13,14,15,16,17,18,21,24	P1722-P1735,P1738-P1952,P1964-P3045,P3062-P3112,P3275-P3429,P3445-P3924,P3949-P5705,P5716-P6331,P6465-P6555,P6731-P6859,P6879-P7689,P7691-P7697,P7758-P7929,P7961-P8194,P8233-P8237	router/imports	28	crosslinked
+X0213	crates/juncture-core/src/lib.rs	retire	-	-	N1158-N1376	-	-	-	30	explicit retirement
+X0214	crates/juncture-core/src/llm.rs	retire	-	-	N1377-N1448	-	-	-	30	explicit retirement
+X0215	crates/juncture-core/src/node/into_node.rs	port	F0370	libs/langgraph/langgraph/_internal/_runnable.py	N1449-N1474	03,10,16	P6216-P6331,P7678-P7689,P7698-P7749	router/imports	28	crosslinked
+X0216	crates/juncture-core/src/node/mod.rs	port	F0393	libs/langgraph/langgraph/graph/_node.py	N1475-N1485	03,09,10,11,14	P3393,P3403,P3418,P3763-P3776,P3806-P3812,P4384-P4390,P4719-P4739,P5106-P5115,P5145,P5321-P5325,P5522-P5541,P6216-P6245,P6256-P6257,P6266-P6270,P6277,P6287-P6290,P6296-P6297,P6304-P6305,P6315,P6319	router/imports+source-scan:node-registration	28	crosslinked
+X0217	crates/juncture-core/src/node/trait.rs	port	F0393	libs/langgraph/langgraph/graph/_node.py	N1486-N1490	03,09,10,11,14	P3393,P3403,P3418,P3763-P3776,P3806-P3812,P4384-P4390,P4719-P4739,P5106-P5115,P5145,P5321-P5325,P5522-P5541,P6216-P6245,P6256-P6257,P6266-P6270,P6277,P6287-P6290,P6296-P6297,P6304-P6305,P6315,P6319	router/imports+source-scan:node-registration	28	crosslinked
+X0218	crates/juncture-core/src/observability.rs	port	F0375	libs/langgraph/langgraph/callbacks.py	N1491-N1520	16	P3419-P3429,P7678-P7690	router/imports	28	crosslinked
+X0219	crates/juncture-core/src/prebuilt.rs	port	F0537	libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py	N1521-N1548	09,11,14,17,18	P3749-P3924,P7750-P7757,P7793-P7945	router/imports	28	crosslinked
+X0220	crates/juncture-core/src/prefix.rs	retire	-	-	N1549-N1576	-	-	-	30	explicit retirement
+X0221	crates/juncture-core/src/pregel/budget.rs	retire	-	-	N1577-N1643	-	-	-	30	explicit retirement
+X0222	crates/juncture-core/src/pregel/context.rs	port	F0362	libs/langgraph/langgraph/_internal/_config.py	N1644-N1669	03,11	P1903-P1962,P7698-P7749	router/imports	28	crosslinked
+X0223	crates/juncture-core/src/pregel/durability.rs	port	F0434	libs/langgraph/langgraph/types.py	N1670-N1673	02,03,09,10,11,12,13,14,15,16,17,18,21,24	P1722-P1735,P1738-P1952,P1964-P3045,P3062-P3112,P3275-P3429,P3445-P3924,P3949-P5705,P5716-P6331,P6465-P6555,P6731-P6859,P6879-P7689,P7691-P7697,P7758-P7929,P7961-P8194,P8233-P8237	router/imports	28	crosslinked
+X0224	crates/juncture-core/src/pregel/loop_.rs	port	F0409	libs/langgraph/langgraph/pregel/_loop.py	N1674-N1717	03,09,10,11,12,13,14,15	P1903-P1952,P1963-P3391,P3749-P3755,P3792-P3798,P3806-P3812,P3814-P3820,P3863-P3869,P3878-P3882,P3899-P3903,P3915-P3919,P3951-P5705,P5828-P6110	router/imports	28	crosslinked
+X0225	crates/juncture-core/src/pregel/mod.rs	port	F0400	libs/langgraph/langgraph/pregel/__init__.py	N1718-N1770	03,09,10,11,12,14,15,18,21	P1953-P1962,P2835-P3045,P3095-P3115,P3317-P3380,P3392-P3418,P3749-P3924,P3951-P5705,P6130-P6167,P6216-P6324	router/imports	28	crosslinked
+X0226	crates/juncture-core/src/pregel/protocol.rs	port	F0422	libs/langgraph/langgraph/pregel/protocol.py	N1771-N1775	10,21	P6130-P6167,P6216-P6324	router/imports	28	crosslinked
+X0227	crates/juncture-core/src/pregel/runner.rs	port	F0414	libs/langgraph/langgraph/pregel/_runner.py	N1776	03,09,10,11,14,15	P3951-P5705,P6216-P6324,P6332-P6333	router/imports	28	crosslinked
+X0228	crates/juncture-core/src/pregel/scheduler.rs	port	F0401	libs/langgraph/langgraph/pregel/_algo.py	N1777-N1803	09	P1736-P1737,P3784,P3893,P3986,P4038,P4040,P4043,P4179,P4257-P4277,P4292-P4312,P4391-P4397,P4408,P4779-P4794,P5044,P5046,P5234-P5253,P5259-P5275,P5339,P5584-P5588	router/imports	28	crosslinked
+X0229	crates/juncture-core/src/pregel/types.rs	port	F0424	libs/langgraph/langgraph/pregel/types.py	N1804-N1887	03	P3392-P3418	router/imports	28	crosslinked
+X0230	crates/juncture-core/src/runtime.rs	port	F0426	libs/langgraph/langgraph/runtime.py	N1888-N1928	03,09,10,11,14,15,17,18	P3951-P5705,P6216-P6331,P6334-P6382,P6465-P6521,P6556-P6601,P7663-P7677,P7752-P7757,P7793-P7929,P7961-P8179	router/imports	28	crosslinked
+X0231	crates/juncture-core/src/send.rs	port	F0434	libs/langgraph/langgraph/types.py	N1929-N1932	02,03,09,10,11,12,13,14,15,16,17,18,21,24	P1722-P1735,P1738-P1952,P1964-P3045,P3062-P3112,P3275-P3429,P3445-P3924,P3949-P5705,P5716-P6331,P6465-P6555,P6731-P6859,P6879-P7689,P7691-P7697,P7758-P7929,P7961-P8194,P8233-P8237	router/imports	28	crosslinked
+X0232	crates/juncture-core/src/state/channel.rs	port	F0378	libs/langgraph/langgraph/channels/base.py	N1933-N1991	02	P1771-P1773	router/imports	28	crosslinked
+X0233	crates/juncture-core/src/state/messages.rs	port	F0394	libs/langgraph/langgraph/graph/message.py	N1992-N2060	02,03,06,09,10,11,12,13,14,15,17,18	P0305-P0327,P1722-P1735,P1738-P1902,P1963-P2125,P2835-P3061,P3294-P3380,P3392-P3418,P3749-P3924,P3926-P3948,P3951-P5705,P5828-P6110,P6465-P6521,P6680-P6703,P6879-P7090,P7663-P7677,P7752-P7757,P7793-P7929,P7946-P8179	router/imports	28	crosslinked
+X0234	crates/juncture-core/src/state/mod.rs	port	F0395	libs/langgraph/langgraph/graph/state.py	N2061-N2094	02,03,09,11,12,13,14,15,16,18	P1738-P1776,P1903-P1952,P3392-P3418,P3878-P3948,P4030,P4045,P4132,P4180-P4183,P4185-P4186,P4278-P4291,P4566,P4743-P4744,P4795,P4966-P4968,P5254-P5258,P5436,P5461,P5828-P6071,P6111-P6129,P6395-P6412,P6680-P6703,P6731-P6859,P7678-P7689,P7691-P7749	router/imports	28	crosslinked
+X0235	crates/juncture-core/src/state/trait_.rs	port	F0395	libs/langgraph/langgraph/graph/state.py	N2095-N2128	02,03,09,11,12,13,14,15,16,18	P1738-P1776,P1903-P1952,P3392-P3418,P3878-P3948,P4030,P4045,P4132,P4180-P4183,P4185-P4186,P4278-P4291,P4566,P4743-P4744,P4795,P4966-P4968,P5254-P5258,P5436,P5461,P5828-P6071,P6111-P6129,P6395-P6412,P6680-P6703,P6731-P6859,P7678-P7689,P7691-P7749	router/imports	28	crosslinked
+X0236	crates/juncture-core/src/store.rs	port	F0176	libs/checkpoint/langgraph/store/base/__init__.py	N2129-N2241	03,04,08,09,10,11,14,15,17,18	P0018-P0143,P0187-P0303,P0328-P0433,P0524-P0721,P0744-P0782,P0812-P0929,P3951-P5705,P6325-P6331,P7758-P7929,P7961-P8202	router/imports	28	crosslinked
+X0237	crates/juncture-core/src/stream.rs	port	F0431	libs/langgraph/langgraph/stream/run_stream.py	N2242-N2464	15	P3430-P3444,P4044,P4184,P4746-P4752,P4824-P4831,P4833-P4836,P4844-P4852,P4918,P5048,P5544-P5548,P5611-P5616,P5618-P5625,P5674,P5706-P5827,P6413-P6730,P7663-P7677	router/imports	28	crosslinked
+X0238	crates/juncture-core/src/subgraph.rs	port	F0421	libs/langgraph/langgraph/pregel/main.py	N2465-N2502	14,15	P3756-P3762,P3770-P3783,P3799-P3805,P3856-P3862,P3870-P3877,P3883-P3892,P3904-P3908,P3910-P3914,P3920-P3924,P3949-P3950,P4046-P4066,P4074-P4094,P4099,P4102-P4129,P4165-P4178,P4355-P4368,P4403,P4461-P4496,P4521-P4543,P4635-P4718,P4832,P4837-P4843,P4853-P4859,P4863-P4909,P4926-P4939,P4961-P4962,P5049-P5063,P5069-P5083,P5085-P5104,P5111-P5115,P5135-P5144,P5301-P5310,P5382-P5406,P5420-P5435,P5455,P5472-P5521,P5617,P5626-P5630,P5634-P5668,P5680-P5690,P6704-P6730,P6860-P7662	router/imports	28	crosslinked
+X0239	crates/juncture-core/src/time.rs	retire	-	-	N2503-N2504	-	-	-	30	explicit retirement
+X0240	crates/juncture-core/src/tools.rs	port	F0540	libs/prebuilt/langgraph/prebuilt/tool_node.py	N2505-N2563	03,09,10,11,14,15,17,18	P3749-P3924,P3951-P5705,P7752-P7929,P7961-P8202	router/imports	28	crosslinked
+X0241	crates/juncture-core/src/tracing_wasm.rs	retire	-	-	N2564-N2565	-	-	-	30	explicit retirement
+X0242	crates/juncture-core/src/wasm_send.rs	retire	-	-	N2566-N2574	-	-	-	30	explicit retirement
+X0243	crates/juncture-core/tests/derive_state.rs	archive	-	-	-	-	-	-	30	archived in control
+X0244	crates/juncture-core/tests/edge_tests.rs	archive	-	-	-	-	-	-	30	archived in control
+X0245	crates/juncture-core/tests/fanout_perf_test.rs	archive	-	-	-	-	-	-	30	archived in control
+X0246	crates/juncture-core/tests/func_macros.rs	archive	-	-	-	-	-	-	30	archived in control
+X0247	crates/juncture-core/tests/interrupt_tests.rs	archive	-	-	-	-	-	-	30	archived in control
+X0248	crates/juncture-core/tests/node_tests.rs	archive	-	-	-	-	-	-	30	archived in control
+X0249	crates/juncture-core/tests/runtime_tests.rs	archive	-	-	-	-	-	-	30	archived in control
+X0250	crates/juncture-derive/CLAUDE.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0251	crates/juncture-derive/Cargo.toml	retire	-	-	-	-	-	-	30	explicit retirement
+X0252	crates/juncture-derive/README.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0253	crates/juncture-derive/src/entrypoint_attr.rs	port	F0390	libs/langgraph/langgraph/func/__init__.py	-	03,09,10,11,14,15	P3392-P3418,P3448-P3643,P3951-P5705,P6111-P6129,P6216-P6324,P6465-P6521,P6680-P6703	router/imports	28	crosslinked
+X0254	crates/juncture-derive/src/lib.rs	retire	-	-	N2704-N2707	-	-	-	30	explicit retirement
+X0255	crates/juncture-derive/src/state_derive.rs	retire	-	-	-	-	-	-	30	explicit retirement
+X0256	crates/juncture-derive/src/task_attr.rs	port	F0390	libs/langgraph/langgraph/func/__init__.py	-	03,09,10,11,14,15	P3392-P3418,P3448-P3643,P3951-P5705,P6111-P6129,P6216-P6324,P6465-P6521,P6680-P6703	router/imports	28	crosslinked
+X0257	crates/juncture-mcp/CLAUDE.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0258	crates/juncture-mcp/Cargo.toml	retire	-	-	-	-	-	-	30	explicit retirement
+X0259	crates/juncture-mcp/src/cache.rs	retire	-	-	N2919-N2932	-	-	-	30	explicit retirement
+X0260	crates/juncture-mcp/src/client.rs	retire	-	-	N2933-N2951	-	-	-	30	explicit retirement
+X0261	crates/juncture-mcp/src/lib.rs	retire	-	-	N2952-N2985	-	-	-	30	explicit retirement
+X0262	crates/juncture-mcp/src/naming.rs	retire	-	-	N2986-N2992	-	-	-	30	explicit retirement
+X0263	crates/juncture-mcp/src/protocol.rs	retire	-	-	N2993-N3085	-	-	-	30	explicit retirement
+X0264	crates/juncture-mcp/src/tool_adapter.rs	retire	-	-	N3086-N3107	-	-	-	30	explicit retirement
+X0265	crates/juncture-mcp/src/transport/http.rs	retire	-	-	N3108-N3120	-	-	-	30	explicit retirement
+X0266	crates/juncture-mcp/src/transport/mod.rs	retire	-	-	N3121-N3126	-	-	-	30	explicit retirement
+X0267	crates/juncture-mcp/src/transport/stdio.rs	retire	-	-	N3127-N3140	-	-	-	30	explicit retirement
+X0268	crates/juncture-mcp/tests/mcp_prefix_integration.rs	archive	-	-	-	-	-	-	30	archived in control
+X0269	crates/juncture-store/CLAUDE.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0270	crates/juncture-store/Cargo.toml	retire	-	-	-	-	-	-	30	explicit retirement
+X0271	crates/juncture-store/README.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0272	crates/juncture-store/src/lib.rs	port	F0176	libs/checkpoint/langgraph/store/base/__init__.py	N2708-N2721	03,04,08,09,10,11,14,15,17,18	P0018-P0143,P0187-P0303,P0328-P0433,P0524-P0721,P0744-P0782,P0812-P0929,P3951-P5705,P6325-P6331,P7758-P7929,P7961-P8202	router/imports	28	crosslinked
+X0273	crates/juncture-telemetry/CLAUDE.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0274	crates/juncture-telemetry/Cargo.toml	retire	-	-	-	-	-	-	30	explicit retirement
+X0275	crates/juncture-telemetry/README.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0276	crates/juncture-telemetry/src/batch_writer.rs	retire	-	-	N3141-N3158	-	-	-	30	explicit retirement
+X0277	crates/juncture-telemetry/src/collector.rs	retire	-	-	N3159-N3176	-	-	-	30	explicit retirement
+X0278	crates/juncture-telemetry/src/config.rs	retire	-	-	N3177-N3190	-	-	-	30	explicit retirement
+X0279	crates/juncture-telemetry/src/langfuse.rs	retire	-	-	N3191-N3206	-	-	-	30	explicit retirement
+X0280	crates/juncture-telemetry/src/lib.rs	retire	-	-	N3207-N3233	-	-	-	30	explicit retirement
+X0281	crates/juncture-telemetry/src/models.rs	retire	-	-	N3234-N3330	-	-	-	30	explicit retirement
+X0282	crates/juncture-telemetry/src/otlp/http.rs	retire	-	-	N3331-N3332	-	-	-	30	explicit retirement
+X0283	crates/juncture-telemetry/src/otlp/mod.rs	retire	-	-	N3333	-	-	-	30	explicit retirement
+X0284	crates/juncture-telemetry/src/sqlite_store.rs	retire	-	-	N3334-N3337	-	-	-	30	explicit retirement
+X0285	crates/juncture-telemetry/src/trace_store.rs	retire	-	-	N3338-N3383	-	-	-	30	explicit retirement
+X0286	crates/juncture-telemetry/src/web/api.rs	retire	-	-	N3384-N3389	-	-	-	30	explicit retirement
+X0287	crates/juncture-telemetry/src/web/dashboard.rs	retire	-	-	N3390-N3391	-	-	-	30	explicit retirement
+X0288	crates/juncture-telemetry/src/web/mod.rs	retire	-	-	N3392-N3401	-	-	-	30	explicit retirement
+X0289	crates/juncture-telemetry/tests/e2e.rs	archive	-	-	-	-	-	-	30	archived in control
+X0290	crates/juncture-tracing/CLAUDE.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0291	crates/juncture-tracing/Cargo.toml	retire	-	-	-	-	-	-	30	explicit retirement
+X0292	crates/juncture-tracing/README.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0293	crates/juncture-tracing/src/callback.rs	port	F0375	libs/langgraph/langgraph/callbacks.py	N2722-N2742	16	P3419-P3429,P7678-P7690	router/imports	28	crosslinked
+X0294	crates/juncture-tracing/src/config.rs	retire	-	-	N2743-N2758	-	-	-	30	explicit retirement
+X0295	crates/juncture-tracing/src/lib.rs	retire	-	-	N2759-N2782	-	-	-	30	explicit retirement
+X0296	crates/juncture-tracing/src/metrics.rs	retire	-	-	N2783-N2835	-	-	-	30	explicit retirement
+X0297	crates/juncture-tracing/src/propagation.rs	port	F0375	libs/langgraph/langgraph/callbacks.py	N2836-N2839	16	P3419-P3429,P7678-P7690	router/imports	28	crosslinked
+X0298	crates/juncture-tracing/src/spans.rs	port	F0375	libs/langgraph/langgraph/callbacks.py	N2840-N2879	16	P3419-P3429,P7678-P7690	router/imports	28	crosslinked
+X0299	crates/juncture-tracing/src/test_utils.rs	retire	-	-	N2880-N2894	-	-	-	30	explicit retirement
+X0300	crates/juncture-tracing/src/types.rs	retire	-	-	N2895-N2918	-	-	-	30	explicit retirement
+X0301	crates/juncture/CLAUDE.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0302	crates/juncture/Cargo.toml	retire	-	-	-	-	-	-	30	explicit retirement
+X0303	crates/juncture/README.md	retire	-	-	-	-	-	-	30	explicit retirement
+X0304	crates/juncture/src/lib.rs	retire	-	-	N0001-N0006	-	-	-	30	explicit retirement
+X0305	crates/juncture/src/llm/anthropic.rs	retire	-	-	N0007-N0013	-	-	-	30	explicit retirement
+X0306	crates/juncture/src/llm/circuit_breaker.rs	retire	-	-	N0014-N0027	-	-	-	30	explicit retirement
+X0307	crates/juncture/src/llm/message.rs	retire	-	-	N0028	-	-	-	30	explicit retirement
+X0308	crates/juncture/src/llm/middleware.rs	retire	-	-	N0029-N0047	-	-	-	30	explicit retirement
+X0309	crates/juncture/src/llm/mock.rs	retire	-	-	N0048-N0052	-	-	-	30	explicit retirement
+X0310	crates/juncture/src/llm/mod.rs	retire	-	-	N0053-N0071	-	-	-	30	explicit retirement
+X0311	crates/juncture/src/llm/ollama.rs	retire	-	-	N0072-N0075	-	-	-	30	explicit retirement
+X0312	crates/juncture/src/llm/openai.rs	retire	-	-	N0076-N0082	-	-	-	30	explicit retirement
+X0313	crates/juncture/src/llm/pricing.rs	retire	-	-	N0083-N0091	-	-	-	30	explicit retirement
+X0314	crates/juncture/src/llm/retry.rs	retire	-	-	N0092-N0097	-	-	-	30	explicit retirement
+X0315	crates/juncture/src/llm/trait_.rs	retire	-	-	N0098-N0111	-	-	-	30	explicit retirement
+X0316	crates/juncture/src/memory/conversation.rs	retire	-	-	N0112-N0119	-	-	-	30	explicit retirement
+X0317	crates/juncture/src/memory/fact.rs	retire	-	-	N0120-N0130	-	-	-	30	explicit retirement
+X0318	crates/juncture/src/memory/mod.rs	retire	-	-	N0131-N0138	-	-	-	30	explicit retirement
+X0319	crates/juncture/src/memory/summarizer.rs	retire	-	-	N0139-N0150	-	-	-	30	explicit retirement
+X0320	crates/juncture/src/prebuilt/agent_factory.rs	retire	-	-	N0151-N0160	-	-	-	30	explicit retirement
+X0321	crates/juncture/src/prebuilt/agent_middleware.rs	retire	-	-	N0161-N0186	-	-	-	30	explicit retirement
+X0322	crates/juncture/src/prebuilt/messages_state.rs	port	F0394	libs/langgraph/langgraph/graph/message.py	N0187-N0195	02,03,06,09,10,11,12,13,14,15,17,18	P0305-P0327,P1722-P1735,P1738-P1902,P1963-P2125,P2835-P3061,P3294-P3380,P3392-P3418,P3749-P3924,P3926-P3948,P3951-P5705,P5828-P6110,P6465-P6521,P6680-P6703,P6879-P7090,P7663-P7677,P7752-P7757,P7793-P7929,P7946-P8179	router/imports	28	crosslinked
+X0323	crates/juncture/src/prebuilt/mod.rs	port	F0534	libs/prebuilt/langgraph/prebuilt/__init__.py	N0196-N0218	15,17,18	P7663-P7677,P7750-P7757,P7793-P8210	router/imports	28	crosslinked
+X0324	crates/juncture/src/prebuilt/react.rs	port	F0537	libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py	N0219-N0241	09,11,14,17,18	P3749-P3924,P7750-P7757,P7793-P7945	router/imports	28	crosslinked
+X0325	crates/juncture/src/prebuilt/subagent.rs	retire	-	-	N0242-N0264	-	-	-	30	explicit retirement
+X0326	crates/juncture/src/tools/builtin/mod.rs	retire	-	-	N0265-N0267	-	-	-	30	explicit retirement
+X0327	crates/juncture/src/tools/builtin/think.rs	retire	-	-	N0268-N0269	-	-	-	30	explicit retirement
+X0328	crates/juncture/src/tools/builtin/web_fetch.rs	retire	-	-	N0270-N0273	-	-	-	30	explicit retirement
+X0329	crates/juncture/src/tools/condition.rs	port	F0540	libs/prebuilt/langgraph/prebuilt/tool_node.py	N0274-N0275	03,09,10,11,14,15,17,18	P3749-P3924,P3951-P5705,P7752-P7929,P7961-P8202	router/imports	28	crosslinked
+X0330	crates/juncture/src/tools/error.rs	port	F0540	libs/prebuilt/langgraph/prebuilt/tool_node.py	N0276-N0300	03,09,10,11,14,15,17,18	P3749-P3924,P3951-P5705,P7752-P7929,P7961-P8202	router/imports	28	crosslinked
+X0331	crates/juncture/src/tools/interceptor.rs	port	F0540	libs/prebuilt/langgraph/prebuilt/tool_node.py	N0301-N0307	03,09,10,11,14,15,17,18	P3749-P3924,P3951-P5705,P7752-P7929,P7961-P8202	router/imports	28	crosslinked
+X0332	crates/juncture/src/tools/mod.rs	retire	-	-	N0308-N0328	-	-	-	30	explicit retirement
+X0333	crates/juncture/src/tools/node.rs	port	F0540	libs/prebuilt/langgraph/prebuilt/tool_node.py	N0329-N0368	03,09,10,11,14,15,17,18	P3749-P3924,P3951-P5705,P7752-P7929,P7961-P8202	router/imports	28	crosslinked
+X0334	crates/juncture/src/tools/permission.rs	retire	-	-	N0369-N0403	-	-	-	30	explicit retirement
+X0335	crates/juncture/src/tools/runtime.rs	port	F0540	libs/prebuilt/langgraph/prebuilt/tool_node.py	N0404-N0416	03,09,10,11,14,15,17,18	P3749-P3924,P3951-P5705,P7752-P7929,P7961-P8202	router/imports	28	crosslinked
+X0336	crates/juncture/src/tools/trait_.rs	retire	-	-	N0417-N0436	-	-	-	30	explicit retirement
+X0337	crates/juncture/src/tools/transformer.rs	port	F0536	libs/prebuilt/langgraph/prebuilt/_tool_call_transformer.py	N0437-N0442	17	P7946-P7960	router/imports	28	crosslinked
+X0338	crates/juncture/src/tools/validation.rs	port	F0541	libs/prebuilt/langgraph/prebuilt/tool_validator.py	N0443-N0450	17	P8203-P8210	router/imports	28	crosslinked
+X0339	crates/juncture/tests/budget_tracking_integration.rs	archive	-	-	-	-	-	-	30	archived in control
+X0340	crates/juncture/tests/tools_integration.rs	archive	-	-	-	-	-	-	30	archived in control
+X0341	deny.toml	archive	-	-	-	-	-	-	30	archived in control
+X0342	design/01-state-channel.md	archive	-	-	-	-	-	-	30	archived in control
+X0343	design/02-graph-builder.md	archive	-	-	-	-	-	-	30	archived in control
+X0344	design/03-pregel-engine.md	archive	-	-	-	-	-	-	30	archived in control
+X0345	design/04-checkpoint.md	archive	-	-	-	-	-	-	30	archived in control
+X0346	design/05-streaming.md	archive	-	-	-	-	-	-	30	archived in control
+X0347	design/06-hitl.md	archive	-	-	-	-	-	-	30	archived in control
+X0348	design/07-subgraph.md	archive	-	-	-	-	-	-	30	archived in control
+X0349	design/08-llm-tools.md	archive	-	-	-	-	-	-	30	archived in control
+X0350	design/09-observability.md	archive	-	-	-	-	-	-	30	archived in control
+X0351	design/10-store.md	archive	-	-	-	-	-	-	30	archived in control
+X0352	design/11-wasm.md	archive	-	-	-	-	-	-	30	archived in control
+X0353	design/12-mcp-and-prefix-cache.md	archive	-	-	-	-	-	-	30	archived in control
+X0354	design/MAPPING_SUMMARY.md	archive	-	-	-	-	-	-	30	archived in control
+X0355	design/checklists/01-state-channel.json	archive	-	-	-	-	-	-	30	archived in control
+X0356	design/checklists/02-graph-builder.json	archive	-	-	-	-	-	-	30	archived in control
+X0357	design/checklists/03-pregel-engine.json	archive	-	-	-	-	-	-	30	archived in control
+X0358	design/checklists/04-checkpoint.json	archive	-	-	-	-	-	-	30	archived in control
+X0359	design/checklists/05-streaming.json	archive	-	-	-	-	-	-	30	archived in control
+X0360	design/checklists/06-hitl.json	archive	-	-	-	-	-	-	30	archived in control
+X0361	design/checklists/07-subgraph.json	archive	-	-	-	-	-	-	30	archived in control
+X0362	design/checklists/08-llm-tools.json	archive	-	-	-	-	-	-	30	archived in control
+X0363	design/checklists/09-observability.json	archive	-	-	-	-	-	-	30	archived in control
+X0364	design/checklists/10-store.json	archive	-	-	-	-	-	-	30	archived in control
+X0365	design/index.md	archive	-	-	-	-	-	-	30	archived in control
+X0366	doc/README.md	archive	-	-	-	-	-	-	30	archived in control
+X0367	doc/en/advanced-features.md	archive	-	-	-	-	-	-	30	archived in control
+X0368	doc/en/core-concepts.md	archive	-	-	-	-	-	-	30	archived in control
+X0369	doc/en/examples-guide.md	archive	-	-	-	-	-	-	30	archived in control
+X0370	doc/en/getting-started.md	archive	-	-	-	-	-	-	30	archived in control
+X0371	doc/zh/advanced-features.md	archive	-	-	-	-	-	-	30	archived in control
+X0372	doc/zh/core-concepts.md	archive	-	-	-	-	-	-	30	archived in control
+X0373	doc/zh/examples-guide.md	archive	-	-	-	-	-	-	30	archived in control
+X0374	doc/zh/getting-started.md	archive	-	-	-	-	-	-	30	archived in control
+X0375	docker/postgres/docker-compose.yml	archive	-	-	-	-	-	-	30	archived in control
+X0376	docker/telemetry/docker-compose.yml	archive	-	-	-	-	-	-	30	archived in control
+X0377	docker/telemetry/otel-collector-config.yaml	archive	-	-	-	-	-	-	30	archived in control
+X0378	docker/telemetry/prometheus.yml	archive	-	-	-	-	-	-	30	archived in control
+X0379	examples/CLAUDE.md	archive	-	-	-	-	-	-	30	archived in control
+X0380	examples/Cargo.toml	archive	-	-	-	-	-	-	30	archived in control
+X0381	examples/deep-research/CLAUDE.md	archive	-	-	-	-	-	-	30	archived in control
+X0382	examples/deep-research/Cargo.toml	archive	-	-	-	-	-	-	30	archived in control
+X0383	examples/deep-research/src/config.rs	archive	-	-	-	-	-	-	30	archived in control
+X0384	examples/deep-research/src/lib.rs	archive	-	-	-	-	-	-	30	archived in control
+X0385	examples/deep-research/src/llm.rs	archive	-	-	-	-	-	-	30	archived in control
+X0386	examples/deep-research/src/main.rs	archive	-	-	-	-	-	-	30	archived in control
+X0387	examples/deep-research/src/memory/mod.rs	archive	-	-	-	-	-	-	30	archived in control
+X0388	examples/deep-research/src/memory/store.rs	archive	-	-	-	-	-	-	30	archived in control
+X0389	examples/deep-research/src/orchestrator.rs	archive	-	-	-	-	-	-	30	archived in control
+X0390	examples/deep-research/src/tools/calculator.rs	archive	-	-	-	-	-	-	30	archived in control
+X0391	examples/deep-research/src/tools/file_io.rs	archive	-	-	-	-	-	-	30	archived in control
+X0392	examples/deep-research/src/tools/mod.rs	archive	-	-	-	-	-	-	30	archived in control
+X0393	examples/deep-research/src/tools/web_search.rs	archive	-	-	-	-	-	-	30	archived in control
+X0394	examples/deep-research/tests/integration_tests.rs	archive	-	-	-	-	-	-	30	archived in control
+X0395	examples/src/01_state_machine.rs	archive	-	-	-	-	-	-	30	archived in control
+X0396	examples/src/02_counter_reducers.rs	archive	-	-	-	-	-	-	30	archived in control
+X0397	examples/src/03_conditional_routing.rs	archive	-	-	-	-	-	-	30	archived in control
+X0398	examples/src/04_chat_basic.rs	archive	-	-	-	-	-	-	30	archived in control
+X0399	examples/src/05_tool_calling.rs	archive	-	-	-	-	-	-	30	archived in control
+X0400	examples/src/06_streaming.rs	archive	-	-	-	-	-	-	30	archived in control
+X0401	examples/src/07_human_in_the_loop.rs	archive	-	-	-	-	-	-	30	archived in control
+X0402	examples/src/08_checkpoint_resume.rs	archive	-	-	-	-	-	-	30	archived in control
+X0403	examples/src/09_error_recovery.rs	archive	-	-	-	-	-	-	30	archived in control
+X0404	examples/src/10_basic_chat.rs	archive	-	-	-	-	-	-	30	archived in control
+X0405	examples/src/11_streaming_chat.rs	archive	-	-	-	-	-	-	30	archived in control
+X0406	examples/src/12_tool_calling.rs	archive	-	-	-	-	-	-	30	archived in control
+X0407	examples/src/13_react_agent.rs	archive	-	-	-	-	-	-	30	archived in control
+X0408	examples/src/14_multi_turn.rs	archive	-	-	-	-	-	-	30	archived in control
+X0409	examples/src/15_structured_output.rs	archive	-	-	-	-	-	-	30	archived in control
+X0410	examples/src/16_juncture_telemetry.rs	archive	-	-	-	-	-	-	30	archived in control
+X0411	examples/src/17_circuit_breaker.rs	archive	-	-	-	-	-	-	30	archived in control
+X0412	examples/src/18_fallback_node.rs	archive	-	-	-	-	-	-	30	archived in control
+X0413	examples/src/19_resource_limits.rs	archive	-	-	-	-	-	-	30	archived in control
+X0414	examples/src/20_health_check.rs	archive	-	-	-	-	-	-	30	archived in control
+X0415	examples/src/21_ring_buffer_channel.rs	archive	-	-	-	-	-	-	30	archived in control
+X0416	examples/src/22_graph_visualization.rs	archive	-	-	-	-	-	-	30	archived in control
+X0417	examples/src/23_mcp_transports.rs	archive	-	-	-	-	-	-	30	archived in control
+X0418	examples/src/common.rs	archive	-	-	-	-	-	-	30	archived in control
+X0419	examples/src/telemetry_demo.rs	archive	-	-	-	-	-	-	30	archived in control
+X0420	examples/tests/mcp_transports.rs	archive	-	-	-	-	-	-	30	archived in control
+X0421	examples/wasm-edge-cli/.cargo/config.toml	archive	-	-	-	-	-	-	30	archived in control
+X0422	examples/wasm-edge-cli/Cargo.lock	archive	-	-	-	-	-	-	30	archived in control
+X0423	examples/wasm-edge-cli/Cargo.toml	archive	-	-	-	-	-	-	30	archived in control
+X0424	examples/wasm-edge-cli/src/main.rs	archive	-	-	-	-	-	-	30	archived in control
+X0425	examples/wasm-edge-server/.cargo/config.toml	archive	-	-	-	-	-	-	30	archived in control
+X0426	examples/wasm-edge-server/Cargo.lock	archive	-	-	-	-	-	-	30	archived in control
+X0427	examples/wasm-edge-server/Cargo.toml	archive	-	-	-	-	-	-	30	archived in control
+X0428	examples/wasm-edge-server/spin.toml	archive	-	-	-	-	-	-	30	archived in control
+X0429	examples/wasm-edge-server/src/lib.rs	archive	-	-	-	-	-	-	30	archived in control
+X0430	examples/wasm-example/.cargo/config.toml	archive	-	-	-	-	-	-	30	archived in control
+X0431	examples/wasm-example/Cargo.lock	archive	-	-	-	-	-	-	30	archived in control
+X0432	examples/wasm-example/Cargo.toml	archive	-	-	-	-	-	-	30	archived in control
+X0433	examples/wasm-example/index.html	archive	-	-	-	-	-	-	30	archived in control
+X0434	examples/wasm-example/serve.py	archive	-	-	-	-	-	-	30	archived in control
+X0435	examples/wasm-example/src/lib.rs	archive	-	-	-	-	-	-	30	archived in control
+X0436	scripts/guard-specs.sh	archive	-	-	-	-	-	-	30	archived in control
+X0437	scripts/verify-claudemd-sync.py	archive	-	-	-	-	-	-	30	archived in control
+X0438	scripts/verify-design-coverage.py	archive	-	-	-	-	-	-	30	archived in control
+X0439	scripts/verify-doc-sync.py	archive	-	-	-	-	-	-	30	archived in control
+X0440	scripts/verify-telemetry.sh	archive	-	-	-	-	-	-	30	archived in control
+X0441	specs/01-state-channel-lifecycle-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0442	specs/01-state-reducer-semantics-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0443	specs/01-state-versioning-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0444	specs/02-graph-builder-validation-retry-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0445	specs/03-functional-api-macros-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0446	specs/03-pregel-budget-retry-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0447	specs/03-pregel-scheduling-correctness-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0448	specs/04-checkpoint-persistence-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0449	specs/05-streaming-emission-batching-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0450	specs/06-hitl-interrupt-id-resume-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0451	specs/07-subgraph-namespace-persistence-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0452	specs/08-llm-tools-interceptor-error-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0453	specs/09-observability-tracing-metrics-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control
+X0454	specs/10-store-filter-vector-ttl-conformance.spec.md	archive	-	-	-	-	-	-	30	archived in control

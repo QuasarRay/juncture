@@ -27,6 +27,24 @@ The recorded starting revision is `6e71ee71d6868d3d3117c3952e7b4c53cee19809`. Co
 
 For the current exact pair, separate `git ls-tree -rz --full-tree` captures contain 714 entries per side. Raw path bytes, object kinds and Git modes match for all entries. Two disposable worktree mutants verify that the comparator catches both failure shapes: changing `libs/langgraph/langgraph/constants.py` to `Constants.py` produces exactly one missing and one extra path; changing that file to executable produces exactly one wrong-mode finding (`expected 100644`). The mutant worktrees were removed after the checks.
 
-These observations close the layout-baseline and raw-tree/mode checks in 26.1 and 26.2. The exact candidate still has four declaration differences and the native tree still has 905 projection differences, so 26.3 and full identity remain open.
+These observations close the layout-baseline and raw-tree/mode checks in 26.1 and 26.2. The exact candidate still has four declaration differences and the native tree still has 905 projection differences; those identity gaps remain open.
 
 The unchanged LangGraph test files in the covered packages are byte-identical to the pinned reference. This audit is static and does not replace runtime owner/signature probes, a downstream Rust API audit, packaging checks or the extended native-backed conformance fixture.
+
+## Starting-path ownership and test crosswalk · 26.3
+
+The [path crosswalk](path-crosswalk.tsv) joins every historical X row to its disposition, any native declaration IDs, relevant target pytest IDs, migration track, and either a replacement F owner or explicit archive/control/retirement status. The existing F inventory supplies all 714 target paths; together the ledgers contain **1,168** decisions covering the **459** starting paths and the **714** pinned target paths. The 454 X rows have **62 port**, **260 archive**, **41 control-only**, and **91 explicit-retirement** decisions.
+
+Validation command:
+
+```text
+python Roadmap/parity/path_crosswalk.py
+```
+
+It checked the X paths and policies against `layout.tsv`, verified each port destination against its F owner, resolved every crosswalk N and P ID against the inventories, reconciled declared pytest tracks, and verified that all **3,401** native declaration IDs link to exactly one historical path. The 62 port paths link to **7,720 unique** pytest IDs from the complete **8,976-ID** upstream test inventory. The other 1,256 IDs are still in the full test ledger and matrix; the crosswalk does not claim that they map to a historical Juncture source path. Historical Juncture test files are retained in the external control history under their archive policy and reviewed in 30.1/30.4.
+
+Six port mappings needed an additional source-body review because their implementation owner is private or split across the Rust modules. The validator loads the pinned upstream test functions and checks the named operation terms for `X0201`/`X0203` branch routing, `X0210` graph drawing, `X0211` scratchpad handling, and `X0216`/`X0217` node registration. All linked IDs resolved to source functions and matched their recorded category. No suite item was removed or filtered by this crosswalk.
+
+A disposable candidate worktree changed `.gitignore` to ignore `.parity-ignore-probe/`, force-tracked `.parity-ignore-probe/unknown.py`, and committed the fixture as `05bb9c9befb5f1e03103ad89a765068c35c8730b`. `identity.py` reported both `.parity-ignore-probe/unknown.py` as an **extra path** and `.gitignore` as changed. The four pre-existing helper differences also remained visible. The disposable worktree was removed after the check. This proves a tracked surplus path cannot hide behind an ignore edit.
+
+These checks close Roadmap 26.3. They do not close API identity or native projection: the exact candidate still has the four listed extra helpers, and the paired native revision still has **905** static projection differences.

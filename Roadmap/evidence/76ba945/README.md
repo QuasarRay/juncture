@@ -2,7 +2,7 @@
 
 Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
-Current-pair package results are in the [four-interpreter test matrix](test-matrix/README.md). Candidate path/API and Rust projection findings are in the [identity audit](identity-audit.md).
+Current-pair package results are in the [four-interpreter test matrix](test-matrix/README.md). Candidate path/API and Rust projection findings are in the [identity audit](identity-audit.md), with the [starting-path crosswalk](path-crosswalk.tsv) and its validator at `Roadmap/parity/path_crosswalk.py`.
 
 ## Exact source pair
 
