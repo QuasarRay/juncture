@@ -22,6 +22,7 @@ The focused reports for the current native pair are in [evidence/3920568](eviden
 - The native contract suite passes on all four interpreters: **22 passed** on each. Its profile assertions observe calls to both Rust transcript entry points.
 - The full no-service `langgraph` core suite passes on CPython 3.12.16: **3,524 passed, 43 skipped, 354 warnings**, all 58 snapshots passing, and zero JUnit failures or errors.
 - The full service-enabled `langgraph` core suite passes on CPython 3.12.16 with Redis 7, PostgreSQL 16 and local `langgraph-api==0.20.1`: **6,024 passed, 4 skipped, 587 warnings**, all 58 snapshots passing, and zero JUnit failures or errors.
+- The checkpoint product conformance matrix matches the pinned oracle: **343 callbacks per side** for memory, SQLite, PostgreSQL 15.20 and PostgreSQL 16.16. This validates Python saver behavior, not native Rust execution. Reports: [current pair conformance](evidence/3920568/product-conformance/README.md).
 - Rust formatting, workspace tests, Clippy with warnings denied and documentation build pass. Cargo reports zero Rust unit tests. Ruff and `ty check` pass for the changed Python module.
 - Evidence and interpreter receipts: [current pair reports](evidence/3920568/README.md).
 
