@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.250" timestamp="2026-12-28T02:26:36.225051+11:00" hostname="astral"><testcase classname="tests.test_conformance_delta" name="test_delta_channel_conformance" time="0.199" /></testsuite></testsuites>

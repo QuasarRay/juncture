@@ -26,6 +26,10 @@ Native build receipts for CPython 3.11, 3.13 and 3.14 are [311](../native-cp311.
 
 The full `--all` product reports above include these callbacks and every other detected product callback for all four interpreters.
 
+## Original pytest wrappers
+
+The unmodified P0304 memory validator and SQL delta wrappers P0783/P0434 also pass on all four interpreters, with PostgreSQL tested on both supported versions. See the [16 wrapper runs and JUnit reports](wrappers/README.md).
+
 ## Comparator regressions
 
 `parity/tests/test_conformance_compare.py` passes **8 tests** on the paired native environment. Negative controls reject a missing callback, duplicate callback, removed required override and added unsupported override. Extended baseline probes stay explicitly marked as not passing the extended profile.
