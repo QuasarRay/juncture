@@ -4,19 +4,37 @@ Pinned reference: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
 The requested full test, API and repository parity goal is **not complete**. This record separates evidence for the latest exact pair from earlier results and lists the remaining gates.
 
-The focused reports for the current native pair are in [evidence/3920568](evidence/3920568/README.md). The previous pair's four-interpreter core evidence is in [evidence/6274aad](evidence/6274aad/README.md); broad package and conformance evidence from an earlier pair is in [evidence/f460b719](evidence/f460b719/README.md).
+The latest exact pair's focused and refreshed core evidence is in [evidence/ec5179fd](evidence/ec5179fd/README.md). The preceding pair's broader package and conformance evidence is in [evidence/3920568](evidence/3920568/README.md); older four-interpreter core evidence is in [evidence/6274aad](evidence/6274aad/README.md), and still earlier package and conformance evidence is in [evidence/f460b719](evidence/f460b719/README.md).
 
 ## Current exact candidate/native pair
+
+- Candidate: `ec5179fd9c531790e8209556bcfd31250415d454`
+- Native source: `6070db08d1497f83f4eb1c3bb4c8bc90324413b4`
+- Candidate tree: `a19553efa4bdde51e8af6725e05979533499f5bf`
+- Native tree: `6c70ba6c26c03e4b52573f5c8b83ec2ab8be0ff4`
+- The candidate keeps the upstream `transcript.py` path and private `_written` signature; `TranscriptChannel._written` delegates its one-step flattening and identity-map construction to the paired Rust `transcript_written` operation.
+- `Roadmap/identity.py --rev ec5179fd9c531790e8209556bcfd31250415d454` reports zero static candidate differences. `parity/pair.py inspect` and the four immutable receipts verify the candidate/native linkage for CPython 3.11–3.14.
+- The native projection audit still reports 900 static differences. The full source/layout and Rust API projection are not complete.
+
+## Verified on the current pair
+
+- The unchanged upstream `test_channels.py`, `test_channels_transcript.py` and `test_pregel_transcript.py` pass on CPython 3.11.18, 3.12.16, 3.13.18 and 3.14.10: **409 passed** on each interpreter.
+- The native contract suite passes on the same four interpreters: **23 passed** on each. Its profile assertion observes the new `transcript_written` Rust operation and the other native owners under test.
+- The full no-service `langgraph` core suite passes on CPython 3.12.16: **3,524 passed, 43 skipped, 354 warnings**, all 58 snapshots passing, and zero failures or errors. This used a fresh environment synchronized from the candidate's pinned lockfile and the exact CPython 3.12 paired artifact. JUnit: [core suite](evidence/ec5179fd/core-nodocker-cp312.xml).
+- The full no-service `langgraph` core suite also passes on CPython 3.11.18, 3.13.18 and 3.14.10: each **3,524 passed, 43 skipped, 358 warnings**, all 58 snapshots passing, and zero failures or errors. These runs used four pytest workers. Reports: [3.11](evidence/ec5179fd/core-nodocker-cp311.xml), [3.13](evidence/ec5179fd/core-nodocker-cp313.xml), [3.14](evidence/ec5179fd/core-nodocker-cp314.xml).
+- Rust formatting, workspace tests, Clippy with warnings denied and the no-dependency documentation build pass for this native source revision. Cargo reports zero Rust unit tests. Ruff and `ty check` pass for the changed Python module.
+- The service-enabled core suite, downstream distribution suites, SDK reconnect probes, other conformance profiles and the full interpreter/service matrix have not been rerun on this pair. Previous-pair results below remain historical.
+- Build receipts and focused JUnit reports: [current-pair evidence](evidence/ec5179fd/README.md).
+
+## Preceding exact candidate/native pair (broad suite evidence)
 
 - Candidate: `3920568a9618cb3cbe647a03405ce4002cdb0c1c`
 - Native source: `b09ca7762268cd8c46fad602f221d76008a8f067`
 - Candidate tree: `6f2bdb08c595596c128c07fd058e5bdef6e94b95`
 - Native tree: `ef02edf5ad242f538ae716e7f22e009b86be267d`
-- The candidate retains the 714-path LangGraph layout and `Roadmap/identity.py --rev 3920568a9618cb3cbe647a03405ce4002cdb0c1c` reports zero static candidate differences.
-- `parity/pair.py inspect` and receipt verification confirm the candidate's second parent and `Native-Source` trailer for CPython 3.11.18, 3.12.16, 3.13.18 and 3.14.10.
-- The paired native audit reports **900 static differences**. The native source tree still lacks most projected modules and package manifests.
+- This pair retains the 714-path LangGraph layout and had zero static candidate differences. Its native source audit reported 900 static differences.
 
-## Verified on the current pair
+## Verified on the preceding pair (3920568)
 
 - The unchanged upstream `test_channels.py`, `test_channels_transcript.py` and `test_pregel_transcript.py` pass on CPython 3.11.18, 3.12.16, 3.13.18 and 3.14.10: **409 passed** on each interpreter.
 - The native contract suite passes on all four interpreters: **22 passed** on each. Its profile assertions observe calls to both Rust transcript entry points.
@@ -30,13 +48,13 @@ The focused reports for the current native pair are in [evidence/3920568](eviden
 - The full `langgraph-checkpoint` suite passes on CPython 3.12.16 with disposable Redis 7: **303 passed**, zero skips, failures or errors, and one warning. All three invalid-host negative cases ran. JUnit: [checkpoint-full-cp312.xml](evidence/3920568/checkpoint-full-cp312.xml).
 - The full `langgraph-checkpoint-postgres` suite passes on CPython 3.12.16 with pgvector/PostgreSQL 15.20 and 16.16: **436 passed per database version**, zero skips, failures or errors, and six deprecation warnings per run. All three delta-chain variants pass on both. Reports: [PostgreSQL 15](evidence/3920568/checkpoint-postgres15-full-cp312.xml), [PostgreSQL 16](evidence/3920568/checkpoint-postgres16-full-cp312.xml).
 - The `langgraph-sdk` normal lane passes on CPython 3.12.16: **711 passed, 55 deselected**, and one warning. The integration lane passes all **55 tests** against local `langgraph-api==0.20.1` with candidate core loaded, with six deprecation warnings. Reports: [normal](evidence/3920568/sdk-normal-cp312.xml), [integration](evidence/3920568/sdk-integration-cp312.xml).
-- On the current pair, supplemental SDK reconnect programs S013–S014 remain open. Both unchanged halves stalled at `thread.output` for more than 60 seconds with the candidate core first on the API worker import path. A one-off lifecycle-aware responder completed the recovery path in both modes, but that does not count the unchanged programs as passing. See [current-pair reconnect evidence](evidence/3920568/sdk-reconnect-s013-s014.md).
+- On the preceding pair, supplemental SDK reconnect programs S013–S014 remain open. Both unchanged halves stalled at `thread.output` for more than 60 seconds with the candidate core first on the API worker import path. A one-off lifecycle-aware responder completed the recovery path in both modes, but that does not count the unchanged programs as passing. See [preceding-pair reconnect evidence](evidence/3920568/sdk-reconnect-s013-s014.md).
 - The full `langgraph-cli` unit suite passes on CPython 3.12.16: **779 passed**, 549 warnings. Its template integration suite passes **5 tests**, with one warning. The unit suite used a temporary `docker-compose --version --short` capability shim returning 2.27.0; no Compose deployment was run. Reports: [unit](evidence/3920568/cli-unit-cp312.xml), [templates](evidence/3920568/cli-template-integration-cp312.xml).
 - The `langgraph-checkpoint-conformance` package self-test passes on CPython 3.12.16: **1 passed**, one warning. The separate `--all` product callback matrix matched 343 callbacks per side; it exercises Python saver implementations. JUnit: [checkpoint-conformance-cp312.xml](evidence/3920568/checkpoint-conformance-cp312.xml); product reports: [conformance README](evidence/3920568/product-conformance/README.md).
 - Extended conformance baseline probes match candidate and pinned oracle on memory (**23 rows**), SQLite (**74 rows**), PostgreSQL 15.20 (**66 rows**) and PostgreSQL 16.16 (**66 rows**). C426 fails identically on both sides and both PostgreSQL versions; the PostgreSQL baseline probes are therefore incomplete. These are baseline-only probes, not passes of the separate extended Rust-backed fixture. Reports: [extended baseline README](evidence/3920568/extended-baseline/README.md).
 - The checkpoint product conformance matrix matches the pinned oracle: **343 callbacks per side** for memory, SQLite, PostgreSQL 15.20 and PostgreSQL 16.16. This validates Python saver behavior, not native Rust execution. Reports: [current pair conformance](evidence/3920568/product-conformance/README.md).
 - Rust formatting, workspace tests, Clippy with warnings denied and documentation build pass. Cargo reports zero Rust unit tests. Ruff and `ty check` pass for the changed Python module.
-- Evidence and interpreter receipts: [current pair reports](evidence/3920568/README.md).
+- Evidence and interpreter receipts for the preceding pair: [3920568 reports](evidence/3920568/README.md).
 
 ## Previous exact candidate/native pair (four-interpreter core evidence)
 
@@ -144,7 +162,7 @@ On previous pair `666e71d`, the 22 non-reconnect SDK program assignments passed 
 - The complete Rust projection is not implemented. The inventory requires 190 Rust module projections, seven library manifests, one workspace manifest and one lockfile. The current native tree has eleven `.rs` files and fourteen relevant files total.
 - The current paired native audit reports 900 static differences, mostly missing projected owners and workspace/package manifests. Although the Python candidate statically matches all 714 reference paths and declarations, repository identity is not complete until the native source projection and required root files match too.
 - Most runtime owners still execute the Python implementation. Passing the listed tests does not establish native execution for every runtime test or public API.
-- On the current pair `3920568`, the full no-service core lanes are verified on CPython 3.11–3.14; the 3.11 run used four pytest workers after a sequential thread-pool stall. The service-enabled core lane and downstream `langgraph-prebuilt`, `langgraph-checkpoint`, `langgraph-checkpoint-sqlite`, `langgraph-checkpoint-postgres`, both SDK lanes, and CLI unit/template lanes are verified on CPython 3.12. PostgreSQL 15 and 16 are both covered. The focused transcript/channel/native contract lanes are verified on CPython 3.11–3.14. Service-enabled core lanes on other interpreters and remaining package, workflow and platform lanes still need current-pair evidence. Across the project, the isolated Rust-backed extended fixture and remaining C rows, SDK reconnect, CLI Compose deployment workflow, licensed deployment tests and cross-platform wheel tests remain open. The four baseline probes do not count as extended passes. The pinned `libs/sdk-js` subtree contains only a README redirect to the separate LangGraph.js project; that external repository's tests are outside the current pin.
+- On the current pair `ec5179fd`, the focused transcript/channel/native contract lanes and the full no-service core suite are verified on CPython 3.11–3.14. The preceding pair `3920568` has the broader no-service matrix on CPython 3.11–3.14; the 3.11 run used four pytest workers after a sequential thread-pool stall. On that preceding pair, the service-enabled core suite and downstream `langgraph-prebuilt`, `langgraph-checkpoint`, `langgraph-checkpoint-sqlite`, `langgraph-checkpoint-postgres`, both SDK lanes and CLI unit/template lanes are verified on CPython 3.12, with PostgreSQL 15 and 16 covered. Service-enabled core lanes, downstream distribution suites, and remaining workflow and platform lanes still need current-pair evidence. Across the project, the isolated Rust-backed extended fixture and remaining C rows, SDK reconnect, CLI Compose deployment workflow, licensed deployment tests and cross-platform wheel tests remain open. The four baseline probes do not count as extended passes. The pinned `libs/sdk-js` subtree contains only a README redirect to the separate LangGraph.js project; that external repository's tests are outside the current pin.
 - The external wheel builder is verified on Linux CPython 3.11–3.14 only. Ordinary package builds, source installs and other target platforms are not integrated or verified.
 - The roadmap inventories 8,976 pytest items plus supplemental runners. Most of the 23,717 assignable engineering prompts remain open. No full-suite or identical-API/layout claim is justified.
 

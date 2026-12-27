@@ -20,7 +20,7 @@ from langgraph.channels.named_barrier_value import (
     NamedBarrierValueAfterFinish,
 )
 from langgraph.channels.topic import Topic
-from langgraph.channels.transcript import TranscriptChannel
+from langgraph.channels.transcript import TranscriptChannel, _written
 from langgraph.channels.untracked_value import UntrackedValue
 from langgraph.errors import EmptyChannelError, InvalidUpdateError
 from langgraph.graph.message import REMOVE_ALL_MESSAGES, add_messages
@@ -622,3 +622,30 @@ def test_transcript_in_place_scan_runs_through_native():
     untracked = HumanMessage(content="untracked", id="message-3")
     assert channel._first_changed_in_place({id(untracked): untracked}) is None
     assert native_count() == before + 4
+
+
+def test_transcript_written_values_run_through_native():
+    first = HumanMessage(content="first", id="message-1")
+    second = HumanMessage(content="second", id="message-2")
+    third = HumanMessage(content="third", id="message-3")
+    fourth = HumanMessage(content="fourth", id="message-4")
+    fifth = HumanMessage(content="fifth", id="message-5")
+    sixth = HumanMessage(content="sixth", id="message-6")
+    seventh = HumanMessage(content="seventh", id="message-7")
+    nested = [HumanMessage(content="nested", id="message-8")]
+    values = [
+        first,
+        [second, third],
+        Overwrite([fourth, fifth]),
+        {OVERWRITE: sixth},
+        {"value": seventh, "type": OVERWRITE},
+        [nested],
+    ]
+    before = native_count()
+
+    written = _written(values)
+    expected = [first, second, third, fourth, fifth, sixth, seventh, nested]
+    assert list(written) == [id(message) for message in expected]
+    assert all(written[id(message)] is message for message in expected)
+    # One transcript_written call and one native overwrite check per input.
+    assert native_count() == before + 7
