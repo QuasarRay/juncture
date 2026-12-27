@@ -233,6 +233,31 @@ fn state_validate_entrypoint(sources: Bound<'_, PyAny>, start: Bound<'_, PyAny>)
     Ok(())
 }
 
+/// Rejects conditional branch destinations that are not declared graph nodes.
+#[pyfunction]
+fn state_validate_branch_targets(
+    nodes: Bound<'_, PyAny>,
+    source: Bound<'_, PyAny>,
+    condition: Bound<'_, PyAny>,
+    branch_ends: Bound<'_, PyAny>,
+    end: Bound<'_, PyAny>,
+) -> PyResult<()> {
+    let source_name = source.str()?.extract::<String>()?;
+    let condition_name = condition.str()?.extract::<String>()?;
+    let ends = branch_ends.call_method0("values")?;
+    for target in ends.try_iter()? {
+        let target = target?;
+        if !nodes.contains(&target)? && !target.eq(&end)? {
+            let target_name = target.str()?.extract::<String>()?;
+            return Err(PyValueError::new_err(format!(
+                "At '{source_name}' node, '{condition_name}' branch found unknown target '{target_name}'"
+            )));
+        }
+    }
+
+    Ok(())
+}
+
 /// Selects ordered public channel names for graph output and stream projection.
 #[pyfunction]
 fn state_visible_channel_names<'py>(
@@ -265,6 +290,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_schema_is_valid, module)?)?;
     module.add_function(wrap_pyfunction!(state_validate_sources, module)?)?;
     module.add_function(wrap_pyfunction!(state_validate_entrypoint, module)?)?;
+    module.add_function(wrap_pyfunction!(state_validate_branch_targets, module)?)?;
     module.add_function(wrap_pyfunction!(state_visible_channel_names, module)?)?;
     Ok(())
 }
