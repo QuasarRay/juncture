@@ -1,7 +1,8 @@
 use pyo3::{
     prelude::*,
-    types::{PyAny, PyList, PyTuple},
+    types::{PyAny, PyDict, PyList, PyTuple},
 };
+use std::collections::HashSet;
 
 #[pyfunction]
 fn transcript_first_change<'py>(
@@ -49,7 +50,42 @@ fn transcript_first_change<'py>(
         .unbind())
 }
 
+#[pyfunction]
+fn transcript_first_changed_in_place<'py>(
+    log: Bound<'py, PyAny>,
+    copies: Bound<'py, PyAny>,
+    written: Bound<'py, PyAny>,
+    differs: Bound<'py, PyAny>,
+    object_id: Bound<'py, PyAny>,
+) -> PyResult<Option<usize>> {
+    let log = log.cast::<PyList>()?;
+    let copies = copies.cast::<PyDict>()?;
+    let written = written.cast::<PyDict>()?;
+    let mut changed = HashSet::new();
+
+    for (key, message) in written.iter() {
+        if copies.contains(&key)? {
+            let key = key.extract::<usize>()?;
+            let is_changed: bool = differs.call1((&message, &message))?.extract()?;
+            if is_changed {
+                changed.insert(key);
+            }
+        }
+    }
+
+    for index in 0..log.len() {
+        let message = log.get_item(index)?;
+        let key = object_id.call1((message,))?.extract::<usize>()?;
+        if changed.contains(&key) {
+            return Ok(Some(index));
+        }
+    }
+
+    Ok(None)
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(transcript_first_change, module)?)?;
+    module.add_function(wrap_pyfunction!(transcript_first_changed_in_place, module)?)?;
     Ok(())
 }
