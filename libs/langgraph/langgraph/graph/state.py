@@ -2030,6 +2030,17 @@ def _is_field_binop(typ: type[Any]) -> BinaryOperatorAggregate | None:
 
 
 def _is_field_managed_value(name: str, typ: type[Any]) -> ManagedValueSpec | None:
+    import sys
+
+    native = sys.modules.get("_langgraph_native")
+    if native is not None and hasattr(native, "state_select_managed_value"):
+        return native.state_select_managed_value(
+            typ,
+            get_origin,
+            get_args,
+            is_managed_value,
+        )
+
     if hasattr(typ, "__metadata__"):
         meta = typ.__metadata__
         if len(meta) >= 1:
