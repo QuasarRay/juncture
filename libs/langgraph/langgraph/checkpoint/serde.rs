@@ -49,6 +49,41 @@ fn decode_msgpack_string(encoded: &[u8]) -> Option<String> {
     String::from_utf8(rest.to_vec()).ok()
 }
 
+fn encode_msgpack_ext(code: i8, payload: &[u8]) -> Vec<u8> {
+    let length = payload.len();
+    let mut encoded = Vec::with_capacity(length + 6);
+    match length {
+        1 => encoded.extend_from_slice(&[0xd4, code as u8]),
+        2 => encoded.extend_from_slice(&[0xd5, code as u8]),
+        4 => encoded.extend_from_slice(&[0xd6, code as u8]),
+        8 => encoded.extend_from_slice(&[0xd7, code as u8]),
+        16 => encoded.extend_from_slice(&[0xd8, code as u8]),
+        length if length <= u8::MAX as usize => {
+            encoded.extend_from_slice(&[0xc7, length as u8, code as u8]);
+        }
+        length if length <= u16::MAX as usize => {
+            encoded.push(0xc8);
+            encoded.extend_from_slice(&(length as u16).to_be_bytes());
+            encoded.push(code as u8);
+        }
+        _ => {
+            encoded.push(0xc9);
+            encoded.extend_from_slice(&(length as u32).to_be_bytes());
+            encoded.push(code as u8);
+        }
+    }
+    encoded.extend_from_slice(payload);
+    encoded
+}
+
+fn encode_msgpack_uuid(module: &str, class_name: &str, value: &str) -> Vec<u8> {
+    let mut payload = vec![0x93];
+    payload.extend_from_slice(&encode_msgpack_string(module));
+    payload.extend_from_slice(&encode_msgpack_string(class_name));
+    payload.extend_from_slice(&encode_msgpack_string(value));
+    encode_msgpack_ext(0, &payload)
+}
+
 /// Encodes the standalone None value using LangGraph's typed tag.
 #[pyfunction]
 fn checkpoint_serde_dump_null<'py>(py: Python<'py>) -> (String, Bound<'py, PyBytes>) {
@@ -76,6 +111,18 @@ fn checkpoint_serde_dump_msgpack_string<'py>(
     value: &str,
 ) -> (String, Bound<'py, PyBytes>) {
     let encoded = encode_msgpack_string(value);
+    ("msgpack".to_owned(), PyBytes::new(py, &encoded))
+}
+
+/// Encodes one UUID using LangGraph's constructor single-argument extension.
+#[pyfunction]
+fn checkpoint_serde_dump_uuid<'py>(
+    py: Python<'py>,
+    module: &str,
+    class_name: &str,
+    value: &str,
+) -> (String, Bound<'py, PyBytes>) {
+    let encoded = encode_msgpack_uuid(module, class_name, value);
     ("msgpack".to_owned(), PyBytes::new(py, &encoded))
 }
 
@@ -122,12 +169,13 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
         checkpoint_serde_load_msgpack_string,
         module
     )?)?;
+    module.add_function(wrap_pyfunction!(checkpoint_serde_dump_uuid, module)?)?;
     Ok(())
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{decode_msgpack_string, encode_msgpack_string};
+    use super::{decode_msgpack_string, encode_msgpack_string, encode_msgpack_uuid};
 
     #[test]
     fn msgpack_strings_round_trip_at_marker_boundaries() {
@@ -156,5 +204,17 @@ mod tests {
         ] {
             assert_eq!(decode_msgpack_string(encoded), None);
         }
+    }
+
+    #[test]
+    fn uuid_uses_the_upstream_single_argument_extension_layout() {
+        let value = "00000000000000000000000000000001";
+        let encoded = encode_msgpack_uuid("uuid", "UUID", value);
+        let mut expected = vec![0xc7, 45, 0, 0x93];
+        expected.extend_from_slice(&[0xa4, b'u', b'u', b'i', b'd']);
+        expected.extend_from_slice(&[0xa4, b'U', b'U', b'I', b'D']);
+        expected.extend_from_slice(&[0xd9, 32]);
+        expected.extend_from_slice(value.as_bytes());
+        assert_eq!(encoded, expected);
     }
 }
