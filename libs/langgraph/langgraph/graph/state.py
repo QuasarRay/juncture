@@ -114,9 +114,13 @@ class _NodeDefaults:
 
 
 def _warn_invalid_state_schema(schema: type[Any] | Any) -> None:
-    if isinstance(schema, type):
-        return
-    if typing.get_args(schema):
+    import sys
+
+    native = sys.modules.get("_langgraph_native")
+    if native is not None and hasattr(native, "state_schema_is_valid"):
+        if native.state_schema_is_valid(schema):
+            return
+    elif isinstance(schema, type) or typing.get_args(schema):
         return
     warnings.warn(
         f"Invalid state_schema: {schema}. Expected a type or Annotated[type, reducer]. "
