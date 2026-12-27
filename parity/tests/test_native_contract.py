@@ -786,3 +786,33 @@ def test_transcript_after_put_runs_through_native():
     assert channel._saved_id == "transcript-1"
     assert channel._base == 2
     assert channel._has_later_entries is True
+
+
+def test_transcript_fork_decision_runs_through_native():
+    channel = TranscriptChannel(list)
+    original = HumanMessage(content="original", id="message-1")
+    channel._value = [original]
+    channel._log = [original]
+    channel._copies = {
+        id(original): (original, HumanMessage(content="original", id="message-1"))
+    }
+    channel._transcript_id = "transcript-1"
+    channel._saved_id = "transcript-1"
+    channel._base = 1
+    channel._has_later_entries = True
+
+    before = native_count()
+    channel.update([[HumanMessage(content="edited once", id="message-1")]])
+    first_calls = _NATIVE_CALLS[before:]
+
+    assert "transcript_fork_plan" in first_calls
+    fork_id = channel._transcript_id
+    assert fork_id != "transcript-1"
+    assert channel._base == 0
+
+    before = native_count()
+    channel.update([[HumanMessage(content="edited twice", id="message-1")]])
+
+    assert "transcript_fork_plan" in _NATIVE_CALLS[before:]
+    assert channel._transcript_id == fork_id
+    assert channel._base == 0
