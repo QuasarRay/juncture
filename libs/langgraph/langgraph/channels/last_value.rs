@@ -5,6 +5,8 @@ use pyo3::{
 
 #[path = "any_value.rs"]
 mod any_value;
+#[path = "base.rs"]
+mod base;
 #[path = "binop.rs"]
 mod binop;
 #[path = "../../../checkpoint/langgraph/cache/redis/__init__.rs"]
@@ -156,6 +158,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
         last_value_after_finish_checkpoint,
         module
     )?)?;
+    base::register(module)?;
     ephemeral_value::register(module)?;
     untracked_value::register(module)?;
     topic::register(module)?;
