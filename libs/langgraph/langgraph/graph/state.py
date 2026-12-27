@@ -1971,7 +1971,7 @@ def _is_field_binop(typ: type[Any]) -> BinaryOperatorAggregate | None:
     import sys
 
     native = sys.modules.get("_langgraph_native")
-    if native is not None:
+    if native is not None and hasattr(typ, "__metadata__"):
         reducer = native.state_select_binop_reducer(typ)
         if reducer is None:
             return None
