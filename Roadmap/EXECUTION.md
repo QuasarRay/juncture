@@ -4,23 +4,27 @@ Pinned reference: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
 The requested full test, API and repository parity goal is **not complete**. This record separates evidence for the latest exact pair from earlier results and lists the remaining gates.
 
-The latest exact pair's reports are indexed in [evidence/bd26c04](evidence/bd26c04/README.md). Earlier results remain useful history in [evidence/08e6aea](evidence/08e6aea/README.md), [evidence/bd1d352](evidence/bd1d352/README.md), [evidence/05c2ad8](evidence/05c2ad8/README.md), [evidence/12c268e](evidence/12c268e/README.md), [evidence/3cabda8](evidence/3cabda8/README.md), [evidence/b975d72](evidence/b975d72/README.md), [evidence/7663190](evidence/7663190/README.md), [evidence/8e7b9f4](evidence/8e7b9f4/README.md), [evidence/cd4b5c6](evidence/cd4b5c6/README.md), [evidence/330f8ea](evidence/330f8ea/README.md), [evidence/afe743d](evidence/afe743d/README.md), [evidence/da5b1d8](evidence/da5b1d8/README.md), [evidence/bc881a3](evidence/bc881a3/README.md), [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
+The latest exact pair's reports are indexed in [evidence/cf79269](evidence/cf79269/README.md). Earlier results remain useful history in [evidence/bd26c04](evidence/bd26c04/README.md), [evidence/08e6aea](evidence/08e6aea/README.md), [evidence/bd1d352](evidence/bd1d352/README.md), [evidence/05c2ad8](evidence/05c2ad8/README.md), [evidence/12c268e](evidence/12c268e/README.md), [evidence/3cabda8](evidence/3cabda8/README.md), [evidence/b975d72](evidence/b975d72/README.md), [evidence/7663190](evidence/7663190/README.md), [evidence/8e7b9f4](evidence/8e7b9f4/README.md), [evidence/cd4b5c6](evidence/cd4b5c6/README.md), [evidence/330f8ea](evidence/330f8ea/README.md), [evidence/afe743d](evidence/afe743d/README.md), [evidence/da5b1d8](evidence/da5b1d8/README.md), [evidence/bc881a3](evidence/bc881a3/README.md), [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
 
 ## Current exact candidate/native pair
 
-- Candidate: bd26c049d11b24af436b8dd9054dfd0e6db04ecc
-- Native source: dc318129f20334c5b9181e5e3730c5bdfdd6f709
-- Candidate tree: 82e0053cc1187998f79d138027d5110f49a431cf
-- Native tree: 8def6d5c5a650158874b276d254aec1bf3828b6f
-- This pair completes Roadmap 04.3. Explicit MsgPack allowlists use native exact pair matching. The policy still returns the upstream reconstructed value or fallback payload and preserves warnings and events.
+- Candidate: cf79269a46439f5b0ed17ed822fc01f1a7e24c48
+- Native source: c70857036cc132ba19b66259b69d012597077571
+- Candidate tree: 67a03369445dcf60228f0757a2dbfc042a246cd4
+- Native tree: 66ae3fd75f0763e155f04d6049e4750806066a6e
+- This pair adds Rust-backed union type-argument extraction for graph schema allowlists. It proves PEP 604 and `typing.Union` traversal and keeps separate graph schemas isolated. Roadmap 04.4 remains open for its strict CPython 3.13 Pregel gate after Roadmap 09.
 
 ## Verified on the current pair
 
-- The unchanged upstream `tests/test_jsonplus.py` module passes **126 tests** on CPython 3.12.16. JUnit: [complete JSONPlus module](evidence/bd26c04/test-jsonplus-full-cp312.xml).
-- The selected upstream allowlist, strict and permissive cases P0049, P0050, P0051, P0054, P0062, P0065 and P0073 pass **7 tests**. JUnit: [allowlist selections](evidence/bd26c04/allowlist-cp312.xml).
-- The [allowlist contract](evidence/bd26c04/allowlist-contract.py) compares pinned upstream, candidate Python fallback and candidate native behavior for explicit allow/block, strict block and permissive allow. It checks reconstructed versus fallback data, warning count and event payload; all match.
-- Rust format, workspace tests (**8 passed**) and Clippy with warnings denied pass. Ruff passes for the changed serializer and contract. Pair inspection and CPython 3.12.16 build receipt verification pass.
-- The paired artifact and receipt are [native binary](evidence/bd26c04/native-cp312.so) and [build receipt](evidence/bd26c04/native-cp312.json). The broad LangGraph test suite and exact API/repository parity remain incomplete.
+- Unchanged upstream `tests/test_serde_allowlist.py`: **12 passed** on CPython 3.12.16. JUnit: [serde allowlist](evidence/cf79269/serde-allowlist-cp312.xml).
+- The [graph allowlist contract](evidence/cf79269/graph-allowlist-contract.py) compares pinned upstream, candidate Python fallback and candidate native behavior for PEP 604 unions, `typing.Union` and graph isolation. All results match.
+- Rust format, workspace tests (**8 passed**) and Clippy with warnings denied pass. Ruff passes for the changed owner and contract. Pair inspection and CPython 3.12.16 build receipt verification pass.
+- The paired artifact and receipt are [native binary](evidence/cf79269/native-cp312.so) and [build receipt](evidence/cf79269/native-cp312.json). The strict CPython 3.13 Pregel gate is deferred until 09.1–09.10 are ready; full LangGraph test, API and repository parity remain incomplete.
+
+## Previous exact candidate/native pair (exact MsgPack allowlist decisions)
+
+- Candidate: bd26c049d11b24af436b8dd9054dfd0e6db04ecc; native source: dc318129f20334c5b9181e5e3730c5bdfdd6f709.
+- This pair completes Roadmap 04.3. Explicit allow/block, strict block and permissive allow behavior matches the pinned checkout, including warning and event counts. See [evidence/bd26c04](evidence/bd26c04/README.md).
 
 ## Previous exact candidate/native pair (structured UUID and datetime serde)
 
