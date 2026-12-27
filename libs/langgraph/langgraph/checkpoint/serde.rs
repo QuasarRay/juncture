@@ -76,12 +76,31 @@ fn encode_msgpack_ext(code: i8, payload: &[u8]) -> Vec<u8> {
     encoded
 }
 
+fn encode_msgpack_string_array(fields: &[&str]) -> Vec<u8> {
+    let mut payload = Vec::new();
+    if fields.len() <= 15 {
+        payload.push(0x90 | fields.len() as u8);
+    } else if fields.len() <= u16::MAX as usize {
+        payload.push(0xdc);
+        payload.extend_from_slice(&(fields.len() as u16).to_be_bytes());
+    } else {
+        payload.push(0xdd);
+        payload.extend_from_slice(&(fields.len() as u32).to_be_bytes());
+    }
+    for field in fields {
+        payload.extend_from_slice(&encode_msgpack_string(field));
+    }
+    payload
+}
+
 fn encode_msgpack_uuid(module: &str, class_name: &str, value: &str) -> Vec<u8> {
-    let mut payload = vec![0x93];
-    payload.extend_from_slice(&encode_msgpack_string(module));
-    payload.extend_from_slice(&encode_msgpack_string(class_name));
-    payload.extend_from_slice(&encode_msgpack_string(value));
+    let payload = encode_msgpack_string_array(&[module, class_name, value]);
     encode_msgpack_ext(0, &payload)
+}
+
+fn encode_msgpack_datetime(module: &str, class_name: &str, value: &str, method: &str) -> Vec<u8> {
+    let payload = encode_msgpack_string_array(&[module, class_name, value, method]);
+    encode_msgpack_ext(3, &payload)
 }
 
 /// Encodes the standalone None value using LangGraph's typed tag.
@@ -123,6 +142,19 @@ fn checkpoint_serde_dump_uuid<'py>(
     value: &str,
 ) -> (String, Bound<'py, PyBytes>) {
     let encoded = encode_msgpack_uuid(module, class_name, value);
+    ("msgpack".to_owned(), PyBytes::new(py, &encoded))
+}
+
+/// Encodes one datetime using LangGraph's method-single-argument extension.
+#[pyfunction]
+fn checkpoint_serde_dump_datetime<'py>(
+    py: Python<'py>,
+    module: &str,
+    class_name: &str,
+    value: &str,
+    method: &str,
+) -> (String, Bound<'py, PyBytes>) {
+    let encoded = encode_msgpack_datetime(module, class_name, value, method);
     ("msgpack".to_owned(), PyBytes::new(py, &encoded))
 }
 
@@ -170,12 +202,16 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
         module
     )?)?;
     module.add_function(wrap_pyfunction!(checkpoint_serde_dump_uuid, module)?)?;
+    module.add_function(wrap_pyfunction!(checkpoint_serde_dump_datetime, module)?)?;
     Ok(())
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{decode_msgpack_string, encode_msgpack_string, encode_msgpack_uuid};
+    use super::{
+        decode_msgpack_string, encode_msgpack_datetime, encode_msgpack_string,
+        encode_msgpack_string_array, encode_msgpack_uuid,
+    };
 
     #[test]
     fn msgpack_strings_round_trip_at_marker_boundaries() {
@@ -216,5 +252,17 @@ mod tests {
         expected.extend_from_slice(&[0xd9, 32]);
         expected.extend_from_slice(value.as_bytes());
         assert_eq!(encoded, expected);
+    }
+
+    #[test]
+    fn datetime_uses_the_upstream_method_extension_layout() {
+        let value = "2024-04-19T23:04:57.051022+23:59";
+        let encoded = encode_msgpack_datetime("datetime", "datetime", value, "fromisoformat");
+        assert_eq!(&encoded[..3], &[0xc7, encoded[1], 3]);
+        assert_eq!(encoded.len(), encoded[1] as usize + 3);
+        assert_eq!(
+            &encoded[3..],
+            encode_msgpack_string_array(&["datetime", "datetime", value, "fromisoformat"])
+        );
     }
 }
