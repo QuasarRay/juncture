@@ -1040,3 +1040,119 @@ def test_state_visible_channel_names_filter_managed_and_keep_root_contract():
         "state_visible_channel_names",
         "state_visible_channel_names",
     ]
+
+
+def test_runnable_callable_signature_selection_uses_native():
+    from langchain_core.runnables import RunnableConfig
+    from langgraph._internal._runnable import RunnableCallable
+    from langgraph.runtime import Runtime
+    from langgraph.store.base import BaseStore
+    from langgraph.types import StreamWriter
+
+    LastValue(int, "runnable-signature")
+
+    class CallableNode:
+        def __call__(
+            self,
+            state,
+            *,
+            config: RunnableConfig,
+            writer: StreamWriter,
+            store: BaseStore,
+            previous: object,
+            runtime: Runtime,
+        ):
+            return state, config, writer, store, previous, runtime
+
+    before = native_count()
+    runnable = RunnableCallable(CallableNode(), trace=False)
+
+    assert set(runnable.func_accepts) == {
+        "config",
+        "writer",
+        "store",
+        "previous",
+        "runtime",
+    }
+    assert runnable.func_accepts["config"][0] == "N/A"
+    assert runnable.func_accepts["writer"][0] == "stream_writer"
+    assert runnable.func_accepts["store"][0] == "store"
+    assert runnable.func_accepts["previous"][0] == "previous"
+    assert runnable.func_accepts["runtime"][0] == "N/A"
+    assert _NATIVE_CALLS[before:] == ["runnable_select_injected_arguments"]
+
+    stream_writer = lambda _: None
+    runtime = Runtime(
+        store=None,
+        context=None,
+        stream_writer=stream_writer,
+        previous="previous",
+    )
+    result = runnable.invoke(
+        "state",
+        config={"configurable": {"__pregel_runtime": runtime}, "tags": ["selected"]},
+    )
+    assert result[0] == "state"
+    assert result[1]["tags"] == ["selected"]
+    assert result[2] is stream_writer
+    assert result[3] is None
+    assert result[4] == "previous"
+    assert result[5] is runtime
+
+    def wrong_config(state, config: str):
+        return state
+
+    before = native_count()
+    with pytest.warns(UserWarning, match="config.*RunnableConfig"):
+        invalid = RunnableCallable(wrong_config)
+    assert "config" not in invalid.func_accepts
+    assert _NATIVE_CALLS[before:] == ["runnable_select_injected_arguments"]
+
+
+def test_runnable_callable_signature_filters_non_keyword_parameters():
+    from langchain_core.runnables import RunnableConfig
+    from langgraph._internal._runnable import RunnableCallable
+
+    LastValue(int, "runnable-signature-filter")
+
+    def positional_only(config: RunnableConfig, /):
+        return config
+
+    def variadic_keywords(state, **kwargs):
+        return state
+
+    before = native_count()
+    positional = RunnableCallable(positional_only, trace=False)
+    variadic = RunnableCallable(variadic_keywords, trace=False)
+
+    assert "config" not in positional.func_accepts
+    assert variadic.func_accepts == {}
+    assert _NATIVE_CALLS[before:] == [
+        "runnable_select_injected_arguments",
+        "runnable_select_injected_arguments",
+    ]
+
+
+def test_runnable_callable_signature_handles_coroutines_and_generators():
+    from langgraph._internal._runnable import RunnableCallable
+    from langgraph.runtime import Runtime
+    from langgraph.types import StreamWriter
+
+    LastValue(int, "runnable-signature-callables")
+
+    async def coroutine_node(state, *, runtime: Runtime):
+        return state
+
+    def generator_node(state, *, writer: StreamWriter):
+        yield state
+
+    before = native_count()
+    coroutine = RunnableCallable(None, afunc=coroutine_node, trace=False)
+    generator = RunnableCallable(generator_node, trace=False)
+
+    assert set(coroutine.func_accepts) == {"runtime"}
+    assert set(generator.func_accepts) == {"writer"}
+    assert _NATIVE_CALLS[before:] == [
+        "runnable_select_injected_arguments",
+        "runnable_select_injected_arguments",
+    ]
