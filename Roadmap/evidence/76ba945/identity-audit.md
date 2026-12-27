@@ -21,4 +21,12 @@ The candidate retains all **714** required reference paths, but its source/API c
 
 They are private names, but private declarations are included in the roadmap's exact surface comparison. The paired native projection audit reports **905 static differences**, including missing projected Rust owners and package manifests. Both findings remain open; passing behavioral suites do not close them.
 
+## Layout foundation · 26.1–26.2
+
+The recorded starting revision is `6e71ee71d6868d3d3117c3952e7b4c53cee19809`. Compared with the pinned LangGraph tree, it has **709 missing paths**, **454 surplus paths** and **five shared entries requiring review**: `.github/dependabot.yml`, `.github/workflows/ci.yml`, `.gitignore`, `LICENSE` and `README.md`. The required path and ownership inventory remains in `Roadmap/inventory/layout.tsv`.
+
+For the current exact pair, separate `git ls-tree -rz --full-tree` captures contain 714 entries per side. Raw path bytes, object kinds and Git modes match for all entries. Two disposable worktree mutants verify that the comparator catches both failure shapes: changing `libs/langgraph/langgraph/constants.py` to `Constants.py` produces exactly one missing and one extra path; changing that file to executable produces exactly one wrong-mode finding (`expected 100644`). The mutant worktrees were removed after the checks.
+
+These observations close the layout-baseline and raw-tree/mode checks in 26.1 and 26.2. The exact candidate still has four declaration differences and the native tree still has 905 projection differences, so 26.3 and full identity remain open.
+
 The unchanged LangGraph test files in the covered packages are byte-identical to the pinned reference. This audit is static and does not replace runtime owner/signature probes, a downstream Rust API audit, packaging checks or the extended native-backed conformance fixture.
