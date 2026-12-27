@@ -1,0 +1,698 @@
+{
+  "backend": "postgres",
+  "backend_metadata": {
+    "backend": "postgres",
+    "postgres_server_version_num": 160016
+  },
+  "events": [
+    {
+      "capability": "put",
+      "detected": true,
+      "event": "capability_start"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_returns_config"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_roundtrip"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_preserves_channel_values"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_preserves_channel_versions"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_preserves_versions_seen"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_preserves_metadata"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_root_namespace"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_child_namespace"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_default_namespace"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_multiple_checkpoints_same_thread"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_multiple_threads_isolated"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_parent_config"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_incremental_channel_update"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_new_channel_added"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_channel_removed"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_preserves_run_id"
+    },
+    {
+      "capability": "put",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_preserves_versions_seen_values"
+    },
+    {
+      "capability": "put_writes",
+      "detected": true,
+      "event": "capability_start"
+    },
+    {
+      "capability": "put_writes",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_writes_basic"
+    },
+    {
+      "capability": "put_writes",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_writes_multiple_writes_same_task"
+    },
+    {
+      "capability": "put_writes",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_writes_multiple_tasks"
+    },
+    {
+      "capability": "put_writes",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_writes_preserves_task_id"
+    },
+    {
+      "capability": "put_writes",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_writes_preserves_channel_and_value"
+    },
+    {
+      "capability": "put_writes",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_writes_task_path"
+    },
+    {
+      "capability": "put_writes",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_writes_idempotent"
+    },
+    {
+      "capability": "put_writes",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_writes_special_channels"
+    },
+    {
+      "capability": "put_writes",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_writes_across_namespaces"
+    },
+    {
+      "capability": "put_writes",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_put_writes_cleared_on_next_checkpoint"
+    },
+    {
+      "capability": "get_tuple",
+      "detected": true,
+      "event": "capability_start"
+    },
+    {
+      "capability": "get_tuple",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_get_tuple_nonexistent_returns_none"
+    },
+    {
+      "capability": "get_tuple",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_get_tuple_latest_when_no_checkpoint_id"
+    },
+    {
+      "capability": "get_tuple",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_get_tuple_specific_checkpoint_id"
+    },
+    {
+      "capability": "get_tuple",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_get_tuple_config_structure"
+    },
+    {
+      "capability": "get_tuple",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_get_tuple_checkpoint_fields"
+    },
+    {
+      "capability": "get_tuple",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_get_tuple_metadata"
+    },
+    {
+      "capability": "get_tuple",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_get_tuple_parent_config"
+    },
+    {
+      "capability": "get_tuple",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_get_tuple_pending_writes"
+    },
+    {
+      "capability": "get_tuple",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_get_tuple_pending_writes_in_writes_sort_key_order"
+    },
+    {
+      "capability": "get_tuple",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_get_tuple_respects_namespace"
+    },
+    {
+      "capability": "get_tuple",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_get_tuple_nonexistent_checkpoint_id"
+    },
+    {
+      "capability": "list",
+      "detected": true,
+      "event": "capability_start"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_all"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_by_thread"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_by_namespace"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_ordering"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_metadata_filter_single_key"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_metadata_filter_step"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_metadata_filter_multiple_keys"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_metadata_filter_no_match"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_metadata_custom_keys"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_before"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_limit"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_limit_plus_before"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_combined_thread_and_filter"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_empty_result"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_includes_pending_writes"
+    },
+    {
+      "capability": "list",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_list_multiple_namespaces"
+    },
+    {
+      "capability": "delete_thread",
+      "detected": true,
+      "event": "capability_start"
+    },
+    {
+      "capability": "delete_thread",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_delete_thread_removes_checkpoints"
+    },
+    {
+      "capability": "delete_thread",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_delete_thread_removes_writes"
+    },
+    {
+      "capability": "delete_thread",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_delete_thread_removes_all_namespaces"
+    },
+    {
+      "capability": "delete_thread",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_delete_thread_preserves_other_threads"
+    },
+    {
+      "capability": "delete_thread",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_delete_thread_nonexistent_noop"
+    },
+    {
+      "capability": "delete_for_runs",
+      "detected": false,
+      "event": "capability_start"
+    },
+    {
+      "capability": "copy_thread",
+      "detected": false,
+      "event": "capability_start"
+    },
+    {
+      "capability": "prune",
+      "detected": true,
+      "event": "capability_start"
+    },
+    {
+      "capability": "prune",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_prune_keep_latest_single_thread"
+    },
+    {
+      "capability": "prune",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_prune_keep_latest_multiple_threads"
+    },
+    {
+      "capability": "prune",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_prune_keep_latest_across_namespaces"
+    },
+    {
+      "capability": "prune",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_prune_keep_latest_preserves_writes"
+    },
+    {
+      "capability": "prune",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_prune_delete_all"
+    },
+    {
+      "capability": "prune",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_prune_preserves_other_threads"
+    },
+    {
+      "capability": "prune",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_prune_empty_list_noop"
+    },
+    {
+      "capability": "prune",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_prune_nonexistent_noop"
+    },
+    {
+      "capability": "delta_channel_history",
+      "detected": true,
+      "event": "capability_start"
+    },
+    {
+      "capability": "delta_channel_history",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_history_returns_writes_oldest_first"
+    },
+    {
+      "capability": "delta_channel_history",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_history_seed_is_nearest_snapshot"
+    },
+    {
+      "capability": "delta_channel_history",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_history_excludes_target_pending_writes"
+    },
+    {
+      "capability": "delta_channel_history",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_history_multi_channel"
+    },
+    {
+      "capability": "delta_channel_history",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_history_empty_channels_returns_empty"
+    },
+    {
+      "capability": "delta_channel_history",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_history_walk_to_root_no_seed"
+    },
+    {
+      "capability": "delta_channel_history",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_history_migration_plain_value_as_seed"
+    },
+    {
+      "capability": "delta_channel_history",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_history_seed_ancestor_own_writes_are_replayed"
+    },
+    {
+      "capability": "delta_channel_history",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_history_orders_parallel_writes_by_task_path"
+    },
+    {
+      "capability": "delta_channel_history",
+      "error": null,
+      "event": "test_result",
+      "passed": true,
+      "test": "test_history_orders_pathless_writes_first"
+    },
+    {
+      "capability": "transcript",
+      "detected": false,
+      "event": "capability_start"
+    }
+  ],
+  "module_origins": {
+    "langgraph.checkpoint.base": "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+    "langgraph.checkpoint.conformance.validate": "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+    "langgraph.checkpoint.postgres.aio": "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+  },
+  "profile": "product",
+  "python": {
+    "executable": "/home/astral/.cache/uv/builds-v0/.tmpERIzeY/bin/python",
+    "version": "3.11.18"
+  },
+  "report": {
+    "checkpointer_name": "AsyncPostgresSaver",
+    "conformance_level": "FULL",
+    "results": {
+      "copy_thread": {
+        "detected": false,
+        "failures": [],
+        "passed": null,
+        "tests_failed": 0,
+        "tests_passed": 0,
+        "tests_skipped": 1
+      },
+      "delete_for_runs": {
+        "detected": false,
+        "failures": [],
+        "passed": null,
+        "tests_failed": 0,
+        "tests_passed": 0,
+        "tests_skipped": 1
+      },
+      "delete_thread": {
+        "detected": true,
+        "failures": [],
+        "passed": true,
+        "tests_failed": 0,
+        "tests_passed": 5,
+        "tests_skipped": 0
+      },
+      "delta_channel_history": {
+        "detected": true,
+        "failures": [],
+        "passed": true,
+        "tests_failed": 0,
+        "tests_passed": 10,
+        "tests_skipped": 0
+      },
+      "get_tuple": {
+        "detected": true,
+        "failures": [],
+        "passed": true,
+        "tests_failed": 0,
+        "tests_passed": 11,
+        "tests_skipped": 0
+      },
+      "list": {
+        "detected": true,
+        "failures": [],
+        "passed": true,
+        "tests_failed": 0,
+        "tests_passed": 16,
+        "tests_skipped": 0
+      },
+      "prune": {
+        "detected": true,
+        "failures": [],
+        "passed": true,
+        "tests_failed": 0,
+        "tests_passed": 8,
+        "tests_skipped": 0
+      },
+      "put": {
+        "detected": true,
+        "failures": [],
+        "passed": true,
+        "tests_failed": 0,
+        "tests_passed": 17,
+        "tests_skipped": 0
+      },
+      "put_writes": {
+        "detected": true,
+        "failures": [],
+        "passed": true,
+        "tests_failed": 0,
+        "tests_passed": 10,
+        "tests_skipped": 0
+      },
+      "transcript": {
+        "detected": false,
+        "failures": [],
+        "passed": null,
+        "tests_failed": 0,
+        "tests_passed": 0,
+        "tests_skipped": 1
+      }
+    }
+  },
+  "source_commit": "76ba94590d56512edd65440aae468078aa216118",
+  "source_root": "/home/astral/AI/.worktrees/juncture-langgraph-transcript",
+  "source_side": "candidate",
+  "source_tree": "a42b10182cd865680b602954dfabea5c56dd2798"
+}
