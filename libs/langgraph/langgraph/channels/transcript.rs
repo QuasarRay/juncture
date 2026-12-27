@@ -1,6 +1,6 @@
 use pyo3::{
     prelude::*,
-    types::{PyAny, PyDict, PyList, PyTuple},
+    types::{PyAny, PyDict, PyList, PyTuple, PyType},
 };
 use std::collections::HashSet;
 
@@ -84,8 +84,45 @@ fn transcript_first_changed_in_place<'py>(
     Ok(None)
 }
 
+#[pyfunction]
+fn transcript_written<'py>(
+    values: Bound<'py, PyAny>,
+    get_overwrite: Bound<'py, PyAny>,
+    list_type: Bound<'py, PyType>,
+    object_id: Bound<'py, PyAny>,
+) -> PyResult<Py<PyDict>> {
+    let py = values.py();
+    let written = PyDict::new(py);
+
+    for value in values.try_iter()? {
+        let value = value?;
+        let overwrite_result = get_overwrite.call1((&value,))?;
+        let overwrite = overwrite_result.cast::<PyTuple>()?;
+        let is_overwrite: bool = overwrite.get_item(0)?.extract()?;
+        let value = if is_overwrite {
+            overwrite.get_item(1)?
+        } else {
+            value
+        };
+
+        if value.is_instance(&list_type)? {
+            for message in value.try_iter()? {
+                let message = message?;
+                let key = object_id.call1((&message,))?;
+                written.set_item(key, &message)?;
+            }
+        } else {
+            let key = object_id.call1((&value,))?;
+            written.set_item(key, &value)?;
+        }
+    }
+
+    Ok(written.unbind())
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(transcript_first_change, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_first_changed_in_place, module)?)?;
+    module.add_function(wrap_pyfunction!(transcript_written, module)?)?;
     Ok(())
 }
