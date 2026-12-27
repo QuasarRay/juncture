@@ -348,6 +348,10 @@ class JsonPlusSerializer(SerializerProtocol):
                 return native.checkpoint_serde_dump_bytes(obj)
             return "bytes", obj
         elif isinstance(obj, bytearray):
+            if (native := _native_serde_module()) is not None and hasattr(
+                native, "checkpoint_serde_dump_bytearray"
+            ):
+                return native.checkpoint_serde_dump_bytearray(obj)
             return "bytearray", obj
         elif isinstance(obj, _TranscriptWrite):
             raise TypeError(_TRANSCRIPT_UNSUPPORTED)
@@ -377,6 +381,10 @@ class JsonPlusSerializer(SerializerProtocol):
                 return native.checkpoint_serde_load_bytes(data_)
             return data_
         elif type_ == "bytearray":
+            if (native := _native_serde_module()) is not None and hasattr(
+                native, "checkpoint_serde_load_bytearray"
+            ):
+                return native.checkpoint_serde_load_bytearray(data_)
             return bytearray(data_)
         elif type_ == "json":
             return json.loads(data_, object_hook=self._reviver)
