@@ -81,7 +81,7 @@ Requires 02. Work in `libs/langgraph/langgraph/graph/state.py`, `graph/_node.py`
 - [x] **03.6** Validate reserved names, missing endpoints, branches and declared Command destinations before compilation. Match error type, message and timing in `test_graph_validation` and `test_graph_validation_with_command`. Preserve warnings when methods are called after compilation. Evidence: [exact pair 3cabda8](evidence/3cabda8/README.md).
 - [x] **03.7** Expose the managed value selected by `test_managed_values.py`. Compare its value on the penultimate and final allowed steps. Exclude managed values from persistent state and the public input schema where the source does. Evidence: [exact pair 12c268e](evidence/12c268e/README.md).
 - [x] **03.8** Draw one compiled topology from `libs/langgraph/langgraph/pregel/_draw.py` through Python’s drawable graph API. Verify node names, edge labels, conditional flags and schema ordering against a single mapped Syrupy snapshot. Check deep expansion with a separate xray case. Evidence: [exact pair 12c268e](evidence/12c268e/README.md).
-- [ ] **03.9** Reproduce `test_type_checking.py` call signatures and the narrowing helpers in `test_stream_events_v3.py` in the installed typed package. Run M01. Include Python source files and `py.typed`. Verify warning stack levels with the matching deprecation case.
+- [x] **03.9** Reproduce `test_type_checking.py` call signatures and the narrowing helpers in `test_stream_events_v3.py` in the installed typed package. Run M01. Include Python source files and `py.typed`. Verify warning stack levels with the matching deprecation case. Evidence: [exact pair 12c268e](evidence/12c268e/README.md).
 
 ## 04 Serialization and caches
 

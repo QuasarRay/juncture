@@ -1,0 +1,30 @@
+## tests/test_type_checking.py
+Baseline exit: 1
+Candidate exit: 1
+Diagnostics are byte-identical.
+
+pyproject.toml:107:1: warning[renamed-rule] Rule `call-non-callable` has been renamed to `not-callable`
+pyproject.toml:111:1: warning[renamed-rule] Rule `invalid-key` has been renamed to `invalid-typed-dict-key`
+pyproject.toml:112:1: warning[renamed-rule] Rule `invalid-method-override` has been renamed to `incompatible-method-override`
+pyproject.toml:114:1: warning[renamed-rule] Rule `invalid-return-type` has been renamed to `invalid-explicit-return`
+pyproject.toml:121:1: warning[renamed-rule] Rule `unresolved-attribute` has been renamed to `missing-attribute`
+Found 5 diagnostics
+
+
+## tests/test_stream_events_v3.py
+Baseline exit: 1
+Candidate exit: 1
+Diagnostics are byte-identical.
+
+pyproject.toml:107:1: warning[renamed-rule] Rule `call-non-callable` has been renamed to `not-callable`
+pyproject.toml:111:1: warning[renamed-rule] Rule `invalid-key` has been renamed to `invalid-typed-dict-key`
+pyproject.toml:112:1: warning[renamed-rule] Rule `invalid-method-override` has been renamed to `incompatible-method-override`
+pyproject.toml:114:1: warning[renamed-rule] Rule `invalid-return-type` has been renamed to `invalid-explicit-return`
+pyproject.toml:121:1: warning[renamed-rule] Rule `unresolved-attribute` has been renamed to `missing-attribute`
+tests/test_stream_events_v3.py:75:40: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `StateT@StateGraph`
+tests/test_stream_events_v3.py:75:59: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `InputT@StateGraph`
+tests/test_stream_events_v3.py:75:72: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `OutputT@StateGraph`
+tests/test_stream_events_v3.py:92:5: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `StateT@StateGraph`
+tests/test_stream_events_v3.py:92:26: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `InputT@StateGraph`
+tests/test_stream_events_v3.py:92:41: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `OutputT@StateGraph`
+Found 11 diagnostics

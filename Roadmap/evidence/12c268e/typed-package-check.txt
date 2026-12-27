@@ -1,0 +1,15 @@
+Wheel: langgraph-1.3.6-py3-none-any.whl
+SHA-256: e8a521d7d45183ad32d33ba11da98c8cd8d57748339334e1791e179b73821a6f
+
+Built from candidate 12c268ef44c6c768f0bb1d996278a8e1bb0b7a6b.
+Installed into a temporary target and imported from that installed location.
+The wheel contains all 80 Python source files under langgraph/ plus langgraph/py.typed.
+The installed import probe resolved StateGraph, GraphRunStream and StreamPart.
+
+M01 used ty 1.5.0 with CPython 3.12.16. Candidate and pinned original LangGraph
+diagnostic output is byte-identical for test_type_checking.py and
+test_stream_events_v3.py. The first file has five existing pyproject rule-name
+warnings and no source type errors. The stream file has the same five warnings
+and six existing invalid-type-arguments diagnostics at lines 75 and 92; the
+assert_type narrowing checks beginning at line 1169 add no diagnostics.
+Full output: M01-ty-diagnostics.txt.
