@@ -1189,12 +1189,20 @@ class StateGraph(Generic[StateT, ContextT, InputT, OutputT]):
         for start, branches in self.branches.items():
             for cond, branch in branches.items():
                 if branch.ends is not None:
-                    for end in branch.ends.values():
-                        if end not in self.nodes and end != END:
-                            raise ValueError(
-                                f"At '{start}' node, '{cond}' branch found unknown target '{end}'"
-                            )
-                        all_targets.add(end)
+                    if native is not None and hasattr(
+                        native, "state_validate_branch_targets"
+                    ):
+                        native.state_validate_branch_targets(
+                            self.nodes, start, cond, branch.ends, END
+                        )
+                        all_targets.update(branch.ends.values())
+                    else:
+                        for end in branch.ends.values():
+                            if end not in self.nodes and end != END:
+                                raise ValueError(
+                                    f"At '{start}' node, '{cond}' branch found unknown target '{end}'"
+                                )
+                            all_targets.add(end)
                 else:
                     all_targets.add(END)
                     for node in self.nodes:
