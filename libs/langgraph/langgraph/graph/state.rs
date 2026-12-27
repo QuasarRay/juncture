@@ -1,5 +1,5 @@
 use pyo3::{
-    exceptions::PyIndexError,
+    exceptions::{PyIndexError, PyValueError},
     prelude::*,
     types::{PyAny, PyModule, PyTuple},
 };
@@ -83,9 +83,53 @@ fn state_unwrap_required_annotation<'py>(
     Ok(annotation.unbind())
 }
 
+#[pyfunction]
+fn state_select_binop_reducer<'py>(annotation: Bound<'py, PyAny>) -> PyResult<Py<PyAny>> {
+    let py = annotation.py();
+    if !annotation.hasattr("__metadata__")? {
+        return Ok(py.None());
+    }
+
+    let metadata = annotation.getattr("__metadata__")?;
+    let metadata_len = metadata.len()?;
+    if metadata_len == 0 {
+        return Ok(py.None());
+    }
+
+    let reducer = metadata.get_item(metadata_len - 1)?;
+    if !reducer.is_callable() {
+        return Ok(py.None());
+    }
+
+    let inspect = PyModule::import(py, "inspect")?;
+    let signature = inspect.getattr("signature")?.call1((&reducer,))?;
+    let parameters = signature.getattr("parameters")?.call_method0("values")?;
+    let parameter_type = inspect.getattr("Parameter")?;
+    let positional_only = parameter_type.getattr("POSITIONAL_ONLY")?;
+    let positional_or_keyword = parameter_type.getattr("POSITIONAL_OR_KEYWORD")?;
+    let mut positional_count = 0;
+    for parameter in parameters.try_iter()? {
+        let parameter = parameter?;
+        let kind = parameter.getattr("kind")?;
+        if kind.is(&positional_only) || kind.is(&positional_or_keyword) {
+            positional_count += 1;
+        }
+    }
+
+    if positional_count != 2 {
+        let signature = signature.str()?.extract::<String>()?;
+        return Err(PyValueError::new_err(format!(
+            "Invalid reducer signature. Expected (a, b) -> c. Got {signature}"
+        )));
+    }
+
+    Ok(reducer.unbind())
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_field_table, module)?)?;
     module.add_function(wrap_pyfunction!(state_unwrap_required_annotation, module)?)?;
+    module.add_function(wrap_pyfunction!(state_select_binop_reducer, module)?)?;
     Ok(())
 }
 
