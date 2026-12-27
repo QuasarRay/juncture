@@ -246,7 +246,16 @@ def merge_configs(*configs: RunnableConfig | None) -> RunnableConfig:
                     base.get("callbacks"), cast(Callbacks, value)
                 )
             elif key == "recursion_limit":
-                if not isinstance(config["recursion_limit"], _DefaultRecursionLimit):
+                recursion_limit = config["recursion_limit"]
+                native = _get_native_extension()
+                is_injected_default = (
+                    native.config_is_default_recursion_limit(
+                        recursion_limit, _DefaultRecursionLimit
+                    )
+                    if native is not None
+                    else isinstance(recursion_limit, _DefaultRecursionLimit)
+                )
+                if not is_injected_default:
                     base["recursion_limit"] = config["recursion_limit"]
             else:
                 base[key] = config[key]  # type: ignore[literal-required]
