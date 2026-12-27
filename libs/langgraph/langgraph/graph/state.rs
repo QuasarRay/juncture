@@ -278,6 +278,30 @@ fn state_validate_edge_targets(
     Ok(())
 }
 
+/// Rejects graph node names that conflict with topology sentinels or separators.
+#[pyfunction]
+fn state_validate_node_name(
+    node: &str,
+    start: &str,
+    end: &str,
+    namespace_separator: &str,
+    namespace_end: &str,
+) -> PyResult<()> {
+    if node == start || node == end {
+        return Err(PyValueError::new_err(format!("Node `{node}` is reserved.")));
+    }
+
+    for character in [namespace_separator, namespace_end] {
+        if node.contains(character) {
+            return Err(PyValueError::new_err(format!(
+                "'{character}' is a reserved character and is not allowed in the node names."
+            )));
+        }
+    }
+
+    Ok(())
+}
+
 /// Selects ordered public channel names for graph output and stream projection.
 #[pyfunction]
 fn state_visible_channel_names<'py>(
@@ -312,6 +336,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_validate_entrypoint, module)?)?;
     module.add_function(wrap_pyfunction!(state_validate_branch_targets, module)?)?;
     module.add_function(wrap_pyfunction!(state_validate_edge_targets, module)?)?;
+    module.add_function(wrap_pyfunction!(state_validate_node_name, module)?)?;
     module.add_function(wrap_pyfunction!(state_visible_channel_names, module)?)?;
     Ok(())
 }
