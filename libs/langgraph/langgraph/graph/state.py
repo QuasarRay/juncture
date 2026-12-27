@@ -1968,6 +1968,15 @@ def _is_field_channel(typ: type[Any]) -> BaseChannel | None:
 
 
 def _is_field_binop(typ: type[Any]) -> BinaryOperatorAggregate | None:
+    import sys
+
+    native = sys.modules.get("_langgraph_native")
+    if native is not None:
+        reducer = native.state_select_binop_reducer(typ)
+        if reducer is None:
+            return None
+        return BinaryOperatorAggregate(typ, reducer)
+
     if hasattr(typ, "__metadata__"):
         meta = typ.__metadata__
         if len(meta) >= 1 and callable(meta[-1]):
