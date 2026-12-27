@@ -353,6 +353,12 @@ class JsonPlusSerializer(SerializerProtocol):
             ):
                 return native.checkpoint_serde_dump_bytearray(obj)
             return "bytearray", obj
+        elif isinstance(obj, str):
+            if (native := _native_serde_module()) is not None and hasattr(
+                native, "checkpoint_serde_dump_msgpack_string"
+            ):
+                return native.checkpoint_serde_dump_msgpack_string(obj)
+            return "msgpack", _msgpack_enc(obj)
         elif isinstance(obj, _TranscriptWrite):
             raise TypeError(_TRANSCRIPT_UNSUPPORTED)
         else:
@@ -389,6 +395,12 @@ class JsonPlusSerializer(SerializerProtocol):
         elif type_ == "json":
             return json.loads(data_, object_hook=self._reviver)
         elif type_ == "msgpack":
+            if (native := _native_serde_module()) is not None and hasattr(
+                native, "checkpoint_serde_load_msgpack_string"
+            ):
+                value = native.checkpoint_serde_load_msgpack_string(data_)
+                if value is not None:
+                    return value
             return ormsgpack.unpackb(
                 data_, ext_hook=self._unpack_ext_hook, option=ormsgpack.OPT_NON_STR_KEYS
             )
