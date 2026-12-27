@@ -82,6 +82,45 @@ def _warn_once(
     logger.warning(msg, *args)
 
 
+def _native_serde_module() -> Any | None:
+    """Return Juncture's optional native extension when it is available."""
+    import importlib.machinery
+    import importlib.util
+    import os
+
+    name = "_langgraph_native"
+    native = sys.modules.get(name)
+    if native is not None:
+        return native
+
+    library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+    if library is None:
+        langgraph = importlib.import_module("langgraph")
+        library = next(
+            (
+                str(pathlib.Path(root) / "channels" / f"{name}{suffix}")
+                for root in langgraph.__path__
+                for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                if (pathlib.Path(root) / "channels" / f"{name}{suffix}").is_file()
+            ),
+            None,
+        )
+    if library is None:
+        return None
+
+    spec = importlib.util.spec_from_file_location(name, library)
+    if spec is None or spec.loader is None:
+        return None
+    native = importlib.util.module_from_spec(spec)
+    sys.modules[name] = native
+    try:
+        spec.loader.exec_module(native)
+    except BaseException:
+        sys.modules.pop(name, None)
+        raise
+    return native
+
+
 def _reconstruction_fallback(tup: Any, exc: Exception) -> Any:
     """Return the serialized payload of an object that could not be rebuilt.
 
@@ -297,6 +336,10 @@ class JsonPlusSerializer(SerializerProtocol):
 
     def dumps_typed(self, obj: Any) -> tuple[str, bytes]:
         if obj is None:
+            if (native := _native_serde_module()) is not None and hasattr(
+                native, "checkpoint_serde_dump_null"
+            ):
+                return native.checkpoint_serde_dump_null()
             return "null", EMPTY_BYTES
         elif isinstance(obj, bytes):
             return "bytes", obj
@@ -318,6 +361,10 @@ class JsonPlusSerializer(SerializerProtocol):
     def loads_typed(self, data: tuple[str, bytes]) -> Any:
         type_, data_ = data
         if type_ == "null":
+            if (native := _native_serde_module()) is not None and hasattr(
+                native, "checkpoint_serde_load_null"
+            ):
+                return native.checkpoint_serde_load_null(data_)
             return None
         elif type_ == "bytes":
             return data_
