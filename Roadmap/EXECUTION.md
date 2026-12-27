@@ -4,9 +4,27 @@ Pinned reference: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
 The requested full test, API and repository parity goal is **not complete**. This record separates evidence for the latest exact pair from earlier results and lists the remaining gates.
 
-The latest exact pair's reports are indexed in [evidence/c2e1327](evidence/c2e1327/README.md). Earlier results remain useful history in [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
+The latest exact pair's reports are indexed in [evidence/bc881a3](evidence/bc881a3/README.md). Earlier results remain useful history in [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
 
 ## Current exact candidate/native pair
+
+- Candidate: bc881a37a9cce8cf4351e3951b472e5d51411494
+- Native source: c3025f56b4890df3288cd633d3dd1b6bfa2fd1a4
+- Candidate tree: 638b13e1120ec576cb6186ef926a7143e15cb6e2
+- Native tree: 4eb2cdfd32882b333ae9f1ac48257e71837bbe04
+- The private native state_visible_channel_names operation preserves channel order, filters managed fields and retains the root scalar case. StateGraph.compile routes public output and stream channel selection through it. A two-node graph contract binds distinct internal, input, node-input, context and output schemas: the second node receives its declared private field and runtime context, while public output omits the private field.
+- The candidate tree keeps the pinned LangGraph repository layout. Pair inspection and the CPython 3.12 native build receipt pass. Full API and repository parity remains incomplete.
+
+## Verified on the current pair
+
+- The native contract suite passes on CPython 3.12.16: **37 passed**. It includes managed-field filtering, root scalar projection and distinct schema roles in a two-node graph. JUnit: [native contract](evidence/bc881a3/native-contract-cp312.xml).
+- The unchanged upstream graph and stream focus passes: **11 passed** across weather subgraphs, prebuilt tool chat, tagged message streaming and propagated task exceptions. JUnit: [schema and stream focus](evidence/bc881a3/schema-focus-cp312.xml).
+- The full no-service core suite passes with NO_DOCKER=true and LANGGRAPH_TEST_FAST=0: **3,524 passed, 43 skipped, 358 warnings**, with all 58 snapshots passing. JUnit: [core no-service](evidence/bc881a3/core-no-service-cp312.xml).
+- Rust formatting passes, the workspace test target passes **3 tests**, and Clippy passes with warnings denied. Ruff and Ruff format checks pass on the changed Python files. The paired native artifact and receipt are [native binary](evidence/bc881a3/native-cp312.so) and [build receipt](evidence/bc881a3/pair-build-cp312.json).
+- The acceptance environment used the pinned 1.3.6 core lock. A shared environment with newer langchain-core and langsmith versions failed the same 11 callback cases on both the reference and candidate; those runs were discarded after both sides passed under the frozen lock.
+- This pair has current evidence for the native contract and core no-service lane on CPython 3.12.16. Other interpreter versions, service lanes, prebuilt, checkpoint, SDK, CLI, conformance, cross-platform and API identity gates still need current-pair evidence. The overall parity goal is not complete.
+
+## Previous exact candidate/native pair (state schema validity and downstream lanes)
 
 - Candidate: `c2e1327fff4406dc8d3720f86e537c5af8858021`
 - Native source: `18d4f7229fcc3eaf7c73c08f8f01bcbede44ffe1`
@@ -15,7 +33,7 @@ The latest exact pair's reports are indexed in [evidence/c2e1327](evidence/c2e13
 - `StateGraph._add_schema` retains its upstream signature. Rust handles ordered schema field selection, Required/NotRequired unwrapping, standalone Annotated reducer selection/signature validation, dataclass default/default-factory lookup, Pydantic JSON schema generation and schema-validity classification. Python retains the upstream `UserWarning` emission point and message. A contract test verifies one warning before schema mapping. Plain field types bypass the reducer probe.
 - Candidate static comparison reports zero differences. The exact CPython 3.12 build and wheel receipts are indexed in [c2e1327 evidence](evidence/c2e1327/README.md). The native projection audit reports 899 static differences, so full Rust API and repository-layout identity remain incomplete.
 
-## Verified on the current pair
+## Historical verification on c2e1327
 
 - The native contract suite passes on CPython 3.12.16: **35 passed**. It observes field ordering, Required/NotRequired unwrapping, reducer selection/signature rejection, dataclass defaults/default factories, native Pydantic schema forwarding and invalid-schema warning classification/timing. JUnit: [native contract](evidence/c2e1327/native-contract-cp312.xml).
 - The unchanged upstream `tests/test_pydantic.py` and `tests/test_state.py` pass on CPython 3.12.16: **33 passed** with the paired wheel installed and `JUNCTURE_NATIVE_LIBRARY` unset. JUnit: [Pydantic and state tests](evidence/c2e1327/state-pydantic-cp312.xml).

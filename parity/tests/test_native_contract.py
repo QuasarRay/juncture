@@ -8,7 +8,7 @@ from langgraph._internal._config import (
     get_async_callback_manager_for_config,
     get_callback_manager_for_config,
 )
-from langgraph._internal._constants import OVERWRITE
+from langgraph._internal._constants import OVERWRITE, ROOT
 from langgraph._internal._typing import MISSING
 from langgraph.channels.any_value import AnyValue
 from langgraph.channels.binop import BinaryOperatorAggregate, _get_overwrite
@@ -977,3 +977,66 @@ def test_invalid_state_graph_warns_before_schema_mapping():
     assert len(caught) == 1
     assert graph.state_schema == ("not", "a", "schema")
     assert _NATIVE_CALLS[before:] == ["state_schema_is_valid", "state_field_table"]
+
+
+def test_state_schema_roles_keep_private_fields_out_of_public_output():
+    from langgraph.graph import END, START, StateGraph
+    from langgraph.runtime import Runtime
+    from typing_extensions import TypedDict
+
+    class State(TypedDict):
+        value: int
+        private: str
+
+    class GraphInput(TypedDict):
+        value: int
+
+    class NodeInput(TypedDict):
+        value: int
+        private: str
+
+    class GraphOutput(TypedDict):
+        value: int
+
+    class Context(TypedDict):
+        label: str
+
+    def add_private(state: GraphInput) -> dict[str, object]:
+        return {"value": state["value"], "private": "node-only"}
+
+    def read_private(state: NodeInput, runtime: Runtime[Context]) -> dict[str, object]:
+        assert state["private"] == "node-only"
+        assert runtime.context["label"] == "runtime-only"
+        return {"value": state["value"] + 1}
+
+    builder = StateGraph(
+        State,
+        context_schema=Context,
+        input_schema=GraphInput,
+        output_schema=GraphOutput,
+    )
+    builder.add_node("add_private", add_private, input_schema=GraphInput)
+    builder.add_node("read_private", read_private, input_schema=NodeInput)
+    builder.add_edge(START, "add_private")
+    builder.add_edge("add_private", "read_private")
+    builder.add_edge("read_private", END)
+
+    before = native_count()
+    graph = builder.compile()
+
+    assert _NATIVE_CALLS[before:].count("state_visible_channel_names") == 2
+    assert graph.invoke({"value": 4}, context={"label": "runtime-only"}) == {"value": 5}
+
+
+def test_state_visible_channel_names_filter_managed_and_keep_root_contract():
+    native = sys.modules["_langgraph_native"]
+    before = native_count()
+
+    assert native.state_visible_channel_names(
+        ("public", "managed", "private"), ("managed",), ROOT
+    ) == ["public", "private"]
+    assert native.state_visible_channel_names((ROOT,), (), ROOT) == ROOT
+    assert _NATIVE_CALLS[before:] == [
+        "state_visible_channel_names",
+        "state_visible_channel_names",
+    ]
