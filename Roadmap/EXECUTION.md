@@ -4,22 +4,32 @@ Pinned reference: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
 The requested full test, API and repository parity goal is **not complete**. This record separates evidence for the latest exact pair from earlier results and lists the remaining gates.
 
-The latest exact pair's reports are indexed in [evidence/05c2ad8](evidence/05c2ad8/README.md). Earlier results remain useful history in [evidence/12c268e](evidence/12c268e/README.md), [evidence/3cabda8](evidence/3cabda8/README.md), [evidence/b975d72](evidence/b975d72/README.md), [evidence/7663190](evidence/7663190/README.md), [evidence/8e7b9f4](evidence/8e7b9f4/README.md), [evidence/cd4b5c6](evidence/cd4b5c6/README.md), [evidence/330f8ea](evidence/330f8ea/README.md), [evidence/afe743d](evidence/afe743d/README.md), [evidence/da5b1d8](evidence/da5b1d8/README.md), [evidence/bc881a3](evidence/bc881a3/README.md), [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
+The latest exact pair's reports are indexed in [evidence/08e6aea](evidence/08e6aea/README.md). Earlier results remain useful history in [evidence/bd1d352](evidence/bd1d352/README.md), [evidence/05c2ad8](evidence/05c2ad8/README.md), [evidence/12c268e](evidence/12c268e/README.md), [evidence/3cabda8](evidence/3cabda8/README.md), [evidence/b975d72](evidence/b975d72/README.md), [evidence/7663190](evidence/7663190/README.md), [evidence/8e7b9f4](evidence/8e7b9f4/README.md), [evidence/cd4b5c6](evidence/cd4b5c6/README.md), [evidence/330f8ea](evidence/330f8ea/README.md), [evidence/afe743d](evidence/afe743d/README.md), [evidence/da5b1d8](evidence/da5b1d8/README.md), [evidence/bc881a3](evidence/bc881a3/README.md), [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
 
 ## Current exact candidate/native pair
 
-- Candidate: 05c2ad89bc42fa2472d36215785dd4351d8f5692
-- Native source: 05a7606767063610d6f798c7a0aa27b7978e66e0
-- Candidate tree: c3c278fc67a79aa657683e7695c37bf8399ea262
-- Native tree: af0e755af6cd6c615e89caae183c9a9d336071b0
-- This pair completes Roadmap 04.1. The native typed serde handles None, bytes, bytearray and standalone MessagePack strings. String bytes match the existing `ormsgpack` encoder exactly across marker boundaries and Unicode; all four cases round-trip across isolated processes with type and value checks. Broader structured serialization remains open.
+- Candidate: 08e6aea7a7b439bea535f1b6bc89095bd8cc0a82
+- Native source: b99a9a7d9f6cf95f2c4cfc48ff1163404c52bfde
+- Candidate tree: d7f83b74c0a98774621f86c65336bb3456f1b0b1
+- Native tree: 9fa9a760119d6d75e86b91c322717d23a1091090
+- This pair completes Roadmap 04.2 with native UUID and timezone-aware datetime encoding. Constructor extension codes and fields match the pinned codec; unknown and malformed input behavior is unchanged.
 
 ## Verified on the current pair
 
-- Unchanged upstream `test_serde_jsonplus`, `test_serde_jsonplus_bytes` and `test_serde_jsonplus_bytearray`: **3 passed**. JUnit: [basic typed serde](evidence/05c2ad8/serde-basic-cp312.xml).
-- The process contract covers None, bytes, bytearray, empty and ordinary strings, and fixstr/str8/str16 boundaries plus Unicode. Each value crosses producer, decode/re-encode and consumer Python processes; string payloads are byte-compared with `_msgpack_enc`. Report: [typed process contract](evidence/05c2ad8/typed-process-contract.py).
-- Rust format, workspace tests (**5 passed**) and Clippy with warnings denied pass. Ruff passes for the changed serializer. Pair inspection and CPython 3.12.16 build receipt verification pass.
-- The paired artifact and receipt are [native binary](evidence/05c2ad8/native-cp312.so) and [build receipt](evidence/05c2ad8/native-cp312.json). This verifies only the listed typed serde slice; full LangGraph tests and exact API/repository parity remain incomplete.
+- The unchanged upstream `tests/test_jsonplus.py` module passes **126 tests** on CPython 3.12.16. JUnit: [complete JSONPlus module](evidence/08e6aea/test-jsonplus-full-cp312.xml). This includes P0074 and P0055–P0058.
+- The [structured serde contract](evidence/08e6aea/structured-serde-contract.py) compares pinned upstream, candidate Python fallback and candidate native behavior for UUID and timezone-aware datetime extension bytes, unknown extension code, unknown typed tag and truncated MessagePack. All values and exception details match.
+- Rust format, workspace tests (**7 passed**) and Clippy with warnings denied pass. Ruff passes for the changed serializer and contract. Pair inspection and CPython 3.12.16 build receipt verification pass.
+- The paired artifact and receipt are [native binary](evidence/08e6aea/native-cp312.so) and [build receipt](evidence/08e6aea/native-cp312.json). The broad LangGraph test suite and exact API/repository parity remain incomplete.
+
+## Previous exact candidate/native pair (UUID constructor extension)
+
+- Candidate: bd1d352b2af662f7acea5e7ec035824fe496e154; native source: 7b28a5347d54d22294b79f20ee3a7a43ee9b0725.
+- This pair introduced native UUID MessagePack encoding and exact comparisons for unknown and malformed payloads. The full JSONPlus module passed on the next pair, [evidence/bd1d352](evidence/bd1d352/README.md).
+
+## Previous exact candidate/native pair (basic typed serialization)
+
+- Candidate: 05c2ad89bc42fa2472d36215785dd4351d8f5692; native source: 05a7606767063610d6f798c7a0aa27b7978e66e0.
+- This pair completes Roadmap 04.1. None, bytes, bytearray and standalone MessagePack strings cross isolated processes with type/value checks. String bytes match `_msgpack_enc` at marker boundaries and for Unicode. See [evidence/05c2ad8](evidence/05c2ad8/README.md).
 
 ## Previous exact candidate/native pair (managed values, graph drawing and typed package)
 
