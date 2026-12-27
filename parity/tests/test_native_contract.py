@@ -1416,3 +1416,29 @@ def test_state_graph_unknown_edge_source_validation_runs_through_native():
         builder.compile()
 
     assert _NATIVE_CALLS[before:] == ["state_validate_sources"]
+
+
+def test_state_graph_missing_entrypoint_validation_runs_through_native():
+    from langgraph.graph import StateGraph
+    from typing_extensions import TypedDict
+
+    class State(TypedDict):
+        value: int
+
+    builder = StateGraph(State)
+    builder.add_node("node", lambda state: state)
+
+    before = len(_NATIVE_CALLS)
+    with pytest.raises(
+        ValueError,
+        match=(
+            "Graph must have an entrypoint: add at least one edge from START to "
+            "another node"
+        ),
+    ):
+        builder.compile()
+
+    assert _NATIVE_CALLS[before:] == [
+        "state_validate_sources",
+        "state_validate_entrypoint",
+    ]

@@ -4,25 +4,33 @@ Pinned reference: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
 The requested full test, API and repository parity goal is **not complete**. This record separates evidence for the latest exact pair from earlier results and lists the remaining gates.
 
-The latest exact pair's reports are indexed in [evidence/cd4b5c6](evidence/cd4b5c6/README.md). Earlier results remain useful history in [evidence/afe743d](evidence/afe743d/README.md), [evidence/da5b1d8](evidence/da5b1d8/README.md), [evidence/bc881a3](evidence/bc881a3/README.md), [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
+The latest exact pair's reports are indexed in [evidence/8e7b9f4](evidence/8e7b9f4/README.md). Earlier results remain useful history in [evidence/cd4b5c6](evidence/cd4b5c6/README.md), [evidence/330f8ea](evidence/330f8ea/README.md), [evidence/afe743d](evidence/afe743d/README.md), [evidence/da5b1d8](evidence/da5b1d8/README.md), [evidence/bc881a3](evidence/bc881a3/README.md), [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
 
 ## Current exact candidate/native pair
+
+- Candidate: 8e7b9f457665315d208eb0fd3e4a52a6c1830186
+- Native source: b21108beac364eba2d86df1ddd68005303fc659c
+- Candidate tree: 6dfd231a19c2447dbcd1b7de3d4d249746a8f373
+- Native tree: dc4afd21318ac96b9a88f9eee687291a5f4bcb49
+- This pair implements unknown edge-source and missing START entrypoint checks through private Rust helpers. Other edge and branch targets, declared Command destinations, reserved names and post-compile warnings remain open under Roadmap 03.6.
+- Native contract plus unchanged utility tests pass **107 tests**. The complete no-service `test_pregel.py` module passes **485 tests**, with all 40 snapshots passing. Pair inspection and the CPython 3.12 build receipt pass. Full API and repository parity remains incomplete.
+
+## Verified on the current pair
+
+- Native contract suite plus unchanged upstream `tests/test_utils.py`: **107 passed, 1 warning**. JUnit: [native and utilities](evidence/8e7b9f4/native-utils-cp312.xml).
+- The exact native contract and upstream `test_graph_validation` / `test_graph_validation_with_command` cases pass **4 tests**. JUnit: [graph validation](evidence/8e7b9f4/graph-validation-cp312.xml).
+- Full no-service `tests/test_pregel.py` on CPython 3.12.16: **485 passed, 28 warnings**, all 40 snapshots passed. JUnit: [Pregel module](evidence/8e7b9f4/pregel-no-service-cp312.xml).
+- Rust format, workspace tests (**3 passed**) and Clippy with warnings denied pass. Ruff check and Ruff format pass for the changed Python wrapper and native contract.
+- The paired native artifact and receipt are [native binary](evidence/8e7b9f4/native-cp312.so) and [build receipt](evidence/8e7b9f4/pair-build-cp312.json).
+- The full core suite and service lanes were not rerun on this pair. These subcases do not close Roadmap 03.6 or full parity.
+
+## Previous exact candidate/native pair (unknown edge-source validation)
 
 - Candidate: cd4b5c68543c8d5e5a51503654d89813d182336b
 - Native source: 63c5c278b4de63858e15c294e06b1e3c630c41b4
 - Candidate tree: 85d21d66559798acfb562eb22c8c09c040676dd5
 - Native tree: db458641e25c5f125d210307883b1a15d0412be7
-- This pair implements the unknown-edge-source check in `StateGraph.validate()` through a private Rust helper. It is the first subcase of Roadmap 03.6; branch destinations, missing entrypoints and targets, reserved names, declared Command destinations and post-compile warnings remain open.
-- Native contract plus unchanged utility tests pass **106 tests**. The complete no-service `test_pregel.py` module passes **485 tests**, with all 40 snapshots passing. Pair inspection and the CPython 3.12 build receipt pass. Full API and repository parity remains incomplete.
-
-## Verified on the current pair
-
-- Native contract suite plus unchanged upstream `tests/test_utils.py`: **106 passed, 1 warning**. JUnit: [native and utilities](evidence/cd4b5c6/native-utils-cp312.xml).
-- The exact native contract and upstream `test_graph_validation` / `test_graph_validation_with_command` cases pass **3 tests**. JUnit: [graph validation](evidence/cd4b5c6/graph-validation-cp312.xml).
-- Full no-service `tests/test_pregel.py` on CPython 3.12.16: **485 passed, 28 warnings**, all 40 snapshots passed. JUnit: [Pregel module](evidence/cd4b5c6/pregel-no-service-cp312.xml).
-- Rust format, workspace tests (**3 passed**) and Clippy with warnings denied pass. Ruff check and Ruff format pass for the changed Python wrapper and native contract.
-- The paired native artifact and receipt are [native binary](evidence/cd4b5c6/native-cp312.so) and [build receipt](evidence/cd4b5c6/pair-build-cp312.json).
-- The full core suite and service lanes were not rerun on this pair. This subcase does not close Roadmap 03.6 or full parity.
+- This pair routed unknown edge-source checks through Rust. Its reports are in [evidence/cd4b5c6](evidence/cd4b5c6/README.md).
 
 ## Previous exact candidate/native pair (configuration merge parity)
 
