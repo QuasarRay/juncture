@@ -17,6 +17,8 @@ mod ephemeral_value;
 mod message;
 #[path = "named_barrier_value.rs"]
 mod named_barrier_value;
+#[path = "../_internal/_runnable.rs"]
+mod runnable;
 #[path = "../graph/state.rs"]
 mod state;
 #[path = "topic.rs"]
@@ -159,5 +161,6 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     message::register(module)?;
     state::register(module)?;
     config::register(module)?;
+    runnable::register(module)?;
     Ok(())
 }
