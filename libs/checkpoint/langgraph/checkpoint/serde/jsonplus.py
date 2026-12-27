@@ -353,6 +353,14 @@ class JsonPlusSerializer(SerializerProtocol):
             ):
                 return native.checkpoint_serde_dump_bytearray(obj)
             return "bytearray", obj
+        elif isinstance(obj, UUID):
+            if (native := _native_serde_module()) is not None and hasattr(
+                native, "checkpoint_serde_dump_uuid"
+            ):
+                return native.checkpoint_serde_dump_uuid(
+                    obj.__class__.__module__, obj.__class__.__name__, obj.hex
+                )
+            return "msgpack", _msgpack_enc(obj)
         elif isinstance(obj, str):
             if (native := _native_serde_module()) is not None and hasattr(
                 native, "checkpoint_serde_dump_msgpack_string"
