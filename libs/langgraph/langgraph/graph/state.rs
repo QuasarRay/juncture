@@ -258,6 +258,26 @@ fn state_validate_branch_targets(
     Ok(())
 }
 
+/// Rejects static and declared Command destinations outside the graph.
+#[pyfunction]
+fn state_validate_edge_targets(
+    nodes: Bound<'_, PyAny>,
+    targets: Bound<'_, PyAny>,
+    end: Bound<'_, PyAny>,
+) -> PyResult<()> {
+    for target in targets.try_iter()? {
+        let target = target?;
+        if !nodes.contains(&target)? && !target.eq(&end)? {
+            let target = target.str()?.extract::<String>()?;
+            return Err(PyValueError::new_err(format!(
+                "Found edge ending at unknown node `{target}`"
+            )));
+        }
+    }
+
+    Ok(())
+}
+
 /// Selects ordered public channel names for graph output and stream projection.
 #[pyfunction]
 fn state_visible_channel_names<'py>(
@@ -291,6 +311,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_validate_sources, module)?)?;
     module.add_function(wrap_pyfunction!(state_validate_entrypoint, module)?)?;
     module.add_function(wrap_pyfunction!(state_validate_branch_targets, module)?)?;
+    module.add_function(wrap_pyfunction!(state_validate_edge_targets, module)?)?;
     module.add_function(wrap_pyfunction!(state_visible_channel_names, module)?)?;
     Ok(())
 }
