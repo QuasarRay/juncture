@@ -150,6 +150,9 @@ def _merge_callbacks(base: Callbacks, new: Callbacks) -> Callbacks:
             return mngr
     elif isinstance(new, BaseCallbackManager):
         if isinstance(base, list):
+            native = _get_native_extension()
+            if native is not None:
+                return native.config_merge_callback_list_into_manager(base, new)
             mngr = new.copy()
             for cb in base:
                 mngr.add_handler(cb, inherit=True)
