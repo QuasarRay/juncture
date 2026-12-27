@@ -4,9 +4,24 @@ Pinned reference: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
 The requested full test, API and repository parity goal is **not complete**. This record separates evidence for the latest exact pair from earlier results and lists the remaining gates.
 
-The latest exact pair's reports are indexed in [evidence/12c268e](evidence/12c268e/README.md). Earlier results remain useful history in [evidence/3cabda8](evidence/3cabda8/README.md), [evidence/b975d72](evidence/b975d72/README.md), [evidence/7663190](evidence/7663190/README.md), [evidence/8e7b9f4](evidence/8e7b9f4/README.md), [evidence/cd4b5c6](evidence/cd4b5c6/README.md), [evidence/330f8ea](evidence/330f8ea/README.md), [evidence/afe743d](evidence/afe743d/README.md), [evidence/da5b1d8](evidence/da5b1d8/README.md), [evidence/bc881a3](evidence/bc881a3/README.md), [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
+The latest exact pair's reports are indexed in [evidence/05c2ad8](evidence/05c2ad8/README.md). Earlier results remain useful history in [evidence/12c268e](evidence/12c268e/README.md), [evidence/3cabda8](evidence/3cabda8/README.md), [evidence/b975d72](evidence/b975d72/README.md), [evidence/7663190](evidence/7663190/README.md), [evidence/8e7b9f4](evidence/8e7b9f4/README.md), [evidence/cd4b5c6](evidence/cd4b5c6/README.md), [evidence/330f8ea](evidence/330f8ea/README.md), [evidence/afe743d](evidence/afe743d/README.md), [evidence/da5b1d8](evidence/da5b1d8/README.md), [evidence/bc881a3](evidence/bc881a3/README.md), [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
 
 ## Current exact candidate/native pair
+
+- Candidate: 05c2ad89bc42fa2472d36215785dd4351d8f5692
+- Native source: 05a7606767063610d6f798c7a0aa27b7978e66e0
+- Candidate tree: c3c278fc67a79aa657683e7695c37bf8399ea262
+- Native tree: af0e755af6cd6c615e89caae183c9a9d336071b0
+- This pair completes Roadmap 04.1. The native typed serde handles None, bytes, bytearray and standalone MessagePack strings. String bytes match the existing `ormsgpack` encoder exactly across marker boundaries and Unicode; all four cases round-trip across isolated processes with type and value checks. Broader structured serialization remains open.
+
+## Verified on the current pair
+
+- Unchanged upstream `test_serde_jsonplus`, `test_serde_jsonplus_bytes` and `test_serde_jsonplus_bytearray`: **3 passed**. JUnit: [basic typed serde](evidence/05c2ad8/serde-basic-cp312.xml).
+- The process contract covers None, bytes, bytearray, empty and ordinary strings, and fixstr/str8/str16 boundaries plus Unicode. Each value crosses producer, decode/re-encode and consumer Python processes; string payloads are byte-compared with `_msgpack_enc`. Report: [typed process contract](evidence/05c2ad8/typed-process-contract.py).
+- Rust format, workspace tests (**5 passed**) and Clippy with warnings denied pass. Ruff passes for the changed serializer. Pair inspection and CPython 3.12.16 build receipt verification pass.
+- The paired artifact and receipt are [native binary](evidence/05c2ad8/native-cp312.so) and [build receipt](evidence/05c2ad8/native-cp312.json). This verifies only the listed typed serde slice; full LangGraph tests and exact API/repository parity remain incomplete.
+
+## Previous exact candidate/native pair (managed values, graph drawing and typed package)
 
 - Candidate: 12c268ef44c6c768f0bb1d996278a8e1bb0b7a6b
 - Native source: e6bb8e00b2c05f15944df3de16e6e709c9dcd719
@@ -14,7 +29,7 @@ The latest exact pair's reports are indexed in [evidence/12c268e](evidence/12c26
 - Native tree: 614d324b85b9faa9013cc734f5587c8bcd7d857d
 - This pair completes Roadmap 03.7 through 03.9. Rust selects managed field values from `Annotated`, `Required` and `NotRequired` types. Runtime checks confirm penultimate/final step values, public schema projection and checkpoint exclusion. Unchanged drawable graph tests pass topology snapshots and three-level xray expansion. M01 diagnostics match the pinned original; the installed wheel contains all package Python sources and `py.typed`. See [evidence/12c268e](evidence/12c268e/README.md).
 
-## Verified on the current pair
+## Verified on that previous pair
 
 - Unchanged upstream `test_managed_values.py`: **1 passed**; `test_state.py`: **18 passed**. Both reports are in [evidence/12c268e](evidence/12c268e/README.md).
 - Full no-service `test_pregel.py` on CPython 3.12.16: **485 passed, 28 warnings**, all 40 snapshots passed. JUnit: [Pregel module](evidence/12c268e/test-pregel.xml).

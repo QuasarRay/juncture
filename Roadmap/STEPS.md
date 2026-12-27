@@ -87,7 +87,7 @@ Requires 02. Work in `libs/langgraph/langgraph/graph/state.py`, `graph/_node.py`
 
 Requires 01.1–01.7. Work in `libs/checkpoint/langgraph/checkpoint/serde/` and `libs/checkpoint/langgraph/cache/`. Check the exact A row, its Rust projection via 28.2 and the selected upstream ID via 00.6.
 
-- [ ] **04.1** Define typed serialization as a tag plus bytes. Match one None, bytes, bytearray or MsgPack case at a time. Round-trip in both directions between isolated processes using only fixture-generated data. Compare Python value type as well as equality.
+- [x] **04.1** Define typed serialization as a tag plus bytes. Match one None, bytes, bytearray or MsgPack case at a time. Round-trip in both directions between isolated processes using only fixture-generated data. Compare Python value type as well as equality. Evidence: [exact pair 05c2ad8](evidence/05c2ad8/README.md).
 - [ ] **04.2** Map one structured value from `test_jsonplus.py` per run. Preserve extension codes, constructor fields and timezone or model metadata. Compare handling of unknown tags and malformed input before adding another type.
 - [ ] **04.3** Implement exact allowed-constructor matching and safe fallback behavior for the selected strict or permissive case. Check the warning count and returned data shape with a harmless sentinel. Never execute arbitrary payloads, expand trust globally or enable pickle as a shortcut.
 - [ ] **04.4** Walk one graph schema for `test_serde_allowlist.py` and verify union, forward reference or nested channel membership. Keep the allowlist scoped to its graph. Repeat the strict 3.13 Pregel lane once 09 is ready.
