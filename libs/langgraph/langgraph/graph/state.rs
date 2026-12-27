@@ -159,11 +159,17 @@ fn state_dataclass_field_default<'py>(
     Ok((false, py.None()))
 }
 
+#[pyfunction]
+fn state_pydantic_json_schema(schema: Bound<'_, PyAny>) -> PyResult<Py<PyAny>> {
+    Ok(schema.call_method0("model_json_schema")?.unbind())
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_field_table, module)?)?;
     module.add_function(wrap_pyfunction!(state_unwrap_required_annotation, module)?)?;
     module.add_function(wrap_pyfunction!(state_select_binop_reducer, module)?)?;
     module.add_function(wrap_pyfunction!(state_dataclass_field_default, module)?)?;
+    module.add_function(wrap_pyfunction!(state_pydantic_json_schema, module)?)?;
     Ok(())
 }
 
