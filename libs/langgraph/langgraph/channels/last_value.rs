@@ -9,6 +9,8 @@ mod any_value;
 mod binop;
 #[path = "../checkpoint/cache/redis.rs"]
 mod checkpoint_cache_redis;
+#[path = "../checkpoint/record.rs"]
+mod checkpoint_record;
 #[path = "../checkpoint/serde.rs"]
 mod checkpoint_serde;
 #[path = "../_internal/_config.rs"]
@@ -168,5 +170,6 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     runnable::register(module)?;
     checkpoint_serde::register(module)?;
     checkpoint_cache_redis::register(module)?;
+    checkpoint_record::register(module)?;
     Ok(())
 }
