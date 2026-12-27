@@ -112,6 +112,9 @@ def _merge_metadata(
     keep the two in sync. Unlike lc-core, this copies mapping values one level
     (intentionally more defensive — do not "simplify" back to a shared ref).
     """
+    native = _get_native_extension()
+    if native is not None:
+        return native.config_merge_metadata(base, new)
     merged = {key: _copy_mapping_value(value) for key, value in (base or {}).items()}
     for key, value in (new or {}).items():
         if (
