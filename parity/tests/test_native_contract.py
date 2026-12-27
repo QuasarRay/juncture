@@ -843,3 +843,56 @@ def test_state_schema_order_uses_unbounded_native_field_table():
         "field_1199",
     ]
     assert changed == ("field_64",)
+
+
+def test_state_required_annotations_unwrap_through_native():
+    from typing import Annotated, NotRequired, Required
+    from typing_extensions import TypedDict
+
+    from langgraph.graph.state import StateGraph
+
+    class State(TypedDict, total=False):
+        merged: Required[Annotated[dict[str, int], operator.or_]]
+        optional: NotRequired[dict[str, int]]
+
+    before = native_count()
+    graph = StateGraph(State)
+
+    assert _NATIVE_CALLS[before:] == [
+        "state_unwrap_required_annotation",
+        "state_select_binop_reducer",
+        "state_unwrap_required_annotation",
+        "state_field_table",
+    ]
+    assert isinstance(graph.channels["merged"], BinaryOperatorAggregate)
+    assert isinstance(graph.channels["optional"], LastValue)
+
+
+def test_state_annotated_reducer_selection_runs_through_native():
+    from typing import Annotated
+    from typing_extensions import TypedDict
+
+    from langgraph.graph.state import StateGraph, _get_channel
+
+    class State(TypedDict):
+        value: Annotated[int, operator.add]
+
+    StateGraph(State)
+    before = native_count()
+
+    channel = _get_channel("value", State.__annotations__["value"])
+
+    assert isinstance(channel, BinaryOperatorAggregate)
+    assert channel.operator is operator.add
+    assert channel.key == "value"
+    assert _NATIVE_CALLS[before:] == ["state_select_binop_reducer"]
+
+    def invalid_reducer(value):
+        return value
+
+    with pytest.raises(ValueError, match="Invalid reducer signature"):
+        _get_channel("invalid", Annotated[int, invalid_reducer])
+    assert _NATIVE_CALLS[before:] == [
+        "state_select_binop_reducer",
+        "state_select_binop_reducer",
+    ]

@@ -1,0 +1,13 @@
+{
+  "artifact_path": "/home/astral/AI/.worktrees/juncture-langgraph-native/target/pair-b80fb0c-cp312.so",
+  "artifact_sha256": "58851fc3e5d15d1da32ff93e1c788ee769a6971792bda53f29d32f41f2d5fb45",
+  "candidate_commit": "b80fb0ca7fce32c5ec9f144450f1b84681eac964",
+  "candidate_tree": "bb2aaefd511949a57e939bb8ea2d2e3a0bbe0acc",
+  "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+  "library": "langgraph",
+  "native_commit": "d06808b2b72505d029a9e91fd4b83a462e022280",
+  "native_tree": "0773fa3f1e73efdcc629a12a52b7b35bcc060c02",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "schema": "juncture-native-build-v1"
+}
