@@ -1,10 +1,11 @@
 use pyo3::{exceptions::PyValueError, prelude::*, types::PyTuple};
 
 fn make_key(prefix: &str, namespace: &[String], key: &str) -> String {
+    let namespace = namespace.join(":");
     if namespace.is_empty() {
         format!("{prefix}{key}")
     } else {
-        format!("{prefix}{}:{key}", namespace.join(":"))
+        format!("{prefix}{namespace}:{key}")
     }
 }
 
@@ -63,7 +64,7 @@ mod tests {
             "test:cache:graph:node:key"
         );
         assert_eq!(make_key("test:cache:", &[], "key"), "test:cache:key");
-        assert_eq!(make_key("", &["".to_owned()], "key"), ":key");
+        assert_eq!(make_key("", &["".to_owned()], "key"), "key");
     }
 
     #[test]
