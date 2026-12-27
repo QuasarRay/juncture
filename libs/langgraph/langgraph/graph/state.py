@@ -103,6 +103,49 @@ _CHANNEL_BRANCH_TO = "branch:to:{}"
 _DEFAULT_ERROR_HANDLER_NODE = "__default_error_handler__"
 
 
+def _get_native_extension() -> Any:
+    import importlib.machinery
+    import importlib.util
+    import os
+    import sys
+    from pathlib import Path
+
+    name = "_langgraph_native"
+    native = sys.modules.get(name)
+    if native is None:
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            library = next(
+                (
+                    str(
+                        Path(__file__).resolve().parents[1]
+                        / "channels"
+                        / f"{name}{suffix}"
+                    )
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (
+                        Path(__file__).resolve().parents[1]
+                        / "channels"
+                        / f"{name}{suffix}"
+                    ).is_file()
+                ),
+                None,
+            )
+        if library is None:
+            raise ImportError("Juncture native extension is not installed")
+        spec = importlib.util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        native = importlib.util.module_from_spec(spec)
+        sys.modules[name] = native
+        try:
+            spec.loader.exec_module(native)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+    return native
+
+
 @dataclass(slots=True)
 class _NodeDefaults:
     """Default node policies applied to every node at compile time."""
@@ -356,49 +399,7 @@ class StateGraph(Generic[StateT, ContextT, InputT, OutputT]):
                     " Managed channels are not permitted in Input/Output schema."
                 )
 
-            import sys
-
-            native = sys.modules.get("_langgraph_native")
-            if native is None:
-                import importlib.machinery
-                import importlib.util
-                import os
-                from pathlib import Path
-
-                name = "_langgraph_native"
-                library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
-                if library is None:
-                    library = next(
-                        (
-                            str(
-                                Path(__file__).resolve().parents[1]
-                                / "channels"
-                                / f"{name}{suffix}"
-                            )
-                            for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                            if (
-                                Path(__file__).resolve().parents[1]
-                                / "channels"
-                                / f"{name}{suffix}"
-                            ).is_file()
-                        ),
-                        None,
-                    )
-                if library is None:
-                    raise ImportError("Juncture native extension is not installed")
-                spec = importlib.util.spec_from_file_location(name, library)
-                if spec is None or spec.loader is None:
-                    raise ImportError(
-                        f"Cannot load Juncture native extension from {library}"
-                    )
-                native = importlib.util.module_from_spec(spec)
-                sys.modules[name] = native
-                try:
-                    spec.loader.exec_module(native)
-                except BaseException:
-                    sys.modules.pop(name, None)
-                    raise
-
+            native = _get_native_extension()
             field_order, _ = native.state_field_table(tuple(channels), ())
             channels = {field: channels[field] for field in field_order}
             self.schemas[schema] = {**channels, **managed}
@@ -1918,7 +1919,9 @@ def _get_channel(
         Required,
         NotRequired,
     ):
-        annotation = annotation.__args__[0]
+        annotation = _get_native_extension().state_unwrap_required_annotation(
+            annotation, Required, NotRequired
+        )
     if manager := _is_field_managed_value(name, annotation):
         if allow_managed:
             return manager
