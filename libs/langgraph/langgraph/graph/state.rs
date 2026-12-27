@@ -107,6 +107,58 @@ fn state_unwrap_required_annotation<'py>(
     Ok(annotation.unbind())
 }
 
+fn select_managed_value<'py>(
+    annotation: Bound<'py, PyAny>,
+    get_origin: &Bound<'py, PyAny>,
+    get_args: &Bound<'py, PyAny>,
+    is_managed_value: &Bound<'py, PyAny>,
+) -> PyResult<Option<Bound<'py, PyAny>>> {
+    if annotation.hasattr("__metadata__")? {
+        let metadata = annotation.getattr("__metadata__")?;
+        let metadata_len = metadata.len()?;
+        if metadata_len > 0 {
+            let raw_decoration = metadata.get_item(metadata_len - 1)?;
+            let origin = get_origin.call1((&raw_decoration,))?;
+            let decoration = if origin.is_truthy()? {
+                origin
+            } else {
+                raw_decoration
+            };
+            if is_managed_value.call1((&decoration,))?.is_truthy()? {
+                return Ok(Some(decoration));
+            }
+        }
+    }
+
+    let origin = get_origin.call1((&annotation,))?;
+    if !origin.is_none() {
+        let args = get_args.call1((&annotation,))?;
+        if args.len()? > 0 {
+            let inner_type = args.get_item(0)?;
+            if inner_type.is_truthy()? {
+                return select_managed_value(inner_type, get_origin, get_args, is_managed_value);
+            }
+        }
+    }
+
+    Ok(None)
+}
+
+/// Finds a managed-value class in an annotated or Required-wrapped field type.
+#[pyfunction]
+fn state_select_managed_value<'py>(
+    annotation: Bound<'py, PyAny>,
+    get_origin: Bound<'py, PyAny>,
+    get_args: Bound<'py, PyAny>,
+    is_managed_value: Bound<'py, PyAny>,
+) -> PyResult<Py<PyAny>> {
+    let py = annotation.py();
+    match select_managed_value(annotation, &get_origin, &get_args, &is_managed_value)? {
+        Some(manager) => Ok(manager.unbind()),
+        None => Ok(py.None()),
+    }
+}
+
 #[pyfunction]
 fn state_select_binop_reducer<'py>(annotation: Bound<'py, PyAny>) -> PyResult<Py<PyAny>> {
     let py = annotation.py();
@@ -328,6 +380,7 @@ fn state_visible_channel_names<'py>(
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_field_table, module)?)?;
     module.add_function(wrap_pyfunction!(state_unwrap_required_annotation, module)?)?;
+    module.add_function(wrap_pyfunction!(state_select_managed_value, module)?)?;
     module.add_function(wrap_pyfunction!(state_select_binop_reducer, module)?)?;
     module.add_function(wrap_pyfunction!(state_dataclass_field_default, module)?)?;
     module.add_function(wrap_pyfunction!(state_pydantic_json_schema, module)?)?;
