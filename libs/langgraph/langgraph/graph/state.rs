@@ -164,12 +164,26 @@ fn state_pydantic_json_schema(schema: Bound<'_, PyAny>) -> PyResult<Py<PyAny>> {
     Ok(schema.call_method0("model_json_schema")?.unbind())
 }
 
+#[pyfunction]
+fn state_schema_is_valid(schema: Bound<'_, PyAny>) -> PyResult<bool> {
+    let py = schema.py();
+    let builtins = PyModule::import(py, "builtins")?;
+    if schema.is_instance(&builtins.getattr("type")?)? {
+        return Ok(true);
+    }
+
+    let typing = PyModule::import(py, "typing")?;
+    let args = typing.getattr("get_args")?.call1((schema,))?;
+    Ok(args.len()? != 0)
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_field_table, module)?)?;
     module.add_function(wrap_pyfunction!(state_unwrap_required_annotation, module)?)?;
     module.add_function(wrap_pyfunction!(state_select_binop_reducer, module)?)?;
     module.add_function(wrap_pyfunction!(state_dataclass_field_default, module)?)?;
     module.add_function(wrap_pyfunction!(state_pydantic_json_schema, module)?)?;
+    module.add_function(wrap_pyfunction!(state_schema_is_valid, module)?)?;
     Ok(())
 }
 
