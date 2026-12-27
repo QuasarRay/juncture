@@ -1,4 +1,4 @@
-# State-schema validity exact pair
+# State-schema and downstream exact pair
 
 Candidate `c2e1327fff4406dc8d3720f86e537c5af8858021` is paired with native source `18d4f7229fcc3eaf7c73c08f8f01bcbede44ffe1`. Their trees are `03131f864aa2a3d5ea10d3f0489c71172a926868` and `08312dfa9c49a4ca0dc13024b6ca1940f71faf69`. `parity/pair.py inspect` and native build receipt verification pass for this exact pair.
 
@@ -13,6 +13,12 @@ This pair includes the cumulative Rust-backed state work: ordered schema field s
 - Full core suite without services, `NO_DOCKER=true` and `LANGGRAPH_TEST_FAST=0`: **3,524 passed, 43 skipped, 358 warnings**; all 58 snapshots passed. JUnit: [core no-service](core-no-service-cp312.xml).
 - Full service-enabled core suite with Redis 7, PostgreSQL 16, local `langgraph-api==0.20.1`, and four workers: **6,024 passed, 4 skipped, 591 warnings**; all 58 snapshots passed. JUnit: [core service](core-service-cp312.xml).
 - Full `langgraph-prebuilt` suite with PostgreSQL 16 and `LANGGRAPH_TEST_FAST=0`: **461 passed, 216 warnings**; all 16 snapshots passed. JUnit: [prebuilt](prebuilt-cp312.xml).
+- Full upstream `langgraph-checkpoint-sqlite` suite: **197 passed**, no skips or failures. JUnit: [checkpoint SQLite](checkpoint-sqlite-cp312.xml).
+- Full upstream `langgraph-checkpoint` suite against disposable Redis 7: **303 passed**, no skips or failures. JUnit: [checkpoint Redis](checkpoint-cp312.xml).
+- Full upstream `langgraph-checkpoint-postgres` suite against PostgreSQL 16 and 15: **436 passed on each version**, no skips or failures. These full runs used one worker because the delta fixtures share database state. JUnit: [PostgreSQL 16](checkpoint-postgres16-cp312.xml) and [PostgreSQL 15](checkpoint-postgres15-cp312.xml). The 19 delta-focused cases also pass serially: [delta cases](checkpoint-postgres-delta-cp312.xml).
+- Upstream `langgraph-sdk` normal lane: **711 passed**, no skips or failures; the package's 55 integration cases are deselected from this lane. `LANGGRAPH_RUNTIME_EDITION=inmem` was set for SDK cache collection. JUnit: [SDK normal lane](sdk-normal-cp312.xml).
+- Upstream `langgraph-cli` unit suite: **779 passed**. A temporary `docker-compose --version --short` shim reported 2.27.0 for the capability check; no Compose deployment was run. JUnit: [CLI unit suite](cli-unit-cp312.xml).
+- CLI template URL integration cases: **5 passed**. JUnit: [CLI template URLs](cli-templates-cp312.xml).
 - Rust formatting, workspace tests, Clippy with warnings denied and workspace build pass; Cargo reports one Rust unit test. Ruff and Ruff format checks pass for the changed Python files.
 - Candidate static comparison reports zero differences. The paired native projection audit reports **899 static differences**.
 
@@ -25,4 +31,4 @@ This pair includes the cumulative Rust-backed state work: ordered schema field s
 
 ## Remaining gates
 
-This pair establishes these suites on CPython 3.12.16 only. Other downstream packages, cross-interpreter and cross-platform jobs, complete conformance profiles, SDK reconnect examples, CLI deployment workflow, licensed deployment tests and the extended Rust-backed conformance fixture still need current-pair evidence. Most runtime owners still execute Python, and 899 native projection differences remain. Full test, API and repository-layout parity is incomplete.
+This pair establishes these suites on CPython 3.12.16 only. SDK integration tests, the complete conformance profiles, CLI Compose deployment workflow, licensed deployment tests, cross-interpreter and cross-platform jobs, and the extended Rust-backed conformance fixture still need current-pair evidence. Most runtime owners still execute Python, and 899 native projection differences remain. Full test, API and repository-layout parity is incomplete.
