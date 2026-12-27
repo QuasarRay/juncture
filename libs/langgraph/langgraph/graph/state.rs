@@ -201,6 +201,26 @@ fn state_schema_is_valid(schema: Bound<'_, PyAny>) -> PyResult<bool> {
     Ok(args.len()? != 0)
 }
 
+/// Rejects graph edges and branches that originate at an undeclared node.
+#[pyfunction]
+fn state_validate_sources(
+    nodes: Bound<'_, PyAny>,
+    sources: Bound<'_, PyAny>,
+    start: Bound<'_, PyAny>,
+) -> PyResult<()> {
+    for source in sources.try_iter()? {
+        let source = source?;
+        if !nodes.contains(&source)? && !source.eq(&start)? {
+            let source = source.str()?.extract::<String>()?;
+            return Err(PyValueError::new_err(format!(
+                "Found edge starting at unknown node '{source}'"
+            )));
+        }
+    }
+
+    Ok(())
+}
+
 /// Selects ordered public channel names for graph output and stream projection.
 #[pyfunction]
 fn state_visible_channel_names<'py>(
@@ -231,6 +251,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_dataclass_field_default, module)?)?;
     module.add_function(wrap_pyfunction!(state_pydantic_json_schema, module)?)?;
     module.add_function(wrap_pyfunction!(state_schema_is_valid, module)?)?;
+    module.add_function(wrap_pyfunction!(state_validate_sources, module)?)?;
     module.add_function(wrap_pyfunction!(state_visible_channel_names, module)?)?;
     Ok(())
 }
