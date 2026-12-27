@@ -120,9 +120,25 @@ fn transcript_written<'py>(
     Ok(written.unbind())
 }
 
+#[pyfunction]
+fn transcript_recorded<'py>(
+    copies: Bound<'py, PyAny>,
+    message: Bound<'py, PyAny>,
+    object_id: Bound<'py, PyAny>,
+) -> PyResult<Py<PyAny>> {
+    let copies = copies.cast::<PyDict>()?;
+    let key = object_id.call1((&message,))?;
+    let Some(recorded) = copies.get_item(&key)? else {
+        return Ok(message.unbind());
+    };
+    let recorded = recorded.cast::<PyTuple>()?;
+    Ok(recorded.get_item(1)?.unbind())
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(transcript_first_change, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_first_changed_in_place, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_written, module)?)?;
+    module.add_function(wrap_pyfunction!(transcript_recorded, module)?)?;
     Ok(())
 }
