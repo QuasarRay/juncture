@@ -133,6 +133,12 @@ class Checkpoint(TypedDict):
 
 
 def copy_checkpoint(checkpoint: Checkpoint) -> Checkpoint:
+    from langgraph.checkpoint.serde.jsonplus import _native_serde_module
+
+    native = _native_serde_module()
+    if native is not None and hasattr(native, "checkpoint_record_copy"):
+        return native.checkpoint_record_copy(checkpoint)
+
     return Checkpoint(
         v=checkpoint["v"],
         ts=checkpoint["ts"],
