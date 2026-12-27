@@ -355,6 +355,52 @@ class StateGraph(Generic[StateT, ContextT, InputT, OutputT]):
                     f"Invalid managed channels detected in {schema_name}: {names}."
                     " Managed channels are not permitted in Input/Output schema."
                 )
+
+            import sys
+
+            native = sys.modules.get("_langgraph_native")
+            if native is None:
+                import importlib.machinery
+                import importlib.util
+                import os
+                from pathlib import Path
+
+                name = "_langgraph_native"
+                library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+                if library is None:
+                    library = next(
+                        (
+                            str(
+                                Path(__file__).resolve().parents[1]
+                                / "channels"
+                                / f"{name}{suffix}"
+                            )
+                            for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                            if (
+                                Path(__file__).resolve().parents[1]
+                                / "channels"
+                                / f"{name}{suffix}"
+                            ).is_file()
+                        ),
+                        None,
+                    )
+                if library is None:
+                    raise ImportError("Juncture native extension is not installed")
+                spec = importlib.util.spec_from_file_location(name, library)
+                if spec is None or spec.loader is None:
+                    raise ImportError(
+                        f"Cannot load Juncture native extension from {library}"
+                    )
+                native = importlib.util.module_from_spec(spec)
+                sys.modules[name] = native
+                try:
+                    spec.loader.exec_module(native)
+                except BaseException:
+                    sys.modules.pop(name, None)
+                    raise
+
+            field_order, _ = native.state_field_table(tuple(channels), ())
+            channels = {field: channels[field] for field in field_order}
             self.schemas[schema] = {**channels, **managed}
             for key, channel in channels.items():
                 if key in self.channels:
