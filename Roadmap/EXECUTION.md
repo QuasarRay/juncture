@@ -4,25 +4,25 @@ Pinned reference: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
 The requested full test, API and repository parity goal is **not complete**. This record separates evidence for the latest exact pair from earlier results and lists the remaining gates.
 
-The latest exact pair's reports are indexed in [evidence/a2892af](evidence/a2892af/README.md). Earlier results remain useful history in [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
+The latest exact pair's reports are indexed in [evidence/3d9387d](evidence/3d9387d/README.md). Earlier results remain useful history in [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
 
 ## Current exact candidate/native pair
 
-- Candidate: `a2892af23229a7ecbc69b5dca186193936e9de26`
-- Native source: `ab931af892c9c945e9adc8ff1965713af927663d`
-- Candidate tree: `dfc6be38c5945ba324358fd41bb34acf2204083c`
-- Native tree: `ca62900470b512409f19d54bd5c969dcc1daf6fb`
-- `StateGraph._add_schema` retains its upstream signature. Rust handles ordered schema field selection, Required/NotRequired unwrapping, and selection plus two-positional-argument validation for an `Annotated` reducer. Plain field types bypass the reducer probe.
-- Candidate static comparison reports zero differences. The exact CPython 3.12 build and wheel receipts are indexed in [a2892af evidence](evidence/a2892af/README.md). The native projection audit still reports 900 static differences, so full Rust API and repository-layout identity remain incomplete.
+- Candidate: `3d9387d29dde6004f1806e416c5e0bcb95e8395a`
+- Native source: `c2976d4b5c3fd1e69fee684cb747693ff016cb72`
+- Candidate tree: `017bb3743ee20c5640c32ad65b41374ee1c0887c`
+- Native tree: `270fba953641dbdb2469c22adf81f1218d640e26`
+- `StateGraph._add_schema` retains its upstream signature. Rust handles ordered schema field selection, Required/NotRequired unwrapping, Annotated reducer selection/signature validation and dataclass default/default-factory lookup. Plain field types bypass the reducer probe.
+- Candidate static comparison reports zero differences. The exact CPython 3.12 build and wheel receipts are indexed in [3d9387d evidence](evidence/3d9387d/README.md). The native projection audit reports 899 static differences, so full Rust API and repository-layout identity remain incomplete.
 
 ## Verified on the current pair
 
-- The native contract suite passes on CPython 3.12.16: **31 passed**. It observes field ordering, Required/NotRequired unwrapping and standalone Annotated reducer selection and error handling. JUnit: [native contract](evidence/a2892af/native-contract-cp312.xml).
-- The unchanged upstream `tests/test_state.py` passes on CPython 3.12.16: **18 passed** with the built wheel installed and `JUNCTURE_NATIVE_LIBRARY` unset. JUnit: [state tests](evidence/a2892af/state-cp312.xml).
-- The full no-service core suite passes with `NO_DOCKER=true` and `LANGGRAPH_TEST_FAST=0`: **3,524 passed, 43 skipped, 358 warnings**, with all 58 snapshots passing. JUnit: [core no-service](evidence/a2892af/core-no-service-cp312.xml).
-- The full service-enabled core suite passes on CPython 3.12.16 with Redis 7, PostgreSQL 16 and local `langgraph-api==0.20.1`: **6,024 passed, 4 skipped, 591 warnings**, with all 58 snapshots passing. It ran with four workers against the installed paired wheel and service-backed remote graph cases. JUnit: [core service](evidence/a2892af/core-service-cp312.xml).
-- The full `langgraph-prebuilt` suite passes on CPython 3.12.16 with PostgreSQL 16 and `LANGGRAPH_TEST_FAST=0`: **461 passed, 216 warnings**, with all 16 snapshots passing. JUnit: [prebuilt](evidence/a2892af/prebuilt-cp312.xml).
-- Rust formatting, workspace build, Clippy with warnings denied and the workspace test target pass; Cargo reports one Rust unit test. Ruff and Ruff format checks pass for the changed Python file. Build and wheel receipts are [paired build](evidence/a2892af/pair-build-cp312.json) and [wheel](evidence/a2892af/wheel-cp312.json).
+- The native contract suite passes on CPython 3.12.16: **32 passed**. It observes field ordering, Required/NotRequired unwrapping, reducer selection/signature rejection and dataclass defaults/default factories. JUnit: [native contract](evidence/3d9387d/native-contract-cp312.xml).
+- The unchanged upstream `tests/test_state.py` passes on CPython 3.12.16: **18 passed** with the built wheel installed and `JUNCTURE_NATIVE_LIBRARY` unset. JUnit: [state tests](evidence/3d9387d/state-cp312.xml).
+- The full no-service core suite passes with `NO_DOCKER=true` and `LANGGRAPH_TEST_FAST=0`: **3,524 passed, 43 skipped, 358 warnings**, with all 58 snapshots passing. JUnit: [core no-service](evidence/3d9387d/core-no-service-cp312.xml).
+- The full service-enabled core suite passes on CPython 3.12.16 with Redis 7, PostgreSQL 16 and local `langgraph-api==0.20.1`: **6,024 passed, 4 skipped, 591 warnings**, with all 58 snapshots passing. It ran with four workers against the installed paired wheel and service-backed remote graph cases. JUnit: [core service](evidence/3d9387d/core-service-cp312.xml).
+- The full `langgraph-prebuilt` suite passes on CPython 3.12.16 with PostgreSQL 16 and `LANGGRAPH_TEST_FAST=0`: **461 passed, 216 warnings**, with all 16 snapshots passing. JUnit: [prebuilt](evidence/3d9387d/prebuilt-cp312.xml).
+- Rust formatting, workspace build, Clippy with warnings denied and the workspace test target pass; Cargo reports one Rust unit test. Ruff and Ruff format checks pass for the changed Python file. Build and wheel receipts are [paired build](evidence/3d9387d/pair-build-cp312.json) and [wheel](evidence/3d9387d/wheel-cp312.json).
 - These results cover the core and prebuilt packages on one interpreter for this pair. Other downstream distributions, cross-interpreter and cross-platform jobs, conformance profiles, SDK and CLI lanes still need current-pair evidence. SDK reconnect programs S013–S014, the CLI Compose deployment workflow, licensed deployment tests, cross-platform wheel tests and the extended Rust-backed conformance fixture remain open. Product checkpoint matrices on prior pairs use Python savers and do not establish native Rust execution. The native projection audit still reports 900 static differences, and the candidate has no Node/N-API or WebAssembly binding. `libs/sdk-js` in the pinned reference is a README pointer to a separate repository.
 
 ## Previous exact candidate/native pair (Required/NotRequired wrappers)
@@ -32,6 +32,14 @@ The latest exact pair's reports are indexed in [evidence/a2892af](evidence/a2892
 - Candidate tree: `bb2aaefd511949a57e939bb8ea2d2e3a0bbe0acc`
 - Native tree: `0773fa3f1e73efdcc629a12a52b7b35bcc060c02`
 - This pair added native Required/NotRequired annotation unwrapping and passed the earlier 30-case native contract, 18 state tests, core and prebuilt lanes. Its reports are in [evidence/b80fb0c](evidence/b80fb0c/README.md).
+
+## Previous exact candidate/native pair (Annotated reducer selection)
+
+- Candidate: `a2892af23229a7ecbc69b5dca186193936e9de26`
+- Native source: `ab931af892c9c945e9adc8ff1965713af927663d`
+- Candidate tree: `dfc6be38c5945ba324358fd41bb34acf2204083c`
+- Native tree: `ca62900470b512409f19d54bd5c969dcc1daf6fb`
+- This pair added native selection and signature validation for standalone `Annotated` reducers and passed 31 native contract cases, 18 state tests, core no-service, core service-enabled and prebuilt lanes. Its reports are in [evidence/a2892af](evidence/a2892af/README.md).
 
 ## Previous exact candidate/native pair (state field table)
 
@@ -215,9 +223,9 @@ On previous pair `666e71d`, the 22 non-reconnect SDK program assignments passed 
 ## Open gates
 
 - The complete Rust projection is not implemented. The inventory requires 190 Rust module projections, seven library manifests, one workspace manifest and one lockfile. The current native tree has twelve `.rs` files.
-- The current paired native audit reports 900 static differences, mostly missing projected owners and workspace/package manifests. Although the Python candidate statically matches all 714 reference paths and declarations, repository identity is not complete until the native source projection and required root files match too.
+- The current paired native audit reports 899 static differences, mostly missing projected owners and workspace/package manifests. Although the Python candidate statically matches all 714 reference paths and declarations, repository identity is not complete until the native source projection and required root files match too.
 - Most runtime owners still execute the Python implementation. Passing the listed tests does not establish native execution for every runtime test or public API.
-- On the current pair `a2892af`, core no-service, core service-enabled and `langgraph-prebuilt` suites pass on CPython 3.12.16; see [current-pair evidence](evidence/a2892af/README.md). On the preceding pair `a54a1363`, transcript-focused, native-contract and no-service core lanes are verified on CPython 3.11–3.14. Other downstream packages, SDK and CLI suites still need current-pair evidence. Across the project, the isolated Rust-backed extended fixture and remaining C rows, SDK reconnect, CLI Compose deployment workflow, licensed deployment tests and cross-platform wheel tests remain open. The four baseline probes do not count as extended passes. The pinned `libs/sdk-js` subtree contains only a README redirect to the separate LangGraph.js project; that external repository's tests are outside the current pin.
+- On the current pair `3d9387d`, core no-service, core service-enabled and `langgraph-prebuilt` suites pass on CPython 3.12.16; see [current-pair evidence](evidence/3d9387d/README.md). On the preceding pair `a54a1363`, transcript-focused, native-contract and no-service core lanes are verified on CPython 3.11–3.14. Other downstream packages, SDK and CLI suites still need current-pair evidence. Across the project, the isolated Rust-backed extended fixture and remaining C rows, SDK reconnect, CLI Compose deployment workflow, licensed deployment tests and cross-platform wheel tests remain open. The four baseline probes do not count as extended passes. The pinned `libs/sdk-js` subtree contains only a README redirect to the separate LangGraph.js project; that external repository's tests are outside the current pin.
 - The external wheel builder is verified on Linux CPython 3.11–3.14 only. Ordinary package builds, source installs and other target platforms are not integrated or verified.
 - The roadmap inventories 8,976 pytest items plus supplemental runners. Most of the 23,717 assignable engineering prompts remain open. No full-suite or identical-API/layout claim is justified.
 

@@ -896,3 +896,31 @@ def test_state_annotated_reducer_selection_runs_through_native():
         "state_select_binop_reducer",
         "state_select_binop_reducer",
     ]
+
+
+def test_state_dataclass_defaults_run_through_native():
+    from dataclasses import dataclass, field
+
+    from langgraph._internal._fields import get_field_default
+    from langgraph.graph.state import StateGraph
+
+    @dataclass
+    class State:
+        count: int = 42
+        items: list[int] = field(default_factory=list)
+
+    StateGraph(State)
+    before = native_count()
+
+    assert get_field_default("count", State.__annotations__["count"], State) == 42
+    first = get_field_default("items", State.__annotations__["items"], State)
+    second = get_field_default("items", State.__annotations__["items"], State)
+
+    assert first == []
+    assert second == []
+    assert first is not second
+    assert _NATIVE_CALLS[before:] == [
+        "state_dataclass_field_default",
+        "state_dataclass_field_default",
+        "state_dataclass_field_default",
+    ]
