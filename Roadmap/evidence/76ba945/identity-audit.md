@@ -19,7 +19,7 @@ The candidate retains all **714** required reference paths, but its source/API c
 - `libs/langgraph/langgraph/_internal/_serde.py`: `_union_args`
 - `libs/langgraph/langgraph/graph/state.py`: `_visible_channel_names`
 
-They are private names, but private declarations are included in the roadmap's exact surface comparison. The paired native projection audit reports **905 static differences**, including missing projected Rust owners and package manifests. Both findings remain open; passing behavioral suites do not close them.
+They are private names, but private declarations are included in the roadmap's exact surface comparison. The candidate API comparison reports **4** declaration differences. The native source comparison reports **901** differences; together, the paired comparison reports **905**. Both findings remain open; passing behavioral suites do not close them.
 
 ## Layout foundation · 26.1–26.2
 
@@ -27,7 +27,7 @@ The recorded starting revision is `6e71ee71d6868d3d3117c3952e7b4c53cee19809`. Co
 
 For the current exact pair, separate `git ls-tree -rz --full-tree` captures contain 714 entries per side. Raw path bytes, object kinds and Git modes match for all entries. Two disposable worktree mutants verify that the comparator catches both failure shapes: changing `libs/langgraph/langgraph/constants.py` to `Constants.py` produces exactly one missing and one extra path; changing that file to executable produces exactly one wrong-mode finding (`expected 100644`). The mutant worktrees were removed after the checks.
 
-These observations close the layout-baseline and raw-tree/mode checks in 26.1 and 26.2. The exact candidate still has four declaration differences and the native tree still has 905 projection differences; those identity gaps remain open.
+These observations close the layout-baseline and raw-tree/mode checks in 26.1 and 26.2. The exact candidate still has four declaration differences and the native tree has 901 projection differences; the paired total is 905.
 
 The unchanged LangGraph test files in the covered packages are byte-identical to the pinned reference. This audit is static and does not replace runtime owner/signature probes, a downstream Rust API audit, packaging checks or the extended native-backed conformance fixture.
 
@@ -47,7 +47,7 @@ Six port mappings needed an additional source-body review because their implemen
 
 A disposable candidate worktree changed `.gitignore` to ignore `.parity-ignore-probe/`, force-tracked `.parity-ignore-probe/unknown.py`, and committed the fixture as `05bb9c9befb5f1e03103ad89a765068c35c8730b`. `identity.py` reported both `.parity-ignore-probe/unknown.py` as an **extra path** and `.gitignore` as changed. The four pre-existing helper differences also remained visible. The disposable worktree was removed after the check. This proves a tracked surplus path cannot hide behind an ignore edit.
 
-These checks close Roadmap 26.3. They do not close API identity or native projection: the exact candidate still has the four listed extra helpers, and the paired native revision still has **905** static projection differences.
+These checks close Roadmap 26.3. They do not close API identity or native projection: the exact candidate still has the four listed extra helpers, and the native revision still has **901** static projection differences (**905** combined with the candidate declarations).
 
 ## Frozen-file controls · 26.4
 
@@ -55,7 +55,7 @@ On candidate `76ba94590d56512edd65440aae468078aa216118`, the individual frozen-f
 
 The upstream test module contains `from .model import FakeToolCallingModel` on line 23, with dependency `F0553` at blob `54518b3bad9212060330e78fe462b3bf0f79da83`. A disposable worktree removed that dependency and committed control `1c4301655956c61be6258d17cd85306418180c50`; the full identity comparison reported `libs/prebuilt/tests/model.py` as a **missing path**. A separate disposable worktree appended a line to the F0443 snapshot and committed control `9040d5346b2477d7acf5eeb32c1f8cb7af43bd48`; the comparison reported `libs/langgraph/tests/__snapshots__/test_large_cases.ambr` as a **frozen file changed**. Both controls also reported the four pre-existing private helper differences, exited 1, and were removed. The candidate worktree stayed clean.
 
-This closes the representative frozen-path and negative-control check in 26.4. It does not replace the final all-path comparison in 30.5 or resolve the four Python declaration differences and 905 native projection differences.
+This closes the representative frozen-path and negative-control check in 26.4. It does not replace the final all-path comparison in 30.5 or resolve the four Python declaration differences and 901 native projection differences.
 
 ## Package-root and namespace check · 26.5
 
@@ -64,3 +64,11 @@ The [namespace wheel probe](namespace-wheel-probe.json) and control script [`nam
 The root-initializer negative control adds a disposable `langgraph/__init__.py` to the core target. The fresh process then sees a regular package rooted only at that wheel and cannot find `langgraph.checkpoint` in the second target. The probe also creates a dependency-complete environment outside the candidate with `uv sync --frozen --no-dev`; importing `StateGraph` and `BaseCheckpointSaver` succeeds, their source files resolve under the candidate's `libs/langgraph` and `libs/checkpoint` owners, and installed versions remain 1.3.6 and 4.4.2. The candidate worktree stays clean and the temporary wheels/environments are removed after the receipt is written.
 
 This closes the selected-library root, metadata, namespace boundary and clean import check in 26.5. The probe covers the core and checkpoint roots; all eight standalone wheel/install modes and their combined uninstall/import-order behavior remain in 29.2 and 29.8.
+
+## Native projection baseline · 26.6 remains open
+
+The exact candidate's second parent and `Native-Source` trailer point to `f06c0c94afb644cf5da4b6874551b206a643ba3d`. Its native audit expects **199** paths. The current native tree has **733** paths, with **16** exact expected paths, **183** missing expected paths and **717** extras. The missing set consists of **177** Rust projections and six package manifests; the seven-member workspace currently has only the `libs/langgraph` manifest. The extras consist of all **714** Python/reference paths plus three Rust files under the wrong checkpoint ownership paths (`libs/langgraph/langgraph/checkpoint/{cache/redis.rs,record.rs,serde.rs}`). The root manifest also reports one workspace-membership difference. The native comparison therefore has **901** differences; paired with the four candidate declaration differences, the total is **905**.
+
+The current source does contain `libs/langgraph/langgraph/channels/last_value.rs` and a matching `libs/langgraph/Cargo.toml` for `langgraph` 1.3.6. With an external `CARGO_TARGET_DIR`, `cargo test --locked --manifest-path /home/astral/AI/.worktrees/juncture-native-26.6/Cargo.toml` compiles this crate and passes **11 tests**. A disposable rename of `last_value.rs` to `LastValue.rs` was detected as both a missing expected native path and an extra path; that worktree was removed. The current native source worktree and candidate worktree are clean.
+
+This is evidence for the existing LastValue slice only. No replacement native revision has yet been prepared with the exact 199-path tree and seven package manifests, so **26.6 stays open**. The module stem, package ownership, and every remaining projected owner must be corrected before 26.7 can pair a new source revision.
