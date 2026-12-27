@@ -1,7 +1,31 @@
 use pyo3::{
     prelude::*,
-    types::{PyAny, PyDict, PyList, PyType},
+    types::{PyAny, PyDict, PyList, PyTuple, PyType},
 };
+
+#[pyfunction]
+fn config_has_explicit_checkpoint_coordinate<'py>(
+    configurable: Bound<'py, PyAny>,
+    coordinate_keys: Bound<'py, PyAny>,
+) -> PyResult<bool> {
+    for key in coordinate_keys.try_iter()? {
+        let value = configurable.call_method1("get", (key?,))?;
+        if value.is_none() {
+            continue;
+        }
+        if value.is_instance_of::<PyDict>()
+            || value.is_instance_of::<PyList>()
+            || value.is_instance_of::<PyTuple>()
+        {
+            if value.len()? > 0 {
+                return Ok(true);
+            }
+        } else {
+            return Ok(true);
+        }
+    }
+    Ok(false)
+}
 
 fn extend_tags<'py>(list: &Bound<'py, PyList>, tags: &Bound<'py, PyAny>) -> PyResult<()> {
     for tag in tags.try_iter()? {
@@ -83,6 +107,10 @@ fn get_async_callback_manager_for_config<'py>(
 }
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    module.add_function(wrap_pyfunction!(
+        config_has_explicit_checkpoint_coordinate,
+        module
+    )?)?;
     module.add_function(wrap_pyfunction!(get_callback_manager_for_config, module)?)?;
     module.add_function(wrap_pyfunction!(
         get_async_callback_manager_for_config,
