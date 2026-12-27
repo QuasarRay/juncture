@@ -32,7 +32,7 @@ def _git_archive(monkeypatch: pytest.MonkeyPatch, files: dict[str, bytes]) -> li
     return command
 
 
-def test_native_archive_includes_only_root_workspace_and_selected_library(
+def test_native_archive_includes_the_complete_workspace(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     command = _git_archive(
@@ -42,6 +42,8 @@ def test_native_archive_includes_only_root_workspace_and_selected_library(
             "Cargo.lock": b"version = 4\n",
             "libs/langgraph/Cargo.toml": b'[package]\nname = "langgraph"\n',
             "libs/langgraph/langgraph/channels/last_value.rs": b"fn update() {}\n",
+            "libs/checkpoint/Cargo.toml": b'[package]\nname = "langgraph-checkpoint"\n',
+            "libs/checkpoint/langgraph/checkpoint/base/__init__.rs": b"fn register() {}\n",
         },
     )
 
@@ -53,11 +55,15 @@ def test_native_archive_includes_only_root_workspace_and_selected_library(
         include_workspace=True,
     )
 
-    assert command[-3:] == ["Cargo.toml", "Cargo.lock", "libs/langgraph"]
+    assert command[-3:] == ["Cargo.toml", "Cargo.lock", "libs"]
     assert (tmp_path / "Cargo.toml").read_bytes() == b"[workspace]\n"
     assert (tmp_path / "Cargo.lock").read_bytes() == b"version = 4\n"
     assert (tmp_path / "libs/langgraph/Cargo.toml").is_file()
     assert (tmp_path / "libs/langgraph/langgraph/channels/last_value.rs").is_file()
+    assert (tmp_path / "libs/checkpoint/Cargo.toml").is_file()
+    assert (
+        tmp_path / "libs/checkpoint/langgraph/checkpoint/base/__init__.rs"
+    ).is_file()
 
 
 def test_candidate_library_archive_does_not_require_workspace_files(
@@ -78,7 +84,7 @@ def test_candidate_library_archive_does_not_require_workspace_files(
     assert (tmp_path / "libs/langgraph/pyproject.toml").is_file()
 
 
-def test_native_archive_rejects_paths_outside_workspace_and_library(
+def test_native_archive_rejects_paths_outside_workspace(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     _git_archive(
@@ -87,7 +93,7 @@ def test_native_archive_rejects_paths_outside_workspace_and_library(
             "Cargo.toml": b"[workspace]\n",
             "Cargo.lock": b"version = 4\n",
             "libs/langgraph/Cargo.toml": b"[package]\n",
-            "../escape": b"bad",
+            "vendor/escape.rs": b"bad",
         },
     )
 

@@ -108,7 +108,10 @@ def archive_library(
 ) -> None:
     paths = [library_dir]
     if include_workspace:
-        paths = ["Cargo.toml", "Cargo.lock", *paths]
+        # Cargo resolves every member declared by the root workspace, even when
+        # building only one package. Stage the complete native workspace so a
+        # paired build cannot depend on files from the developer checkout.
+        paths = ["Cargo.toml", "Cargo.lock", "libs"]
     result = subprocess.run(
         ["git", "-C", str(root), "archive", "--format=tar", native, *paths],
         check=False,
@@ -118,6 +121,7 @@ def archive_library(
         detail = result.stderr.decode("utf-8", errors="replace").strip()
         raise PairError(f"could not stage native sources: {detail}")
     expected_prefix = PurePosixPath(library_dir)
+    archive_prefix = PurePosixPath("libs") if include_workspace else expected_prefix
     workspace_files = {
         PurePosixPath("Cargo.toml"),
         PurePosixPath("Cargo.lock"),
@@ -129,11 +133,10 @@ def archive_library(
         for member in members:
             name = PurePosixPath(member.name)
             is_expected_directory = (
-                member.isdir()
-                and expected_prefix.parts[: len(name.parts)] == name.parts
+                member.isdir() and archive_prefix.parts[: len(name.parts)] == name.parts
             )
             is_expected_path = (
-                name.parts[: len(expected_prefix.parts)] == expected_prefix.parts
+                name.parts[: len(archive_prefix.parts)] == archive_prefix.parts
             )
             is_workspace_file = (
                 include_workspace and member.isfile() and name in workspace_files
@@ -158,6 +161,11 @@ def archive_library(
             with source, target.open("wb") as output:
                 shutil.copyfileobj(source, output)
             target.chmod(member.mode & 0o777)
+    if not any(
+        PurePosixPath(path).parts[: len(expected_prefix.parts)] == expected_prefix.parts
+        for path in (member.name for member in members)
+    ):
+        raise PairError(f"native input has no files at {library_dir}")
 
 
 def rust_tool_version(tool: str) -> str:
