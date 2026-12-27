@@ -35,6 +35,17 @@ _warned_allowlist_unsupported = False
 logger = logging.getLogger(__name__)
 
 
+def _union_args(typ: Any) -> tuple[Any, ...]:
+    try:
+        from langgraph.checkpoint.serde.jsonplus import _native_serde_module
+    except ImportError:
+        return get_args(typ)
+    native = _native_serde_module()
+    if native is not None and hasattr(native, "checkpoint_serde_union_args"):
+        return native.checkpoint_serde_union_args(typ)
+    return get_args(typ)
+
+
 def _supports_checkpointer_allowlist() -> bool:
     return hasattr(BaseCheckpointSaver, "with_allowlist")
 
@@ -141,13 +152,13 @@ def _collect_from_type(
         return
 
     if isinstance(typ, types.UnionType):
-        for arg in typ.__args__:
+        for arg in _union_args(typ):
             _collect_from_type(arg, allowlist, seen, seen_ids)
         return
 
     origin = get_origin(typ)
     if origin is Union:
-        for arg in get_args(typ):
+        for arg in _union_args(typ):
             _collect_from_type(arg, allowlist, seen, seen_ids)
         return
     if origin is Annotated or origin in (Required, NotRequired):
