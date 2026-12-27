@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/home/astral/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/astral/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "integration/scripts/test_reconnect.py", line 111, in run_async
+    final = await thread.output
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/sdk-py/langgraph_sdk/_async/stream.py", line 345, in _fetch
+    terminal = await self._thread._wait_for_run_done()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/sdk-py/langgraph_sdk/_async/stream.py", line 1977, in _wait_for_run_done
+    return await self._run_done
+           ^^^^^^^^^^^^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import asyncio,runpy,sys; sys.path.insert(0,'integration/scripts'); module=runpy.run_path('integration/scripts/test_reconnect.py'); asyncio.run(module['run_async']())
+                                                                                                                                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/astral/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/home/astral/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py", line 124, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+
+==============================================================
+  async stream-close mid-iteration (terminal state via REST)
+==============================================================
+  dropping shared stream (cursor=0)...

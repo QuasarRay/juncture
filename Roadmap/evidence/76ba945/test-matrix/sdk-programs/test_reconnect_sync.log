@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "integration/scripts/test_reconnect.py", line 166, in run_sync
+    final = thread.output
+            ^^^^^^^^^^^^^
+  File "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/sdk-py/langgraph_sdk/_sync/stream.py", line 1181, in output
+    terminal = self._wait_for_run_done()
+  File "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/sdk-py/langgraph_sdk/_sync/stream.py", line 1641, in _wait_for_run_done
+    return self._run_done.result()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/sdk-py/langgraph_sdk/_sync/stream.py", line 175, in result
+    if not self._event.wait(timeout):
+           ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/astral/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/threading.py", line 660, in wait
+    signaled = self._cond.wait(timeout)
+  File "/home/astral/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/threading.py", line 359, in wait
+    waiter.acquire()
+    ~~~~~~~~~~~~~~^^
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import runpy,sys; sys.path.insert(0,'integration/scripts'); module=runpy.run_path('integration/scripts/test_reconnect.py'); module['run_sync']()
+                                                                                                                                ~~~~~~~~~~~~~~~~~~^^
+  File "integration/scripts/test_reconnect.py", line 138, in run_sync
+    with threads.stream(assistant_id=ASSISTANT_ID) as thread:
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/sdk-py/langgraph_sdk/_sync/stream.py", line 1167, in __exit__
+    self.close()
+    ~~~~~~~~~~^^
+  File "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/sdk-py/langgraph_sdk/_sync/stream.py", line 1214, in close
+    thread.join(timeout=1.0)
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/astral/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/threading.py", line 1095, in join
+    self._handle.join(timeout)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyboardInterrupt
+
+=============================================================
+  sync stream-close mid-iteration (terminal state via REST)
+=============================================================
+  dropping shared stream (cursor=0)...
