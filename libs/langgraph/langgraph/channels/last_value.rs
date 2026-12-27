@@ -7,11 +7,11 @@ use pyo3::{
 mod any_value;
 #[path = "binop.rs"]
 mod binop;
-#[path = "../checkpoint/cache/redis.rs"]
+#[path = "../../../checkpoint/langgraph/cache/redis/__init__.rs"]
 mod checkpoint_cache_redis;
-#[path = "../checkpoint/record.rs"]
+#[path = "../../../checkpoint/langgraph/checkpoint/base/__init__.rs"]
 mod checkpoint_record;
-#[path = "../checkpoint/serde.rs"]
+#[path = "../../../checkpoint/langgraph/checkpoint/serde/jsonplus.rs"]
 mod checkpoint_serde;
 #[path = "../_internal/_config.rs"]
 mod config;

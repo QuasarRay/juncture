@@ -1,0 +1,12 @@
+[package]
+name = "langgraph-checkpoint"
+version = "4.4.2"
+edition = "2024"
+rust-version = "1.88"
+
+[lib]
+name = "langgraph_checkpoint"
+path = "langgraph/checkpoint/base/__init__.rs"
+
+[dependencies]
+pyo3 = "0.30.1"
