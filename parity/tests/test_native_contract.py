@@ -584,18 +584,18 @@ def test_transcript_change_scan_runs_through_native():
     before = native_count()
 
     assert channel._first_change([equal_copy]) == (None, [(0, original, equal_copy)])
-    assert native_count() == before + 2
+    assert native_count() == before + 3
 
     changed = HumanMessage(content="changed", id="message-1")
     assert channel._first_change([changed]) == (0, [])
-    assert native_count() == before + 4
+    assert native_count() == before + 6
 
     appended = HumanMessage(content="appended", id="message-2")
     assert channel._first_change([original, appended]) == (1, [])
-    assert native_count() == before + 5
+    assert native_count() == before + 7
 
     assert channel._first_change([original]) == (None, [])
-    assert native_count() == before + 6
+    assert native_count() == before + 8
 
 
 def test_transcript_in_place_scan_runs_through_native():
@@ -614,15 +614,15 @@ def test_transcript_in_place_scan_runs_through_native():
 
     second.content = "changed second"
     assert channel._first_changed_in_place({id(second): second}) == 1
-    assert native_count() == before + 3
+    assert native_count() == before + 4
 
     first.content = "changed first"
     assert channel._first_changed_in_place({id(second): second, id(first): first}) == 0
-    assert native_count() == before + 6
+    assert native_count() == before + 9
 
     untracked = HumanMessage(content="untracked", id="message-3")
     assert channel._first_changed_in_place({id(untracked): untracked}) is None
-    assert native_count() == before + 7
+    assert native_count() == before + 10
 
 
 def test_transcript_written_values_run_through_native():
@@ -702,3 +702,44 @@ def test_transcript_record_updates_copy_index_through_native():
     assert replacement_record[0] is equal_replacement
     assert replacement_record[1] is original_copy
     assert channel._copies[id(appended)] is appended_record
+
+
+def test_transcript_message_comparison_runs_through_native():
+    channel = TranscriptChannel(list)
+    original = HumanMessage(content="saved", id="message-1")
+    snapshot = HumanMessage(content="saved", id="message-1")
+    channel._copies = {id(original): (original, snapshot)}
+
+    before = native_count()
+    assert (
+        channel._differs(original, HumanMessage(content="saved", id="message-1"))
+        is False
+    )
+    assert native_count() == before + 2
+
+    assert channel._differs(original, HumanMessage(content="changed", id="message-1")) is True
+    assert channel._differs(original, HumanMessage(content="saved", id="message-2")) is True
+    assert native_count() == before + 6
+
+    class CannotCompare:
+        id = "message-3"
+
+        def __ne__(self, other):
+            raise ValueError("ambiguous comparison")
+
+    incomparable = CannotCompare()
+    channel._copies = {id(incomparable): (incomparable, incomparable)}
+    assert channel._differs(incomparable, CannotCompare()) is True
+    assert native_count() == before + 8
+
+    class InterruptedCompare:
+        id = "message-4"
+
+        def __ne__(self, other):
+            raise KeyboardInterrupt
+
+    interrupted = InterruptedCompare()
+    channel._copies = {id(interrupted): (interrupted, interrupted)}
+    with pytest.raises(KeyboardInterrupt):
+        channel._differs(interrupted, InterruptedCompare())
+    assert native_count() == before + 10
