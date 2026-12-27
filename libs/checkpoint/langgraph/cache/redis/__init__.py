@@ -30,11 +30,24 @@ class RedisCache(BaseCache[ValueT]):
 
     def _make_key(self, ns: Namespace, key: str) -> str:
         """Create a Redis key from namespace and key."""
+        from langgraph.checkpoint.serde.jsonplus import _native_serde_module
+
+        native = _native_serde_module()
+        if native is not None and hasattr(native, "cache_redis_make_key"):
+            return native.cache_redis_make_key(self.prefix, tuple(ns), key)
+
         ns_str = ":".join(ns) if ns else ""
         return f"{self.prefix}{ns_str}:{key}" if ns_str else f"{self.prefix}{key}"
 
     def _parse_key(self, redis_key: str) -> tuple[Namespace, str]:
         """Parse a Redis key back to namespace and key."""
+        from langgraph.checkpoint.serde.jsonplus import _native_serde_module
+
+        native = _native_serde_module()
+        if native is not None and hasattr(native, "cache_redis_parse_key"):
+            namespace, key = native.cache_redis_parse_key(self.prefix, redis_key)
+            return tuple(namespace), key
+
         if not redis_key.startswith(self.prefix):
             raise ValueError(
                 f"Key {redis_key} does not start with prefix {self.prefix}"
