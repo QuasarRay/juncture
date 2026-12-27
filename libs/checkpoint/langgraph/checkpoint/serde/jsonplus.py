@@ -710,6 +710,16 @@ def _create_msgpack_ext_hook(
         An ext_hook function for use with ormsgpack.unpackb.
     """
 
+    native_allowlist_contains: Any | None = None
+    native_allowed_entries: list[tuple[str, str]] = []
+    if isinstance(allowed_modules, set):
+        native = _native_serde_module()
+        if native is not None and hasattr(native, "checkpoint_serde_allowlist_contains"):
+            native_allowlist_contains = native.checkpoint_serde_allowlist_contains
+            native_allowed_entries = [
+                (entry[0], entry[1]) for entry in allowed_modules if len(entry) == 2
+            ]
+
     def _check_allowed(module: str, name: str) -> bool:
         """Check if type is allowed. Returns True if allowed, False if blocked."""
         key = (module, name)
@@ -740,7 +750,10 @@ def _create_msgpack_ext_hook(
             )
             return True
         if allowed_modules is not None:
-            if key in allowed_modules:
+            if native_allowlist_contains is not None:
+                if native_allowlist_contains(module, name, native_allowed_entries):
+                    return True
+            elif key in allowed_modules:
                 return True
         # strict mode blocks unregistered types
         emit_serde_event(
