@@ -129,6 +129,24 @@ def _warn_invalid_state_schema(schema: type[Any] | Any) -> None:
     )
 
 
+def _visible_channel_names(
+    schema: dict[str, BaseChannel | ManagedValueSpec],
+) -> str | list[str]:
+    import sys
+
+    fields = tuple(schema)
+    managed_fields = tuple(
+        key for key, value in schema.items() if is_managed_value(value)
+    )
+    native = sys.modules.get("_langgraph_native")
+    if native is not None and hasattr(native, "state_visible_channel_names"):
+        return native.state_visible_channel_names(fields, managed_fields, ROOT)
+
+    if len(fields) == 1 and fields[0] == ROOT:
+        return ROOT
+    return [key for key, value in schema.items() if not is_managed_value(value)]
+
+
 def _get_node_name(node: StateNode[Any, ContextT]) -> str:
     try:
         return getattr(node, "__name__", node.__class__.__name__)
@@ -1290,23 +1308,8 @@ class StateGraph(Generic[StateT, ContextT, InputT, OutputT]):
         )
 
         # prepare output channels
-        output_channels = (
-            ROOT
-            if len(self.schemas[self.output_schema]) == 1
-            and ROOT in self.schemas[self.output_schema]
-            else [
-                key
-                for key, val in self.schemas[self.output_schema].items()
-                if not is_managed_value(val)
-            ]
-        )
-        stream_channels = (
-            ROOT
-            if len(self.channels) == 1 and ROOT in self.channels
-            else [
-                key for key, val in self.channels.items() if not is_managed_value(val)
-            ]
-        )
+        output_channels = _visible_channel_names(self.schemas[self.output_schema])
+        stream_channels = _visible_channel_names(self.channels)
         # Apply builder defaults to node specs. Per-node values always win.
         # Error-handler routing and cache_policy are only assigned to regular
         # nodes. Retry and timeout defaults also apply to error-handler nodes.
