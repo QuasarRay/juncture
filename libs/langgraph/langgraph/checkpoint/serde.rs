@@ -103,6 +103,12 @@ fn encode_msgpack_datetime(module: &str, class_name: &str, value: &str, method: 
     encode_msgpack_ext(3, &payload)
 }
 
+fn msgpack_allowlist_contains(module: &str, name: &str, allowed: &[(String, String)]) -> bool {
+    allowed
+        .iter()
+        .any(|(allowed_module, allowed_name)| allowed_module == module && allowed_name == name)
+}
+
 /// Encodes the standalone None value using LangGraph's typed tag.
 #[pyfunction]
 fn checkpoint_serde_dump_null<'py>(py: Python<'py>) -> (String, Bound<'py, PyBytes>) {
@@ -158,6 +164,16 @@ fn checkpoint_serde_dump_datetime<'py>(
     ("msgpack".to_owned(), PyBytes::new(py, &encoded))
 }
 
+/// Checks one exact module and class pair against explicit MsgPack entries.
+#[pyfunction]
+fn checkpoint_serde_allowlist_contains(
+    module: &str,
+    class_name: &str,
+    allowed: Vec<(String, String)>,
+) -> bool {
+    msgpack_allowlist_contains(module, class_name, &allowed)
+}
+
 /// Decodes the standalone None tag. The upstream format ignores its payload.
 #[pyfunction]
 fn checkpoint_serde_load_null(py: Python<'_>, _data: Bound<'_, PyAny>) -> Py<PyAny> {
@@ -203,6 +219,10 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     module.add_function(wrap_pyfunction!(checkpoint_serde_dump_uuid, module)?)?;
     module.add_function(wrap_pyfunction!(checkpoint_serde_dump_datetime, module)?)?;
+    module.add_function(wrap_pyfunction!(
+        checkpoint_serde_allowlist_contains,
+        module
+    )?)?;
     Ok(())
 }
 
@@ -210,7 +230,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
 mod tests {
     use super::{
         decode_msgpack_string, encode_msgpack_datetime, encode_msgpack_string,
-        encode_msgpack_string_array, encode_msgpack_uuid,
+        encode_msgpack_string_array, encode_msgpack_uuid, msgpack_allowlist_contains,
     };
 
     #[test]
@@ -264,5 +284,28 @@ mod tests {
             &encoded[3..],
             encode_msgpack_string_array(&["datetime", "datetime", value, "fromisoformat"])
         );
+    }
+
+    #[test]
+    fn msgpack_allowlist_matches_only_exact_module_and_class_pairs() {
+        let allowed = vec![
+            ("tests.test_jsonplus".to_owned(), "MyPydantic".to_owned()),
+            ("tests.test_jsonplus".to_owned(), "InnerPydantic".to_owned()),
+        ];
+        assert!(msgpack_allowlist_contains(
+            "tests.test_jsonplus",
+            "MyPydantic",
+            &allowed
+        ));
+        assert!(!msgpack_allowlist_contains(
+            "tests.test_jsonplus",
+            "AnotherPydantic",
+            &allowed
+        ));
+        assert!(!msgpack_allowlist_contains(
+            "other.module",
+            "MyPydantic",
+            &allowed
+        ));
     }
 }
