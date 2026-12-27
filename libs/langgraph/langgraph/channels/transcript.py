@@ -277,13 +277,21 @@ class TranscriptChannel(BaseChannel[list, Any, Any]):
                     f"Channel '{self.key}' needs a non-empty string id on every "
                     f"message, got {m!r}"
                 )
-        if k < self._base or (
-            self._has_later_entries and self._transcript_id == self._saved_id
-        ):
+        import sys
+
+        fork_id, base = sys.modules["_langgraph_native"].transcript_fork_plan(
+            k,
+            self._base,
+            self._has_later_entries,
+            self._transcript_id,
+            self._saved_id,
+            operator.lt,
+            operator.eq,
+        )
+        if fork_id:
             self._transcript_id = str(uuid.uuid4())
-            self._base = min(k, self._base)
-        elif self._transcript_id is None:
-            self._transcript_id = str(uuid.uuid4())
+        if base is not None:
+            self._base = base
         self._record(new, k, resent, written)
         self._value = new
         return True
