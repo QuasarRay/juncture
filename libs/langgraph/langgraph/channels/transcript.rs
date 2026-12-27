@@ -135,10 +135,107 @@ fn transcript_recorded<'py>(
     Ok(recorded.get_item(1)?.unbind())
 }
 
+#[pyfunction]
+fn transcript_record<'py>(
+    log: Bound<'py, PyAny>,
+    copies: Bound<'py, PyAny>,
+    new: Bound<'py, PyAny>,
+    k: isize,
+    resent: Bound<'py, PyAny>,
+    written: Bound<'py, PyAny>,
+    callbacks: Bound<'py, PyAny>,
+) -> PyResult<Py<PyList>> {
+    let log = log.cast::<PyList>()?;
+    let copies = copies.cast::<PyDict>()?;
+    let new = new.cast::<PyList>()?;
+    let resent = resent.cast::<PyList>()?;
+    let written = written.cast::<PyDict>()?;
+    let callbacks = callbacks.cast::<PyTuple>()?;
+    let recorded = callbacks.get_item(0)?;
+    let deepcopy = callbacks.get_item(1)?;
+    let object_id = callbacks.get_item(2)?;
+    let py = log.py();
+    let next_copies = PyDict::new(py);
+    let dropped = PyList::empty(py);
+    let log_start = slice_start(log.len(), k);
+    let new_start = slice_start(new.len(), k);
+
+    // Messages from the old suffix leave the copy index unless a resent equal
+    // message below takes over their saved copy.
+    for index in log_start..log.len() {
+        dropped.append(log.get_item(index)?)?;
+    }
+
+    // Equal replacements before k keep the copy that was recorded for the
+    // replaced message, so later in-place edits remain detectable.
+    for item in resent.try_iter()? {
+        let item = item?;
+        let (index, replaced, message): (isize, Bound<'py, PyAny>, Bound<'py, PyAny>) =
+            item.extract()?;
+        if index >= k {
+            continue;
+        }
+
+        let key = object_id.call1((&message,))?;
+        let previous = recorded.call1((&replaced,))?;
+        let entry = PyTuple::new(py, [&message, &previous])?;
+        next_copies.set_item(&key, entry)?;
+        dropped.append(replaced)?;
+    }
+
+    // Messages in the new suffix retain their old saved copy unless this update
+    // wrote the message again; newly written messages get a fresh deep copy.
+    for index in new_start..new.len() {
+        let message = new.get_item(index)?;
+        let key = object_id.call1((&message,))?;
+        let keep_saved = !written.contains(&key)?;
+        let saved = if keep_saved {
+            copies.get_item(&key)?
+        } else {
+            None
+        };
+        let entry = match saved {
+            Some(saved) if !saved.is_none() => saved,
+            _ => {
+                let snapshot = deepcopy.call1((&message,))?;
+                PyTuple::new(py, [&message, &snapshot])?.into_any()
+            }
+        };
+        next_copies.set_item(&key, &entry)?;
+    }
+
+    let next_log = PyList::empty(py);
+    for index in 0..new.len() {
+        next_log.append(new.get_item(index)?)?;
+    }
+
+    for item in dropped.try_iter()? {
+        let message = item?;
+        let key = object_id.call1((&message,))?;
+        if copies.contains(&key)? {
+            copies.del_item(&key)?;
+        }
+    }
+    for (key, entry) in next_copies.iter() {
+        copies.set_item(&key, &entry)?;
+    }
+
+    Ok(next_log.unbind())
+}
+
+fn slice_start(len: usize, index: isize) -> usize {
+    if index < 0 {
+        len.saturating_sub(index.unsigned_abs())
+    } else {
+        (index as usize).min(len)
+    }
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(transcript_first_change, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_first_changed_in_place, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_written, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_recorded, module)?)?;
+    module.add_function(wrap_pyfunction!(transcript_record, module)?)?;
     Ok(())
 }
