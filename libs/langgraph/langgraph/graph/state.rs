@@ -221,6 +221,18 @@ fn state_validate_sources(
     Ok(())
 }
 
+/// Requires the graph to have an edge or branch originating at START.
+#[pyfunction]
+fn state_validate_entrypoint(sources: Bound<'_, PyAny>, start: Bound<'_, PyAny>) -> PyResult<()> {
+    if !sources.contains(&start)? {
+        return Err(PyValueError::new_err(
+            "Graph must have an entrypoint: add at least one edge from START to another node",
+        ));
+    }
+
+    Ok(())
+}
+
 /// Selects ordered public channel names for graph output and stream projection.
 #[pyfunction]
 fn state_visible_channel_names<'py>(
@@ -252,6 +264,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_pydantic_json_schema, module)?)?;
     module.add_function(wrap_pyfunction!(state_schema_is_valid, module)?)?;
     module.add_function(wrap_pyfunction!(state_validate_sources, module)?)?;
+    module.add_function(wrap_pyfunction!(state_validate_entrypoint, module)?)?;
     module.add_function(wrap_pyfunction!(state_visible_channel_names, module)?)?;
     Ok(())
 }
