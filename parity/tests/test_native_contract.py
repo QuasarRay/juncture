@@ -2,13 +2,19 @@ import operator
 import sys
 
 import pytest
-from langchain_core.callbacks import AsyncCallbackManager, CallbackManager
+from langchain_core.callbacks import (
+    AsyncCallbackManager,
+    BaseCallbackHandler,
+    CallbackManager,
+)
 from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
 from langchain_core.runnables.config import var_child_runnable_config
 from langgraph._internal._config import (
+    DEFAULT_RECURSION_LIMIT,
     ensure_config,
     get_async_callback_manager_for_config,
     get_callback_manager_for_config,
+    merge_configs,
 )
 from langgraph._internal._constants import OVERWRITE, ROOT
 from langgraph._internal._typing import MISSING
@@ -597,6 +603,214 @@ def test_explicit_thread_coordinate_clears_ambient_namespace_through_native():
     assert merged["configurable"] == {"thread_id": "child"}
     assert ambient["configurable"]["checkpoint_ns"] == "parent:task"
     assert explicit == {"configurable": {"thread_id": "child"}}
+    assert (
+        _NATIVE_CALLS[before:].count("config_has_explicit_checkpoint_coordinate") == 1
+    )
+    assert _NATIVE_CALLS[before:].count("config_merge_configurable") == 1
+
+
+def test_ensure_config_tag_merge_preserves_order_and_duplicates_through_native():
+    first = {"tags": ["shared", "alpha"]}
+    second = {"tags": ["shared", "beta"]}
+    before = native_count()
+
+    merged = ensure_config(first, second)
+
+    assert merged["tags"] == ["shared", "alpha", "shared", "beta"]
+    assert first == {"tags": ["shared", "alpha"]}
+    assert second == {"tags": ["shared", "beta"]}
+    assert native_count() == before + 2
+
+
+def test_ensure_config_skips_ambient_tags_without_mutating_inputs_through_native():
+    ambient = {"tags": ["inherited"]}
+    explicit = {"tags": ["inherited", "own"]}
+    token = var_child_runnable_config.set(ambient)
+    before = native_count()
+    try:
+        merged = ensure_config(explicit)
+    finally:
+        var_child_runnable_config.reset(token)
+
+    assert merged["tags"] == ["inherited", "own"]
+    assert ambient == {"tags": ["inherited"]}
+    assert explicit == {"tags": ["inherited", "own"]}
+    assert native_count() == before + 1
+
+
+def test_ensure_config_configurable_merge_preserves_ambient_values_through_native():
+    ambient = {
+        "configurable": {
+            "thread_id": "parent",
+            "checkpoint_ns": "parent:task",
+            "ls_agent_type": "parent",
+        }
+    }
+    explicit = {"configurable": {"ls_agent_type": "subagent", "request_id": "r-1"}}
+    token = var_child_runnable_config.set(ambient)
+    before = native_count()
+    try:
+        merged = ensure_config(explicit)
+    finally:
+        var_child_runnable_config.reset(token)
+
+    assert merged["configurable"] == {
+        "thread_id": "parent",
+        "checkpoint_ns": "parent:task",
+        "ls_agent_type": "subagent",
+        "request_id": "r-1",
+    }
+    assert ambient["configurable"]["ls_agent_type"] == "parent"
+    assert explicit["configurable"] == {
+        "ls_agent_type": "subagent",
+        "request_id": "r-1",
+    }
+    assert native_count() == before + 2
+
+
+def test_ensure_config_merges_callback_lists_through_native():
+    a = object()
+    b = object()
+    first = {"callbacks": [a]}
+    second = {"callbacks": [b]}
+    before = native_count()
+
+    merged = ensure_config(first, second)
+
+    assert merged["callbacks"] == [a, b]
+    assert merged["callbacks"] is not first["callbacks"]
+    assert first["callbacks"] == [a]
+    assert second["callbacks"] == [b]
+    assert _NATIVE_CALLS[before:].count("config_copy_callbacks") == 1
+    assert _NATIVE_CALLS[before:].count("config_merge_callback_lists") == 1
+
+
+def test_ensure_config_merges_callback_list_into_manager_through_native():
+    callback_a = BaseCallbackHandler()
+    callback_b = BaseCallbackHandler()
+    manager = CallbackManager.configure(inheritable_callbacks=[callback_b])
+    first = {"callbacks": [callback_a]}
+    second = {"callbacks": manager}
+    before = native_count()
+
+    merged = ensure_config(first, second)
+
+    assert isinstance(merged["callbacks"], CallbackManager)
+    assert callback_a in merged["callbacks"].handlers
+    assert callback_b in merged["callbacks"].handlers
+    assert manager.handlers == [callback_b]
+    assert first["callbacks"] == [callback_a]
+    assert _NATIVE_CALLS[before:].count("config_copy_callbacks") == 1
+    assert _NATIVE_CALLS[before:].count("config_merge_callback_list_into_manager") == 1
+
+
+def test_ensure_config_merges_manager_with_callback_list_through_native():
+    callback_a = BaseCallbackHandler()
+    callback_b = BaseCallbackHandler()
+    manager = CallbackManager.configure(inheritable_callbacks=[callback_a])
+    first = {"callbacks": manager}
+    second = {"callbacks": [callback_b]}
+    before = native_count()
+
+    merged = ensure_config(first, second)
+
+    assert isinstance(merged["callbacks"], CallbackManager)
+    assert callback_a in merged["callbacks"].handlers
+    assert callback_b in merged["callbacks"].handlers
+    assert manager.handlers == [callback_a]
+    assert second["callbacks"] == [callback_b]
+    assert _NATIVE_CALLS[before:].count("config_copy_callbacks") == 1
+    assert _NATIVE_CALLS[before:].count("config_merge_callback_manager_with_list") == 1
+
+
+def test_ensure_config_merges_callback_managers_through_native():
+    callback_a = BaseCallbackHandler()
+    callback_b = BaseCallbackHandler()
+    manager_a = CallbackManager.configure(inheritable_callbacks=[callback_a])
+    manager_b = CallbackManager.configure(inheritable_callbacks=[callback_b])
+    first = {"callbacks": manager_a}
+    second = {"callbacks": manager_b}
+    before = native_count()
+
+    merged = ensure_config(first, second)
+
+    assert isinstance(merged["callbacks"], CallbackManager)
+    assert callback_a in merged["callbacks"].handlers
+    assert callback_b in merged["callbacks"].handlers
+    assert manager_a.handlers == [callback_a]
+    assert manager_b.handlers == [callback_b]
+    assert _NATIVE_CALLS[before:].count("config_copy_callbacks") == 1
+    assert _NATIVE_CALLS[before:].count("config_merge_callback_managers") == 1
+
+
+def test_ensure_config_metadata_later_values_win_without_mutating_inputs_through_native():
+    first = {"metadata": {"shared": "from-a", "only_a": {"source": "a"}}}
+    second = {"metadata": {"shared": "from-b", "only_b": {"source": "b"}}}
+    before = native_count()
+
+    merged = ensure_config(first, second)
+
+    assert merged["metadata"] == {
+        "shared": "from-b",
+        "only_a": {"source": "a"},
+        "only_b": {"source": "b"},
+    }
+    assert merged["metadata"]["only_a"] is not first["metadata"]["only_a"]
+    assert merged["metadata"]["only_b"] is not second["metadata"]["only_b"]
+    assert first["metadata"]["shared"] == "from-a"
+    assert second["metadata"]["shared"] == "from-b"
+    assert _NATIVE_CALLS[before:].count("config_merge_metadata") == 2
+
+
+def test_merge_configs_skips_injected_default_recursion_limit_through_native():
+    before = native_count()
+
+    merged = merge_configs({"recursion_limit": 50}, ensure_config())
+
+    assert merged["recursion_limit"] == 50
+    assert isinstance(DEFAULT_RECURSION_LIMIT, int)
+    assert _NATIVE_CALLS[before:].count("config_is_default_recursion_limit") == 2
+
+
+def test_merge_configs_merges_tags_and_configurable_through_native():
+    first = {"tags": ["alpha"], "configurable": {"shared": "a", "only_a": 1}}
+    second = {"tags": ["beta"], "configurable": {"shared": "b", "only_b": 2}}
+    before = native_count()
+
+    merged = merge_configs(first, second)
+
+    assert merged["tags"] == ["alpha", "beta"]
+    assert merged["configurable"] == {"shared": "b", "only_a": 1, "only_b": 2}
+    assert first == {"tags": ["alpha"], "configurable": {"shared": "a", "only_a": 1}}
+    assert second == {"tags": ["beta"], "configurable": {"shared": "b", "only_b": 2}}
+    assert _NATIVE_CALLS[before:].count("config_merge_tags") == 1
+    assert _NATIVE_CALLS[before:].count("config_merge_configurable") == 1
+
+
+def test_merge_configs_copies_initial_callback_list_through_native():
+    callback = object()
+    callbacks = [callback]
+    before = native_count()
+
+    merged = merge_configs({"callbacks": callbacks})
+
+    assert merged["callbacks"] == [callback]
+    assert merged["callbacks"] is not callbacks
+    assert callbacks == [callback]
+    assert native_count() == before + 1
+
+
+def test_merge_configs_copies_initial_callback_manager_through_native():
+    callback = BaseCallbackHandler()
+    manager = CallbackManager.configure(inheritable_callbacks=[callback])
+    before = native_count()
+
+    merged = merge_configs({"callbacks": manager})
+
+    assert isinstance(merged["callbacks"], CallbackManager)
+    assert merged["callbacks"] is not manager
+    assert callback in merged["callbacks"].handlers
+    assert manager.handlers == [callback]
     assert native_count() == before + 1
 
 
