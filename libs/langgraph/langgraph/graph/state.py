@@ -833,14 +833,20 @@ class StateGraph(Generic[StateT, ContextT, InputT, OutputT]):
             raise RuntimeError
         if node in self.nodes:
             raise ValueError(f"Node `{node}` already present.")
-        if node == END or node == START:
-            raise ValueError(f"Node `{node}` is reserved.")
+        import sys
 
-        for character in (NS_SEP, NS_END):
-            if character in node:
-                raise ValueError(
-                    f"'{character}' is a reserved character and is not allowed in the node names."
-                )
+        native = sys.modules.get("_langgraph_native")
+        if native is not None and hasattr(native, "state_validate_node_name"):
+            native.state_validate_node_name(node, START, END, NS_SEP, NS_END)
+        else:
+            if node == END or node == START:
+                raise ValueError(f"Node `{node}` is reserved.")
+
+            for character in (NS_SEP, NS_END):
+                if character in node:
+                    raise ValueError(
+                        f"'{character}' is a reserved character and is not allowed in the node names."
+                    )
 
         inferred_input_schema = None
 
