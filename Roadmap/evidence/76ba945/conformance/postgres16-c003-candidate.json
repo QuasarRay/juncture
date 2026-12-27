@@ -1,0 +1,25 @@
+{
+  "backend": "postgres",
+  "backend_metadata": {
+    "backend": "postgres",
+    "postgres_server_version_num": 160016
+  },
+  "case": "put::test_put_returns_config",
+  "function": "langgraph.checkpoint.conformance.spec.test_put.test_put_returns_config",
+  "id": "C003",
+  "module_origins": {
+    "langgraph.checkpoint.base": "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+    "langgraph.checkpoint.conformance.validate": "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+    "langgraph.checkpoint.postgres.aio": "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+  },
+  "passed": true,
+  "profile": "product",
+  "python": {
+    "executable": "/home/astral/.cache/uv/builds-v0/.tmpHvBP0S/bin/python",
+    "version": "3.12.16"
+  },
+  "source_commit": "76ba94590d56512edd65440aae468078aa216118",
+  "source_root": "/home/astral/AI/.worktrees/juncture-langgraph-transcript",
+  "source_side": "candidate",
+  "source_tree": "a42b10182cd865680b602954dfabea5c56dd2798"
+}

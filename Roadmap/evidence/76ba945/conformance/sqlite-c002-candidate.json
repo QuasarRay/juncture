@@ -1,0 +1,24 @@
+{
+  "backend": "sqlite",
+  "backend_metadata": {
+    "backend": "sqlite"
+  },
+  "case": "put::test_put_returns_config",
+  "function": "langgraph.checkpoint.conformance.spec.test_put.test_put_returns_config",
+  "id": "C002",
+  "module_origins": {
+    "langgraph.checkpoint.base": "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+    "langgraph.checkpoint.conformance.validate": "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+    "langgraph.checkpoint.sqlite.aio": "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-sqlite/langgraph/checkpoint/sqlite/aio.py"
+  },
+  "passed": true,
+  "profile": "product",
+  "python": {
+    "executable": "/home/astral/.cache/uv/builds-v0/.tmpFQMXc7/bin/python",
+    "version": "3.12.16"
+  },
+  "source_commit": "76ba94590d56512edd65440aae468078aa216118",
+  "source_root": "/home/astral/AI/.worktrees/juncture-langgraph-transcript",
+  "source_side": "candidate",
+  "source_tree": "a42b10182cd865680b602954dfabea5c56dd2798"
+}
