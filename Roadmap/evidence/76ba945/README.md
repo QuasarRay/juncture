@@ -1,4 +1,4 @@
-# Roadmap 05.1–06.1 evidence
+# Roadmap 05.1–06.2 evidence
 
 Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
@@ -25,5 +25,6 @@ Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 - The [thread deletion contract](memory-delete-thread-contract.py) passes on pinned upstream, candidate Python fallback, and candidate native. It removes populated and lazily created namespaces plus writes, blobs and transcript records for one thread; preserves another thread's checkpoint values and writes; checks tuple-key layout; and repeats deletion safely.
 - The [async lifecycle contract](memory-async-lifecycle-contract.py) passes on pinned upstream, candidate Python fallback, and candidate native. It verifies `MemorySaver` alias identity, sync/async iteration and subclass dispatch, persistent sync/async context managers, exact async save exception propagation, and iterator cleanup after cancellation.
 - The [SQLite setup contract](sqlite-setup-contract.py) passes on CPython 3.12 against pinned upstream, candidate Python fallback, and candidate native. It checks the fresh checkpoint/write table columns and primary keys, the non-null empty-default `task_path`, repeated setup as a schema no-op, and preservation of existing checkpoint and write rows. The unchanged `test_writes_task_path_migration.py` also passes **8 tests** on pinned upstream and native candidate; reports: [upstream](test-writes-task-path-migration-upstream-cp312.xml), [candidate](test-writes-task-path-migration-cp312.xml).
+- The [SQLite migration contract](sqlite-task-path-migration-contract.py) passes on CPython 3.12 against pinned upstream, candidate Python fallback, and candidate native. It holds a competing writer lock to force setup to fail, confirms no partial schema or row change, retries the migration after releasing the lock, checks the legacy row's empty default, verifies a second setup does not change the schema, and round-trips quote-heavy bound SQL values and task paths.
 - Rust workspace tests pass (**11 tests**); Rust formatting, Clippy with warnings denied, and Ruff pass. Pair inspection and the CPython 3.12 build receipt verify the exact pair.
 - The paired artifact and receipt are [native binary](native-cp312.so) and [build receipt](native-cp312.json).
