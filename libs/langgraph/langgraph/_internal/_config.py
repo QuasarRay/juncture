@@ -421,10 +421,15 @@ def ensure_config(*configs: RunnableConfig | None) -> RunnableConfig:
                     # its parent's config both explicitly and as the ambient
                     # one, so they would double at every nesting level.
                     existing_tags: list[str] | None = empty.get("tags")
-                    new_tags = [t for t in cast(list, v) if t not in inherited_tags]
-                    empty["tags"] = (
-                        [*existing_tags, *new_tags] if existing_tags else new_tags
-                    )
+                    if native is not None:
+                        empty["tags"] = native.config_merge_tags(
+                            existing_tags, cast(list, v), inherited_tags
+                        )
+                    else:
+                        new_tags = [t for t in cast(list, v) if t not in inherited_tags]
+                        empty["tags"] = (
+                            [*existing_tags, *new_tags] if existing_tags else new_tags
+                        )
                 else:
                     empty[k] = v  # type: ignore[literal-required]
         for k, v in config.items():
