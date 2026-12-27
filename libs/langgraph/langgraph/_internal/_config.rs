@@ -52,6 +52,19 @@ fn config_merge_tags<'py>(
     Ok(merged.into_any().unbind())
 }
 
+#[pyfunction]
+fn config_merge_configurable<'py>(
+    base: Option<Bound<'py, PyAny>>,
+    new: Bound<'py, PyAny>,
+) -> PyResult<Py<PyAny>> {
+    let merged = PyDict::new(new.py());
+    if let Some(base) = base {
+        merged.call_method1("update", (base,))?;
+    }
+    merged.call_method1("update", (new,))?;
+    Ok(merged.into_any().unbind())
+}
+
 fn extend_tags<'py>(list: &Bound<'py, PyList>, tags: &Bound<'py, PyAny>) -> PyResult<()> {
     for tag in tags.try_iter()? {
         list.append(tag?)?;
@@ -137,6 +150,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
         module
     )?)?;
     module.add_function(wrap_pyfunction!(config_merge_tags, module)?)?;
+    module.add_function(wrap_pyfunction!(config_merge_configurable, module)?)?;
     module.add_function(wrap_pyfunction!(get_callback_manager_for_config, module)?)?;
     module.add_function(wrap_pyfunction!(
         get_async_callback_manager_for_config,
