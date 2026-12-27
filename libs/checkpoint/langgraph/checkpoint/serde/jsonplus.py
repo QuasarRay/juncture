@@ -342,6 +342,10 @@ class JsonPlusSerializer(SerializerProtocol):
                 return native.checkpoint_serde_dump_null()
             return "null", EMPTY_BYTES
         elif isinstance(obj, bytes):
+            if (native := _native_serde_module()) is not None and hasattr(
+                native, "checkpoint_serde_dump_bytes"
+            ):
+                return native.checkpoint_serde_dump_bytes(obj)
             return "bytes", obj
         elif isinstance(obj, bytearray):
             return "bytearray", obj
@@ -367,6 +371,10 @@ class JsonPlusSerializer(SerializerProtocol):
                 return native.checkpoint_serde_load_null(data_)
             return None
         elif type_ == "bytes":
+            if (native := _native_serde_module()) is not None and hasattr(
+                native, "checkpoint_serde_load_bytes"
+            ):
+                return native.checkpoint_serde_load_bytes(data_)
             return data_
         elif type_ == "bytearray":
             return bytearray(data_)
