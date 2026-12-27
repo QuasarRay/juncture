@@ -7,6 +7,8 @@ use pyo3::{
 mod any_value;
 #[path = "binop.rs"]
 mod binop;
+#[path = "../checkpoint/cache/redis.rs"]
+mod checkpoint_cache_redis;
 #[path = "../checkpoint/serde.rs"]
 mod checkpoint_serde;
 #[path = "../_internal/_config.rs"]
@@ -165,5 +167,6 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     config::register(module)?;
     runnable::register(module)?;
     checkpoint_serde::register(module)?;
+    checkpoint_cache_redis::register(module)?;
     Ok(())
 }
