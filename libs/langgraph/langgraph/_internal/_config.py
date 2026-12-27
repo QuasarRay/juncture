@@ -161,6 +161,9 @@ def _merge_callbacks(base: Callbacks, new: Callbacks) -> Callbacks:
                 mngr.add_handler(cb, inherit=True)
             return mngr
         if isinstance(base, BaseCallbackManager):
+            native = _get_native_extension()
+            if native is not None:
+                return native.config_merge_callback_managers(base, new)
             return base.merge(new)
     raise NotImplementedError(f"Unsupported callback types: {type(base)}, {type(new)}")
 
