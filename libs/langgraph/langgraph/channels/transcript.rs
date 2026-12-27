@@ -1,5 +1,5 @@
 use pyo3::{
-    exceptions::PyException,
+    exceptions::{PyException, PyValueError},
     prelude::*,
     types::{PyAny, PyBool, PyDict, PyList, PyTuple, PyType},
 };
@@ -163,6 +163,40 @@ fn transcript_differs<'py>(
 }
 
 #[pyfunction]
+fn transcript_after_put<'py>(
+    channel: Bound<'py, PyAny>,
+    reference: Bound<'py, PyAny>,
+    not_equal: Bound<'py, PyAny>,
+) -> PyResult<()> {
+    let py = channel.py();
+    let log_value = channel.getattr("_log")?;
+    let log = log_value.cast::<PyList>()?;
+    let transcript_id = channel.getattr("_transcript_id")?;
+    let head = log.len();
+    let head_object = head.into_pyobject(py)?.into_any();
+    let expected = PyTuple::new(py, [transcript_id.clone(), head_object])?;
+    let pointer_changed: bool = not_equal.call1((&reference, &expected))?.extract()?;
+    if pointer_changed {
+        let key = channel.getattr("key")?.str()?.to_str()?.to_owned();
+        let transcript_id = transcript_id.repr()?.to_str()?.to_owned();
+        let reference = reference.str()?.to_str()?.to_owned();
+        return Err(PyValueError::new_err(format!(
+            "Channel '{key}' points at {transcript_id} through {head}, not at {reference}"
+        )));
+    }
+
+    let referenced_id = reference.getattr("transcript_id")?;
+    let saved_id = channel.getattr("_saved_id")?;
+    let id_changed: bool = not_equal.call1((&referenced_id, &saved_id))?.extract()?;
+    if id_changed {
+        channel.setattr("_has_later_entries", false)?;
+    }
+    channel.setattr("_saved_id", reference.getattr("transcript_id")?)?;
+    channel.setattr("_base", reference.getattr("head")?)?;
+    Ok(())
+}
+
+#[pyfunction]
 fn transcript_record<'py>(
     log: Bound<'py, PyAny>,
     copies: Bound<'py, PyAny>,
@@ -264,6 +298,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(transcript_written, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_recorded, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_differs, module)?)?;
+    module.add_function(wrap_pyfunction!(transcript_after_put, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_record, module)?)?;
     Ok(())
 }
