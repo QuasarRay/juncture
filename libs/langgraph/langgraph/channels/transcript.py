@@ -391,16 +391,11 @@ class TranscriptChannel(BaseChannel[list, Any, Any]):
 
     def _differs(self, old: Any, new: Any) -> bool:
         """Whether `new` differs from `old` as it was last written or loaded."""
-        before = self._recorded(old)
-        if before.id != getattr(new, "id", None):
-            return True
-        try:
-            return before != new
-        except Exception:
-            # A field whose `==` gives no single bool, such as a NumPy array,
-            # makes a message incomparable with its copy. Storing the message
-            # again is safe, since it was written; failing the step is not.
-            return True
+        import sys
+
+        return sys.modules["_langgraph_native"].transcript_differs(
+            old, new, self._recorded, getattr, operator.ne
+        )
 
 
 def _written(values: Sequence[Any]) -> dict[int, Any]:
