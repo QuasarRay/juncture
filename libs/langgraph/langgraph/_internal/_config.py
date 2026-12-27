@@ -139,7 +139,12 @@ def _merge_callbacks(base: Callbacks, new: Callbacks) -> Callbacks:
     if new is None:
         return base
     if base is None:
-        return new.copy() if isinstance(new, (list, BaseCallbackManager)) else new
+        if isinstance(new, (list, BaseCallbackManager)):
+            native = _get_native_extension()
+            if native is not None:
+                return native.config_copy_callbacks(new)
+            return new.copy()
+        return new
     if isinstance(new, list):
         if isinstance(base, list):
             native = _get_native_extension()
@@ -233,12 +238,22 @@ def merge_configs(*configs: RunnableConfig | None) -> RunnableConfig:
                 )
             elif key == "tags":
                 if base_value := base.get(key):
-                    base[key] = [*base_value, *value]  # type: ignore
+                    native = _get_native_extension()
+                    base[key] = (
+                        native.config_merge_tags(base_value, value, ())
+                        if native is not None
+                        else [*base_value, *value]
+                    )  # type: ignore
                 else:
                     base[key] = value  # type: ignore[literal-required]
             elif key == CONF:
                 if base_value := base.get(key):
-                    base[key] = {**base_value, **value}  # type: ignore[dict-item]
+                    native = _get_native_extension()
+                    base[key] = (
+                        native.config_merge_configurable(base_value, value)
+                        if native is not None
+                        else {**base_value, **value}
+                    )  # type: ignore[dict-item]
                 else:
                     base[key] = value
             elif key == "callbacks":
