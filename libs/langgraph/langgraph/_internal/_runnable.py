@@ -367,30 +367,51 @@ class RunnableCallable(Runnable):
         self.func_accepts: dict[str, tuple[str, Any]] = {}
         params = inspect.signature(cast(Callable, func or afunc)).parameters
 
-        for kw, typ, runtime_key, default in KWARGS_CONFIG_KEYS:
-            p = params.get(kw)
+        import sys
 
-            if p is None or p.kind not in VALID_KINDS:
-                # If parameter is not found or is not a valid kind, skip
-                continue
+        native = sys.modules.get("_langgraph_native")
+        if native is not None and hasattr(native, "runnable_select_injected_arguments"):
+            self.func_accepts, invalid_config_annotations = (
+                native.runnable_select_injected_arguments(
+                    params,
+                    KWARGS_CONFIG_KEYS,
+                    VALID_KINDS,
+                    ANY_TYPE,
+                    inspect.Parameter.empty,
+                )
+            )
+            for annotation in invalid_config_annotations:
+                warnings.warn(
+                    f"The 'config' parameter should be typed as 'RunnableConfig' or "
+                    f"'RunnableConfig | None', not '{annotation}'. ",
+                    UserWarning,
+                    stacklevel=4,
+                )
+        else:
+            for kw, typ, runtime_key, default in KWARGS_CONFIG_KEYS:
+                p = params.get(kw)
 
-            if typ != (ANY_TYPE,) and p.annotation not in typ:
-                # A specific type is required, but the function annotation does
-                # not match the expected type.
+                if p is None or p.kind not in VALID_KINDS:
+                    # If parameter is not found or is not a valid kind, skip
+                    continue
 
-                # If this is a config parameter with incorrect typing, emit a warning
-                # because we used to support any type but are moving towards more correct typing
-                if kw == "config" and p.annotation != inspect.Parameter.empty:
-                    warnings.warn(
-                        f"The 'config' parameter should be typed as 'RunnableConfig' or "
-                        f"'RunnableConfig | None', not '{p.annotation}'. ",
-                        UserWarning,
-                        stacklevel=4,
-                    )
-                continue
+                if typ != (ANY_TYPE,) and p.annotation not in typ:
+                    # A specific type is required, but the function annotation does
+                    # not match the expected type.
 
-            # If the kwarg is accepted by the function, store the key / runtime attribute to inject
-            self.func_accepts[kw] = (runtime_key, default)
+                    # If this is a config parameter with incorrect typing, emit a warning
+                    # because we used to support any type but are moving towards more correct typing
+                    if kw == "config" and p.annotation != inspect.Parameter.empty:
+                        warnings.warn(
+                            f"The 'config' parameter should be typed as 'RunnableConfig' or "
+                            f"'RunnableConfig | None', not '{p.annotation}'. ",
+                            UserWarning,
+                            stacklevel=4,
+                        )
+                    continue
+
+                # If the kwarg is accepted by the function, store the key / runtime attribute to inject
+                self.func_accepts[kw] = (runtime_key, default)
 
     def __repr__(self) -> str:
         repr_args = {
