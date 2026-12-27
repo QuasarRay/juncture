@@ -1,0 +1,1211 @@
+{
+  "backend": "postgres",
+  "backend_metadata": {
+    "backend": "postgres",
+    "postgres_server_version_num": 150020
+  },
+  "baseline_probe_complete": false,
+  "case_count": 66,
+  "case_outcomes": {
+    "inherited_unsupported": 64,
+    "passed": 1,
+    "unexpected_error": 1
+  },
+  "cases": [
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "delete_for_runs::test_delete_for_runs_single",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C180",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "delete_for_runs::test_delete_for_runs_multiple",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C183",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "delete_for_runs::test_delete_for_runs_preserves_other_runs",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C186",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "delete_for_runs::test_delete_for_runs_removes_writes",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C189",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "delete_for_runs::test_delete_for_runs_empty_list_noop",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C192",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "delete_for_runs::test_delete_for_runs_nonexistent_noop",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C195",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "delete_for_runs::test_delete_for_runs_across_namespaces",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C198",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "copy_thread::test_copy_thread_basic",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C201",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "copy_thread::test_copy_thread_all_checkpoints",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C204",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "copy_thread::test_copy_thread_preserves_metadata",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C207",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "copy_thread::test_copy_thread_preserves_namespaces",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C210",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "copy_thread::test_copy_thread_preserves_writes",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C213",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "copy_thread::test_copy_thread_preserves_ordering",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C216",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "copy_thread::test_copy_thread_source_unchanged",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C219",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "copy_thread::test_copy_thread_nonexistent_source",
+      "extended_profile_passed": false,
+      "function": "langgraph.checkpoint.conformance.spec.test_copy_thread.test_copy_thread_nonexistent_source",
+      "id": "C222",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_message_ids_round_trip",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C279",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_fork_copy_keeps_message_ids",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C282",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_replay_that_changes_message_id_is_conflict",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C285",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_empty_message_id_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C288",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_append_then_read",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C291",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_older_head_reads_prefix",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C294",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_read_reports_later_entries",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C297",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_put_without_writes_changes_nothing",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C300",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_pointer_without_entries_is_accepted",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C303",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_replayed_put_is_accepted",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C306",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_append_after_rollback_without_fork_is_conflict",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C309",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_existing_seq_with_same_content_is_conflict",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C312",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_conflict_stores_none_of_the_put",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C315",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_run_after_rollback_forks",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C318",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_fork_shares_parent_prefix",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C321",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_fork_of_fork",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C324",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_write_to_fork_may_omit_or_repeat_fork_point",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C327",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_history_rewrite_copies_later_entries",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C330",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_fork_at_seq_zero_shares_nothing",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C333",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_fork_without_own_entries_reads_parent_prefix",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C336",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_resend_of_committed_entries_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C339",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_seq_gap_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C342",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_unsorted_entries_are_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C345",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_repeated_seq_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C348",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_entry_above_head_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C351",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_head_past_last_entry_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C354",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_head_below_parent_head_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C357",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_write_to_transcript_parent_checkpoint_lacks_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C360",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_two_writes_to_one_transcript_in_one_put_are_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C363",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_fork_entry_at_or_below_fork_seq_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C366",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_fork_of_unknown_parent_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C369",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_fork_seq_past_parent_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C372",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_fork_past_parent_checkpoint_head_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C375",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_fork_from_transcript_parent_checkpoint_does_not_point_at_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C378",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_fork_seq_without_parent_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C381",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_parent_without_fork_seq_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C384",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_changed_fork_point_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C387",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_self_parent_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C390",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_parent_created_in_same_put_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C393",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_read_past_stored_entries_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C396",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_read_of_unknown_transcript_is_invalid",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C399",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_transcripts_are_scoped_to_thread",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C402",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_transcripts_are_scoped_to_namespace",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C405",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_replay_that_changes_the_pointer_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C408",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_base_other_than_parent_head_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C411",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_new_transcript_base_other_than_fork_seq_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C414",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_append_after_carried_step",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C417",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_carried_pointer_needs_only_stored_entries",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C420",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_carried_pointer_past_stored_entries_is_invalid",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C423",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "case": "transcript::test_carried_pointer_to_unknown_transcript_is_invalid",
+      "exception_message": "step 0: expected invalid, got None",
+      "exception_type": "AssertionError",
+      "extended_profile_passed": false,
+      "id": "C426",
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "unexpected_error"
+    },
+    {
+      "backend_metadata": {
+        "backend": "postgres",
+        "postgres_server_version_num": 150020
+      },
+      "case": "transcript::test_pointer_is_stored_in_place_of_the_write",
+      "exception_message": "this checkpointer does not store transcripts: it must override `get_transcript` and store each `_TranscriptWrite` in `put`",
+      "exception_type": "TypeError",
+      "extended_profile_passed": false,
+      "id": "C429",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    }
+  ],
+  "extended_profile_passed": false,
+  "module_origins": {
+    "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+    "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+    "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+  },
+  "note": "product baseline probes only; isolated extended fixture is not installed",
+  "profile": "extended",
+  "python": {
+    "executable": "/tmp/juncture-conformance-all-cp312/bin/python",
+    "version": "3.12.16"
+  },
+  "source_commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "source_root": "/home/astral/AI/langgraph",
+  "source_side": "oracle",
+  "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c"
+}

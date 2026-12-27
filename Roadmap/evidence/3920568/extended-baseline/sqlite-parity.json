@@ -1,0 +1,14 @@
+{
+  "backend": "sqlite",
+  "baseline_case_count": 74,
+  "baseline_outcomes_match": true,
+  "baseline_probe_complete": true,
+  "candidate_commit": "3920568a9618cb3cbe647a03405ce4002cdb0c1c",
+  "candidate_report_sha256": "b48473e833728d236513871ab0fb6998354b36ec817e2ffcbf0a18bb66c9b0ac",
+  "case": null,
+  "extended_profile_passed": false,
+  "id": null,
+  "oracle_commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "oracle_report_sha256": "e43931ea9361d343799902ecbb150701bef0f39ac301ec33465b440e93da6eae",
+  "profile": "extended"
+}

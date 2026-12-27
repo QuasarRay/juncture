@@ -1,0 +1,421 @@
+{
+  "backend": "memory",
+  "backend_metadata": {
+    "backend": "memory"
+  },
+  "baseline_probe_complete": true,
+  "case_count": 23,
+  "case_outcomes": {
+    "inherited_unsupported": 22,
+    "passed": 1
+  },
+  "cases": [
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "delete_for_runs::test_delete_for_runs_single",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C178",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "delete_for_runs::test_delete_for_runs_multiple",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C181",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "delete_for_runs::test_delete_for_runs_preserves_other_runs",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C184",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "delete_for_runs::test_delete_for_runs_removes_writes",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C187",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "delete_for_runs::test_delete_for_runs_empty_list_noop",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C190",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "delete_for_runs::test_delete_for_runs_nonexistent_noop",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C193",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "delete_for_runs::test_delete_for_runs_across_namespaces",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C196",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "copy_thread::test_copy_thread_basic",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C199",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "copy_thread::test_copy_thread_all_checkpoints",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C202",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "copy_thread::test_copy_thread_preserves_metadata",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C205",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "copy_thread::test_copy_thread_preserves_namespaces",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C208",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "copy_thread::test_copy_thread_preserves_writes",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C211",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "copy_thread::test_copy_thread_preserves_ordering",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C214",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "copy_thread::test_copy_thread_source_unchanged",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C217",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "copy_thread::test_copy_thread_nonexistent_source",
+      "extended_profile_passed": false,
+      "function": "langgraph.checkpoint.conformance.spec.test_copy_thread.test_copy_thread_nonexistent_source",
+      "id": "C220",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "passed",
+      "passed": true
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "prune::test_prune_keep_latest_single_thread",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C223",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "prune::test_prune_keep_latest_multiple_threads",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C226",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "prune::test_prune_keep_latest_across_namespaces",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C229",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "prune::test_prune_keep_latest_preserves_writes",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C232",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "prune::test_prune_delete_all",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C235",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "prune::test_prune_preserves_other_threads",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C238",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "prune::test_prune_empty_list_noop",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C241",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    },
+    {
+      "backend_metadata": {
+        "backend": "memory"
+      },
+      "case": "prune::test_prune_nonexistent_noop",
+      "exception_message": "",
+      "exception_type": "NotImplementedError",
+      "extended_profile_passed": false,
+      "id": "C244",
+      "module_origins": {
+        "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+        "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+        "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+      },
+      "note": "product probe only; isolated extended fixture is not installed",
+      "outcome": "inherited_unsupported"
+    }
+  ],
+  "extended_profile_passed": false,
+  "module_origins": {
+    "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+    "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+    "langgraph.checkpoint.memory": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/memory/__init__.py"
+  },
+  "note": "product baseline probes only; isolated extended fixture is not installed",
+  "profile": "extended",
+  "python": {
+    "executable": "/tmp/juncture-conformance-all-cp312/bin/python",
+    "version": "3.12.16"
+  },
+  "source_commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "source_root": "/home/astral/AI/langgraph",
+  "source_side": "oracle",
+  "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c"
+}
