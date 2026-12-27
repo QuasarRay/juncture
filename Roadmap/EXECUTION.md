@@ -20,6 +20,7 @@ The focused reports for the current native pair are in [evidence/6274aad](eviden
 
 - `parity/pair.py build` built the exact pair for CPython 3.12.16. The native payload SHA-256 is `2d4b58fd05f819c4a5f79d5e46e07cd62f976e651f29a5b5de81f50c2ccd57cc`.
 - The unchanged upstream `test_channels.py`, `test_channels_transcript.py` and `test_pregel_transcript.py` pass: **409 passed**, one warning. This includes synchronous and asynchronous transcript graph flows.
+- The full no-service `langgraph` core suite passes on CPython 3.11.18, 3.12.16, 3.13.18 and 3.14.10: each run has **3,524 passed, 43 skipped, 354 warnings**, all 58 snapshots passing, and zero JUnit failures or errors. Each interpreter's artifact receipt and JUnit report are in the current-pair evidence folder.
 - The native contract suite passes **21 tests**, one warning. Its added profile assertion observes calls to the Rust `transcript_first_change` entry point.
 - Rust formatting, workspace tests, Clippy with warnings denied and documentation build pass. Cargo reports zero Rust unit tests. Ruff and `ty check` pass for the changed Python module.
 - Evidence and receipt: [current pair reports](evidence/6274aad/README.md).

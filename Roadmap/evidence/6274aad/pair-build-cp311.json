@@ -1,0 +1,13 @@
+{
+  "artifact_path": "/tmp/juncture_transcript_6274aad_py311.so",
+  "artifact_sha256": "5163835b481badd16703394c8f6b41280bbe35270613d5f400cf9462eb01ae89",
+  "candidate_commit": "6274aad01f8c4b4f3ccdb9f3bd6694efdf5bf1bd",
+  "candidate_tree": "40e8c8f6aaf286c56d5db9542a083a88d2ce781b",
+  "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+  "library": "langgraph",
+  "native_commit": "6795ac84e797d51684c9db0bde32d7a8c6c658b4",
+  "native_tree": "20b205ac2488f5f118e397cf44c978b47c7a6953",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "schema": "juncture-native-build-v1"
+}
