@@ -12,13 +12,14 @@ The latest exact pair's reports are indexed in [evidence/12c268e](evidence/12c26
 - Native source: e6bb8e00b2c05f15944df3de16e6e709c9dcd719
 - Candidate tree: 2d80f57081a6c12a79fcb7f031a53701f970b074
 - Native tree: 614d324b85b9faa9013cc734f5587c8bcd7d857d
-- This pair completes Roadmap 03.7. Rust selects managed field values from `Annotated`, `Required` and `NotRequired` types. Runtime checks confirm penultimate/final step values, public schema projection and checkpoint exclusion. See [evidence/12c268e](evidence/12c268e/README.md).
+- This pair completes Roadmap 03.7 and 03.8. Rust selects managed field values from `Annotated`, `Required` and `NotRequired` types. Runtime checks confirm penultimate/final step values, public schema projection and checkpoint exclusion. Unchanged drawable graph tests pass topology snapshots and three-level xray expansion. See [evidence/12c268e](evidence/12c268e/README.md).
 
 ## Verified on the current pair
 
 - Unchanged upstream `test_managed_values.py`: **1 passed**; `test_state.py`: **18 passed**. Both reports are in [evidence/12c268e](evidence/12c268e/README.md).
 - Full no-service `test_pregel.py` on CPython 3.12.16: **485 passed, 28 warnings**, all 40 snapshots passed. JUnit: [Pregel module](evidence/12c268e/test-pregel.xml).
 - The managed runtime contract passed: manager type selection, `RemainingSteps` values 2 then 1, `IsLastStep` false then true, ordinary-only input/output JSON schemas, and checkpoints without manager fields.
+- The selected upstream graph drawing cases pass **2 tests and 5 Syrupy snapshots**. The conditional-entry test checks schema property order, node IDs and start/end edge conditions; `test_xray_bool` checks three nested subgraphs and labeled conditional edges. JUnit: [graph drawing](evidence/12c268e/draw-graph-cp312.xml).
 - Rust format, workspace tests (**3 passed**) and Clippy with warnings denied pass. Pair inspection and CPython 3.12 build receipt verification pass.
 - Full core suite, service lanes and other supported interpreters were not rerun on this pair. Full LangGraph test, API and repository parity remains incomplete.
 
