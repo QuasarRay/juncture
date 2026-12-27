@@ -1,6 +1,7 @@
 use pyo3::{
+    exceptions::PyException,
     prelude::*,
-    types::{PyAny, PyDict, PyList, PyTuple, PyType},
+    types::{PyAny, PyBool, PyDict, PyList, PyTuple, PyType},
 };
 use std::collections::HashSet;
 
@@ -136,6 +137,32 @@ fn transcript_recorded<'py>(
 }
 
 #[pyfunction]
+fn transcript_differs<'py>(
+    old: Bound<'py, PyAny>,
+    new: Bound<'py, PyAny>,
+    recorded: Bound<'py, PyAny>,
+    getattr_fn: Bound<'py, PyAny>,
+    not_equal: Bound<'py, PyAny>,
+) -> PyResult<Py<PyAny>> {
+    let py = old.py();
+    let before = recorded.call1((&old,))?;
+    let before_id = before.getattr("id")?;
+    let new_id = getattr_fn.call1((&new, "id", py.None()))?;
+    let id_changed: bool = not_equal.call1((&before_id, &new_id))?.extract()?;
+    if id_changed {
+        return Ok(PyBool::new(py, true).to_owned().into_any().unbind());
+    }
+
+    match not_equal.call1((&before, &new)) {
+        Ok(differs) => Ok(differs.unbind()),
+        Err(error) if error.is_instance_of::<PyException>(py) => {
+            Ok(PyBool::new(py, true).to_owned().into_any().unbind())
+        }
+        Err(error) => Err(error),
+    }
+}
+
+#[pyfunction]
 fn transcript_record<'py>(
     log: Bound<'py, PyAny>,
     copies: Bound<'py, PyAny>,
@@ -236,6 +263,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(transcript_first_changed_in_place, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_written, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_recorded, module)?)?;
+    module.add_function(wrap_pyfunction!(transcript_differs, module)?)?;
     module.add_function(wrap_pyfunction!(transcript_record, module)?)?;
     Ok(())
 }
