@@ -1,4 +1,4 @@
-# Roadmap 05.1 and 05.2 evidence
+# Roadmap 05.1–05.3 evidence
 
 Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
@@ -18,5 +18,6 @@ Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 - The [checkpoint record contract](checkpoint-record-contract.py) passes on pinned upstream, candidate Python fallback, and candidate native. It verifies the `Checkpoint` annotations and `CheckpointTuple` fields, empty and populated typed-serde round-trips, absent versus empty `pending_sends` and `updated_channels`, nested copy behavior, and metadata/namespace/parent/pending-write fields.
 - The Rust projection preserves the upstream shallow-copy contract: it copies channel maps, each `versions_seen` map, and `pending_sends`; it carries `updated_channels` through unchanged; and absent optional values become an empty pending-send list and `None` only during `copy_checkpoint`.
 - The [saver signature contract](checkpoint-saver-signature-contract.py) verifies the exact `put`, `put_writes`, `aput`, and `aput_writes` parameters on both `BaseCheckpointSaver` and `InMemorySaver`. It checks required `new_versions`, the `task_path=""` default, the existing legacy call, and explicit task-path persistence through sync and async methods on upstream, fallback, and native runs. The copied upstream implementation already has these exact methods, so no public signature change was needed.
+- The [memory checkpoint tuple contract](memory-checkpoint-tuple-contract.py) passes on pinned upstream, candidate Python fallback, and candidate native. It verifies derived configs, explicit and latest reads, same-ID retry replacement, parent links, namespace isolation, and async reads. The test also confirms that `copy_checkpoint` loaded the native projection on the native run.
 - Rust workspace tests pass (**11 tests**); Rust formatting, Clippy with warnings denied, and Ruff pass. Pair inspection and the CPython 3.12 build receipt verify the exact pair.
 - The paired artifact and receipt are [native binary](native-cp312.so) and [build receipt](native-cp312.json).

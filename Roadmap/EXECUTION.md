@@ -12,11 +12,11 @@ The latest exact pair's reports are indexed in [evidence/76ba945](evidence/76ba9
 - Native source: f06c0c94afb644cf5da4b6874551b206a643ba3d
 - Candidate tree: a42b10182cd865680b602954dfabea5c56dd2798
 - Native tree: 024cce8dbf9797e0d09bc27a516a3b38f3a2bbd5
-- This pair adds Rust-backed copying for the checkpoint record while preserving the original `TypedDict`, `CheckpointTuple` and Python fallback. It verifies the inherited saver `put`/`put_writes` sync and async signatures and carries the prior Redis key projection and 04.4–04.6 source work. Roadmap 04.4 remains open for its strict CPython 3.13 Pregel gate after Roadmap 09.
+- This pair adds Rust-backed copying for the checkpoint record while preserving the original `TypedDict`, `CheckpointTuple` and Python fallback. It verifies the inherited saver `put`/`put_writes` sync and async signatures and the in-memory checkpoint tuple behavior, and carries the prior Redis key projection and 04.4–04.6 source work. Roadmap 04.4 remains open for its strict CPython 3.13 Pregel gate after Roadmap 09.
 
 ## Verified on the current pair
 
-- The unchanged upstream `test_memory.py` module passes **27 tests** on pinned upstream and the candidate native build. The [checkpoint record contract](evidence/76ba945/checkpoint-record-contract.py) and [saver signature contract](evidence/76ba945/checkpoint-saver-signature-contract.py) pass against pinned upstream, candidate fallback and native, including empty/populated serde round-trips, tuple metadata/namespace/parent fields, sync/async signatures and task-path persistence.
+- The unchanged upstream `test_memory.py` module passes **27 tests** on pinned upstream and the candidate native build. The [checkpoint record contract](evidence/76ba945/checkpoint-record-contract.py), [saver signature contract](evidence/76ba945/checkpoint-saver-signature-contract.py) and [memory checkpoint tuple contract](evidence/76ba945/memory-checkpoint-tuple-contract.py) pass against pinned upstream, candidate fallback and native. Coverage includes empty/populated serde round-trips, tuple metadata/namespace/parent fields, sync/async signatures and task-path persistence, derived configs, explicit/latest reads, same-ID retries and namespace isolation.
 - Rust format, workspace tests (**11 passed**) and Clippy with warnings denied pass. Ruff passes for the changed checkpoint wrapper and contract. Pair inspection and CPython 3.12.16 build receipt verification pass.
 - The paired artifact and receipt are [native binary](evidence/76ba945/native-cp312.so) and [build receipt](evidence/76ba945/native-cp312.json). The strict CPython 3.13 Pregel gate is deferred until 09.1–09.10 are ready; full LangGraph test, API and repository parity remain incomplete.
 
