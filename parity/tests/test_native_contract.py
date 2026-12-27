@@ -663,3 +663,42 @@ def test_transcript_recorded_copy_lookup_runs_through_native():
     assert channel._recorded(original) is snapshot
     assert channel._recorded(untracked) is untracked
     assert native_count() == before + 2
+
+
+def test_transcript_record_updates_copy_index_through_native():
+    channel = TranscriptChannel(list)
+    original = HumanMessage(content="original", id="message-1")
+    original_copy = HumanMessage(content="original", id="message-1")
+    appended = AIMessage(content="appended", id="message-2")
+    channel._log = [original]
+    channel._copies = {id(original): (original, original_copy)}
+
+    before = native_count()
+    new = [original, appended]
+    channel._record(new, 1, [], {id(appended): appended})
+
+    assert native_count() == before + 1
+    assert channel._log == new
+    assert channel._log is not new
+    assert channel._copies[id(original)] == (original, original_copy)
+    appended_record = channel._copies[id(appended)]
+    assert appended_record[0] is appended
+    assert appended_record[1] == appended
+    assert appended_record[1] is not appended
+
+    equal_replacement = HumanMessage(content="original", id="message-1")
+    before = native_count()
+    channel._record(
+        [equal_replacement, appended],
+        2,
+        [(0, original, equal_replacement)],
+        {},
+    )
+
+    assert native_count() == before + 2
+    assert channel._log[0] is equal_replacement
+    assert id(original) not in channel._copies
+    replacement_record = channel._copies[id(equal_replacement)]
+    assert replacement_record[0] is equal_replacement
+    assert replacement_record[1] is original_copy
+    assert channel._copies[id(appended)] is appended_record
