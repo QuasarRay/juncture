@@ -4,8 +4,6 @@ import sys
 import pytest
 from langchain_core.callbacks import AsyncCallbackManager, CallbackManager
 from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage
-from langgraph.checkpoint.serde.types import _TranscriptRef
-
 from langgraph._internal._config import (
     get_async_callback_manager_for_config,
     get_callback_manager_for_config,
@@ -24,6 +22,7 @@ from langgraph.channels.named_barrier_value import (
 from langgraph.channels.topic import Topic
 from langgraph.channels.transcript import TranscriptChannel, _written
 from langgraph.channels.untracked_value import UntrackedValue
+from langgraph.checkpoint.serde.types import _TranscriptRef
 from langgraph.errors import EmptyChannelError, InvalidUpdateError
 from langgraph.graph.message import REMOVE_ALL_MESSAGES, add_messages
 from langgraph.types import Overwrite
@@ -718,8 +717,14 @@ def test_transcript_message_comparison_runs_through_native():
     )
     assert native_count() == before + 2
 
-    assert channel._differs(original, HumanMessage(content="changed", id="message-1")) is True
-    assert channel._differs(original, HumanMessage(content="saved", id="message-2")) is True
+    assert (
+        channel._differs(original, HumanMessage(content="changed", id="message-1"))
+        is True
+    )
+    assert (
+        channel._differs(original, HumanMessage(content="saved", id="message-2"))
+        is True
+    )
     assert native_count() == before + 6
 
     class CannotCompare:
@@ -819,9 +824,8 @@ def test_transcript_fork_decision_runs_through_native():
 
 
 def test_state_schema_order_uses_unbounded_native_field_table():
-    from typing_extensions import TypedDict
-
     from langgraph.graph.state import StateGraph
+    from typing_extensions import TypedDict
 
     fields = {f"field_{index}": int for index in range(1200)}
     schema = TypedDict("WideState", fields)
@@ -847,9 +851,9 @@ def test_state_schema_order_uses_unbounded_native_field_table():
 
 def test_state_required_annotations_unwrap_through_native():
     from typing import Annotated, NotRequired, Required
-    from typing_extensions import TypedDict
 
     from langgraph.graph.state import StateGraph
+    from typing_extensions import TypedDict
 
     class State(TypedDict, total=False):
         merged: Required[Annotated[dict[str, int], operator.or_]]
@@ -870,9 +874,9 @@ def test_state_required_annotations_unwrap_through_native():
 
 def test_state_annotated_reducer_selection_runs_through_native():
     from typing import Annotated
-    from typing_extensions import TypedDict
 
     from langgraph.graph.state import StateGraph, _get_channel
+    from typing_extensions import TypedDict
 
     class State(TypedDict):
         value: Annotated[int, operator.add]
@@ -924,3 +928,20 @@ def test_state_dataclass_defaults_run_through_native():
         "state_dataclass_field_default",
         "state_dataclass_field_default",
     ]
+
+
+def test_state_pydantic_json_schema_runs_through_native():
+    from langgraph.graph.state import StateGraph, _get_json_schema
+    from pydantic import BaseModel, Field
+
+    class State(BaseModel):
+        internal_name: int = Field(alias="externalName")
+
+    StateGraph(State)
+    before = native_count()
+
+    schema = _get_json_schema(State, {}, {}, "State")
+
+    assert schema["required"] == ["externalName"]
+    assert set(schema["properties"]) == {"externalName"}
+    assert _NATIVE_CALLS[before:] == ["state_pydantic_json_schema"]
