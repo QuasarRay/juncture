@@ -48,3 +48,11 @@ Six port mappings needed an additional source-body review because their implemen
 A disposable candidate worktree changed `.gitignore` to ignore `.parity-ignore-probe/`, force-tracked `.parity-ignore-probe/unknown.py`, and committed the fixture as `05bb9c9befb5f1e03103ad89a765068c35c8730b`. `identity.py` reported both `.parity-ignore-probe/unknown.py` as an **extra path** and `.gitignore` as changed. The four pre-existing helper differences also remained visible. The disposable worktree was removed after the check. This proves a tracked surplus path cannot hide behind an ignore edit.
 
 These checks close Roadmap 26.3. They do not close API identity or native projection: the exact candidate still has the four listed extra helpers, and the paired native revision still has **905** static projection differences.
+
+## Frozen-file controls · 26.4
+
+On candidate `76ba94590d56512edd65440aae468078aa216118`, the individual frozen-file comparison passes for `F0555` (`libs/prebuilt/tests/test_injected_state_not_required.py`, blob `b30731480868e90fdc36ed69f29fd747f6868ade`, mode `100644`) and snapshot `F0443` (`libs/langgraph/tests/__snapshots__/test_large_cases.ambr`, blob `04fa49990e1af8aec0c7bac1b431e6e85cbf8149`, mode `100644`). Each `identity.py --file` command reports **0 static differences** against the pinned LangGraph blob.
+
+The upstream test module contains `from .model import FakeToolCallingModel` on line 23, with dependency `F0553` at blob `54518b3bad9212060330e78fe462b3bf0f79da83`. A disposable worktree removed that dependency and committed control `1c4301655956c61be6258d17cd85306418180c50`; the full identity comparison reported `libs/prebuilt/tests/model.py` as a **missing path**. A separate disposable worktree appended a line to the F0443 snapshot and committed control `9040d5346b2477d7acf5eeb32c1f8cb7af43bd48`; the comparison reported `libs/langgraph/tests/__snapshots__/test_large_cases.ambr` as a **frozen file changed**. Both controls also reported the four pre-existing private helper differences, exited 1, and were removed. The candidate worktree stayed clean.
+
+This closes the representative frozen-path and negative-control check in 26.4. It does not replace the final all-path comparison in 30.5 or resolve the four Python declaration differences and 905 native projection differences.
