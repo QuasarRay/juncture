@@ -1,4 +1,4 @@
-# Roadmap 05.1–05.7 evidence
+# Roadmap 05.1–05.8 evidence
 
 Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
@@ -23,5 +23,6 @@ Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 - The [pending writes contract](memory-pending-writes-contract.py) passes on pinned upstream, candidate Python fallback, and candidate native. It checks path/task/index ordering, first-write retention for ordinary retry indices, replacement at reserved indices, consistency between `get_tuple` and `list`, and synchronous/asynchronous base fallback history reconstruction with target writes excluded.
 - The [memory list contract](memory-list-contract.py) passes on pinned upstream, candidate Python fallback, and candidate native. With checkpoint timestamps intentionally reversed from ID order, it verifies descending ID order, global listing across threads/namespaces, `before` exclusion, metadata filtering before pagination, limit handling, and async listing.
 - The [thread deletion contract](memory-delete-thread-contract.py) passes on pinned upstream, candidate Python fallback, and candidate native. It removes populated and lazily created namespaces plus writes, blobs and transcript records for one thread; preserves another thread's checkpoint values and writes; checks tuple-key layout; and repeats deletion safely.
+- The [async lifecycle contract](memory-async-lifecycle-contract.py) passes on pinned upstream, candidate Python fallback, and candidate native. It verifies `MemorySaver` alias identity, sync/async iteration and subclass dispatch, persistent sync/async context managers, exact async save exception propagation, and iterator cleanup after cancellation.
 - Rust workspace tests pass (**11 tests**); Rust formatting, Clippy with warnings denied, and Ruff pass. Pair inspection and the CPython 3.12 build receipt verify the exact pair.
 - The paired artifact and receipt are [native binary](native-cp312.so) and [build receipt](native-cp312.json).

@@ -106,7 +106,7 @@ Requires 04. Work in `libs/checkpoint/langgraph/checkpoint/base/__init__.py` and
 - [x] **05.5** Add pending writes keyed by task and index. Retry the same task and compare ordinary versus reserved indices, pending-write order and task_path. Verify get_tuple and list attach the same pending writes. Include the fallback get-channel-writes paths. Evidence: [exact pair 76ba945](evidence/76ba945/README.md).
 - [x] **05.6** Filter before pagination. Use three IDs with intentionally inverted creation times. Check descending list, global list(None), before exclusion, metadata filter and limit against the corresponding LIST cases. Evidence: [exact pair 76ba945](evidence/76ba945/README.md).
 - [x] **05.7** Implement thread deletion for all its namespaces, writes and blobs. Trigger lazy cleanup in thread A while B has valid writes. Verify B remains readable and repeated deletion is harmless. Check consistent tuple key ordering. Evidence: [exact pair 76ba945](evidence/76ba945/README.md).
-- [ ] **05.8** Add the matching Python InMemorySaver and alias with sync and async iterators. Exercise subclass overrides and context management. Verify a failing save crosses the await boundary intact and cancellation closes the iterator.
+- [x] **05.8** Add the matching Python InMemorySaver and alias with sync and async iterators. Exercise subclass overrides and context management. Verify a failing save crosses the await boundary intact and cancellation closes the iterator. Evidence: [exact pair 76ba945](evidence/76ba945/README.md).
 
 ## 06 SQLite and PostgreSQL
 
