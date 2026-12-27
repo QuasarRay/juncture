@@ -4,7 +4,23 @@ Pinned reference: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
 
 The requested full test, API and repository parity goal is **not complete**. This record separates evidence for the latest exact pair from earlier results and lists the remaining gates.
 
-The latest exact pair's reports are indexed in [evidence/3cabda8](evidence/3cabda8/README.md). Earlier results remain useful history in [evidence/b975d72](evidence/b975d72/README.md), [evidence/7663190](evidence/7663190/README.md), [evidence/8e7b9f4](evidence/8e7b9f4/README.md), [evidence/cd4b5c6](evidence/cd4b5c6/README.md), [evidence/330f8ea](evidence/330f8ea/README.md), [evidence/afe743d](evidence/afe743d/README.md), [evidence/da5b1d8](evidence/da5b1d8/README.md), [evidence/bc881a3](evidence/bc881a3/README.md), [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
+The latest exact pair's reports are indexed in [evidence/12c268e](evidence/12c268e/README.md). Earlier results remain useful history in [evidence/3cabda8](evidence/3cabda8/README.md), [evidence/b975d72](evidence/b975d72/README.md), [evidence/7663190](evidence/7663190/README.md), [evidence/8e7b9f4](evidence/8e7b9f4/README.md), [evidence/cd4b5c6](evidence/cd4b5c6/README.md), [evidence/330f8ea](evidence/330f8ea/README.md), [evidence/afe743d](evidence/afe743d/README.md), [evidence/da5b1d8](evidence/da5b1d8/README.md), [evidence/bc881a3](evidence/bc881a3/README.md), [evidence/c2e1327](evidence/c2e1327/README.md), [evidence/7ee28af](evidence/7ee28af/README.md), [evidence/3d9387d](evidence/3d9387d/README.md), [evidence/a2892af](evidence/a2892af/README.md), [evidence/877f63a](evidence/877f63a/README.md), [evidence/b80fb0c](evidence/b80fb0c/README.md), [evidence/955d2b8](evidence/955d2b8/README.md), [evidence/a54a1363](evidence/a54a1363/README.md), [evidence/d99830b1](evidence/d99830b1/README.md), [evidence/f8c56633](evidence/f8c56633/README.md), [evidence/63620c24](evidence/63620c24/README.md), [evidence/47889465](evidence/47889465/README.md), [evidence/ec5179fd](evidence/ec5179fd/README.md), [evidence/3920568](evidence/3920568/README.md), [evidence/6274aad](evidence/6274aad/README.md) and [evidence/f460b719](evidence/f460b719/README.md).
+
+## Current exact candidate/native pair
+
+- Candidate: 12c268ef44c6c768f0bb1d996278a8e1bb0b7a6b
+- Native source: e6bb8e00b2c05f15944df3de16e6e709c9dcd719
+- Candidate tree: 2d80f57081a6c12a79fcb7f031a53701f970b074
+- Native tree: 614d324b85b9faa9013cc734f5587c8bcd7d857d
+- This pair completes Roadmap 03.7. Rust selects managed field values from `Annotated`, `Required` and `NotRequired` types. Runtime checks confirm penultimate/final step values, public schema projection and checkpoint exclusion. See [evidence/12c268e](evidence/12c268e/README.md).
+
+## Verified on the current pair
+
+- Unchanged upstream `test_managed_values.py`: **1 passed**; `test_state.py`: **18 passed**. Both reports are in [evidence/12c268e](evidence/12c268e/README.md).
+- Full no-service `test_pregel.py` on CPython 3.12.16: **485 passed, 28 warnings**, all 40 snapshots passed. JUnit: [Pregel module](evidence/12c268e/test-pregel.xml).
+- The managed runtime contract passed: manager type selection, `RemainingSteps` values 2 then 1, `IsLastStep` false then true, ordinary-only input/output JSON schemas, and checkpoints without manager fields.
+- Rust format, workspace tests (**3 passed**) and Clippy with warnings denied pass. Pair inspection and CPython 3.12 build receipt verification pass.
+- Full core suite, service lanes and other supported interpreters were not rerun on this pair. Full LangGraph test, API and repository parity remains incomplete.
 
 ## Current exact candidate/native pair
 

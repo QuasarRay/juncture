@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.154" timestamp="2026-12-27T23:07:34.620880+11:00" hostname="astral"><testcase classname="tests.test_managed_values" name="test_managed_values_recognized" time="0.001" /></testsuite></testsuites>
