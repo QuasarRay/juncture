@@ -816,3 +816,30 @@ def test_transcript_fork_decision_runs_through_native():
     assert "transcript_fork_plan" in _NATIVE_CALLS[before:]
     assert channel._transcript_id == fork_id
     assert channel._base == 0
+
+
+def test_state_schema_order_uses_unbounded_native_field_table():
+    from typing_extensions import TypedDict
+
+    from langgraph.graph.state import StateGraph
+
+    fields = {f"field_{index}": int for index in range(1200)}
+    schema = TypedDict("WideState", fields)
+
+    before = native_count()
+    graph = StateGraph(schema)
+
+    assert _NATIVE_CALLS[before:] == ["state_field_table"]
+    assert list(graph.channels) == list(fields)
+
+    ordered, changed = sys.modules["_langgraph_native"].state_field_table(
+        tuple(fields), (64,)
+    )
+    assert len(ordered) == 1200
+    assert [ordered[index] for index in (0, 63, 64, 1199)] == [
+        "field_0",
+        "field_63",
+        "field_64",
+        "field_1199",
+    ]
+    assert changed == ("field_64",)
