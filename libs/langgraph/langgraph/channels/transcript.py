@@ -348,26 +348,18 @@ class TranscriptChannel(BaseChannel[list, Any, Any]):
         written: dict[int, Any],
     ) -> None:
         """Make `new` the list as last written, with its changes from `k` on."""
-        copies = {}
-        dropped = self._log[k:]
-        # A message before `k` that replaced an equal one takes over its copy, so
-        # `_log` holds the objects nodes see, and a change made to one in place
-        # later is not mistaken for a write.
-        for i, replaced, m in resent:
-            if i < k:
-                copies[id(m)] = (m, self._recorded(replaced))
-                dropped.append(replaced)
-        for m in new[k:]:
-            recorded = self._copies.get(id(m))
-            # A message carried past `k` without being written keeps its copy, so
-            # a change made to it in place stays out of the transcript.
-            if recorded is None or id(m) in written:
-                recorded = (m, deepcopy(m))
-            copies[id(m)] = recorded
-        for m in dropped:
-            self._copies.pop(id(m), None)
-        self._copies.update(copies)
-        self._log = list(new)
+        import sys
+
+        callbacks = (self._recorded, deepcopy, id)
+        self._log = sys.modules["_langgraph_native"].transcript_record(
+            self._log,
+            self._copies,
+            new,
+            k,
+            resent,
+            written,
+            callbacks,
+        )
 
     def _first_change(
         self, new: list[Any]
