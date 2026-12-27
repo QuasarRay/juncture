@@ -385,12 +385,11 @@ class TranscriptChannel(BaseChannel[list, Any, Any]):
         """Position of the first entry whose message was written back changed
         since it was last written or loaded, or `None`.
         """
-        changed = {
-            i for i, m in written.items() if i in self._copies and self._differs(m, m)
-        }
-        if not changed:
-            return None
-        return next((i for i, m in enumerate(self._log) if id(m) in changed), None)
+        import sys
+
+        return sys.modules["_langgraph_native"].transcript_first_changed_in_place(
+            self._log, self._copies, written, self._differs, id
+        )
 
     def _recorded(self, m: Any) -> Any:
         """`m` as it was last written or loaded."""
