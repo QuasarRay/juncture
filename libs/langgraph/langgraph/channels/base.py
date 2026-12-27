@@ -42,6 +42,11 @@ class BaseChannel(Generic[Value, Update, Checkpoint], ABC):
 
         Subclasses can override this method with a more efficient implementation.
         """
+        import sys
+
+        native = sys.modules.get("_langgraph_native")
+        if native is not None:
+            return native.base_channel_copy(self)
         return self.from_checkpoint(self.checkpoint())
 
     def checkpoint(self) -> Checkpoint | Any:
@@ -50,6 +55,11 @@ class BaseChannel(Generic[Value, Update, Checkpoint], ABC):
         Raises `EmptyChannelError` if the channel is empty (never updated yet),
         or doesn't support checkpoints.
         """
+        import sys
+
+        native = sys.modules.get("_langgraph_native")
+        if native is not None:
+            return native.base_channel_checkpoint(self, MISSING, EmptyChannelError)
         try:
             return self.get()
         except EmptyChannelError:
@@ -76,6 +86,11 @@ class BaseChannel(Generic[Value, Update, Checkpoint], ABC):
         Subclasses should override this method to provide a more efficient
         implementation than calling `get()` and catching `EmptyChannelError`.
         """
+        import sys
+
+        native = sys.modules.get("_langgraph_native")
+        if native is not None:
+            return native.base_channel_is_available(self, EmptyChannelError)
         try:
             self.get()
             return True
@@ -105,6 +120,11 @@ class BaseChannel(Generic[Value, Update, Checkpoint], ABC):
 
         Returns `True` if the channel was updated, `False` otherwise.
         """
+        import sys
+
+        native = sys.modules.get("_langgraph_native")
+        if native is not None:
+            return native.base_channel_noop()
         return False
 
     def finish(self) -> bool:
@@ -116,4 +136,9 @@ class BaseChannel(Generic[Value, Update, Checkpoint], ABC):
 
         Returns `True` if the channel was updated, `False` otherwise.
         """
+        import sys
+
+        native = sys.modules.get("_langgraph_native")
+        if native is not None:
+            return native.base_channel_noop()
         return False
