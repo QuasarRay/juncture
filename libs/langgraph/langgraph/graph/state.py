@@ -1167,9 +1167,15 @@ class StateGraph(Generic[StateT, ContextT, InputT, OutputT]):
             if spec.ends:
                 all_sources.add(name)
         # validate sources
-        for source in all_sources:
-            if source not in self.nodes and source != START:
-                raise ValueError(f"Found edge starting at unknown node '{source}'")
+        import sys
+
+        native = sys.modules.get("_langgraph_native")
+        if native is not None and hasattr(native, "state_validate_sources"):
+            native.state_validate_sources(self.nodes, all_sources, START)
+        else:
+            for source in all_sources:
+                if source not in self.nodes and source != START:
+                    raise ValueError(f"Found edge starting at unknown node '{source}'")
 
         if START not in all_sources:
             raise ValueError(
