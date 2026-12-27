@@ -35,16 +35,6 @@ _warned_allowlist_unsupported = False
 logger = logging.getLogger(__name__)
 
 
-def _union_args(typ: Any) -> tuple[Any, ...]:
-    try:
-        from langgraph.checkpoint.serde.jsonplus import _native_serde_module
-    except ImportError:
-        return get_args(typ)
-    native = _native_serde_module()
-    if native is not None and hasattr(native, "checkpoint_serde_union_args"):
-        return native.checkpoint_serde_union_args(typ)
-    return get_args(typ)
-
 
 def _supports_checkpointer_allowlist() -> bool:
     return hasattr(BaseCheckpointSaver, "with_allowlist")
@@ -151,14 +141,46 @@ def _collect_from_type(
     if typ is Literal:
         return
 
-    if isinstance(typ, types.UnionType):
-        for arg in _union_args(typ):
-            _collect_from_type(arg, allowlist, seen, seen_ids)
-        return
-
     origin = get_origin(typ)
-    if origin is Union:
-        for arg in _union_args(typ):
+    if isinstance(typ, types.UnionType) or origin is Union:
+        import importlib.machinery
+        import importlib.util
+        import os
+        from pathlib import Path
+
+        name = "_langgraph_native"
+        native = sys.modules.get(name)
+        if native is None:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                native_dir = Path(__file__).parents[1] / "channels"
+                library = next(
+                    (
+                        str(native_dir / f"{name}{suffix}")
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if (native_dir / f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is None:
+                native = None
+            else:
+                spec = importlib.util.spec_from_file_location(name, library)
+                if spec is None or spec.loader is None:
+                    raise ImportError(f"Cannot load Juncture native extension from {library}")
+                native = importlib.util.module_from_spec(spec)
+                sys.modules[name] = native
+                try:
+                    spec.loader.exec_module(native)
+                except BaseException:
+                    sys.modules.pop(name, None)
+                    raise
+        union_args = (
+            native.checkpoint_serde_union_args(typ)
+            if native is not None and hasattr(native, "checkpoint_serde_union_args")
+            else get_args(typ)
+        )
+        for arg in union_args:
             _collect_from_type(arg, allowlist, seen, seen_ids)
         return
     if origin is Annotated or origin in (Required, NotRequired):

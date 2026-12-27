@@ -112,7 +112,40 @@ def _merge_metadata(
     keep the two in sync. Unlike lc-core, this copies mapping values one level
     (intentionally more defensive — do not "simplify" back to a shared ref).
     """
-    native = _get_native_extension()
+    def get_native() -> Any | None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+        name = "_langgraph_native"
+        if name in sys.modules:
+            return sys.modules[name]
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            native_dir = Path(__file__).parents[1] / "channels"
+            library = next(
+                (
+                    str(native_dir / f"{name}{suffix}")
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is None:
+            return None
+        spec = importlib.util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+        return module
+    native = get_native()
     if native is not None:
         return native.config_merge_metadata(base, new)
     merged = {key: _copy_mapping_value(value) for key, value in (base or {}).items()}
@@ -136,23 +169,56 @@ def _merge_callbacks(base: Callbacks, new: Callbacks) -> Callbacks:
 
     Six cases total (3 base types x 2 non-None new types).
     """
+    def get_native() -> Any | None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+        name = "_langgraph_native"
+        if name in sys.modules:
+            return sys.modules[name]
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            native_dir = Path(__file__).parents[1] / "channels"
+            library = next(
+                (
+                    str(native_dir / f"{name}{suffix}")
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is None:
+            return None
+        spec = importlib.util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+        return module
     if new is None:
         return base
     if base is None:
         if isinstance(new, (list, BaseCallbackManager)):
-            native = _get_native_extension()
+            native = get_native()
             if native is not None:
                 return native.config_copy_callbacks(new)
             return new.copy()
         return new
     if isinstance(new, list):
         if isinstance(base, list):
-            native = _get_native_extension()
+            native = get_native()
             if native is not None:
                 return native.config_merge_callback_lists(base, new)
             return base + new
         if isinstance(base, BaseCallbackManager):
-            native = _get_native_extension()
+            native = get_native()
             if native is not None:
                 return native.config_merge_callback_manager_with_list(base, new)
             mngr = base.copy()
@@ -161,7 +227,7 @@ def _merge_callbacks(base: Callbacks, new: Callbacks) -> Callbacks:
             return mngr
     elif isinstance(new, BaseCallbackManager):
         if isinstance(base, list):
-            native = _get_native_extension()
+            native = get_native()
             if native is not None:
                 return native.config_merge_callback_list_into_manager(base, new)
             mngr = new.copy()
@@ -169,48 +235,12 @@ def _merge_callbacks(base: Callbacks, new: Callbacks) -> Callbacks:
                 mngr.add_handler(cb, inherit=True)
             return mngr
         if isinstance(base, BaseCallbackManager):
-            native = _get_native_extension()
+            native = get_native()
             if native is not None:
                 return native.config_merge_callback_managers(base, new)
             return base.merge(new)
     raise NotImplementedError(f"Unsupported callback types: {type(base)}, {type(new)}")
 
-
-def _get_native_extension() -> Any | None:
-    """Load Juncture's extension when it is available."""
-    import importlib.machinery
-    import importlib.util
-    import os
-    import sys
-    from pathlib import Path
-
-    name = "_langgraph_native"
-    if name in sys.modules:
-        return sys.modules[name]
-    library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
-    if library is None:
-        native_dir = Path(__file__).parents[1] / "channels"
-        library = next(
-            (
-                str(native_dir / f"{name}{suffix}")
-                for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                if (native_dir / f"{name}{suffix}").is_file()
-            ),
-            None,
-        )
-    if library is None:
-        return None
-    spec = importlib.util.spec_from_file_location(name, library)
-    if spec is None or spec.loader is None:
-        raise ImportError(f"Cannot load Juncture native extension from {library}")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[name] = module
-    try:
-        spec.loader.exec_module(module)
-    except BaseException:
-        sys.modules.pop(name, None)
-        raise
-    return module
 
 
 def merge_configs(*configs: RunnableConfig | None) -> RunnableConfig:
@@ -222,6 +252,39 @@ def merge_configs(*configs: RunnableConfig | None) -> RunnableConfig:
     Returns:
         RunnableConfig: The merged config.
     """
+    def get_native() -> Any | None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+        name = "_langgraph_native"
+        if name in sys.modules:
+            return sys.modules[name]
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            native_dir = Path(__file__).parents[1] / "channels"
+            library = next(
+                (
+                    str(native_dir / f"{name}{suffix}")
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is None:
+            return None
+        spec = importlib.util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+        return module
     base: RunnableConfig = {}
     # Even though the keys aren't literals, this is correct
     # because both dicts are the same type
@@ -238,7 +301,7 @@ def merge_configs(*configs: RunnableConfig | None) -> RunnableConfig:
                 )
             elif key == "tags":
                 if base_value := base.get(key):
-                    native = _get_native_extension()
+                    native = get_native()
                     base[key] = (
                         native.config_merge_tags(base_value, value, ())
                         if native is not None
@@ -248,7 +311,7 @@ def merge_configs(*configs: RunnableConfig | None) -> RunnableConfig:
                     base[key] = value  # type: ignore[literal-required]
             elif key == CONF:
                 if base_value := base.get(key):
-                    native = _get_native_extension()
+                    native = get_native()
                     base[key] = (
                         native.config_merge_configurable(base_value, value)
                         if native is not None
@@ -262,7 +325,7 @@ def merge_configs(*configs: RunnableConfig | None) -> RunnableConfig:
                 )
             elif key == "recursion_limit":
                 recursion_limit = config["recursion_limit"]
-                native = _get_native_extension()
+                native = get_native()
                 is_injected_default = (
                     native.config_is_default_recursion_limit(
                         recursion_limit, _DefaultRecursionLimit
@@ -334,7 +397,40 @@ def get_callback_manager_for_config(
     """
     from langchain_core.callbacks.manager import CallbackManager
 
-    native = _get_native_extension()
+    def get_native() -> Any | None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+        name = "_langgraph_native"
+        if name in sys.modules:
+            return sys.modules[name]
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            native_dir = Path(__file__).parents[1] / "channels"
+            library = next(
+                (
+                    str(native_dir / f"{name}{suffix}")
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is None:
+            return None
+        spec = importlib.util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+        return module
+    native = get_native()
     if native is None:
         raise ImportError("Juncture native extension is not installed")
     return native.get_callback_manager_for_config(
@@ -354,7 +450,40 @@ def get_async_callback_manager_for_config(
     Returns:
         AsyncCallbackManager: The async callback manager.
     """
-    native = _get_native_extension()
+    def get_native() -> Any | None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+        name = "_langgraph_native"
+        if name in sys.modules:
+            return sys.modules[name]
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            native_dir = Path(__file__).parents[1] / "channels"
+            library = next(
+                (
+                    str(native_dir / f"{name}{suffix}")
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is None:
+            return None
+        spec = importlib.util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+        return module
+    native = get_native()
     if native is None:
         raise ImportError("Juncture native extension is not installed")
     return native.get_async_callback_manager_for_config(
@@ -404,7 +533,40 @@ def ensure_config(*configs: RunnableConfig | None) -> RunnableConfig:
     # ambient one, since a child reusing the parent's thread id still addresses
     # its own root namespace, not the parent task's. Configs that only refine
     # other keys keep the ambient and shallow-merge over it below.
-    native = _get_native_extension()
+    def get_native() -> Any | None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        import sys
+        from pathlib import Path
+        name = "_langgraph_native"
+        if name in sys.modules:
+            return sys.modules[name]
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            native_dir = Path(__file__).parents[1] / "channels"
+            library = next(
+                (
+                    str(native_dir / f"{name}{suffix}")
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is None:
+            return None
+        spec = importlib.util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(name, None)
+            raise
+        return module
+    native = get_native()
     if empty.get(CONF):
         for config in configs:
             if config is None:
