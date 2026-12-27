@@ -74,7 +74,7 @@ Use the **Requires** line in each track for the exact dependencies. Local probes
 
 The new identity inventory covers 714 F rows, 454 X rows, 8,766 A rows in 203 of 208 Python modules and 3,401 N rows across eight original library crates. A rows include private names and the conformance harness. Five empty or docstring-only modules have their own F rows and no A rows. Dynamic, inherited, feature-specific and generated names require the additional runtime and downstream checks in tracks 27–29.
 
-Fresh collection across eight libraries and four interpreter versions reproduced the original two passes, including exact node IDs, markers and parameter names. The union contains **3,359 pytest definitions in 182 modules**, expanded into **8,976 distinct pytest items**. There are 8,976 selections each on Python 3.11–3.13 and 8,974 on 3.14. The two missing 3.14 parameters are listed in the runbook. Collection includes tests marked to skip. Test outcomes remain unmeasured.
+Fresh collection across eight libraries and four interpreter versions reproduced the original two passes, including exact node IDs, markers and parameter names. The union contains **3,359 pytest definitions in 182 modules**, expanded into **8,976 distinct pytest items**. There are 8,976 selections each on Python 3.11–3.13 and 8,974 on 3.14. The two missing 3.14 parameters are listed in the runbook. Collection includes tests marked to skip. Collection counts do not establish outcomes; see the [execution record](EXECUTION.md) for per-pair results and open matrix rows.
 
 | Library | Files | Definitions | Distinct items | IDs |
 | --- | ---: | ---: | ---: | --- |
