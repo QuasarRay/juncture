@@ -59,6 +59,14 @@ fn config_merge_metadata<'py>(
 }
 
 #[pyfunction]
+fn config_is_default_recursion_limit<'py>(
+    value: Bound<'py, PyAny>,
+    default_type: Bound<'py, PyAny>,
+) -> PyResult<bool> {
+    value.is_instance(&default_type)
+}
+
+#[pyfunction]
 fn config_has_explicit_checkpoint_coordinate<'py>(
     configurable: Bound<'py, PyAny>,
     coordinate_keys: Bound<'py, PyAny>,
@@ -252,6 +260,7 @@ fn get_async_callback_manager_for_config<'py>(
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(config_merge_metadata, module)?)?;
+    module.add_function(wrap_pyfunction!(config_is_default_recursion_limit, module)?)?;
     module.add_function(wrap_pyfunction!(
         config_has_explicit_checkpoint_coordinate,
         module
