@@ -1,0 +1,21 @@
+# Roadmap 05.1 evidence
+
+Pinned upstream: LangGraph 1.3.6 at `2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26`.
+
+## Exact source pair
+
+- Candidate pair: `76ba94590d56512edd65440aae468078aa216118`
+- Candidate source: `3159ed41a4495ed47724b0f92386c9fbe18c57f3`
+- Native source: `f06c0c94afb644cf5da4b6874551b206a643ba3d`
+- Candidate tree: `a42b10182cd865680b602954dfabea5c56dd2798`
+- Native tree: `024cce8dbf9797e0d09bc27a516a3b38f3a2bbd5`
+- CPython: 3.12.16
+- Artifact SHA-256: `952cf40de71b54650d9f726a0bcef9d62f23b70965c57b954356315e03ee2deb`
+
+## Results
+
+- The unchanged upstream `tests/test_memory.py` module passes **27 tests** on pinned upstream and **27 tests** on the candidate native build. Reports: [upstream](test-memory-upstream-cp312.xml), [candidate](test-memory-cp312.xml).
+- The [checkpoint record contract](checkpoint-record-contract.py) passes on pinned upstream, candidate Python fallback, and candidate native. It verifies the `Checkpoint` annotations and `CheckpointTuple` fields, empty and populated typed-serde round-trips, absent versus empty `pending_sends` and `updated_channels`, nested copy behavior, and metadata/namespace/parent/pending-write fields.
+- The Rust projection preserves the upstream shallow-copy contract: it copies channel maps, each `versions_seen` map, and `pending_sends`; it carries `updated_channels` through unchanged; and absent optional values become an empty pending-send list and `None` only during `copy_checkpoint`.
+- Rust workspace tests pass (**11 tests**); Rust formatting, Clippy with warnings denied, and Ruff pass. Pair inspection and the CPython 3.12 build receipt verify the exact pair.
+- The paired artifact and receipt are [native binary](native-cp312.so) and [build receipt](native-cp312.json).
