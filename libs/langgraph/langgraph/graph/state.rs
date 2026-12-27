@@ -67,8 +67,25 @@ fn state_field_table<'py>(
         .unbind())
 }
 
+#[pyfunction]
+fn state_unwrap_required_annotation<'py>(
+    annotation: Bound<'py, PyAny>,
+    required: Bound<'py, PyAny>,
+    not_required: Bound<'py, PyAny>,
+) -> PyResult<Py<PyAny>> {
+    if annotation.hasattr("__origin__")? {
+        let origin = annotation.getattr("__origin__")?;
+        if origin.is(&required) || origin.is(&not_required) {
+            return Ok(annotation.getattr("__args__")?.get_item(0)?.unbind());
+        }
+    }
+
+    Ok(annotation.unbind())
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(state_field_table, module)?)?;
+    module.add_function(wrap_pyfunction!(state_unwrap_required_annotation, module)?)?;
     Ok(())
 }
 
