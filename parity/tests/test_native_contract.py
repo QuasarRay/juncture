@@ -833,7 +833,7 @@ def test_state_schema_order_uses_unbounded_native_field_table():
     before = native_count()
     graph = StateGraph(schema)
 
-    assert _NATIVE_CALLS[before:] == ["state_field_table"]
+    assert _NATIVE_CALLS[before:] == ["state_schema_is_valid", "state_field_table"]
     assert list(graph.channels) == list(fields)
 
     ordered, changed = sys.modules["_langgraph_native"].state_field_table(
@@ -863,6 +863,7 @@ def test_state_required_annotations_unwrap_through_native():
     graph = StateGraph(State)
 
     assert _NATIVE_CALLS[before:] == [
+        "state_schema_is_valid",
         "state_unwrap_required_annotation",
         "state_select_binop_reducer",
         "state_unwrap_required_annotation",
@@ -945,3 +946,34 @@ def test_state_pydantic_json_schema_runs_through_native():
     assert schema["required"] == ["externalName"]
     assert set(schema["properties"]) == {"externalName"}
     assert _NATIVE_CALLS[before:] == ["state_pydantic_json_schema"]
+
+
+def test_state_schema_validation_runs_through_native():
+    import warnings
+    from typing import Annotated
+
+    from langgraph.graph.state import _warn_invalid_state_schema
+
+    before = native_count()
+    with pytest.warns(UserWarning, match="Invalid state_schema") as caught:
+        _warn_invalid_state_schema({"field": "value"})
+    assert len(caught) == 1
+    assert _NATIVE_CALLS[before:] == ["state_schema_is_valid"]
+
+    before = native_count()
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        _warn_invalid_state_schema(Annotated[int, operator.add])
+    assert _NATIVE_CALLS[before:] == ["state_schema_is_valid"]
+
+
+def test_invalid_state_graph_warns_before_schema_mapping():
+    from langgraph.graph.state import StateGraph
+
+    before = native_count()
+    with pytest.warns(UserWarning, match="Invalid state_schema") as caught:
+        graph = StateGraph(("not", "a", "schema"))
+
+    assert len(caught) == 1
+    assert graph.state_schema == ("not", "a", "schema")
+    assert _NATIVE_CALLS[before:] == ["state_schema_is_valid", "state_field_table"]
