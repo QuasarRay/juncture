@@ -17,6 +17,8 @@ mod ephemeral_value;
 mod message;
 #[path = "named_barrier_value.rs"]
 mod named_barrier_value;
+#[path = "../graph/state.rs"]
+mod state;
 #[path = "topic.rs"]
 mod topic;
 #[path = "transcript.rs"]
@@ -155,6 +157,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     any_value::register(module)?;
     delta::register(module)?;
     message::register(module)?;
+    state::register(module)?;
     config::register(module)?;
     Ok(())
 }
