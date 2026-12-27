@@ -109,6 +109,10 @@ fn msgpack_allowlist_contains(module: &str, name: &str, allowed: &[(String, Stri
         .any(|(allowed_module, allowed_name)| allowed_module == module && allowed_name == name)
 }
 
+fn msgpack_union_args<'py>(typ: Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
+    typ.getattr("__args__")
+}
+
 /// Encodes the standalone None value using LangGraph's typed tag.
 #[pyfunction]
 fn checkpoint_serde_dump_null<'py>(py: Python<'py>) -> (String, Bound<'py, PyBytes>) {
@@ -174,6 +178,12 @@ fn checkpoint_serde_allowlist_contains(
     msgpack_allowlist_contains(module, class_name, &allowed)
 }
 
+/// Returns the arguments of a typing or PEP 604 union.
+#[pyfunction]
+fn checkpoint_serde_union_args<'py>(typ: Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
+    msgpack_union_args(typ)
+}
+
 /// Decodes the standalone None tag. The upstream format ignores its payload.
 #[pyfunction]
 fn checkpoint_serde_load_null(py: Python<'_>, _data: Bound<'_, PyAny>) -> Py<PyAny> {
@@ -223,6 +233,7 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
         checkpoint_serde_allowlist_contains,
         module
     )?)?;
+    module.add_function(wrap_pyfunction!(checkpoint_serde_union_args, module)?)?;
     Ok(())
 }
 
