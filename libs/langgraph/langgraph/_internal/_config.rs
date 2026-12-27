@@ -94,6 +94,20 @@ fn config_merge_callback_list_into_manager<'py>(
     Ok(manager.unbind())
 }
 
+#[pyfunction]
+fn config_merge_callback_manager_with_list<'py>(
+    base: Bound<'py, PyAny>,
+    new: Bound<'py, PyAny>,
+) -> PyResult<Py<PyAny>> {
+    let manager = base.call_method0("copy")?;
+    let kwargs = PyDict::new(new.py());
+    kwargs.set_item("inherit", true)?;
+    for callback in new.try_iter()? {
+        manager.call_method("add_handler", (callback?,), Some(&kwargs))?;
+    }
+    Ok(manager.unbind())
+}
+
 fn extend_tags<'py>(list: &Bound<'py, PyList>, tags: &Bound<'py, PyAny>) -> PyResult<()> {
     for tag in tags.try_iter()? {
         list.append(tag?)?;
@@ -183,6 +197,10 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(config_merge_callback_lists, module)?)?;
     module.add_function(wrap_pyfunction!(
         config_merge_callback_list_into_manager,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        config_merge_callback_manager_with_list,
         module
     )?)?;
     module.add_function(wrap_pyfunction!(get_callback_manager_for_config, module)?)?;
