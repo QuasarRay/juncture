@@ -28,6 +28,9 @@ def _get_loop(fut: asyncio.Future) -> asyncio.AbstractEventLoop:
 
 
 def _convert_future_exc(exc: BaseException) -> BaseException:
+    native = sys.modules.get("_langgraph_native")
+    if native is not None:
+        return native.future_convert_exception(exc)
     exc_class = type(exc)
     if exc_class is concurrent.futures.CancelledError:
         return asyncio.CancelledError(*exc.args)
