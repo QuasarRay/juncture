@@ -1,4 +1,15 @@
-use pyo3::{prelude::*, types::PyModule, types::PyTuple};
+use pyo3::{exceptions::PyAttributeError, prelude::*, types::PyModule, types::PyTuple};
+
+#[pyfunction]
+fn future_get_loop<'py>(py: Python<'py>, future: Bound<'py, PyAny>) -> PyResult<Py<PyAny>> {
+    match future.getattr("get_loop") {
+        Ok(get_loop) => Ok(get_loop.call0()?.unbind()),
+        Err(error) if error.is_instance_of::<PyAttributeError>(py) => {
+            Ok(future.getattr("_loop")?.unbind())
+        }
+        Err(error) => Err(error),
+    }
+}
 
 fn construct_exception(
     py: Python<'_>,
@@ -33,6 +44,7 @@ fn future_convert_exception<'py>(
 }
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    module.add_function(wrap_pyfunction!(future_get_loop, module)?)?;
     module.add_function(wrap_pyfunction!(future_convert_exception, module)?)?;
     Ok(())
 }
@@ -41,7 +53,43 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
 mod tests {
     use pyo3::{prelude::*, types::PyModule};
 
-    use super::future_convert_exception;
+    use super::{future_convert_exception, future_get_loop};
+
+    #[test]
+    fn get_loop_calls_the_method_and_falls_back_only_when_the_attribute_is_missing() {
+        Python::initialize();
+        Python::attach(|py| -> PyResult<()> {
+            let values = PyModule::from_code(
+                py,
+                c"class Modern:\n    def get_loop(self): return 'modern'\nclass Legacy:\n    _loop = 'legacy'\nclass LegacyProperty:\n    @property\n    def get_loop(self): raise AttributeError('unavailable')\n    _loop = 'fallback'\nclass NonCallable:\n    get_loop = None\n",
+                c"_future_loop_test.py",
+                c"_future_loop_test",
+            )?;
+            assert_eq!(
+                future_get_loop(py, values.getattr("Modern")?.call0()?)?
+                    .bind(py)
+                    .extract::<String>()?,
+                "modern"
+            );
+            assert_eq!(
+                future_get_loop(py, values.getattr("Legacy")?.call0()?)?
+                    .bind(py)
+                    .extract::<String>()?,
+                "legacy"
+            );
+            assert_eq!(
+                future_get_loop(py, values.getattr("LegacyProperty")?.call0()?)?
+                    .bind(py)
+                    .extract::<String>()?,
+                "fallback"
+            );
+            let error = future_get_loop(py, values.getattr("NonCallable")?.call0()?)
+                .expect_err("a non-callable get_loop must propagate its call error");
+            assert!(error.is_instance_of::<pyo3::exceptions::PyTypeError>(py));
+            Ok(())
+        })
+        .expect("future loop lookup should preserve the Python contract");
+    }
 
     #[test]
     fn converts_only_exact_concurrent_future_exception_types_and_preserves_args() {
