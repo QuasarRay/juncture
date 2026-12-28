@@ -123,7 +123,7 @@ pub(crate) fn register(parent: &Bound<'_, PyModule>) -> PyResult<()> {
     let docs = [
         (
             "LangGraphDeprecationWarning",
-            "A LangGraph specific deprecation warning.\n\nAttributes:\n    message: Description of the warning.\n    since: LangGraph version in which the deprecation was introduced.\n    expected_removal: LangGraph version in what the corresponding functionality expected to be removed.\n\nInspired by the Pydantic \u{0060}PydanticDeprecationWarning\u{0060} class, which sets a great standard\nfor deprecation warnings with clear versioning information.",
+            "A LangGraph specific deprecation warning.\n\nAttributes:\n    message: Description of the warning.\n    since: LangGraph version in which the deprecation was introduced.\n    expected_removal: LangGraph version in what the corresponding functionality expected to be removed.\n\nInspired by the Pydantic \u{0060}PydanticDeprecationWarning\u{0060} class, which sets a great standard\nfor deprecation warnings with clear versioning information.\n",
         ),
         (
             "LangGraphDeprecatedSinceV05",
@@ -247,7 +247,7 @@ mod tests {
             );
             assert_eq!(
                 base.getattr("__doc__")?.extract::<String>()?,
-                "A LangGraph specific deprecation warning.\n\nAttributes:\n    message: Description of the warning.\n    since: LangGraph version in which the deprecation was introduced.\n    expected_removal: LangGraph version in what the corresponding functionality expected to be removed.\n\nInspired by the Pydantic `PydanticDeprecationWarning` class, which sets a great standard\nfor deprecation warnings with clear versioning information."
+                "A LangGraph specific deprecation warning.\n\nAttributes:\n    message: Description of the warning.\n    since: LangGraph version in which the deprecation was introduced.\n    expected_removal: LangGraph version in what the corresponding functionality expected to be removed.\n\nInspired by the Pydantic `PydanticDeprecationWarning` class, which sets a great standard\nfor deprecation warnings with clear versioning information.\n"
             );
             assert_eq!(base.getattr("__module__")?.extract::<String>()?, "langgraph.warnings");
             assert_eq!(
