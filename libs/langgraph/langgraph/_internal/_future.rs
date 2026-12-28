@@ -1,8 +1,30 @@
+use std::ffi::CStr;
+
 use pyo3::{
     exceptions::{PyAssertionError, PyAttributeError, PyTypeError},
     prelude::*,
     types::{PyCFunction, PyDict, PyModule, PyTuple},
 };
+
+const FUTURE_CALLBACKS_SOURCE: &CStr = cr#"
+def make_callbacks(source, destination, source_loop, destination_loop, set_state):
+    def _call_check_cancel(destination):
+        if destination.cancelled():
+            if source_loop is None or source_loop is destination_loop:
+                source.cancel()
+            else:
+                source_loop.call_soon_threadsafe(source.cancel)
+
+    def _call_set_state(source):
+        if destination.cancelled() and destination_loop is not None and destination_loop.is_closed():
+            return
+        if destination_loop is None or destination_loop is source_loop:
+            set_state(destination, source)
+        elif not destination_loop.is_closed():
+            destination_loop.call_soon_threadsafe(set_state, destination, source)
+
+    return _call_check_cancel, _call_set_state
+"#;
 
 #[pyfunction]
 fn future_get_loop<'py>(py: Python<'py>, future: Bound<'py, PyAny>) -> PyResult<Py<PyAny>> {
@@ -173,88 +195,32 @@ fn future_chain<'py>(
     )?;
     let set_state: Py<PyAny> = set_state.into_any().unbind();
 
-    let source_for_check = source.clone().unbind();
-    let source_loop_for_check = source_loop.as_ref().map(|value| value.clone_ref(py));
-    let destination_loop_for_check = destination_loop.as_ref().map(|value| value.clone_ref(py));
-    let check_cancel = PyCFunction::new_closure(
+    let callback_module = PyModule::from_code(
         py,
-        Some(c"_future_check_cancel"),
-        None,
-        move |arguments: &Bound<'_, PyTuple>,
-              _kwargs: Option<&Bound<'_, PyDict>>|
-              -> PyResult<()> {
-            let py = arguments.py();
-            let destination = arguments.get_item(0)?;
-            if destination.call_method0("cancelled")?.is_truthy()? {
-                let same_loop = source_loop_for_check
-                    .as_ref()
-                    .zip(destination_loop_for_check.as_ref())
-                    .is_some_and(|(source_loop, destination_loop)| {
-                        source_loop.bind(py).is(destination_loop.bind(py))
-                    });
-                if source_loop_for_check.is_none() || same_loop {
-                    source_for_check.bind(py).call_method0("cancel")?;
-                } else if let Some(source_loop) = source_loop_for_check.as_ref() {
-                    let cancel = source_for_check.bind(py).getattr("cancel")?;
-                    source_loop
-                        .bind(py)
-                        .call_method1("call_soon_threadsafe", (cancel,))?;
-                }
-            }
-            Ok(())
-        },
+        FUTURE_CALLBACKS_SOURCE,
+        c"_future_callbacks.py",
+        c"_langgraph_native._future_callbacks",
     )?;
-    let check_cancel: Py<PyAny> = check_cancel.into_any().unbind();
-
-    let destination_for_state = destination.clone().unbind();
-    let destination_loop_for_state = destination_loop.as_ref().map(|value| value.clone_ref(py));
-    let source_loop_for_state = source_loop.as_ref().map(|value| value.clone_ref(py));
-    let set_state_for_call = set_state.clone_ref(py);
-    let call_set_state = PyCFunction::new_closure(
-        py,
-        Some(c"_future_call_set_state"),
-        None,
-        move |arguments: &Bound<'_, PyTuple>,
-              _kwargs: Option<&Bound<'_, PyDict>>|
-              -> PyResult<()> {
-            let py = arguments.py();
-            let source = arguments.get_item(0)?;
-            let destination = destination_for_state.bind(py);
-            if destination.call_method0("cancelled")?.is_truthy()?
-                && let Some(destination_loop) = destination_loop_for_state.as_ref()
-                && destination_loop
-                    .bind(py)
-                    .call_method0("is_closed")?
-                    .is_truthy()?
-            {
-                return Ok(());
-            }
-
-            let same_loop = source_loop_for_state
-                .as_ref()
-                .zip(destination_loop_for_state.as_ref())
-                .is_some_and(|(source_loop, destination_loop)| {
-                    source_loop.bind(py).is(destination_loop.bind(py))
-                });
-            if destination_loop_for_state.is_none() || same_loop {
-                set_state_for_call.bind(py).call1((destination, source))?;
-            } else if let Some(destination_loop) = destination_loop_for_state.as_ref() {
-                if destination_loop
-                    .bind(py)
-                    .call_method0("is_closed")?
-                    .is_truthy()?
-                {
-                    return Ok(());
-                }
-                destination_loop.bind(py).call_method1(
-                    "call_soon_threadsafe",
-                    (set_state_for_call.bind(py), destination, source),
-                )?;
-            }
-            Ok(())
-        },
-    )?;
-    let call_set_state: Py<PyAny> = call_set_state.into_any().unbind();
+    let source_loop_arg = source_loop
+        .as_ref()
+        .map(|value| value.clone_ref(py))
+        .unwrap_or_else(|| py.None());
+    let destination_loop_arg = destination_loop
+        .as_ref()
+        .map(|value| value.clone_ref(py))
+        .unwrap_or_else(|| py.None());
+    let callbacks = callback_module
+        .getattr("make_callbacks")?
+        .call1((
+            source.clone(),
+            destination.clone(),
+            source_loop_arg.bind(py),
+            destination_loop_arg.bind(py),
+            set_state.bind(py),
+        ))?
+        .cast_into::<PyTuple>()?;
+    let check_cancel: Py<PyAny> = callbacks.get_item(0)?.unbind();
+    let call_set_state: Py<PyAny> = callbacks.get_item(1)?.unbind();
 
     destination.call_method1("add_done_callback", (check_cancel.bind(py),))?;
     source.call_method1("add_done_callback", (call_set_state.bind(py),))?;
