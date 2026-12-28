@@ -72,6 +72,10 @@ def _copy_future_state(source: AnyFuture, dest: asyncio.Future) -> None:
 
     The other Future may be a concurrent.futures.Future.
     """
+    native = sys.modules.get("_langgraph_native")
+    if native is not None:
+        native.future_copy_state(source, dest)
+        return
     if dest.done():
         return
     assert source.done()
