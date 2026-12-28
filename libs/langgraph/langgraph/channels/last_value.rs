@@ -33,6 +33,8 @@ mod managed_base;
 mod message;
 #[path = "../pregel/_log.rs"]
 mod pregel_log;
+#[path = "../typing.rs"]
+mod public_typing;
 #[path = "../_internal/_queue.rs"]
 mod queue;
 #[path = "../_internal/_replay.rs"]
@@ -202,6 +204,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     typing::register(module)?;
     warnings::register(module)?;
     constants::register(module)?;
+    public_typing::register(module)?;
     Ok(())
 }
 
