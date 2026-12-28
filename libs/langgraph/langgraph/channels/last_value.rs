@@ -13,6 +13,8 @@ mod checkpoint_record;
 mod checkpoint_serde;
 #[path = "../_internal/_config.rs"]
 mod config;
+#[path = "../_internal/__init__.rs"]
+mod internal;
 #[path = "../managed/is_last_step.rs"]
 mod managed;
 #[path = "../managed/base.rs"]
@@ -159,4 +161,230 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     managed_base::register(module)?;
     typing::register(module)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use pyo3::{prelude::*, types::PyList, types::PyModule, types::PyType};
+
+    use super::{
+        last_value_after_finish_checkpoint, last_value_after_finish_consume,
+        last_value_after_finish_finish, last_value_after_finish_get,
+        last_value_after_finish_is_available, last_value_after_finish_update, last_value_get,
+        last_value_update,
+    };
+
+    fn error_types(py: Python<'_>) -> PyResult<(Bound<'_, PyType>, Bound<'_, PyType>)> {
+        let errors = PyModule::from_code(
+            py,
+            c"class InvalidUpdateError(Exception): pass\nclass EmptyChannelError(Exception): pass",
+            c"last_value_errors.py",
+            c"last_value_errors",
+        )?;
+        let invalid_update = errors
+            .getattr("InvalidUpdateError")?
+            .cast_into::<PyType>()?;
+        let empty_channel = errors.getattr("EmptyChannelError")?.cast_into::<PyType>()?;
+        Ok((invalid_update, empty_channel))
+    }
+
+    fn missing_sentinel(py: Python<'_>) -> PyResult<Bound<'_, PyAny>> {
+        let module = PyModule::from_code(
+            py,
+            c"MISSING = object()",
+            c"last_value_test.py",
+            c"last_value_test",
+        )?;
+        module.getattr("MISSING")
+    }
+
+    #[test]
+    fn last_value_update_preserves_empty_single_and_invalid_update_behavior() {
+        Python::initialize();
+        Python::attach(|py| -> PyResult<()> {
+            let (invalid_update, empty_channel) = error_types(py)?;
+            let missing = missing_sentinel(py)?;
+            let initial = 10_i64.into_pyobject(py)?.into_any();
+
+            let (unchanged, wrote) = last_value_update(
+                initial.clone(),
+                PyList::empty(py).into_any(),
+                invalid_update.clone(),
+                "more than one value".to_owned(),
+            )?;
+            assert!(!wrote);
+            assert!(unchanged.bind(py).is(&initial));
+
+            let updates = PyList::new(py, [11_i64])?.into_any();
+            let (updated, wrote) = last_value_update(
+                initial,
+                updates,
+                invalid_update.clone(),
+                "more than one value".to_owned(),
+            )?;
+            assert!(wrote);
+            assert_eq!(updated.bind(py).extract::<i64>()?, 11);
+            assert_eq!(
+                last_value_get(
+                    updated.bind(py).clone(),
+                    missing.clone(),
+                    empty_channel.clone(),
+                )?
+                .bind(py)
+                .extract::<i64>()?,
+                11
+            );
+
+            let updates = PyList::new(py, [12_i64, 13_i64])?.into_any();
+            let error = last_value_update(
+                updated.bind(py).clone(),
+                updates,
+                invalid_update.clone(),
+                "more than one value".to_owned(),
+            )
+            .expect_err("concurrent updates must be rejected");
+            assert!(error.is_instance(py, invalid_update.as_any()));
+            assert_eq!(
+                error.value(py).str()?.extract::<String>()?,
+                "more than one value",
+            );
+
+            let error = last_value_get(missing.clone(), missing, empty_channel.clone())
+                .expect_err("an empty channel must reject reads");
+            assert!(error.is_instance(py, empty_channel.as_any()));
+            Ok(())
+        })
+        .expect("LastValue transitions should match the Python channel owner");
+    }
+
+    #[test]
+    fn last_value_after_finish_requires_finish_then_clears_on_consume() {
+        Python::initialize();
+        Python::attach(|py| -> PyResult<()> {
+            let (_, empty_channel) = error_types(py)?;
+            let missing = missing_sentinel(py)?;
+
+            let (unchanged, finished, changed) = last_value_after_finish_update(
+                missing.clone(),
+                false,
+                PyList::empty(py).into_any(),
+            )?;
+            assert!(unchanged.bind(py).is(&missing));
+            assert!(!finished);
+            assert!(!changed);
+
+            let updates = PyList::new(py, [21_i64])?.into_any();
+
+            let (value, finished, changed) =
+                last_value_after_finish_update(missing.clone(), false, updates)?;
+            assert!(changed);
+            assert!(!finished);
+            assert!(!last_value_after_finish_is_available(
+                value.bind(py).clone(),
+                finished,
+                missing.clone(),
+            ));
+
+            let error = last_value_after_finish_get(
+                value.bind(py).clone(),
+                finished,
+                missing.clone(),
+                empty_channel.clone(),
+            )
+            .expect_err("the value is unavailable until finish");
+            assert!(error.is_instance(py, empty_channel.as_any()));
+
+            let (finished, changed) =
+                last_value_after_finish_finish(value.bind(py).clone(), finished, missing.clone());
+            assert!(finished);
+            assert!(changed);
+            let (finished, changed) =
+                last_value_after_finish_finish(value.bind(py).clone(), finished, missing.clone());
+            assert!(finished);
+            assert!(!changed);
+            assert!(last_value_after_finish_is_available(
+                value.bind(py).clone(),
+                finished,
+                missing.clone(),
+            ));
+            assert_eq!(
+                last_value_after_finish_get(
+                    value.bind(py).clone(),
+                    finished,
+                    missing.clone(),
+                    empty_channel.clone(),
+                )?
+                .bind(py)
+                .extract::<i64>()?,
+                21,
+            );
+            assert_eq!(
+                last_value_after_finish_checkpoint(
+                    value.bind(py).clone(),
+                    finished,
+                    missing.clone(),
+                )?
+                .bind(py)
+                .extract::<(i64, bool)>()?,
+                (21, true),
+            );
+
+            let updates = PyList::new(py, [22_i64])?.into_any();
+            let (value, finished, changed) =
+                last_value_after_finish_update(value.bind(py).clone(), finished, updates)?;
+            assert!(changed);
+            assert!(!finished);
+            assert_eq!(value.bind(py).extract::<i64>()?, 22);
+            let error = last_value_after_finish_get(
+                value.bind(py).clone(),
+                finished,
+                missing.clone(),
+                empty_channel.clone(),
+            )
+            .expect_err("a new update clears the finished state");
+            assert!(error.is_instance(py, empty_channel.as_any()));
+
+            let (finished, changed) =
+                last_value_after_finish_finish(value.bind(py).clone(), finished, missing.clone());
+            assert!(finished);
+            assert!(changed);
+
+            let (consumed, finished, changed) =
+                last_value_after_finish_consume(value.bind(py).clone(), finished, missing.clone());
+            assert!(consumed.bind(py).is(&missing));
+            assert!(!finished);
+            assert!(changed);
+            assert!(!last_value_after_finish_is_available(
+                consumed.bind(py).clone(),
+                finished,
+                missing.clone(),
+            ));
+
+            let (finished, changed) = last_value_after_finish_finish(
+                consumed.bind(py).clone(),
+                finished,
+                missing.clone(),
+            );
+            assert!(!finished);
+            assert!(!changed);
+            let error = last_value_after_finish_get(
+                consumed.bind(py).clone(),
+                finished,
+                missing.clone(),
+                empty_channel.clone(),
+            )
+            .expect_err("a consumed channel must be empty");
+            assert!(error.is_instance(py, empty_channel.as_any()));
+
+            let checkpoint = last_value_after_finish_checkpoint(
+                consumed.bind(py).clone(),
+                finished,
+                missing.clone(),
+            )?;
+            assert!(checkpoint.bind(py).is(&missing));
+
+            Ok(())
+        })
+        .expect("LastValueAfterFinish transitions should match the Python channel owner");
+    }
 }
