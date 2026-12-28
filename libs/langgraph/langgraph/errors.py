@@ -298,4 +298,7 @@ def is_invalid_resume(error: BaseException) -> bool:
     or runs a graph that does, so the resume fails and the interrupt can be answered
     again.
     """
+    native = __import__("sys").modules.get("_langgraph_native")
+    if native is not None:
+        return native.errors_is_invalid_resume(error)
     return getattr(error, _INVALID_RESUME, False) is True
