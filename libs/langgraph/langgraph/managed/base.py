@@ -25,10 +25,42 @@ ManagedValueSpec = type[ManagedValue]
 
 
 def is_managed_value(value: Any) -> TypeGuard[ManagedValueSpec]:
-    native = __import__("sys").modules.get("_langgraph_native")
-    if native is not None and hasattr(native, "managed_is_value"):
-        return native.managed_is_value(value, ManagedValue)
-    return isclass(value) and issubclass(value, ManagedValue)
+    if not isclass(value):
+        return False
+    name = "_langgraph_native"
+    modules = __import__("sys").modules
+    native = modules.get(name)
+    if native is None:
+        os = __import__("os")
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            machinery = __import__(
+                "importlib.machinery", fromlist=("EXTENSION_SUFFIXES",)
+            )
+            pathlib = __import__("pathlib")
+            channel_dir = pathlib.Path(__file__).parents[1] / "channels"
+            library = next(
+                (
+                    str(channel_dir / f"{name}{suffix}")
+                    for suffix in machinery.EXTENSION_SUFFIXES
+                    if (channel_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is None:
+            raise ImportError("Juncture native extension is not installed")
+        util = __import__("importlib.util", fromlist=("spec_from_file_location",))
+        spec = util.spec_from_file_location(name, library)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load Juncture native extension from {library}")
+        native = util.module_from_spec(spec)
+        modules[name] = native
+        try:
+            spec.loader.exec_module(native)
+        except BaseException:
+            modules.pop(name, None)
+            raise
+    return native.managed_is_value(value, ManagedValue)
 
 
 ManagedValueMapping = dict[str, ManagedValueSpec]
