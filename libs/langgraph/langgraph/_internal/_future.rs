@@ -1,4 +1,8 @@
-use pyo3::{exceptions::PyAttributeError, prelude::*, types::PyModule, types::PyTuple};
+use pyo3::{
+    exceptions::{PyAssertionError, PyAttributeError},
+    prelude::*,
+    types::{PyModule, PyTuple},
+};
 
 #[pyfunction]
 fn future_get_loop<'py>(py: Python<'py>, future: Bound<'py, PyAny>) -> PyResult<Py<PyAny>> {
@@ -43,17 +47,47 @@ fn future_convert_exception<'py>(
     }
 }
 
+#[pyfunction]
+fn future_set_concurrent_state<'py>(
+    py: Python<'py>,
+    concurrent: Bound<'py, PyAny>,
+    source: Bound<'py, PyAny>,
+) -> PyResult<()> {
+    if !source.getattr("done")?.call0()?.is_truthy()? {
+        return Err(PyAssertionError::new_err(()));
+    }
+    if source.getattr("cancelled")?.call0()?.is_truthy()? {
+        concurrent.call_method0("cancel")?;
+    }
+    if !concurrent
+        .call_method0("set_running_or_notify_cancel")?
+        .is_truthy()?
+    {
+        return Ok(());
+    }
+    let exception = source.call_method0("exception")?;
+    if !exception.is_none() {
+        let converted = future_convert_exception(py, exception)?;
+        concurrent.call_method1("set_exception", (converted.bind(py),))?;
+    } else {
+        let result = source.call_method0("result")?;
+        concurrent.call_method1("set_result", (result,))?;
+    }
+    Ok(())
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(future_get_loop, module)?)?;
     module.add_function(wrap_pyfunction!(future_convert_exception, module)?)?;
+    module.add_function(wrap_pyfunction!(future_set_concurrent_state, module)?)?;
     Ok(())
 }
 
 #[cfg(test)]
 mod tests {
-    use pyo3::{prelude::*, types::PyModule};
+    use pyo3::{exceptions::PyAssertionError, prelude::*, types::PyModule};
 
-    use super::{future_convert_exception, future_get_loop};
+    use super::{future_convert_exception, future_get_loop, future_set_concurrent_state};
 
     #[test]
     fn get_loop_calls_the_method_and_falls_back_only_when_the_attribute_is_missing() {
@@ -155,5 +189,73 @@ mod tests {
             Ok(())
         })
         .expect("future exception conversion should preserve Python semantics");
+    }
+
+    #[test]
+    fn copies_completed_future_results_exceptions_and_cancellation_to_concurrent_future() {
+        Python::initialize();
+        Python::attach(|py| -> PyResult<()> {
+            let values = PyModule::from_code(
+                py,
+                c"import asyncio, concurrent.futures\nloop = asyncio.new_event_loop()\nsource_result = asyncio.Future(loop=loop)\nsource_result.set_result({'value': 7})\nsource_exception = asyncio.Future(loop=loop)\nsource_exception.set_exception(concurrent.futures.CancelledError('cancelled', 3))\nsource_cancelled = asyncio.Future(loop=loop)\nsource_cancelled.cancel()\nsource_pending = asyncio.Future(loop=loop)\ndestination_result = concurrent.futures.Future()\ndestination_exception = concurrent.futures.Future()\ndestination_cancelled = concurrent.futures.Future()\ndestination_cancelled.cancel()\ndestination_for_cancelled_source = concurrent.futures.Future()",
+                c"_future_state_test.py",
+                c"_future_state_test",
+            )?;
+            let destination_result = values.getattr("destination_result")?;
+            future_set_concurrent_state(
+                py,
+                destination_result.clone(),
+                values.getattr("source_result")?,
+            )?;
+            assert_eq!(
+                destination_result
+                    .call_method0("result")?
+                    .get_item("value")?
+                    .extract::<i64>()?,
+                7
+            );
+
+            let destination_exception = values.getattr("destination_exception")?;
+            future_set_concurrent_state(
+                py,
+                destination_exception.clone(),
+                values.getattr("source_exception")?,
+            )?;
+            let converted = destination_exception.call_method0("exception")?;
+            assert!(converted.get_type().is(PyModule::import(py, "asyncio")?.getattr("CancelledError")?));
+            assert_eq!(
+                converted.getattr("args")?.str()?.to_str()?,
+                "('cancelled', 3)"
+            );
+
+            let destination_cancelled = values.getattr("destination_cancelled")?;
+            future_set_concurrent_state(
+                py,
+                destination_cancelled.clone(),
+                values.getattr("source_result")?,
+            )?;
+            assert!(destination_cancelled.call_method0("cancelled")?.is_truthy()?);
+
+            let destination_for_cancelled_source =
+                values.getattr("destination_for_cancelled_source")?;
+            future_set_concurrent_state(
+                py,
+                destination_for_cancelled_source.clone(),
+                values.getattr("source_cancelled")?,
+            )?;
+            assert!(destination_for_cancelled_source
+                .call_method0("cancelled")?
+                .is_truthy()?);
+
+            let error = future_set_concurrent_state(
+                py,
+                values.getattr("destination_for_cancelled_source")?,
+                values.getattr("source_pending")?,
+            )
+            .expect_err("a pending source must trigger the source assertion");
+            assert!(error.is_instance_of::<PyAssertionError>(py));
+            Ok(())
+        })
+        .expect("concurrent future state copying should match Python semantics");
     }
 }
