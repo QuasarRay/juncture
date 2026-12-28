@@ -16,6 +16,9 @@ EAGER_NOT_SUPPORTED = sys.version_info < (3, 12)
 
 
 def _get_loop(fut: asyncio.Future) -> asyncio.AbstractEventLoop:
+    native = sys.modules.get("_langgraph_native")
+    if native is not None:
+        return native.future_get_loop(fut)
     # Tries to call Future.get_loop() if it's available.
     # Otherwise fallbacks to using the old '_loop' property.
     try:
