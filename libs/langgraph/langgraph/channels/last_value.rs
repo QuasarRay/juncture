@@ -15,6 +15,8 @@ mod checkpoint_serde;
 mod checkpoint_serde_owner;
 #[path = "../_internal/_config.rs"]
 mod config;
+#[path = "../constants.rs"]
+mod constants;
 #[path = "../_internal/__init__.rs"]
 mod internal;
 #[path = "../_internal/_cache.rs"]
@@ -199,6 +201,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     utils::register(module)?;
     typing::register(module)?;
     warnings::register(module)?;
+    constants::register(module)?;
     Ok(())
 }
 
