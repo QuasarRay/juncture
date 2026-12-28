@@ -23,6 +23,8 @@ mod message;
 mod runnable;
 #[path = "../graph/state.rs"]
 mod state;
+#[path = "../_internal/_typing.rs"]
+mod typing;
 #[pyfunction]
 fn last_value_update<'py>(
     current: Bound<'py, PyAny>,
@@ -155,5 +157,6 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     checkpoint_record::register(module)?;
     managed::register(module)?;
     managed_base::register(module)?;
+    typing::register(module)?;
     Ok(())
 }
