@@ -35,6 +35,8 @@ mod message;
 mod pregel_log;
 #[path = "../config.rs"]
 mod public_config;
+#[path = "../errors.rs"]
+mod public_errors;
 #[path = "../typing.rs"]
 mod public_typing;
 #[path = "../_internal/_queue.rs"]
@@ -207,6 +209,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     warnings::register(module)?;
     constants::register(module)?;
     public_config::register(module)?;
+    public_errors::register(module)?;
     public_typing::register(module)?;
     Ok(())
 }
