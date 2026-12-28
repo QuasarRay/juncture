@@ -11,6 +11,8 @@ mod checkpoint_cache_redis;
 mod checkpoint_record;
 #[path = "../../../checkpoint/langgraph/checkpoint/serde/jsonplus.rs"]
 mod checkpoint_serde;
+#[path = "../../../checkpoint/langgraph/checkpoint/serde/__init__.rs"]
+mod checkpoint_serde_owner;
 #[path = "../_internal/_config.rs"]
 mod config;
 #[path = "../_internal/__init__.rs"]
@@ -181,6 +183,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     timeout::register(module)?;
     runnable::register(module)?;
     checkpoint_serde::register(module)?;
+    checkpoint_serde_owner::register(module)?;
     checkpoint_cache_redis::register(module)?;
     checkpoint_record::register(module)?;
     managed::register(module)?;
