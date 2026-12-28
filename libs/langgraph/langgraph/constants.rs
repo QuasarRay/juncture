@@ -1,7 +1,7 @@
 use std::ffi::CStr;
 
 use pyo3::{
-    exceptions::PyModuleNotFoundError,
+    exceptions::{PyAttributeError, PyModuleNotFoundError},
     prelude::*,
     types::{PyDict, PyModule, PyTuple},
 };
@@ -68,8 +68,35 @@ def __getattr__(name: str) -> Any:
     raise AttributeError(f"module has no attribute '{name}'")
 "#;
 
+fn warning_category<'py>(
+    py: Python<'py>,
+    parent: &Bound<'py, PyModule>,
+    public_constants: &Bound<'py, PyModule>,
+) -> PyResult<Bound<'py, PyAny>> {
+    match public_constants.getattr("LangGraphDeprecatedSinceV10") {
+        Ok(warning_class) => Ok(warning_class),
+        Err(error) if error.is_instance_of::<PyAttributeError>(py) => {
+            match PyModule::import(py, "langgraph.warnings") {
+                Ok(public_warnings) => public_warnings.getattr("LangGraphDeprecatedSinceV10"),
+                Err(error) if error.is_instance_of::<PyModuleNotFoundError>(py) => parent
+                    .getattr("warnings")?
+                    .getattr("LangGraphDeprecatedSinceV10"),
+                Err(error) => Err(error),
+            }
+        }
+        Err(error) => Err(error),
+    }
+}
+
 pub(crate) fn register(parent: &Bound<'_, PyModule>) -> PyResult<()> {
     let py = parent.py();
+    let warning_class = match PyModule::import(py, "langgraph.constants") {
+        Ok(public_constants) => warning_category(py, parent, &public_constants)?,
+        Err(error) if error.is_instance_of::<PyModuleNotFoundError>(py) => parent
+            .getattr("warnings")?
+            .getattr("LangGraphDeprecatedSinceV10")?,
+        Err(error) => return Err(error),
+    };
     let constants = PyModule::from_code(
         py,
         CONSTANTS_SOURCE,
@@ -77,14 +104,6 @@ pub(crate) fn register(parent: &Bound<'_, PyModule>) -> PyResult<()> {
         c"langgraph.constants",
     )?;
     constants.setattr("__package__", "langgraph")?;
-
-    let warning_class = match PyModule::import(py, "langgraph.constants") {
-        Ok(public_constants) => public_constants.getattr("LangGraphDeprecatedSinceV10")?,
-        Err(error) if error.is_instance_of::<PyModuleNotFoundError>(py) => parent
-            .getattr("warnings")?
-            .getattr("LangGraphDeprecatedSinceV10")?,
-        Err(error) => return Err(error),
-    };
     constants.setattr("LangGraphDeprecatedSinceV10", warning_class.clone())?;
 
     let lookup = PyModule::from_code(
@@ -263,6 +282,31 @@ mod tests {
     }
 
     #[test]
+    fn warning_category_survives_partial_public_constants_initialization() {
+        Python::initialize();
+        Python::attach(|py| -> PyResult<()> {
+            let parent = PyModule::new(py, "_langgraph_native")?;
+            super::super::warnings::register(&parent)?;
+            let partial_constants = PyModule::new(py, "langgraph.constants")?;
+            let actual = super::warning_category(py, &parent, &partial_constants)?;
+            let expected = match PyModule::import(py, "langgraph.warnings") {
+                Ok(public_warnings) => public_warnings.getattr("LangGraphDeprecatedSinceV10")?,
+                Err(error)
+                    if error.is_instance_of::<pyo3::exceptions::PyModuleNotFoundError>(py) =>
+                {
+                    parent
+                        .getattr("warnings")?
+                        .getattr("LangGraphDeprecatedSinceV10")?
+                }
+                Err(error) => return Err(error),
+            };
+            assert!(actual.is(&expected));
+            Ok(())
+        })
+        .expect("a partially initialized public constants module must retain its warning type");
+    }
+
+    #[test]
     fn deprecated_type_aliases_warn_and_return_the_types_module_value() {
         Python::initialize();
         Python::attach(|py| -> PyResult<()> {
@@ -306,7 +350,9 @@ mod tests {
             assert!(resolved_send.is(&send));
             assert_eq!(records.len()?, 1);
             let warning = records.get_item(0)?;
-            assert!(warning.getattr("category")?.is(&extension.getattr("warnings")?.getattr("LangGraphDeprecatedSinceV10")?));
+            assert!(warning
+                .getattr("category")?
+                .is(&constants.getattr("LangGraphDeprecatedSinceV10")?));
             assert!(warning
                 .getattr("message")?
                 .str()?
