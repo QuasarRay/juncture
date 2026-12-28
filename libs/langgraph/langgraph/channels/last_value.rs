@@ -41,6 +41,8 @@ mod state;
 mod timeout;
 #[path = "../_internal/_typing.rs"]
 mod typing;
+#[path = "../utils/__init__.rs"]
+mod utils;
 #[path = "../version.rs"]
 mod version;
 #[pyfunction]
@@ -183,6 +185,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     checkpoint_record::register(module)?;
     managed::register(module)?;
     managed_base::register(module)?;
+    utils::register(module)?;
     typing::register(module)?;
     Ok(())
 }
