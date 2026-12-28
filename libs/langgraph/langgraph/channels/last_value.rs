@@ -33,6 +33,8 @@ mod pregel_log;
 mod retry;
 #[path = "../_internal/_runnable.rs"]
 mod runnable;
+#[path = "../_internal/_scratchpad.rs"]
+mod scratchpad;
 #[path = "../graph/state.rs"]
 mod state;
 #[path = "../_internal/_timeout.rs"]
@@ -170,6 +172,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     internal_constants::register(module)?;
     internal_fields::register(module)?;
     retry::register(module)?;
+    scratchpad::register(module)?;
     internal_cache::register(module)?;
     pregel_log::register(module)?;
     version::register(module)?;
