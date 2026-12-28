@@ -23,6 +23,8 @@ mod managed;
 mod managed_base;
 #[path = "../graph/message.rs"]
 mod message;
+#[path = "../pregel/_log.rs"]
+mod pregel_log;
 #[path = "../_internal/_retry.rs"]
 mod retry;
 #[path = "../_internal/_runnable.rs"]
@@ -159,6 +161,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     config::register(module)?;
     internal_constants::register(module)?;
     retry::register(module)?;
+    pregel_log::register(module)?;
     runnable::register(module)?;
     checkpoint_serde::register(module)?;
     checkpoint_cache_redis::register(module)?;
