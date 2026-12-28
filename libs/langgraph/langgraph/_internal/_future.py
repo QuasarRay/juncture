@@ -99,6 +99,10 @@ def _chain_future(source: AnyFuture, destination: AnyFuture) -> None:
     If destination is cancelled, source gets cancelled too.
     Compatible with both asyncio.Future and concurrent.futures.Future.
     """
+    native = sys.modules.get("_langgraph_native")
+    if native is not None:
+        native.future_chain(source, destination)
+        return
     if not asyncio.isfuture(source) and not isinstance(
         source, concurrent.futures.Future
     ):
