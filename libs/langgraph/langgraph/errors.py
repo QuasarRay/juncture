@@ -42,6 +42,9 @@ class ErrorCode(Enum):
 
 
 def create_error_message(*, message: str, error_code: ErrorCode) -> str:
+    native = __import__("sys").modules.get("_langgraph_native")
+    if native is not None:
+        return native.errors_create_error_message(message, error_code)
     return (
         f"{message}\n"
         "For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/"
