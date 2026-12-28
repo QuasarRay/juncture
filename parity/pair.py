@@ -206,6 +206,7 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         cargo_target = stage / "target"
         environment = os.environ.copy()
         environment["PYO3_PYTHON"] = str(python)
+        environment["PYO3_BUILD_EXTENSION_MODULE"] = "1"
         environment["CARGO_TARGET_DIR"] = str(cargo_target)
         environment["CARGO_NET_OFFLINE"] = "true"
         command = [
