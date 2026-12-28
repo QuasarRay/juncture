@@ -15,6 +15,8 @@ mod checkpoint_serde;
 mod config;
 #[path = "../_internal/__init__.rs"]
 mod internal;
+#[path = "../_internal/_cache.rs"]
+mod internal_cache;
 #[path = "../_internal/_constants.rs"]
 mod internal_constants;
 #[path = "../managed/is_last_step.rs"]
@@ -163,6 +165,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     config::register(module)?;
     internal_constants::register(module)?;
     retry::register(module)?;
+    internal_cache::register(module)?;
     pregel_log::register(module)?;
     version::register(module)?;
     runnable::register(module)?;
