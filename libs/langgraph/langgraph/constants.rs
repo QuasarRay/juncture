@@ -1,6 +1,10 @@
 use std::ffi::CStr;
 
-use pyo3::{prelude::*, types::PyDict, types::PyModule, types::PyTuple};
+use pyo3::{
+    exceptions::PyModuleNotFoundError,
+    prelude::*,
+    types::{PyDict, PyModule, PyTuple},
+};
 
 const CONSTANTS_SOURCE: &CStr = cr#"
 from __future__ import annotations
@@ -74,9 +78,13 @@ pub(crate) fn register(parent: &Bound<'_, PyModule>) -> PyResult<()> {
     )?;
     constants.setattr("__package__", "langgraph")?;
 
-    let warning_class = parent
-        .getattr("warnings")?
-        .getattr("LangGraphDeprecatedSinceV10")?;
+    let warning_class = match PyModule::import(py, "langgraph.constants") {
+        Ok(public_constants) => public_constants.getattr("LangGraphDeprecatedSinceV10")?,
+        Err(error) if error.is_instance_of::<PyModuleNotFoundError>(py) => parent
+            .getattr("warnings")?
+            .getattr("LangGraphDeprecatedSinceV10")?,
+        Err(error) => return Err(error),
+    };
     constants.setattr("LangGraphDeprecatedSinceV10", warning_class.clone())?;
 
     let lookup = PyModule::from_code(
