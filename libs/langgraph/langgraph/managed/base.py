@@ -38,12 +38,16 @@ def is_managed_value(value: Any) -> TypeGuard[ManagedValueSpec]:
                 "importlib.machinery", fromlist=("EXTENSION_SUFFIXES",)
             )
             pathlib = __import__("pathlib")
-            channel_dir = pathlib.Path(__file__).parents[1] / "channels"
+            native_dirs = (
+                pathlib.Path(__file__).parents[1] / ".native",
+                pathlib.Path(__file__).parents[1] / "channels",
+            )
             library = next(
                 (
-                    str(channel_dir / f"{name}{suffix}")
+                    str(native_dir / f"{name}{suffix}")
+                    for native_dir in native_dirs
                     for suffix in machinery.EXTENSION_SUFFIXES
-                    if (channel_dir / f"{name}{suffix}").is_file()
+                    if (native_dir / f"{name}{suffix}").is_file()
                 ),
                 None,
             )

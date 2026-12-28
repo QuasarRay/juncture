@@ -30,12 +30,14 @@ class RedisCache(BaseCache[ValueT]):
 
     def _make_key(self, ns: Namespace, key: str) -> str:
         """Create a Redis key from namespace and key."""
+
         def load_native() -> Any | None:
             import importlib.machinery
             import importlib.util
             import os
             import pathlib
             import sys
+
             name = "_langgraph_native"
             native = sys.modules.get(name)
             if native is not None:
@@ -45,10 +47,14 @@ class RedisCache(BaseCache[ValueT]):
                 langgraph = importlib.import_module("langgraph")
                 library = next(
                     (
-                        str(pathlib.Path(root) / "channels" / f"{name}{suffix}")
+                        str(native_dir / f"{name}{suffix}")
                         for root in langgraph.__path__
+                        for native_dir in (
+                            pathlib.Path(root) / ".native",
+                            pathlib.Path(root) / "channels",
+                        )
                         for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                        if (pathlib.Path(root) / "channels" / f"{name}{suffix}").is_file()
+                        if (native_dir / f"{name}{suffix}").is_file()
                     ),
                     None,
                 )
@@ -65,6 +71,7 @@ class RedisCache(BaseCache[ValueT]):
                 sys.modules.pop(name, None)
                 raise
             return native
+
         native = load_native()
         if native is not None and hasattr(native, "cache_redis_make_key"):
             return native.cache_redis_make_key(self.prefix, tuple(ns), key)
@@ -74,12 +81,14 @@ class RedisCache(BaseCache[ValueT]):
 
     def _parse_key(self, redis_key: str) -> tuple[Namespace, str]:
         """Parse a Redis key back to namespace and key."""
+
         def load_native() -> Any | None:
             import importlib.machinery
             import importlib.util
             import os
             import pathlib
             import sys
+
             name = "_langgraph_native"
             native = sys.modules.get(name)
             if native is not None:
@@ -89,10 +98,14 @@ class RedisCache(BaseCache[ValueT]):
                 langgraph = importlib.import_module("langgraph")
                 library = next(
                     (
-                        str(pathlib.Path(root) / "channels" / f"{name}{suffix}")
+                        str(native_dir / f"{name}{suffix}")
                         for root in langgraph.__path__
+                        for native_dir in (
+                            pathlib.Path(root) / ".native",
+                            pathlib.Path(root) / "channels",
+                        )
                         for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                        if (pathlib.Path(root) / "channels" / f"{name}{suffix}").is_file()
+                        if (native_dir / f"{name}{suffix}").is_file()
                     ),
                     None,
                 )
@@ -109,6 +122,7 @@ class RedisCache(BaseCache[ValueT]):
                 sys.modules.pop(name, None)
                 raise
             return native
+
         native = load_native()
         if native is not None and hasattr(native, "cache_redis_parse_key"):
             namespace, key = native.cache_redis_parse_key(self.prefix, redis_key)

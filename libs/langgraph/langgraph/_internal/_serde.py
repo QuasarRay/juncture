@@ -35,7 +35,6 @@ _warned_allowlist_unsupported = False
 logger = logging.getLogger(__name__)
 
 
-
 def _supports_checkpointer_allowlist() -> bool:
     return hasattr(BaseCheckpointSaver, "with_allowlist")
 
@@ -153,10 +152,14 @@ def _collect_from_type(
         if native is None:
             library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
             if library is None:
-                native_dir = Path(__file__).parents[1] / "channels"
+                native_dirs = (
+                    Path(__file__).parents[1] / ".native",
+                    Path(__file__).parents[1] / "channels",
+                )
                 library = next(
                     (
                         str(native_dir / f"{name}{suffix}")
+                        for native_dir in native_dirs
                         for suffix in importlib.machinery.EXTENSION_SUFFIXES
                         if (native_dir / f"{name}{suffix}").is_file()
                     ),
@@ -167,7 +170,9 @@ def _collect_from_type(
             else:
                 spec = importlib.util.spec_from_file_location(name, library)
                 if spec is None or spec.loader is None:
-                    raise ImportError(f"Cannot load Juncture native extension from {library}")
+                    raise ImportError(
+                        f"Cannot load Juncture native extension from {library}"
+                    )
                 native = importlib.util.module_from_spec(spec)
                 sys.modules[name] = native
                 try:

@@ -208,10 +208,14 @@ def add_messages(
     if name not in sys.modules:
         library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
         if library is None:
-            native_dir = Path(__file__).parents[1] / "channels"
+            native_dirs = (
+                Path(__file__).parents[1] / ".native",
+                Path(__file__).parents[1] / "channels",
+            )
             library = next(
                 (
                     str(native_dir / f"{name}{suffix}")
+                    for native_dir in native_dirs
                     for suffix in importlib.machinery.EXTENSION_SUFFIXES
                     if (native_dir / f"{name}{suffix}").is_file()
                 ),
@@ -353,10 +357,14 @@ def _add_messages_indexed(
     if name not in sys.modules:
         library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
         if library is None:
-            native_dir = Path(__file__).parents[1] / "channels"
+            native_dirs = (
+                Path(__file__).parents[1] / ".native",
+                Path(__file__).parents[1] / "channels",
+            )
             library = next(
                 (
                     str(native_dir / f"{name}{suffix}")
+                    for native_dir in native_dirs
                     for suffix in importlib.machinery.EXTENSION_SUFFIXES
                     if (native_dir / f"{name}{suffix}").is_file()
                 ),

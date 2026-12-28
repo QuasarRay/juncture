@@ -136,6 +136,7 @@ def _get_overwrite(value: Any) -> tuple[bool, Any]:
       types.
     """
     import sys
+
     native = sys.modules.get("_langgraph_native")
     if native is not None:
         return native.binary_operator_get_overwrite(value, Overwrite, dict, OVERWRITE)
@@ -183,11 +184,16 @@ class BinaryOperatorAggregate(Generic[Value], BaseChannel[Value, Value, Value]):
         if name not in sys.modules:
             library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
             if library is None:
+                native_dirs = (
+                    Path(__file__).resolve().parents[1] / ".native",
+                    Path(__file__).parent,
+                )
                 library = next(
                     (
-                        str(Path(__file__).with_name(f"{name}{suffix}"))
+                        str(native_dir / f"{name}{suffix}")
+                        for native_dir in native_dirs
                         for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                        if Path(__file__).with_name(f"{name}{suffix}").is_file()
+                        if (native_dir / f"{name}{suffix}").is_file()
                     ),
                     None,
                 )

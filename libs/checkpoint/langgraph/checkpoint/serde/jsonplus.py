@@ -82,7 +82,6 @@ def _warn_once(
     logger.warning(msg, *args)
 
 
-
 def _reconstruction_fallback(tup: Any, exc: Exception) -> Any:
     """Return the serialized payload of an object that could not be rebuilt.
 
@@ -303,6 +302,7 @@ class JsonPlusSerializer(SerializerProtocol):
             import os
             import pathlib
             import sys
+
             name = "_langgraph_native"
             native = sys.modules.get(name)
             if native is not None:
@@ -312,10 +312,14 @@ class JsonPlusSerializer(SerializerProtocol):
                 langgraph = importlib.import_module("langgraph")
                 library = next(
                     (
-                        str(pathlib.Path(root) / "channels" / f"{name}{suffix}")
+                        str(native_dir / f"{name}{suffix}")
                         for root in langgraph.__path__
+                        for native_dir in (
+                            pathlib.Path(root) / ".native",
+                            pathlib.Path(root) / "channels",
+                        )
                         for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                        if (pathlib.Path(root) / "channels" / f"{name}{suffix}").is_file()
+                        if (native_dir / f"{name}{suffix}").is_file()
                     ),
                     None,
                 )
@@ -332,6 +336,7 @@ class JsonPlusSerializer(SerializerProtocol):
                 sys.modules.pop(name, None)
                 raise
             return native
+
         if obj is None:
             if (native := load_native()) is not None and hasattr(
                 native, "checkpoint_serde_dump_null"
@@ -395,6 +400,7 @@ class JsonPlusSerializer(SerializerProtocol):
             import os
             import pathlib
             import sys
+
             name = "_langgraph_native"
             native = sys.modules.get(name)
             if native is not None:
@@ -404,10 +410,14 @@ class JsonPlusSerializer(SerializerProtocol):
                 langgraph = importlib.import_module("langgraph")
                 library = next(
                     (
-                        str(pathlib.Path(root) / "channels" / f"{name}{suffix}")
+                        str(native_dir / f"{name}{suffix}")
                         for root in langgraph.__path__
+                        for native_dir in (
+                            pathlib.Path(root) / ".native",
+                            pathlib.Path(root) / "channels",
+                        )
                         for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                        if (pathlib.Path(root) / "channels" / f"{name}{suffix}").is_file()
+                        if (native_dir / f"{name}{suffix}").is_file()
                     ),
                     None,
                 )
@@ -424,6 +434,7 @@ class JsonPlusSerializer(SerializerProtocol):
                 sys.modules.pop(name, None)
                 raise
             return native
+
         type_, data_ = data
         if type_ == "null":
             if (native := load_native()) is not None and hasattr(
@@ -748,6 +759,7 @@ def _create_msgpack_ext_hook(
         import os
         import pathlib
         import sys
+
         name = "_langgraph_native"
         native = sys.modules.get(name)
         if native is not None:
@@ -757,10 +769,14 @@ def _create_msgpack_ext_hook(
             langgraph = importlib.import_module("langgraph")
             library = next(
                 (
-                    str(pathlib.Path(root) / "channels" / f"{name}{suffix}")
+                    str(native_dir / f"{name}{suffix}")
                     for root in langgraph.__path__
+                    for native_dir in (
+                        pathlib.Path(root) / ".native",
+                        pathlib.Path(root) / "channels",
+                    )
                     for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                    if (pathlib.Path(root) / "channels" / f"{name}{suffix}").is_file()
+                    if (native_dir / f"{name}{suffix}").is_file()
                 ),
                 None,
             )
@@ -777,11 +793,14 @@ def _create_msgpack_ext_hook(
             sys.modules.pop(name, None)
             raise
         return native
+
     native_allowlist_contains: Any | None = None
     native_allowed_entries: list[tuple[str, str]] = []
     if isinstance(allowed_modules, set):
         native = load_native()
-        if native is not None and hasattr(native, "checkpoint_serde_allowlist_contains"):
+        if native is not None and hasattr(
+            native, "checkpoint_serde_allowlist_contains"
+        ):
             native_allowlist_contains = native.checkpoint_serde_allowlist_contains
             native_allowed_entries = [
                 (entry[0], entry[1]) for entry in allowed_modules if len(entry) == 2

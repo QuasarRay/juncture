@@ -139,6 +139,7 @@ def copy_checkpoint(checkpoint: Checkpoint) -> Checkpoint:
         import os
         import pathlib
         import sys
+
         name = "_langgraph_native"
         native = sys.modules.get(name)
         if native is not None:
@@ -148,10 +149,14 @@ def copy_checkpoint(checkpoint: Checkpoint) -> Checkpoint:
             langgraph = importlib.import_module("langgraph")
             library = next(
                 (
-                    str(pathlib.Path(root) / "channels" / f"{name}{suffix}")
+                    str(native_dir / f"{name}{suffix}")
                     for root in langgraph.__path__
+                    for native_dir in (
+                        pathlib.Path(root) / ".native",
+                        pathlib.Path(root) / "channels",
+                    )
                     for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                    if (pathlib.Path(root) / "channels" / f"{name}{suffix}").is_file()
+                    if (native_dir / f"{name}{suffix}").is_file()
                 ),
                 None,
             )
@@ -168,6 +173,7 @@ def copy_checkpoint(checkpoint: Checkpoint) -> Checkpoint:
             sys.modules.pop(name, None)
             raise
         return native
+
     native = load_native()
     if native is not None and hasattr(native, "checkpoint_record_copy"):
         return native.checkpoint_record_copy(checkpoint)

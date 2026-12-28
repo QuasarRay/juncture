@@ -129,7 +129,6 @@ def _warn_invalid_state_schema(schema: type[Any] | Any) -> None:
     )
 
 
-
 def _get_node_name(node: StateNode[Any, ContextT]) -> str:
     try:
         return getattr(node, "__name__", node.__class__.__name__)
@@ -1333,7 +1332,11 @@ class StateGraph(Generic[StateT, ContextT, InputT, OutputT]):
                 channel_names.append(ROOT)
             else:
                 channel_names.append(
-                    [key for key, value in schema.items() if not is_managed_value(value)]
+                    [
+                        key
+                        for key, value in schema.items()
+                        if not is_managed_value(value)
+                    ]
                 )
         output_channels, stream_channels = channel_names
         # Apply builder defaults to node specs. Per-node values always win.
@@ -1881,19 +1884,16 @@ def _get_channels(
     if name not in sys.modules:
         library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
         if library is None:
+            native_dirs = (
+                Path(__file__).resolve().parents[1] / ".native",
+                Path(__file__).resolve().parents[1] / "channels",
+            )
             library = next(
                 (
-                    str(
-                        Path(__file__).resolve().parents[1]
-                        / "channels"
-                        / f"{name}{suffix}"
-                    )
+                    str(native_dir / f"{name}{suffix}")
+                    for native_dir in native_dirs
                     for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                    if (
-                        Path(__file__).resolve().parents[1]
-                        / "channels"
-                        / f"{name}{suffix}"
-                    ).is_file()
+                    if (native_dir / f"{name}{suffix}").is_file()
                 ),
                 None,
             )

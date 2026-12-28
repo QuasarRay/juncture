@@ -112,21 +112,27 @@ def _merge_metadata(
     keep the two in sync. Unlike lc-core, this copies mapping values one level
     (intentionally more defensive — do not "simplify" back to a shared ref).
     """
+
     def get_native() -> Any | None:
         import importlib.machinery
         import importlib.util
         import os
         import sys
         from pathlib import Path
+
         name = "_langgraph_native"
         if name in sys.modules:
             return sys.modules[name]
         library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
         if library is None:
-            native_dir = Path(__file__).parents[1] / "channels"
+            native_dirs = (
+                Path(__file__).parents[1] / ".native",
+                Path(__file__).parents[1] / "channels",
+            )
             library = next(
                 (
                     str(native_dir / f"{name}{suffix}")
+                    for native_dir in native_dirs
                     for suffix in importlib.machinery.EXTENSION_SUFFIXES
                     if (native_dir / f"{name}{suffix}").is_file()
                 ),
@@ -145,6 +151,7 @@ def _merge_metadata(
             sys.modules.pop(name, None)
             raise
         return module
+
     native = get_native()
     if native is not None:
         return native.config_merge_metadata(base, new)
@@ -169,21 +176,27 @@ def _merge_callbacks(base: Callbacks, new: Callbacks) -> Callbacks:
 
     Six cases total (3 base types x 2 non-None new types).
     """
+
     def get_native() -> Any | None:
         import importlib.machinery
         import importlib.util
         import os
         import sys
         from pathlib import Path
+
         name = "_langgraph_native"
         if name in sys.modules:
             return sys.modules[name]
         library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
         if library is None:
-            native_dir = Path(__file__).parents[1] / "channels"
+            native_dirs = (
+                Path(__file__).parents[1] / ".native",
+                Path(__file__).parents[1] / "channels",
+            )
             library = next(
                 (
                     str(native_dir / f"{name}{suffix}")
+                    for native_dir in native_dirs
                     for suffix in importlib.machinery.EXTENSION_SUFFIXES
                     if (native_dir / f"{name}{suffix}").is_file()
                 ),
@@ -202,6 +215,7 @@ def _merge_callbacks(base: Callbacks, new: Callbacks) -> Callbacks:
             sys.modules.pop(name, None)
             raise
         return module
+
     if new is None:
         return base
     if base is None:
@@ -242,7 +256,6 @@ def _merge_callbacks(base: Callbacks, new: Callbacks) -> Callbacks:
     raise NotImplementedError(f"Unsupported callback types: {type(base)}, {type(new)}")
 
 
-
 def merge_configs(*configs: RunnableConfig | None) -> RunnableConfig:
     """Merge multiple configs into one.
 
@@ -252,21 +265,27 @@ def merge_configs(*configs: RunnableConfig | None) -> RunnableConfig:
     Returns:
         RunnableConfig: The merged config.
     """
+
     def get_native() -> Any | None:
         import importlib.machinery
         import importlib.util
         import os
         import sys
         from pathlib import Path
+
         name = "_langgraph_native"
         if name in sys.modules:
             return sys.modules[name]
         library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
         if library is None:
-            native_dir = Path(__file__).parents[1] / "channels"
+            native_dirs = (
+                Path(__file__).parents[1] / ".native",
+                Path(__file__).parents[1] / "channels",
+            )
             library = next(
                 (
                     str(native_dir / f"{name}{suffix}")
+                    for native_dir in native_dirs
                     for suffix in importlib.machinery.EXTENSION_SUFFIXES
                     if (native_dir / f"{name}{suffix}").is_file()
                 ),
@@ -285,6 +304,7 @@ def merge_configs(*configs: RunnableConfig | None) -> RunnableConfig:
             sys.modules.pop(name, None)
             raise
         return module
+
     base: RunnableConfig = {}
     # Even though the keys aren't literals, this is correct
     # because both dicts are the same type
@@ -403,15 +423,20 @@ def get_callback_manager_for_config(
         import os
         import sys
         from pathlib import Path
+
         name = "_langgraph_native"
         if name in sys.modules:
             return sys.modules[name]
         library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
         if library is None:
-            native_dir = Path(__file__).parents[1] / "channels"
+            native_dirs = (
+                Path(__file__).parents[1] / ".native",
+                Path(__file__).parents[1] / "channels",
+            )
             library = next(
                 (
                     str(native_dir / f"{name}{suffix}")
+                    for native_dir in native_dirs
                     for suffix in importlib.machinery.EXTENSION_SUFFIXES
                     if (native_dir / f"{name}{suffix}").is_file()
                 ),
@@ -430,6 +455,7 @@ def get_callback_manager_for_config(
             sys.modules.pop(name, None)
             raise
         return module
+
     native = get_native()
     if native is None:
         raise ImportError("Juncture native extension is not installed")
@@ -450,21 +476,27 @@ def get_async_callback_manager_for_config(
     Returns:
         AsyncCallbackManager: The async callback manager.
     """
+
     def get_native() -> Any | None:
         import importlib.machinery
         import importlib.util
         import os
         import sys
         from pathlib import Path
+
         name = "_langgraph_native"
         if name in sys.modules:
             return sys.modules[name]
         library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
         if library is None:
-            native_dir = Path(__file__).parents[1] / "channels"
+            native_dirs = (
+                Path(__file__).parents[1] / ".native",
+                Path(__file__).parents[1] / "channels",
+            )
             library = next(
                 (
                     str(native_dir / f"{name}{suffix}")
+                    for native_dir in native_dirs
                     for suffix in importlib.machinery.EXTENSION_SUFFIXES
                     if (native_dir / f"{name}{suffix}").is_file()
                 ),
@@ -483,6 +515,7 @@ def get_async_callback_manager_for_config(
             sys.modules.pop(name, None)
             raise
         return module
+
     native = get_native()
     if native is None:
         raise ImportError("Juncture native extension is not installed")
@@ -524,6 +557,7 @@ def ensure_config(*configs: RunnableConfig | None) -> RunnableConfig:
             },
         )
         inherited_tags.update(empty["tags"])
+
     # An explicit config that supplies its own checkpoint coordinate (a
     # thread_id, or any checkpoint_ns/checkpoint_id/checkpoint_map) is addressing
     # its own checkpoint lineage, so drop the inherited ambient configurable
@@ -539,15 +573,20 @@ def ensure_config(*configs: RunnableConfig | None) -> RunnableConfig:
         import os
         import sys
         from pathlib import Path
+
         name = "_langgraph_native"
         if name in sys.modules:
             return sys.modules[name]
         library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
         if library is None:
-            native_dir = Path(__file__).parents[1] / "channels"
+            native_dirs = (
+                Path(__file__).parents[1] / ".native",
+                Path(__file__).parents[1] / "channels",
+            )
             library = next(
                 (
                     str(native_dir / f"{name}{suffix}")
+                    for native_dir in native_dirs
                     for suffix in importlib.machinery.EXTENSION_SUFFIXES
                     if (native_dir / f"{name}{suffix}").is_file()
                 ),
@@ -566,6 +605,7 @@ def ensure_config(*configs: RunnableConfig | None) -> RunnableConfig:
             sys.modules.pop(name, None)
             raise
         return module
+
     native = get_native()
     if empty.get(CONF):
         for config in configs:
