@@ -47,6 +47,8 @@ mod typing;
 mod utils;
 #[path = "../version.rs"]
 mod version;
+#[path = "../warnings.rs"]
+mod warnings;
 #[pyfunction]
 fn last_value_update<'py>(
     current: Bound<'py, PyAny>,
@@ -190,6 +192,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     managed_base::register(module)?;
     utils::register(module)?;
     typing::register(module)?;
+    warnings::register(module)?;
     Ok(())
 }
 
