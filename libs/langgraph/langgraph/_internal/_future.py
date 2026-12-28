@@ -50,6 +50,10 @@ def _set_concurrent_future_state(
     source: AnyFuture,
 ) -> None:
     """Copy state from a future to a concurrent.futures.Future."""
+    native = sys.modules.get("_langgraph_native")
+    if native is not None:
+        native.future_set_concurrent_state(concurrent, source)
+        return
     assert source.done()
     if source.cancelled():
         concurrent.cancel()
