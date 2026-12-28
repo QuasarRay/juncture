@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="2.621" timestamp="2026-12-28T11:21:43.511414+11:00" hostname="astral"><testcase classname="tests.integration.test_update_state" name="test_update_state_sync" time="2.601" /></testsuite></testsuites>
