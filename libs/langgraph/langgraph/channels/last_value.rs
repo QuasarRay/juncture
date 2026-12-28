@@ -19,6 +19,8 @@ mod internal;
 mod internal_cache;
 #[path = "../_internal/_constants.rs"]
 mod internal_constants;
+#[path = "../_internal/_fields.rs"]
+mod internal_fields;
 #[path = "../managed/is_last_step.rs"]
 mod managed;
 #[path = "../managed/base.rs"]
@@ -166,6 +168,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     state::register(module)?;
     config::register(module)?;
     internal_constants::register(module)?;
+    internal_fields::register(module)?;
     retry::register(module)?;
     internal_cache::register(module)?;
     pregel_log::register(module)?;
