@@ -287,6 +287,10 @@ _INVALID_RESUME = "_langgraph_invalid_resume"
 
 
 def _mark_invalid_resume(error: BaseException) -> None:
+    native = __import__("sys").modules.get("_langgraph_native")
+    if native is not None:
+        native.errors_mark_invalid_resume(error)
+        return
     setattr(error, _INVALID_RESUME, True)
 
 
