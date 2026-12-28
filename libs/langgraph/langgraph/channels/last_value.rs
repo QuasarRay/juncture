@@ -31,6 +31,8 @@ mod managed_base;
 mod message;
 #[path = "../pregel/_log.rs"]
 mod pregel_log;
+#[path = "../_internal/_queue.rs"]
+mod queue;
 #[path = "../_internal/_replay.rs"]
 mod replay;
 #[path = "../_internal/_retry.rs"]
@@ -181,6 +183,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     internal_fields::register(module)?;
     retry::register(module)?;
     replay::register(module)?;
+    queue::register(module)?;
     scratchpad::register(module)?;
     internal_cache::register(module)?;
     pregel_log::register(module)?;
