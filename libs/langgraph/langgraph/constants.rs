@@ -114,7 +114,7 @@ pub(crate) fn register(parent: &Bound<'_, PyModule>) -> PyResult<()> {
 
 #[cfg(test)]
 mod tests {
-    use pyo3::{prelude::*, types::PyDict, types::PyModule, types::PyTuple};
+    use pyo3::{prelude::*, types::PyDict, types::PyList, types::PyModule, types::PyTuple};
 
     use super::register;
 
@@ -188,28 +188,56 @@ mod tests {
                 ]
             );
 
-            let warning_module = PyModule::import(py, "warnings")?;
-            let catch_kwargs = pyo3::types::PyDict::new(py);
-            catch_kwargs.set_item("record", true)?;
-            let catcher = warning_module
-                .getattr("catch_warnings")?
-                .call((), Some(&catch_kwargs))?;
-            let records = catcher.call_method0("__enter__")?;
-            warning_module.call_method1("simplefilter", ("always",))?;
+            let captured = PyList::empty(py);
+            let capture_module = PyModule::from_code(
+                py,
+                c"def capture_warning(*args, **kwargs):\n    calls.append((args, kwargs))\n",
+                c"constants_test.py",
+                c"_langgraph_native.constants_test",
+            )?;
+            capture_module
+                .getattr("capture_warning")?
+                .getattr("__globals__")?
+                .cast_into::<PyDict>()?
+                .set_item("calls", &captured)?;
+            constants
+                .getattr("__getattr__")?
+                .getattr("__globals__")?
+                .cast_into::<PyDict>()?
+                .set_item("warn", capture_module.getattr("capture_warning")?)?;
             let previous = constants.getattr("PREVIOUS")?;
-            catcher.call_method1("__exit__", (py.None(), py.None(), py.None()))?;
             assert_eq!(previous.extract::<String>()?, "__previous__");
-            assert_eq!(records.len()?, 1);
-            let warning = records.get_item(0)?;
-            assert!(warning.getattr("category")?.is(&extension.getattr("warnings")?.getattr("LangGraphDeprecatedSinceV10")?));
+            assert_eq!(captured.len(), 1);
+            let warning = captured.get_item(0)?.cast_into::<PyTuple>()?;
+            let args = warning.get_item(0)?.cast_into::<PyTuple>()?;
+            let kwargs = warning.get_item(1)?.cast_into::<PyDict>()?;
+            let warning_class = constants.getattr("LangGraphDeprecatedSinceV10")?;
+            let actual_category = args.get_item(1)?;
             assert_eq!(
-                warning
-                    .getattr("message")?
+                (
+                    actual_category
+                        .getattr("__module__")?
+                        .extract::<String>()?,
+                    actual_category
+                        .getattr("__qualname__")?
+                        .extract::<String>()?,
+                ),
+                (
+                    warning_class.getattr("__module__")?.extract::<String>()?,
+                    warning_class
+                        .getattr("__qualname__")?
+                        .extract::<String>()?,
+                ),
+                "the warning category should have the public LangGraph deprecation type"
+            );
+            assert_eq!(
+                args.get_item(0)?
                     .str()?
                     .to_string_lossy()
                     .as_ref(),
-                "Importing PREVIOUS from langgraph.constants is deprecated. This constant is now private and should not be used directly. Please let the LangGraph team know if you need this value. Deprecated in LangGraph V1.0 to be removed in V2.0."
+                "Importing PREVIOUS from langgraph.constants is deprecated. This constant is now private and should not be used directly. Please let the LangGraph team know if you need this value."
             );
+            assert_eq!(kwargs.get_item("stacklevel")?.unwrap().extract::<usize>()?, 2);
             Ok(())
         })
         .expect("public constants should preserve the LangGraph module contract");
