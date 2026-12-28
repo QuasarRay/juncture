@@ -1,7 +1,7 @@
 use pyo3::{
-    exceptions::{PyAssertionError, PyAttributeError},
+    exceptions::{PyAssertionError, PyAttributeError, PyTypeError},
     prelude::*,
-    types::{PyModule, PyTuple},
+    types::{PyCFunction, PyDict, PyModule, PyTuple},
 };
 
 #[pyfunction]
@@ -106,20 +106,181 @@ fn future_copy_state<'py>(
     Ok(())
 }
 
+#[pyfunction]
+fn future_chain<'py>(
+    py: Python<'py>,
+    source: Bound<'py, PyAny>,
+    destination: Bound<'py, PyAny>,
+) -> PyResult<()> {
+    let asyncio = PyModule::import(py, "asyncio")?;
+    let source_is_asyncio = asyncio
+        .getattr("isfuture")?
+        .call1((source.clone(),))?
+        .is_truthy()?;
+    let concurrent_futures = PyModule::import(py, "concurrent.futures")?;
+    let concurrent_future = concurrent_futures.getattr("Future")?;
+    if !source_is_asyncio && !source.is_instance(&concurrent_future)? {
+        return Err(PyTypeError::new_err(
+            "A future is required for source argument",
+        ));
+    }
+
+    let destination_is_asyncio = asyncio
+        .getattr("isfuture")?
+        .call1((destination.clone(),))?
+        .is_truthy()?;
+    if !destination_is_asyncio && !destination.is_instance(&concurrent_future)? {
+        return Err(PyTypeError::new_err(
+            "A future is required for destination argument",
+        ));
+    }
+
+    let source_loop = if source_is_asyncio {
+        Some(future_get_loop(py, source.clone())?)
+    } else {
+        None
+    };
+    let destination_loop = if destination_is_asyncio {
+        Some(future_get_loop(py, destination.clone())?)
+    } else {
+        None
+    };
+    let asyncio: Py<PyAny> = asyncio.into_any().unbind();
+
+    let asyncio_for_set_state = asyncio.clone_ref(py);
+    let set_state = PyCFunction::new_closure(
+        py,
+        Some(c"_future_set_state"),
+        None,
+        move |arguments: &Bound<'_, PyTuple>,
+              _kwargs: Option<&Bound<'_, PyDict>>|
+              -> PyResult<()> {
+            let py = arguments.py();
+            let future = arguments.get_item(0)?;
+            let other = arguments.get_item(1)?;
+            let is_asyncio_future = asyncio_for_set_state
+                .bind(py)
+                .getattr("isfuture")?
+                .call1((future.clone(),))?
+                .is_truthy()?;
+            if is_asyncio_future {
+                future_copy_state(py, other, future)?;
+            } else {
+                future_set_concurrent_state(py, future, other)?;
+            }
+            Ok(())
+        },
+    )?;
+    let set_state: Py<PyAny> = set_state.into_any().unbind();
+
+    let source_for_check = source.clone().unbind();
+    let source_loop_for_check = source_loop.as_ref().map(|value| value.clone_ref(py));
+    let destination_loop_for_check = destination_loop.as_ref().map(|value| value.clone_ref(py));
+    let check_cancel = PyCFunction::new_closure(
+        py,
+        Some(c"_future_check_cancel"),
+        None,
+        move |arguments: &Bound<'_, PyTuple>,
+              _kwargs: Option<&Bound<'_, PyDict>>|
+              -> PyResult<()> {
+            let py = arguments.py();
+            let destination = arguments.get_item(0)?;
+            if destination.call_method0("cancelled")?.is_truthy()? {
+                let same_loop = source_loop_for_check
+                    .as_ref()
+                    .zip(destination_loop_for_check.as_ref())
+                    .is_some_and(|(source_loop, destination_loop)| {
+                        source_loop.bind(py).is(destination_loop.bind(py))
+                    });
+                if source_loop_for_check.is_none() || same_loop {
+                    source_for_check.bind(py).call_method0("cancel")?;
+                } else if let Some(source_loop) = source_loop_for_check.as_ref() {
+                    let cancel = source_for_check.bind(py).getattr("cancel")?;
+                    source_loop
+                        .bind(py)
+                        .call_method1("call_soon_threadsafe", (cancel,))?;
+                }
+            }
+            Ok(())
+        },
+    )?;
+    let check_cancel: Py<PyAny> = check_cancel.into_any().unbind();
+
+    let destination_for_state = destination.clone().unbind();
+    let destination_loop_for_state = destination_loop.as_ref().map(|value| value.clone_ref(py));
+    let source_loop_for_state = source_loop.as_ref().map(|value| value.clone_ref(py));
+    let set_state_for_call = set_state.clone_ref(py);
+    let call_set_state = PyCFunction::new_closure(
+        py,
+        Some(c"_future_call_set_state"),
+        None,
+        move |arguments: &Bound<'_, PyTuple>,
+              _kwargs: Option<&Bound<'_, PyDict>>|
+              -> PyResult<()> {
+            let py = arguments.py();
+            let source = arguments.get_item(0)?;
+            let destination = destination_for_state.bind(py);
+            if destination.call_method0("cancelled")?.is_truthy()?
+                && let Some(destination_loop) = destination_loop_for_state.as_ref()
+                && destination_loop
+                    .bind(py)
+                    .call_method0("is_closed")?
+                    .is_truthy()?
+            {
+                return Ok(());
+            }
+
+            let same_loop = source_loop_for_state
+                .as_ref()
+                .zip(destination_loop_for_state.as_ref())
+                .is_some_and(|(source_loop, destination_loop)| {
+                    source_loop.bind(py).is(destination_loop.bind(py))
+                });
+            if destination_loop_for_state.is_none() || same_loop {
+                set_state_for_call.bind(py).call1((destination, source))?;
+            } else if let Some(destination_loop) = destination_loop_for_state.as_ref() {
+                if destination_loop
+                    .bind(py)
+                    .call_method0("is_closed")?
+                    .is_truthy()?
+                {
+                    return Ok(());
+                }
+                destination_loop.bind(py).call_method1(
+                    "call_soon_threadsafe",
+                    (set_state_for_call.bind(py), destination, source),
+                )?;
+            }
+            Ok(())
+        },
+    )?;
+    let call_set_state: Py<PyAny> = call_set_state.into_any().unbind();
+
+    destination.call_method1("add_done_callback", (check_cancel.bind(py),))?;
+    source.call_method1("add_done_callback", (call_set_state.bind(py),))?;
+    Ok(())
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(future_get_loop, module)?)?;
     module.add_function(wrap_pyfunction!(future_convert_exception, module)?)?;
     module.add_function(wrap_pyfunction!(future_set_concurrent_state, module)?)?;
     module.add_function(wrap_pyfunction!(future_copy_state, module)?)?;
+    module.add_function(wrap_pyfunction!(future_chain, module)?)?;
     Ok(())
 }
 
 #[cfg(test)]
 mod tests {
-    use pyo3::{exceptions::PyAssertionError, prelude::*, types::PyModule};
+    use pyo3::{
+        exceptions::{PyAssertionError, PyTypeError},
+        prelude::*,
+        types::PyModule,
+    };
 
     use super::{
-        future_convert_exception, future_copy_state, future_get_loop, future_set_concurrent_state,
+        future_chain, future_convert_exception, future_copy_state, future_get_loop,
+        future_set_concurrent_state,
     };
 
     #[test]
@@ -371,5 +532,127 @@ mod tests {
             Ok(())
         })
         .expect("async future state copying should match Python semantics");
+    }
+
+    #[test]
+    fn chains_async_and_concurrent_futures_across_loops_and_cancellation() {
+        Python::initialize();
+        Python::attach(|py| -> PyResult<()> {
+            let values = PyModule::from_code(
+                py,
+                c"import asyncio, concurrent.futures\nloop = asyncio.new_event_loop()\nsource_loop = asyncio.new_event_loop()\ndestination_loop = asyncio.new_event_loop()\nclosed_destination_loop = asyncio.new_event_loop()\nsame_source = loop.create_future()\nsame_destination = loop.create_future()\ncross_source = source_loop.create_future()\ncross_destination = destination_loop.create_future()\nconcurrent_source = concurrent.futures.Future()\nconcurrent_destination = destination_loop.create_future()\ncancel_source = source_loop.create_future()\ncancel_destination = destination_loop.create_future()\nclosed_source = source_loop.create_future()\nclosed_destination = closed_destination_loop.create_future()\ninvalid = object()\ndef drain(event_loop):\n    event_loop.run_until_complete(asyncio.sleep(0))",
+                c"_future_chain_test.py",
+                c"_future_chain_test",
+            )?;
+
+            future_chain(
+                py,
+                values.getattr("same_source")?,
+                values.getattr("same_destination")?,
+            )?;
+            future_chain(
+                py,
+                values.getattr("cross_source")?,
+                values.getattr("cross_destination")?,
+            )?;
+            future_chain(
+                py,
+                values.getattr("concurrent_source")?,
+                values.getattr("concurrent_destination")?,
+            )?;
+            future_chain(
+                py,
+                values.getattr("cancel_source")?,
+                values.getattr("cancel_destination")?,
+            )?;
+            future_chain(
+                py,
+                values.getattr("closed_source")?,
+                values.getattr("closed_destination")?,
+            )?;
+
+            let invalid_source = future_chain(
+                py,
+                values.getattr("invalid")?,
+                values.getattr("same_destination")?,
+            )
+            .expect_err("a non-future source must be rejected");
+            assert!(invalid_source.is_instance_of::<PyTypeError>(py));
+            assert_eq!(
+                invalid_source.value(py).str()?.to_str()?,
+                "A future is required for source argument"
+            );
+            let invalid_destination = future_chain(
+                py,
+                values.getattr("same_source")?,
+                values.getattr("invalid")?,
+            )
+            .expect_err("a non-future destination must be rejected");
+            assert!(invalid_destination.is_instance_of::<PyTypeError>(py));
+            assert_eq!(
+                invalid_destination.value(py).str()?.to_str()?,
+                "A future is required for destination argument"
+            );
+
+            values
+                .getattr("same_source")?
+                .call_method1("set_result", ("same loop",))?;
+            values
+                .getattr("cross_source")?
+                .call_method1("set_result", ("cross loop",))?;
+            values
+                .getattr("concurrent_source")?
+                .call_method1("set_result", ("concurrent to asyncio",))?;
+            values
+                .getattr("cancel_destination")?
+                .call_method0("cancel")?;
+            values
+                .getattr("closed_destination_loop")?
+                .call_method0("close")?;
+            values
+                .getattr("closed_source")?
+                .call_method1("set_result", ("closed destination",))?;
+
+            let drain = values.getattr("drain")?;
+            drain.call1((values.getattr("loop")?,))?;
+            drain.call1((values.getattr("source_loop")?,))?;
+            drain.call1((values.getattr("destination_loop")?,))?;
+            drain.call1((values.getattr("source_loop")?,))?;
+            drain.call1((values.getattr("destination_loop")?,))?;
+            assert_eq!(
+                values
+                    .getattr("same_destination")?
+                    .call_method0("result")?
+                    .extract::<String>()?,
+                "same loop"
+            );
+            assert_eq!(
+                values
+                    .getattr("cross_destination")?
+                    .call_method0("result")?
+                    .extract::<String>()?,
+                "cross loop"
+            );
+            assert_eq!(
+                values
+                    .getattr("concurrent_destination")?
+                    .call_method0("result")?
+                    .extract::<String>()?,
+                "concurrent to asyncio"
+            );
+            assert!(values
+                .getattr("cancel_source")?
+                .call_method0("cancelled")?
+                .is_truthy()?);
+            assert!(!values
+                .getattr("closed_destination")?
+                .call_method0("done")?
+                .is_truthy()?);
+            for name in ["loop", "source_loop", "destination_loop"] {
+                values.getattr(name)?.call_method0("close")?;
+            }
+            Ok(())
+        })
+        .expect("future chaining should preserve asyncio and concurrent future behavior");
     }
 }
