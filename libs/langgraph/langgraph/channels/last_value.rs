@@ -33,6 +33,8 @@ mod retry;
 mod runnable;
 #[path = "../graph/state.rs"]
 mod state;
+#[path = "../_internal/_timeout.rs"]
+mod timeout;
 #[path = "../_internal/_typing.rs"]
 mod typing;
 #[path = "../version.rs"]
@@ -168,6 +170,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     internal_cache::register(module)?;
     pregel_log::register(module)?;
     version::register(module)?;
+    timeout::register(module)?;
     runnable::register(module)?;
     checkpoint_serde::register(module)?;
     checkpoint_cache_redis::register(module)?;
