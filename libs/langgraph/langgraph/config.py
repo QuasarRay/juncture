@@ -13,6 +13,9 @@ def _no_op_stream_writer(c: Any) -> None:
 
 
 def get_config() -> RunnableConfig:
+    native = __import__("sys").modules.get("_langgraph_native")
+    if native is not None:
+        return native.config_get_config(var_child_runnable_config)
     if var_config := var_child_runnable_config.get():
         return var_config
     else:
@@ -104,6 +107,9 @@ def get_store() -> BaseStore:
         3
         ```
     """
+    native = __import__("sys").modules.get("_langgraph_native")
+    if native is not None:
+        return native.config_get_store(get_config(), CONF, CONFIG_KEY_RUNTIME)
     return get_config()[CONF][CONFIG_KEY_RUNTIME].store
 
 
@@ -171,5 +177,8 @@ def get_stream_writer() -> StreamWriter:
         {"custom_data": "Hello!"}
         ```
     """
+    native = __import__("sys").modules.get("_langgraph_native")
+    if native is not None:
+        return native.config_get_stream_writer(get_config(), CONF, CONFIG_KEY_RUNTIME)
     runtime = get_config()[CONF][CONFIG_KEY_RUNTIME]
     return runtime.stream_writer
