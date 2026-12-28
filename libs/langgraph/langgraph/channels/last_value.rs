@@ -33,6 +33,8 @@ mod runnable;
 mod state;
 #[path = "../_internal/_typing.rs"]
 mod typing;
+#[path = "../version.rs"]
+mod version;
 #[pyfunction]
 fn last_value_update<'py>(
     current: Bound<'py, PyAny>,
@@ -162,6 +164,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     internal_constants::register(module)?;
     retry::register(module)?;
     pregel_log::register(module)?;
+    version::register(module)?;
     runnable::register(module)?;
     checkpoint_serde::register(module)?;
     checkpoint_cache_redis::register(module)?;
