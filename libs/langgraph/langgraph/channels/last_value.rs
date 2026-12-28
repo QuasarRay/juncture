@@ -25,6 +25,8 @@ mod internal_cache;
 mod internal_constants;
 #[path = "../_internal/_fields.rs"]
 mod internal_fields;
+#[path = "../_internal/_future.rs"]
+mod internal_future;
 #[path = "../managed/is_last_step.rs"]
 mod managed;
 #[path = "../managed/base.rs"]
@@ -189,6 +191,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     config::register(module)?;
     internal_constants::register(module)?;
     internal_fields::register(module)?;
+    internal_future::register(module)?;
     retry::register(module)?;
     replay::register(module)?;
     queue::register(module)?;
