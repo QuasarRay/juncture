@@ -13,6 +13,8 @@ mod checkpoint_record;
 mod checkpoint_serde;
 #[path = "../_internal/_config.rs"]
 mod config;
+#[path = "../managed/is_last_step.rs"]
+mod managed;
 #[path = "../graph/message.rs"]
 mod message;
 #[path = "../_internal/_runnable.rs"]
@@ -149,5 +151,6 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     checkpoint_serde::register(module)?;
     checkpoint_cache_redis::register(module)?;
     checkpoint_record::register(module)?;
+    managed::register(module)?;
     Ok(())
 }
