@@ -10,8 +10,8 @@ The latest exact pair's reports are indexed in [evidence/5a502c4](evidence/5a502
 
 - Pair commit: `5a502c4b019479af1f1767e35791830dab91d26b`; candidate source commit: `e49e761e8f7314b6f548775c843c189789c89bc4`; native source: `2827438c57b99e2787955d5ccf9e0225408239b4`.
 - Candidate tree: `e7367f1ad492dff277859fcc2ffacd74f30bab33`; native tree: `7d06b9fefc1b1a07169a7e2d7e4f339b68a35e55`.
-- Exact-pair inspection, staged CPython 3.12.16 build and receipt verification pass. Rust formatting, Clippy and all 13 workspace tests pass. Upstream `test_managed_values.py` passes, and an instrumented `StateGraph` probe observes two native managed-value checks.
-- The full no-service core suite passes on CPython 3.12.16: **3,524 passed, 43 skipped, 354 warnings**, with all 58 snapshots passing and zero failures or errors. The service-enabled and downstream package results below remain from the preceding pair.
+- Exact-pair inspection, staged builds and receipt verification pass on CPython 3.11.18–3.14.10. Rust formatting, Clippy and all 13 workspace tests pass. Upstream `test_managed_values.py` passes on all four interpreters, and an instrumented `StateGraph` probe observes two native managed-value checks.
+- The full no-service core suite passes on CPython 3.11.18–3.14.10: **3,524 passed, 43 skipped and all 58 snapshots** per interpreter, with zero failures or errors. CPython 3.12.16 reports 354 warnings; the other three report 358 each. Service-enabled and downstream package results below remain from the preceding pair.
 - Static candidate declarations and layout report 0 differences. The native projection reports **176 differences**: 175 required paths missing, no extra paths and one workspace-membership mismatch. Roadmap 26.6 and full native/API/repository parity remain open. See [current-pair evidence](evidence/5a502c4/README.md).
 
 ## Previous exact candidate/native pair (channel registration owner, 5398c88)

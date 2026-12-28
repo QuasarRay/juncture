@@ -1,5 +1,5 @@
 {
-  "artifact_path": "/tmp/juncture-managed-base-paired-cp312.so",
+  "artifact_path": "Roadmap/evidence/5a502c4/native-cp312.so",
   "artifact_sha256": "cf0aef3df2a3ac4bfd9b216d76b97e7b1630d898aaf73566d3c6d3225228d8d7",
   "candidate_commit": "5a502c4b019479af1f1767e35791830dab91d26b",
   "candidate_tree": "e7367f1ad492dff277859fcc2ffacd74f30bab33",
