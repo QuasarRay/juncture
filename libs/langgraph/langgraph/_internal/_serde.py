@@ -240,6 +240,10 @@ def _collect_from_type(
 
 
 def _already_seen(typ: Any, seen: set[Any], seen_ids: set[int]) -> bool:
+    native = sys.modules.get("_langgraph_native")
+    if native is not None and hasattr(native, "internal_serde_already_seen"):
+        return native.internal_serde_already_seen(typ, seen, seen_ids)
+
     try:
         if typ in seen:
             return True
