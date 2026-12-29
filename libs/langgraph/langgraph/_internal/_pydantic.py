@@ -240,6 +240,10 @@ def is_supported_by_pydantic(type_: Any) -> bool:
 
     The check is meant for container types like dataclasses, TypedDicts, etc.
     """
+    native = sys.modules.get("_langgraph_native")
+    if native is not None and hasattr(native, "internal_pydantic_is_supported"):
+        return native.internal_pydantic_is_supported(type_)
+
     if is_dataclass(type_):
         return True
 
