@@ -41,6 +41,8 @@ mod message;
 mod pregel_debug;
 #[path = "../pregel/_log.rs"]
 mod pregel_log;
+#[path = "../pregel/_task_status.rs"]
+mod pregel_task_status;
 #[path = "../pregel/_utils.rs"]
 mod pregel_utils;
 #[path = "../config.rs"]
@@ -204,6 +206,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     internal_future::register(module)?;
     pregel_debug::register(module)?;
     pregel_utils::register(module)?;
+    pregel_task_status::register(module)?;
     retry::register(module)?;
     replay::register(module)?;
     queue::register(module)?;

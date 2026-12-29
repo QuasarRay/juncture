@@ -204,19 +204,22 @@ mod tests {
                 "Replay state for subgraph checkpoint loading during time-travel."
             );
             assert_eq!(
-                replay_state.getattr("__doc__")?.extract::<String>()?,
-                "Tracks which subgraphs have already loaded their pre-replay checkpoint.\n\n    During a parent replay, each subgraph's first invocation should restore the\n    checkpoint from before the replay point. Subsequent invocations of the same\n    subgraph (e.g. in a loop) should use normal checkpoint loading so they pick\n    up freshly created checkpoints.\n\n    The single `ReplayState` instance is shared by reference across all derived\n    configs within one parent execution.\n    "
+                PyModule::import(py, "inspect")?
+                    .getattr("getdoc")?
+                    .call1((replay_state.clone(),))?
+                    .extract::<String>()?,
+                "Tracks which subgraphs have already loaded their pre-replay checkpoint.\n\nDuring a parent replay, each subgraph's first invocation should restore the\ncheckpoint from before the replay point. Subsequent invocations of the same\nsubgraph (e.g. in a loop) should use normal checkpoint loading so they pick\nup freshly created checkpoints.\n\nThe single `ReplayState` instance is shared by reference across all derived\nconfigs within one parent execution."
             );
             assert_eq!(
                 replay_state.getattr("__module__")?.extract::<String>()?,
                 "langgraph._internal._replay"
             );
             assert_eq!(
-                replay_state
-                    .getattr("_is_first_visit")?
-                    .getattr("__doc__")?
+                PyModule::import(py, "inspect")?
+                    .getattr("getdoc")?
+                    .call1((replay_state.getattr("_is_first_visit")?,))?
                     .extract::<String>()?,
-                "Return True the first time a subgraph namespace is seen.\n\n        The task-id suffix is stripped so that the same logical subgraph\n        (e.g. ``\"sub_node\"``) is recognized across loop iterations even though each\n        iteration has a different task id.\n        "
+                "Return True the first time a subgraph namespace is seen.\n\nThe task-id suffix is stripped so that the same logical subgraph\n(e.g. ``\"sub_node\"``) is recognized across loop iterations even though each\niteration has a different task id."
             );
             let state = replay_state.call1(("replay-point",))?;
             assert!(state.call_method1("_is_first_visit", ("subgraph:task-a",))?.is_truthy()?);
