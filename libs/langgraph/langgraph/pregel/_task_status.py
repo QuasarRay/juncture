@@ -104,6 +104,17 @@ def read_task_statuses(
     Writes from `NULL_TASK_ID` are input to the superstep, not task activity, so
     they are not included.
     """
+    native = __import__("sys").modules.get("_langgraph_native")
+    if native is not None and hasattr(native, "pregel_read_task_statuses"):
+        return native.pregel_read_task_statuses(
+            pending_writes,
+            TaskStatus,
+            NULL_TASK_ID,
+            INTERRUPT,
+            ERROR,
+            CONTROL_WRITES,
+        )
+
     output: dict[str, list[tuple[str, Any]]] = {}
     interrupts: dict[str, list[Interrupt]] = {}
     errors: dict[str, BaseException] = {}
