@@ -218,4 +218,7 @@ def get_function_nonlocals(func: Callable) -> list[Any]:
 
 def is_xxh3_128_hexdigest(value: str) -> bool:
     """Check if the given string matches the format of xxh3_128_hexdigest."""
+    native = __import__("sys").modules.get("_langgraph_native")
+    if native is not None and hasattr(native, "pregel_is_xxh3_128_hexdigest"):
+        return native.pregel_is_xxh3_128_hexdigest(value)
     return bool(re.fullmatch(r"[0-9a-f]{32}", value))
