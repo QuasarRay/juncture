@@ -37,6 +37,8 @@ mod managed;
 mod managed_base;
 #[path = "../graph/message.rs"]
 mod message;
+#[path = "../pregel/debug.rs"]
+mod pregel_debug;
 #[path = "../pregel/_log.rs"]
 mod pregel_log;
 #[path = "../config.rs"]
@@ -198,6 +200,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     internal_pydantic::register(module)?;
     internal_serde::register(module)?;
     internal_future::register(module)?;
+    pregel_debug::register(module)?;
     retry::register(module)?;
     replay::register(module)?;
     queue::register(module)?;
