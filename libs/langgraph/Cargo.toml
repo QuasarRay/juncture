@@ -11,3 +11,4 @@ path = "langgraph/channels/last_value.rs"
 
 [dependencies]
 pyo3 = "0.30.1"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }

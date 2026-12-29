@@ -65,6 +65,8 @@ mod scratchpad;
 mod state;
 #[path = "../_internal/_timeout.rs"]
 mod timeout;
+#[path = "../types.rs"]
+mod types;
 #[path = "../_internal/_typing.rs"]
 mod typing;
 #[path = "../utils/__init__.rs"]
@@ -206,6 +208,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     internal_future::register(module)?;
     pregel_debug::register(module)?;
     pregel_utils::register(module)?;
+    types::register(module)?;
     pregel_task_status::register(module)?;
     retry::register(module)?;
     replay::register(module)?;
