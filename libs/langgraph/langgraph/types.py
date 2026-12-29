@@ -655,6 +655,47 @@ def _interrupt_id(ns: str, answered: int) -> str:
     # With none it's the bare namespace hash older versions gave every
     # interrupt, so saved ids still match. The suffix can't form another task's
     # namespace, whose segments all contain ":".
+    sys = __import__("sys")
+    native = sys.modules.get("_langgraph_native")
+    if native is None:
+        import importlib.machinery
+        import importlib.util
+        import os
+        from pathlib import Path
+
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            native_dirs = (
+                Path(__file__).resolve().parent / ".native",
+                Path(__file__).parent,
+            )
+            library = next(
+                (
+                    str(native_dir / f"_langgraph_native{suffix}")
+                    for native_dir in native_dirs
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"_langgraph_native{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is not None:
+            spec = importlib.util.spec_from_file_location(
+                "_langgraph_native", library
+            )
+            if spec is None or spec.loader is None:
+                raise ImportError(
+                    f"Cannot load Juncture native extension from {library}"
+                )
+            native = importlib.util.module_from_spec(spec)
+            sys.modules["_langgraph_native"] = native
+            try:
+                spec.loader.exec_module(native)
+            except BaseException:
+                sys.modules.pop("_langgraph_native", None)
+                raise
+
+    if native is not None:
+        return native.types_interrupt_id(ns, answered, NS_SEP)
     return xxh3_128_hexdigest((f"{ns}{NS_SEP}{answered}" if answered else ns).encode())
 
 
