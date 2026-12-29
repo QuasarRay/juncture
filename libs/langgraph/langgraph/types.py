@@ -999,6 +999,11 @@ class Command(Generic[N], ToolOutputMixin):
 def _validate_resume(adapter: TypeAdapter[Any], value: Any) -> Any:
     from langgraph.errors import _mark_invalid_resume
 
+    native = __import__("sys").modules.get("_langgraph_native")
+    if native is not None and hasattr(native, "types_validate_resume"):
+        return native.types_validate_resume(
+            adapter, value, ValidationError, _mark_invalid_resume
+        )
     try:
         return adapter.validate_python(value)
     except ValidationError as exc:
