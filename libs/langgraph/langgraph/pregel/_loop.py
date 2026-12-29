@@ -1082,19 +1082,27 @@ class PregelLoop:
                 ):
                     if strict:
                         pending = self._pending_interrupts()
-                        if not resume:
-                            raise UnknownInterruptError(
-                                "The resume map names no interrupt",
-                                reason="empty_map",
-                                pending_ids=sorted(pending),
+                        native = __import__("sys").modules.get("_langgraph_native")
+                        if native is not None and hasattr(
+                            native, "pregel_validate_strict_resume_map"
+                        ):
+                            native.pregel_validate_strict_resume_map(
+                                resume, pending, UnknownInterruptError
                             )
-                        if unknown := sorted(resume.keys() - pending):
-                            raise UnknownInterruptError(
-                                f"Unknown or already-consumed interrupt: {unknown[0]}",
-                                reason="not_pending",
-                                interrupt_ids=unknown,
-                                pending_ids=sorted(pending),
-                            )
+                        else:
+                            if not resume:
+                                raise UnknownInterruptError(
+                                    "The resume map names no interrupt",
+                                    reason="empty_map",
+                                    pending_ids=sorted(pending),
+                                )
+                            if unknown := sorted(resume.keys() - pending):
+                                raise UnknownInterruptError(
+                                    f"Unknown or already-consumed interrupt: {unknown[0]}",
+                                    reason="not_pending",
+                                    interrupt_ids=unknown,
+                                    pending_ids=sorted(pending),
+                                )
                     self.config[CONF][CONFIG_KEY_RESUME_MAP] = resume
                 else:
                     if len(pending := self._pending_interrupts()) > 1:
