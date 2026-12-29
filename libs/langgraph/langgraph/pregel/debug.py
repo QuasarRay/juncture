@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import sys
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import asdict
 from typing import Any
@@ -76,6 +77,10 @@ def map_debug_tasks(tasks: Iterable[PregelExecutableTask]) -> Iterator[TaskPaylo
 
 def is_multiple_channel_write(value: Any) -> bool:
     """Return True if the payload already wraps multiple writes from the same channel."""
+    native = sys.modules.get("_langgraph_native")
+    if native is not None and hasattr(native, "pregel_is_multiple_channel_write"):
+        return native.pregel_is_multiple_channel_write(value)
+
     return (
         isinstance(value, dict)
         and "$writes" in value
@@ -88,6 +93,10 @@ def map_task_result_writes(writes: Sequence[tuple[str, Any]]) -> dict[str, Any]:
 
     If the channel contains a single write, we record the write in the result dict as `{channel: write}`
     If the channel contains multiple writes, we record the writes in the result dict as `{channel: {'$writes': [write1, write2, ...]}}`"""
+
+    native = sys.modules.get("_langgraph_native")
+    if native is not None and hasattr(native, "pregel_map_task_result_writes"):
+        return native.pregel_map_task_result_writes(writes)
 
     result: dict[str, Any] = {}
     for channel, value in writes:
