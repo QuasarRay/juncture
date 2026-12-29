@@ -27,6 +27,8 @@ mod internal_constants;
 mod internal_fields;
 #[path = "../_internal/_future.rs"]
 mod internal_future;
+#[path = "../_internal/_pydantic.rs"]
+mod internal_pydantic;
 #[path = "../managed/is_last_step.rs"]
 mod managed;
 #[path = "../managed/base.rs"]
@@ -191,6 +193,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     config::register(module)?;
     internal_constants::register(module)?;
     internal_fields::register(module)?;
+    internal_pydantic::register(module)?;
     internal_future::register(module)?;
     retry::register(module)?;
     replay::register(module)?;
