@@ -9,7 +9,7 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-use crate::cache::base::{BaseCache, FullKey, Namespace, SerializerProtocol};
+use super::base::{BaseCache, FullKey, Namespace, SerializerProtocol};
 
 struct CacheEntry {
     encoding: String,
@@ -168,8 +168,8 @@ mod tests {
         task::{Context, Poll, Waker},
     };
 
-    use super::InMemoryCache;
-    use crate::cache::base::{BaseCache, FullKey, SerializerProtocol};
+    use super::{InMemoryCache, ttl_expiry};
+    use super::super::base::{BaseCache, FullKey, SerializerProtocol};
 
     #[derive(Default)]
     struct TextSerializer;
@@ -268,10 +268,10 @@ mod tests {
 
     #[test]
     fn ttl_datetime_boundaries_match_the_supported_integer_seconds() {
-        assert!(super::ttl_expiry(1_000.0, -86_399_999_913_600).is_ok());
-        assert!(super::ttl_expiry(1_000.0, 86_399_999_999_999).is_ok());
-        assert!(super::ttl_expiry(1_000.0, -86_399_999_913_601).is_err());
-        assert!(super::ttl_expiry(1_000.0, 86_400_000_000_000).is_err());
+        assert!(ttl_expiry(1_000.0, -86_399_999_913_600).is_ok());
+        assert!(ttl_expiry(1_000.0, 86_399_999_999_999).is_ok());
+        assert!(ttl_expiry(1_000.0, -86_399_999_913_601).is_err());
+        assert!(ttl_expiry(1_000.0, 86_400_000_000_000).is_err());
     }
 
     #[test]

@@ -66,7 +66,7 @@ pub trait BaseCache<ValueT> {
 mod tests {
     use std::{collections::HashMap, convert::Infallible};
 
-    use crate::cache::base::{BaseCache, FullKey, Namespace, SerializerProtocol};
+    use super::{BaseCache, FullKey, Namespace, SerializerProtocol};
 
     #[derive(Default)]
     struct ProbeSerializer;
