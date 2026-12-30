@@ -9,6 +9,12 @@ use pyo3::{
 #[path = "id.rs"]
 mod id;
 
+pub mod cache {
+    pub mod base {
+        include!("../../cache/base/__init__.rs");
+    }
+}
+
 fn required_item<'py>(checkpoint: &Bound<'py, PyDict>, field: &str) -> PyResult<Bound<'py, PyAny>> {
     checkpoint
         .get_item(field)?
