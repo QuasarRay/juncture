@@ -6,6 +6,9 @@ use pyo3::{
     types::{PyAny, PyDict, PyList, PyTuple},
 };
 
+#[path = "id.rs"]
+mod id;
+
 fn required_item<'py>(checkpoint: &Bound<'py, PyDict>, field: &str) -> PyResult<Bound<'py, PyAny>> {
     checkpoint
         .get_item(field)?
@@ -52,5 +55,6 @@ fn checkpoint_record_copy<'py>(
 
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(checkpoint_record_copy, module)?)?;
+    id::register(module)?;
     Ok(())
 }
