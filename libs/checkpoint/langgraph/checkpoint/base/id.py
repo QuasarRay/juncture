@@ -100,10 +100,53 @@ def uuid6(node: int | None = None, clock_seq: int | None = None) -> UUID:
         clock_seq = random.getrandbits(14)  # instead of stable storage
     if node is None:
         node = random.getrandbits(48)
-    time_high_and_time_mid = (timestamp >> 12) & 0xFFFFFFFFFFFF
-    time_low_and_version = timestamp & 0x0FFF
-    uuid_int = time_high_and_time_mid << 80
-    uuid_int |= time_low_and_version << 64
-    uuid_int |= (clock_seq & 0x3FFF) << 48
-    uuid_int |= node & 0xFFFFFFFFFFFF
+
+    import sys
+
+    name = "_langgraph_native"
+    native = sys.modules.get(name)
+    if native is None:
+        import importlib
+        import importlib.machinery
+        import importlib.util
+        import os
+        import pathlib
+
+        library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+        if library is None:
+            langgraph = importlib.import_module("langgraph")
+            library = next(
+                (
+                    str(native_dir / f"{name}{suffix}")
+                    for root in langgraph.__path__
+                    for native_dir in (
+                        pathlib.Path(root) / ".native",
+                        pathlib.Path(root) / "channels",
+                    )
+                    for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                    if (native_dir / f"{name}{suffix}").is_file()
+                ),
+                None,
+            )
+        if library is not None:
+            spec = importlib.util.spec_from_file_location(name, library)
+            if spec is not None and spec.loader is not None:
+                native = importlib.util.module_from_spec(spec)
+                sys.modules[name] = native
+                try:
+                    spec.loader.exec_module(native)
+                except BaseException:
+                    sys.modules.pop(name, None)
+                    raise
+    if native is None or not hasattr(native, "uuid6_int"):
+        time_high_and_time_mid = (timestamp >> 12) & 0xFFFFFFFFFFFF
+        time_low_and_version = timestamp & 0x0FFF
+        uuid_int = time_high_and_time_mid << 80
+        uuid_int |= time_low_and_version << 64
+        uuid_int |= (clock_seq & 0x3FFF) << 48
+        uuid_int |= node & 0xFFFFFFFFFFFF
+    else:
+        uuid_int = native.uuid6_int(
+            timestamp, clock_seq & 0x3FFF, node & 0xFFFFFFFFFFFF
+        )
     return UUID(int=uuid_int, version=6)
