@@ -27,7 +27,7 @@ pub trait BaseCache<ValueT> {
     type Error;
 
     /// The serializer selected by the implementation or cache constructor.
-    type Serde: SerializerProtocol<ValueT, Error = Self::Error>;
+    type Serde: SerializerProtocol<ValueT>;
 
     /// Constructs a cache, using its configured default when `serde` is absent.
     fn new(serde: Option<Self::Serde>) -> Self

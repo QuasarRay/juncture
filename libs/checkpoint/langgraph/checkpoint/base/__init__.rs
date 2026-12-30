@@ -13,6 +13,10 @@ pub mod cache {
     pub mod base {
         include!("../../cache/base/__init__.rs");
     }
+
+    pub mod memory {
+        include!("../../cache/memory/__init__.rs");
+    }
 }
 
 fn required_item<'py>(checkpoint: &Bound<'py, PyDict>, field: &str) -> PyResult<Bound<'py, PyAny>> {
