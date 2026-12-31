@@ -7,6 +7,20 @@ use pyo3::{
 mod channels;
 #[path = "../../../checkpoint/langgraph/cache/redis/__init__.rs"]
 mod checkpoint_cache_redis;
+mod checkpoint_cache {
+    pub mod base {
+        include!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../checkpoint/langgraph/cache/base/__init__.rs"
+        ));
+    }
+    pub mod memory {
+        include!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../checkpoint/langgraph/cache/memory/__init__.rs"
+        ));
+    }
+}
 #[path = "../../../checkpoint/langgraph/checkpoint/base/__init__.rs"]
 mod checkpoint_record;
 #[path = "../../../checkpoint/langgraph/checkpoint/serde/jsonplus.rs"]
@@ -77,6 +91,119 @@ mod utils;
 mod version;
 #[path = "../warnings.rs"]
 mod warnings;
+
+mod cache_memory_bridge {
+    use std::{collections::HashMap, error::Error};
+
+    use pyo3::{
+        exceptions::PyRuntimeError,
+        prelude::*,
+        types::{PyBytes, PyDict, PyTuple},
+    };
+
+    use super::checkpoint_cache::{
+        base::{BaseCache, FullKey, Namespace, SerializerProtocol},
+        memory::InMemoryCache,
+    };
+
+    #[derive(Default)]
+    struct PythonSerializer {
+        serde: Option<Py<PyAny>>,
+    }
+
+    impl SerializerProtocol<Py<PyAny>> for PythonSerializer {
+        type Error = PyErr;
+
+        fn dumps_typed(&self, value: &Py<PyAny>) -> Result<(String, Vec<u8>), Self::Error> {
+            let Some(serde) = &self.serde else {
+                return Err(PyRuntimeError::new_err(
+                    "cache serializer is not configured",
+                ));
+            };
+            Python::attach(|py| {
+                serde
+                    .bind(py)
+                    .call_method1("dumps_typed", (value.bind(py),))?
+                    .extract()
+            })
+        }
+
+        fn loads_typed(&self, encoding: &str, value: &[u8]) -> Result<Py<PyAny>, Self::Error> {
+            let Some(serde) = &self.serde else {
+                return Err(PyRuntimeError::new_err(
+                    "cache serializer is not configured",
+                ));
+            };
+            Python::attach(|py| {
+                let data = PyTuple::new(
+                    py,
+                    [
+                        encoding.into_pyobject(py)?.into_any(),
+                        PyBytes::new(py, value).into_any(),
+                    ],
+                )?;
+                Ok(serde
+                    .bind(py)
+                    .call_method1("loads_typed", (data,))?
+                    .unbind())
+            })
+        }
+    }
+
+    #[pyclass(module = "langgraph.cache.memory", name = "_NativeInMemoryCache")]
+    struct NativeInMemoryCache {
+        inner: InMemoryCache<Py<PyAny>, PythonSerializer>,
+    }
+
+    #[pymethods]
+    impl NativeInMemoryCache {
+        #[new]
+        fn new(serde: Py<PyAny>) -> Self {
+            Self {
+                inner: InMemoryCache::new(Some(PythonSerializer { serde: Some(serde) })),
+            }
+        }
+
+        fn get(&self, py: Python<'_>, keys: Vec<FullKey>) -> PyResult<Py<PyAny>> {
+            let values = self.inner.get(&keys).map_err(cache_error)?;
+            let result = PyDict::new(py);
+            for ((namespace, key), value) in values {
+                let namespace = PyTuple::new(py, namespace)?;
+                let full_key = PyTuple::new(
+                    py,
+                    [namespace.into_any(), key.into_pyobject(py)?.into_any()],
+                )?;
+                result.set_item(full_key, value.bind(py))?;
+            }
+            Ok(result.into_any().unbind())
+        }
+
+        fn set(&self, pairs: Bound<'_, PyAny>) -> PyResult<()> {
+            let items = pairs.call_method0("items")?;
+            let mut parsed: HashMap<FullKey, (Py<PyAny>, Option<i64>)> = HashMap::new();
+            for item in items.try_iter()? {
+                let (key, value): (FullKey, (Py<PyAny>, Option<i64>)) = item?.extract()?;
+                parsed.insert(key, value);
+            }
+            self.inner.set(&parsed).map_err(cache_error)
+        }
+
+        fn clear(&self, namespaces: Option<Vec<Namespace>>) -> PyResult<()> {
+            self.inner.clear(namespaces.as_deref()).map_err(cache_error)
+        }
+    }
+
+    fn cache_error(error: Box<dyn Error + Send + Sync>) -> PyErr {
+        match error.downcast::<PyErr>() {
+            Ok(error) => *error,
+            Err(error) => PyRuntimeError::new_err(error.to_string()),
+        }
+    }
+
+    pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
+        module.add_class::<NativeInMemoryCache>()
+    }
+}
 #[pyfunction]
 fn last_value_update<'py>(
     current: Bound<'py, PyAny>,
@@ -225,6 +352,7 @@ fn _langgraph_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     checkpoint_serde::register(module)?;
     checkpoint_serde_owner::register(module)?;
     checkpoint_cache_redis::register(module)?;
+    cache_memory_bridge::register(module)?;
     checkpoint_record::register(module)?;
     managed::register(module)?;
     managed_base::register(module)?;
