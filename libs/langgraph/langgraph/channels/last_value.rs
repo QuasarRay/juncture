@@ -7,6 +7,10 @@ use pyo3::{
 mod channels;
 #[path = "../../../checkpoint/langgraph/cache/redis/__init__.rs"]
 mod checkpoint_cache_redis;
+// This shared module carries the complete checkpoint cache contract. LangGraph
+// uses its synchronous cache operations here; the checkpoint crate owns the
+// remaining serializer and async methods.
+#[allow(dead_code)]
 mod checkpoint_cache {
     pub mod base {
         include!(concat!(
