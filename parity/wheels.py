@@ -77,7 +77,7 @@ def retag_wheel(source: Path, destination: Path, extension: Path, tag: str) -> N
     record_names = [name for name in files if name.endswith(".dist-info/RECORD")]
     if len(metadata_names) != 1 or len(wheel_names) != 1 or len(record_names) != 1:
         raise pair.PairError("built wheel has an unexpected dist-info layout")
-    extension_name = "langgraph/channels/" + extension.name
+    extension_name = "langgraph/.native/" + extension.name
     files[extension_name] = extension.read_bytes()
 
     wheel_text = files[wheel_names[0]].decode("utf-8")
@@ -180,7 +180,7 @@ def build_wheel(args: Any) -> dict[str, Any]:
         native = pair.build(native_args)
 
         extension = (
-            project / "langgraph" / "channels" / ("_langgraph_native" + facts["suffix"])
+            project / "langgraph" / ".native" / ("_langgraph_native" + facts["suffix"])
         )
         extension.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(native_output, extension)
@@ -218,7 +218,7 @@ def build_wheel(args: Any) -> dict[str, Any]:
         filename = f"{distribution}-{version}-{tag}.whl"
         output = output_dir / filename
         retag_wheel(built[0], output, extension, tag)
-        validate_wheel(output, "langgraph/channels/" + extension.name, tag)
+        validate_wheel(output, "langgraph/.native/" + extension.name, tag)
 
         record: dict[str, Any] = {
             **native_pair,

@@ -1,0 +1,24 @@
+{
+  "candidate": {
+    "outcomes": {
+      "passed": 6022,
+      "skipped": 6
+    },
+    "path": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/test-langgraph-service-5a76179-cp314-serial-final.xml",
+    "sha256": "a21270dcd71fd385f6c2b2145fa0a36ca4455878f8c962f3c245f0385bb64c3a",
+    "tests": 6028
+  },
+  "extra_candidate_ids": [],
+  "missing_candidate_ids": [],
+  "outcome_mismatches": [],
+  "reference": {
+    "outcomes": {
+      "passed": 6022,
+      "skipped": 6
+    },
+    "path": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/core-service-reference-py314.xml",
+    "sha256": "14aec96c0ee4db7a36087ece61c4893dcc2c8eaa58915e5d717f031bb5178279",
+    "tests": 6028
+  },
+  "status": "pass"
+}

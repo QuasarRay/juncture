@@ -1,0 +1,79 @@
+{
+  "schema": "juncture-package-origin-v1",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "package": "checkpoint-postgres",
+  "side": "candidate",
+  "python": "3.14",
+  "environment": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314",
+  "modules": {
+    "langgraph": {
+      "origin": null,
+      "search_locations": [
+        "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314/lib/python3.14/site-packages/langgraph"
+      ]
+    },
+    "langgraph.checkpoint": {
+      "origin": null,
+      "search_locations": [
+        "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314/lib/python3.14/site-packages/langgraph/checkpoint"
+      ]
+    },
+    "langgraph.checkpoint.postgres": {
+      "origin": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314/lib/python3.14/site-packages/langgraph/checkpoint/postgres/__init__.py",
+      "search_locations": [
+        "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314/lib/python3.14/site-packages/langgraph/checkpoint/postgres"
+      ]
+    }
+  },
+  "distributions": [
+    {
+      "location": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314/lib/python3.14/site-packages",
+      "name": "langgraph",
+      "record_files_checked": 90,
+      "version": "1.3.6"
+    },
+    {
+      "location": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314/lib/python3.14/site-packages",
+      "name": "langgraph-checkpoint",
+      "record_files_checked": 31,
+      "version": "4.4.2"
+    },
+    {
+      "location": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314/lib/python3.14/site-packages",
+      "name": "langgraph-checkpoint-conformance",
+      "record_files_checked": 26,
+      "version": "0.0.3"
+    },
+    {
+      "location": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314/lib/python3.14/site-packages",
+      "name": "langgraph-checkpoint-postgres",
+      "record_files_checked": 19,
+      "version": "3.3.0"
+    },
+    {
+      "location": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314/lib/python3.14/site-packages",
+      "name": "langgraph-checkpoint-sqlite",
+      "record_files_checked": 17,
+      "version": "3.2.0"
+    },
+    {
+      "location": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314/lib/python3.14/site-packages",
+      "name": "langgraph-cli",
+      "record_files_checked": 32,
+      "version": "0.5.2"
+    },
+    {
+      "location": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314/lib/python3.14/site-packages",
+      "name": "langgraph-prebuilt",
+      "record_files_checked": 16,
+      "version": "1.2.0"
+    },
+    {
+      "location": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314/lib/python3.14/site-packages",
+      "name": "langgraph-sdk",
+      "record_files_checked": 57,
+      "version": "0.4.17"
+    }
+  ],
+  "status": "pass"
+}

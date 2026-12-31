@@ -1,0 +1,89 @@
+{
+  "artifacts": {
+    "controller_events": "core-candidate-wheel-cp311.jsonl",
+    "event_summary": "core-candidate-wheel-summary.json",
+    "junit": "core-candidate-wheel-nodocker-cp311.xml",
+    "origin": "side-wheels/origin.json",
+    "wheel_set": "side-wheels/install-cp311.json"
+  },
+  "candidate_tree": "46d4f84dfef7b15e21ba8e3d170d27bd92181aaf",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "-ra",
+    "-n",
+    "4",
+    "--dist",
+    "worksteal",
+    "-p",
+    "parity.report",
+    "--snapshot-warn-unused",
+    "tests"
+  ],
+  "controller_phases": {
+    "call": 3524,
+    "session": 1,
+    "setup": 3566,
+    "teardown": 3566,
+    "terminal": 3566
+  },
+  "environment": "/home/astral/.cache/juncture-test-envs/roadmap-00_3-candidate-langgraph-cp311",
+  "library": "langgraph",
+  "mode": "no-service",
+  "native": "56d34fe7ffe7892267fcf5a33b76190866859e8c",
+  "native_binary_sha256": "891ce8775399ca892bba670920ea2c7c6c698ef9a34af65c2d33643493405f55",
+  "pair": "9d6b60c82670455753227f1e2c83980354e9ccb8",
+  "pytest": {
+    "errors": 0,
+    "failures": 0,
+    "seconds": 45.432,
+    "skipped": 43,
+    "snapshots_passed": 58,
+    "tests": 3567,
+    "warnings": 358
+  },
+  "python": "3.11.18",
+  "schema": "juncture-core-candidate-suite-v1",
+  "session": {
+    "exit_status": 0,
+    "nodeid": "",
+    "outcome": "passed",
+    "phase": "session",
+    "schema": "juncture-pytest-event-v1",
+    "status": "passed",
+    "worker_id": "master"
+  },
+  "staging": "candidate tests staged outside both product checkouts; source package removed",
+  "terminal_statuses": {
+    "passed": 3524,
+    "skipped": 42
+  },
+  "workers": {
+    "gw0": {
+      "collected_items": 3566,
+      "collection_skips": [
+        "tests/test_remote_graph.py"
+      ]
+    },
+    "gw1": {
+      "collected_items": 3566,
+      "collection_skips": [
+        "tests/test_remote_graph.py"
+      ]
+    },
+    "gw2": {
+      "collected_items": 3566,
+      "collection_skips": [
+        "tests/test_remote_graph.py"
+      ]
+    },
+    "gw3": {
+      "collected_items": 3566,
+      "collection_skips": [
+        "tests/test_remote_graph.py"
+      ]
+    }
+  }
+}

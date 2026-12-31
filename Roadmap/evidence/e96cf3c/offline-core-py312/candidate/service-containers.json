@@ -1,0 +1,22 @@
+{
+  "container_addresses": [
+    "172.21.0.2",
+    "172.21.0.3"
+  ],
+  "containers": [
+    "juncture-parity-1c9808d99cde-postgres",
+    "juncture-parity-1c9808d99cde-redis"
+  ],
+  "group": "core",
+  "images": [
+    "postgres:16",
+    "redis:7-alpine"
+  ],
+  "loopback_relays": [
+    "postgres",
+    "redis"
+  ],
+  "network": "juncture-parity-1c9808d99cde-internal",
+  "network_internal": true,
+  "network_policy": "internal Docker network; loopback-only relays; cached images"
+}

@@ -1,0 +1,88 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-checkpoint-postgres-candidate",
+  "errors": [],
+  "expected_ids": 436,
+  "failed_files": [],
+  "files": [
+    {
+      "expected": 23,
+      "file": "tests/test_async.py",
+      "observed": 23,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py313/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_async.py-candidate-py313-43ea5e5e26914827afd0fc6517eb3799.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 106,
+      "file": "tests/test_async_store.py",
+      "observed": 106,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py313/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_async_store.py-candidate-py313-1f8b205168c44ea29d07820c12e69666.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 1,
+      "file": "tests/test_conformance_delta.py",
+      "observed": 1,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py313/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_conformance_delta.py-candidate-py313-8a17973980694b85bcff556261eab837.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 13,
+      "file": "tests/test_delta_pagination.py",
+      "observed": 13,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py313/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_delta_pagination.py-candidate-py313-eecdb5a86db046418da6013cfedc937a.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 5,
+      "file": "tests/test_delta_plain_value_seed.py",
+      "observed": 5,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py313/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_delta_plain_value_seed.py-candidate-py313-5c2fe1ddcc284d0b86dfc4ccd4539fdb.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 71,
+      "file": "tests/test_prune.py",
+      "observed": 71,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py313/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_prune.py-candidate-py313-a06935d8ec2d44b0bc772624698e1f9d.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 198,
+      "file": "tests/test_store.py",
+      "observed": 198,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py313/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_store.py-candidate-py313-39e6807d1ad2477ba7ed381127a0534a.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 19,
+      "file": "tests/test_sync.py",
+      "observed": 19,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py313/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_sync.py-candidate-py313-c66168f75174437da42d764de1c43465.json",
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-30T01:04:34.147802+00:00",
+  "lane": "unit",
+  "library": "checkpoint-postgres",
+  "missing_nodes": [],
+  "observed_nodes": 436,
+  "passed_files": 8,
+  "python": "3.13",
+  "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py313/postgres16/candidate/artifacts/MATRIX-checkpoint-postgres-candidate-py313-unit-f6c559bac5ee478983fd7f14bc0743f3.json",
+  "requested_side": "candidate",
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "candidate",
+  "started_at": "2026-12-30T01:02:16.244650+00:00",
+  "status": "pass",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

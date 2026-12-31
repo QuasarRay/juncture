@@ -99,6 +99,13 @@ class ContractTests(unittest.TestCase):
                 path, b"def f(x): return x\n", b"def f(x): return 3\n"
             )
         )
+        self.assertFalse(
+            identity.compare_file(
+                path,
+                b"def f(x):\n    return x\n",
+                b"def f(x):\n    # Native dispatch is optional.\n    return x\n",
+            )
+        )
         self.assertTrue(
             identity.compare_file(
                 "libs/cli/pyproject.toml",

@@ -1,0 +1,3 @@
+{"markers":[{"args":["ignore:`get_config_jsonschema` is deprecated"],"kwargs":{},"name":"filterwarnings"},{"args":["ignore:`config_schema` is deprecated"],"kwargs":{},"name":"filterwarnings"}],"nodeid":"tests/test_deprecation.py::test_config_schema_deprecation","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"markers":[],"nodeid":"tests/test_deprecation.py::test_extra_kwargs_deprecation","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"exit_status":4,"nodeid":"","outcome":"failed","phase":"session","schema":"juncture-pytest-event-v1","status":"failed","worker_id":"master"}

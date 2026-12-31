@@ -1,0 +1,76 @@
+{
+  "compose_events": [
+    {
+      "command": [
+        "docker",
+        "info",
+        "-f",
+        "{{json .}}"
+      ],
+      "result": "local-capability-profile",
+      "stdin_sha256": null
+    },
+    {
+      "bound_host": "127.0.0.1",
+      "command": [
+        "docker",
+        "compose",
+        "--project-directory",
+        "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py314/stage-langgraph-cli-reference/libs/cli/examples/graphs",
+        "-f",
+        "-",
+        "up",
+        "--remove-orphans",
+        "--wait",
+        "--wait-timeout",
+        "180"
+      ],
+      "compose_input_normalized_sha256": "da88859b4b606e1b0322ebd9b564ea6ff96a77940f962240b05b4e024f41e0f1",
+      "compose_input_sha256": "62e54e883dd72e66a8fc840d462bfd65203fab3829db4450ca4f1ae2513e8333",
+      "port": 48645,
+      "result": "simulated-compose-up-ready",
+      "service_event_path": "/home/astral/AI/juncture/Roadmap/evidence/e96cf3c/cli-service-simulator/reference/py314/W023/service-events.jsonl",
+      "stdin_sha256": "62e54e883dd72e66a8fc840d462bfd65203fab3829db4450ca4f1ae2513e8333"
+    },
+    {
+      "clean": true,
+      "command": [
+        "docker",
+        "compose",
+        "--project-directory",
+        "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py314/stage-langgraph-cli-reference/libs/cli/examples/graphs",
+        "-f",
+        "-",
+        "down",
+        "-v",
+        "--remove-orphans"
+      ],
+      "result": "simulated-compose-down",
+      "stdin_sha256": "62e54e883dd72e66a8fc840d462bfd65203fab3829db4450ca4f1ae2513e8333"
+    }
+  ],
+  "config": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py314/stage-langgraph-cli-reference/libs/cli/examples/graphs/langgraph.json",
+  "external_credentials_present": false,
+  "external_network_attempts": 0,
+  "id": "W023",
+  "python": "3.14",
+  "return_code": 0,
+  "schema": "juncture-cli-offline-service-smoke-v1",
+  "service_events": [
+    {
+      "request": "GET /ok",
+      "status": 200
+    },
+    {
+      "request": "GET /ok",
+      "status": 200
+    }
+  ],
+  "side": "reference",
+  "simulator": "loopback Compose readiness protocol; GET /ok only",
+  "status": "pass",
+  "stderr": "INFO:__main__:Starting test...\nStarting...\nINFO:__main__:Waiting for http://localhost:48645/ok to respond with 200...\nINFO:__main__:Test succeeded. Bringing down compose stack...\nINFO:__main__:Compose stack down. Finishing...\nINFO:__main__:Test finished\nINFO:__main__:Test execution finished\n",
+  "stdout": "Local Compose protocol simulator: services healthy\n+ docker compose --project-directory /home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py314/stage-langgraph-cli-reference/libs/cli/examples/graphs -f - up --remove-orphans --wait --wait-timeout 180\nReady!\n- API: http://localhost:48645\n- /ok: 200 OK\nLocal Compose protocol simulator: services stopped\n+ docker compose --project-directory /home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py314/stage-langgraph-cli-reference/libs/cli/examples/graphs -f - down -v --remove-orphans\n",
+  "tag": "langgraph-test-b",
+  "timed_out": false
+}

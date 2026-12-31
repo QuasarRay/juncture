@@ -1,0 +1,23 @@
+{
+  "candidate_matrix": "current-matrix-artifacts/MATRIX-prebuilt-candidate-py312-unit-109bdcf54c4543c69e293d3086c09c86.json",
+  "comparison": "prebuilt-unit-matrix-compare-cp312.json",
+  "native_source": "7f2770e5d7fd2c65d75ef390d4b9d82444e27a83",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "python": "3.12",
+  "reference_matrix": "current-matrix-artifacts/MATRIX-prebuilt-reference-py312-unit-ca6ef97724a5488eb50e03546be80796.json",
+  "result": {
+    "candidate_passed": 461,
+    "expected_ids": 461,
+    "files_per_side": 10,
+    "id_differences": 0,
+    "missing_files": 0,
+    "node_differences": 0,
+    "outcome_differences": 0,
+    "provenance_mismatches": 0,
+    "reference_passed": 461,
+    "skipped_per_side": 0
+  },
+  "schema": "juncture-prebuilt-unit-matrix-evidence-v1",
+  "services": ["PostgreSQL 16", "Redis 7"],
+  "status": "pass"
+}

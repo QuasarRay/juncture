@@ -1,0 +1,18 @@
+{
+  "container_addresses": [
+    "172.19.0.2"
+  ],
+  "containers": [
+    "juncture-parity-ad7a928179e5-redis"
+  ],
+  "group": "checkpoint",
+  "images": [
+    "redis:7-alpine"
+  ],
+  "loopback_relays": [
+    "redis"
+  ],
+  "network": "juncture-parity-ad7a928179e5-internal",
+  "network_internal": true,
+  "policy": "internal Docker network; loopback-only relays; cached images"
+}

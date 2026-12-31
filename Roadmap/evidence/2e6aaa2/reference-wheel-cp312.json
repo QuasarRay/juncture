@@ -1,0 +1,9 @@
+{
+  "library": "langgraph",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+  "schema": "juncture-reference-wheel-v1",
+  "source_commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+  "wheel_path": "/home/astral/AI/.juncture-parity-artifacts/strict-resume-reference-wheelhouse/langgraph-1.3.6-py3-none-any.whl",
+  "wheel_sha256": "08916aa216b6da82669f1e4d733633ab32248398696c43eb60a0148c175b03d7"
+}

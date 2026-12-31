@@ -1,0 +1,120 @@
+{
+  "schema": "juncture-cli-build-matrix-v1",
+  "side": "candidate",
+  "python": "3.11",
+  "builds": 11,
+  "passed": 11,
+  "results": [
+    {
+      "example": "A",
+      "project": "examples",
+      "tag": "juncture-ci-candidate-py311-a",
+      "exit_code": 0,
+      "expected_failure": false,
+      "accepted": true,
+      "status": "pass",
+      "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/A.log"
+    },
+    {
+      "example": "B",
+      "project": "examples/graphs",
+      "tag": "juncture-ci-candidate-py311-b",
+      "exit_code": 0,
+      "expected_failure": false,
+      "accepted": true,
+      "status": "pass",
+      "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/B.log"
+    },
+    {
+      "example": "C",
+      "project": "examples/graphs_reqs_a",
+      "tag": "juncture-ci-candidate-py311-c",
+      "exit_code": 0,
+      "expected_failure": false,
+      "accepted": true,
+      "status": "pass",
+      "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/C.log"
+    },
+    {
+      "example": "D",
+      "project": "examples/graphs_reqs_b",
+      "tag": "juncture-ci-candidate-py311-d",
+      "exit_code": 0,
+      "expected_failure": false,
+      "accepted": true,
+      "status": "pass",
+      "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/D.log"
+    },
+    {
+      "example": "E",
+      "project": "js-examples",
+      "tag": "juncture-ci-candidate-py311-e",
+      "exit_code": 0,
+      "expected_failure": false,
+      "accepted": true,
+      "status": "pass",
+      "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/E.log"
+    },
+    {
+      "example": "F",
+      "project": "js-monorepo-example",
+      "tag": "juncture-ci-candidate-py311-f",
+      "exit_code": 0,
+      "expected_failure": false,
+      "accepted": true,
+      "status": "pass",
+      "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/F.log"
+    },
+    {
+      "example": "G",
+      "project": "python-monorepo-example",
+      "tag": "juncture-ci-candidate-py311-g",
+      "exit_code": 0,
+      "expected_failure": false,
+      "accepted": true,
+      "status": "pass",
+      "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/G.log"
+    },
+    {
+      "example": "H",
+      "project": "examples/graph_prerelease_reqs",
+      "tag": "juncture-ci-candidate-py311-h",
+      "exit_code": 0,
+      "expected_failure": false,
+      "accepted": true,
+      "status": "pass",
+      "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/H.log"
+    },
+    {
+      "example": "I",
+      "project": "examples/graph_prerelease_reqs_fail",
+      "tag": "juncture-ci-candidate-py311-i",
+      "exit_code": 1,
+      "expected_failure": true,
+      "accepted": true,
+      "status": "pass",
+      "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/I.log"
+    },
+    {
+      "example": "U",
+      "project": "uv-examples/simple",
+      "tag": "juncture-ci-candidate-py311-u",
+      "exit_code": 0,
+      "expected_failure": false,
+      "accepted": true,
+      "status": "pass",
+      "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/U.log"
+    },
+    {
+      "example": "M",
+      "project": "uv-examples/monorepo/apps/agent",
+      "tag": "juncture-ci-candidate-py311-m",
+      "exit_code": 0,
+      "expected_failure": false,
+      "accepted": true,
+      "status": "pass",
+      "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/M.log"
+    }
+  ],
+  "status": "pass"
+}

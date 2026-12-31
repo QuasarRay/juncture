@@ -1,0 +1,35 @@
+{
+  "candidate_api_graph_dependencies": "sdk-api-graph-deps-candidate-cp312.json",
+  "candidate_api_log": "sdk-api-candidate-cp312.log",
+  "candidate_matrix": "current-matrix-artifacts/MATRIX-sdk-py-candidate-py312-integration-ce06b42580a24ac4bbf9cae4d2c17db2.json",
+  "comparison": "sdk-py-integration-matrix-compare-cp312.json",
+  "native_source": "7f2770e5d7fd2c65d75ef390d4b9d82444e27a83",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "python": "3.12",
+  "reference_api_graph_dependencies": "sdk-api-graph-deps-reference-cp312.json",
+  "reference_api_log": "sdk-api-reference-cp312.log",
+  "reference_matrix": "current-matrix-artifacts/MATRIX-sdk-py-reference-py312-integration-d66d231fdd8a4c18a2f120e2eb92da91.json",
+  "result": {
+    "candidate_passed": 55,
+    "expected_ids": 55,
+    "files_per_side": 19,
+    "id_differences": 0,
+    "missing_files": 0,
+    "node_differences": 0,
+    "outcome_differences": 0,
+    "provenance_mismatches": 0,
+    "reference_passed": 55,
+    "skipped_per_side": 0
+  },
+  "schema": "juncture-sdk-py-integration-matrix-evidence-v1",
+  "status": "pass",
+  "test_environment": {
+    "api_python": "3.12",
+    "deepagents": "0.7.56",
+    "fixture": "libs/sdk-py/integration",
+    "langchain": "1.7.1",
+    "langchain_core": "1.9.8",
+    "langgraph_api": "0.20.1",
+    "runtime": "inmem"
+  }
+}

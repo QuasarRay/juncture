@@ -1,0 +1,43 @@
+{
+  "schema": "juncture-sdk-pair-test-receipt-v1",
+  "pair_commit": "5500acf7fca56d4dfe0fbe644899b757579d8dfe",
+  "candidate_tree": "8e0a907e30cc429761b5c9248ee17f3230f52b69",
+  "native_commit": "1885b9d8d93f9482067f87c38c752c6a5e56ccc3",
+  "native_tree": "8c6403615d5883a98f8135d960d42f2525c58845",
+  "python": "3.11.18",
+  "environment": "/home/astral/.cache/juncture-test-envs/roadmap-00_3-sdk-candidate-cp311",
+  "candidate_core_wheel_sha256": "9e597bcbd0f16559d19524549f7c2c17f4f1f55bd47917656d20ec0809bb636e",
+  "native_artifact_sha256": "ffcde22750db35009a6adbe045020b9b8c8370845acf9b7b9ef1743176751140",
+  "candidate_sdk_wheel_sha256": "e73b9e9bc5724fd721a39cfe7e4cb8f2d9660595e2c6eb59bb878d271e725561",
+  "test_source": "libs/sdk-py/tests from the candidate commit",
+  "results": [
+    {
+      "selection": "not integration",
+      "tests": 711,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "sdk-unit-native-5500acf-cp311.xml"
+    },
+    {
+      "selection": "integration",
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report": "sdk-integration-native-5500acf-cp311.xml"
+    }
+  ],
+  "api_fixture": {
+    "mode": "local development API",
+    "langgraph_api": "0.20.1",
+    "port": 2024,
+    "graph_config": "libs/sdk-py/integration/langgraph.json",
+    "graphs": ["agent", "tools_agent", "deep_agent", "factory_agent"],
+    "graph_dependencies": {
+      "langchain": "1.7.1",
+      "deepagents": "0.7.58"
+    },
+    "deployment_compose": false
+  }
+}

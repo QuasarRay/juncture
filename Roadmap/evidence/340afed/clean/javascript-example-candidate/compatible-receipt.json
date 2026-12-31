@@ -1,0 +1,10 @@
+{
+  "side": "candidate",
+  "node": "v26.15.0",
+  "jest": "30.5.2",
+  "ts_jest": "29.4.15",
+  "typescript_alias": "6.0.3",
+  "unit": "pass",
+  "integration": "pass",
+  "note": "The frozen Yarn lock selects TypeScript 7.0.2, which ts-jest 29 cannot load. This isolated test environment aliases TypeScript to @typescript/typescript6 6.0.2; no source or lockfile is changed."
+}

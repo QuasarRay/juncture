@@ -1,0 +1,98 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-postgres-reference",
+  "errors": [],
+  "expected_ids": 436,
+  "failed_files": [],
+  "files": [
+    {
+      "expected": 23,
+      "file": "tests/test_async.py",
+      "observed": 23,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/e96cf3c/package-py312/postgres/pg15/reference/artifacts/FILE-checkpoint-postgres-tests_test_async.py-reference-py312-84612c837dc949c3b237632c85f810b3.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 106,
+      "file": "tests/test_async_store.py",
+      "observed": 106,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/e96cf3c/package-py312/postgres/pg15/reference/artifacts/FILE-checkpoint-postgres-tests_test_async_store.py-reference-py312-745e3fdf80be4d8fb1b905e36e913a8c.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 1,
+      "file": "tests/test_conformance_delta.py",
+      "observed": 1,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/e96cf3c/package-py312/postgres/pg15/reference/artifacts/FILE-checkpoint-postgres-tests_test_conformance_delta.py-reference-py312-2ed14cc6e4444d118b4665c88044513e.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 13,
+      "file": "tests/test_delta_pagination.py",
+      "observed": 13,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/e96cf3c/package-py312/postgres/pg15/reference/artifacts/FILE-checkpoint-postgres-tests_test_delta_pagination.py-reference-py312-6a8382eaf09a49b89d005c7c269ad91f.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 5,
+      "file": "tests/test_delta_plain_value_seed.py",
+      "observed": 5,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/e96cf3c/package-py312/postgres/pg15/reference/artifacts/FILE-checkpoint-postgres-tests_test_delta_plain_value_seed.py-reference-py312-df11175e515248e1b1c016ed1d97fb34.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 71,
+      "file": "tests/test_prune.py",
+      "observed": 71,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/e96cf3c/package-py312/postgres/pg15/reference/artifacts/FILE-checkpoint-postgres-tests_test_prune.py-reference-py312-c99d7db6ce0b45c3bdce1cc43fc5f7e8.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 198,
+      "file": "tests/test_store.py",
+      "observed": 198,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/e96cf3c/package-py312/postgres/pg15/reference/artifacts/FILE-checkpoint-postgres-tests_test_store.py-reference-py312-0738aca046f14b71849fbc750fbb6112.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 19,
+      "file": "tests/test_sync.py",
+      "observed": 19,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/e96cf3c/package-py312/postgres/pg15/reference/artifacts/FILE-checkpoint-postgres-tests_test_sync.py-reference-py312-2b0a0b21b71947d8a57cb2628539ee63.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-31T00:10:21.081965+00:00",
+  "lane": "unit",
+  "library": "checkpoint-postgres",
+  "missing_nodes": [],
+  "observed_nodes": 436,
+  "offline": true,
+  "passed_files": 8,
+  "python": "3.12",
+  "receipt": "/home/astral/AI/juncture/Roadmap/evidence/e96cf3c/package-py312/postgres/pg15/reference/artifacts/MATRIX-checkpoint-postgres-reference-py312-unit-03424b0f017940079db66329489db2ef.json",
+  "requested_side": "reference",
+  "resumed_files": 0,
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "reference",
+  "started_at": "2026-12-31T00:03:48.003828+00:00",
+  "status": "pass",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

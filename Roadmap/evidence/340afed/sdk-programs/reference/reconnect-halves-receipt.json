@@ -1,0 +1,28 @@
+{
+  "schema": "juncture-sdk-reconnect-halves-v1",
+  "pair_commit": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "side": "reference",
+  "python": "3.12.16",
+  "runtime": "inmem",
+  "results": [
+    {
+      "id": "S013",
+      "half": "async",
+      "status": "timeout",
+      "exit_code": null,
+      "timeout_seconds": 75,
+      "stdout": "reconnect-async.out.log",
+      "stderr": "reconnect-async.err.log"
+    },
+    {
+      "id": "S014",
+      "half": "sync",
+      "status": "timeout",
+      "exit_code": null,
+      "timeout_seconds": 75,
+      "stdout": "reconnect-sync.out.log",
+      "stderr": "reconnect-sync.err.log"
+    }
+  ],
+  "status": "fail"
+}

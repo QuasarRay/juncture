@@ -1,0 +1,62 @@
+{
+  "candidate_source": "1c9b9b4b23c3adcb1edea85fec309466bc458fff",
+  "native_source": "7f2770e5d7fd2c65d75ef390d4b9d82444e27a83",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "result": {
+    "candidate_total_passed": 4,
+    "reference_total_passed": 4,
+    "versions": 4
+  },
+  "schema": "juncture-checkpoint-conformance-pytest-unit-matrix-cross-python-evidence-v1",
+  "status": "pass",
+  "versions": [
+    {
+      "candidate_matrix": "current-matrix-artifacts/MATRIX-checkpoint-conformance-candidate-py311-unit-00346813e9d34a3f8644166e6bbc46ff.json",
+      "candidate_passed": 1,
+      "comparison": "checkpoint-conformance-pytest-matrix-compare-cp311.json",
+      "comparison_differences": 0,
+      "expected_ids": 1,
+      "files_per_side": 1,
+      "python": "3.11",
+      "reference_matrix": "current-matrix-artifacts/MATRIX-checkpoint-conformance-reference-py311-unit-92a0f16619f54f738af4a544f5b5e180.json",
+      "reference_passed": 1,
+      "skipped_per_side": 0
+    },
+    {
+      "candidate_matrix": "checkpoint-conformance-matrix-candidate-cp312.json",
+      "candidate_passed": 1,
+      "comparison": "checkpoint-conformance-matrix-compare-cp312.json",
+      "comparison_differences": 0,
+      "expected_ids": 1,
+      "files_per_side": 1,
+      "python": "3.12",
+      "reference_matrix": "checkpoint-conformance-matrix-reference-cp312.json",
+      "reference_passed": 1,
+      "skipped_per_side": 0
+    },
+    {
+      "candidate_matrix": "current-matrix-artifacts/MATRIX-checkpoint-conformance-candidate-py313-unit-9135fdf1d15d406980da55b40616dafb.json",
+      "candidate_passed": 1,
+      "comparison": "checkpoint-conformance-pytest-matrix-compare-cp313.json",
+      "comparison_differences": 0,
+      "expected_ids": 1,
+      "files_per_side": 1,
+      "python": "3.13",
+      "reference_matrix": "current-matrix-artifacts/MATRIX-checkpoint-conformance-reference-py313-unit-2fd74a1c974245e8869ebde1280eb13c.json",
+      "reference_passed": 1,
+      "skipped_per_side": 0
+    },
+    {
+      "candidate_matrix": "current-matrix-artifacts/MATRIX-checkpoint-conformance-candidate-py314-unit-f4df282351b444eeaab2d0667553578c.json",
+      "candidate_passed": 1,
+      "comparison": "checkpoint-conformance-pytest-matrix-compare-cp314.json",
+      "comparison_differences": 0,
+      "expected_ids": 1,
+      "files_per_side": 1,
+      "python": "3.14",
+      "reference_matrix": "current-matrix-artifacts/MATRIX-checkpoint-conformance-reference-py314-unit-9130c42667014ab89109b907301e9655.json",
+      "reference_passed": 1,
+      "skipped_per_side": 0
+    }
+  ]
+}

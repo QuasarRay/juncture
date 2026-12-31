@@ -1,0 +1,46 @@
+{
+  "candidate_source": "1c9b9b4b23c3adcb1edea85fec309466bc458fff",
+  "native_source": "7f2770e5d7fd2c65d75ef390d4b9d82444e27a83",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "per_python_version": [
+    {
+      "candidate_report": "core-nodocker-candidate-own-checkpoint-cp311.xml",
+      "comparison_receipt": "core-nodocker-compare-own-checkpoint-cp311.json",
+      "python": "3.11",
+      "reference_report": "core-nodocker-reference-own-checkpoint-cp311.xml",
+      "snapshots_per_side": 58,
+      "status": "pass",
+      "tests_per_side": {"passed": 3524, "skipped": 43, "total": 3567}
+    },
+    {
+      "candidate_report": "core-nodocker-candidate-candidate-checkpoint-cp312.xml",
+      "comparison_receipt": "core-nodocker-compare-candidate-checkpoint-cp312.json",
+      "python": "3.12",
+      "reference_report": "core-nodocker-reference-candidate-checkpoint-cp312.xml",
+      "snapshots_per_side": 58,
+      "status": "pass",
+      "tests_per_side": {"passed": 3524, "skipped": 43, "total": 3567}
+    },
+    {
+      "candidate_report": "core-nodocker-candidate-own-checkpoint-cp313.xml",
+      "comparison_receipt": "core-nodocker-compare-own-checkpoint-cp313.json",
+      "python": "3.13",
+      "reference_report": "core-nodocker-reference-own-checkpoint-cp313.xml",
+      "snapshots_per_side": 58,
+      "status": "pass",
+      "tests_per_side": {"passed": 3524, "skipped": 43, "total": 3567}
+    },
+    {
+      "candidate_report": "core-nodocker-candidate-own-checkpoint-cp314.xml",
+      "comparison_receipt": "core-nodocker-compare-own-checkpoint-cp314.json",
+      "python": "3.14",
+      "reference_report": "core-nodocker-reference-own-checkpoint-cp314.xml",
+      "snapshots_per_side": 58,
+      "status": "pass",
+      "tests_per_side": {"passed": 3524, "skipped": 43, "total": 3567}
+    }
+  ],
+  "schema": "juncture-core-nodocker-python-matrix-v1",
+  "status": "pass",
+  "suite": "libs/langgraph/tests"
+}

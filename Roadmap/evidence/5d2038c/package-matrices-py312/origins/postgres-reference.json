@@ -1,0 +1,27 @@
+{
+  "approved_root": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-postgres-reference",
+  "distribution": "langgraph-checkpoint-postgres",
+  "library": "postgres",
+  "module": "langgraph.checkpoint.postgres",
+  "python": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-postgres-reference/bin/python",
+  "report": {
+    "distributions": [
+      {
+        "location": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-postgres-reference/lib/python3.12/site-packages",
+        "name": "langgraph-checkpoint-postgres",
+        "record_files_checked": 19,
+        "version": "3.3.0"
+      }
+    ],
+    "modules": {
+      "langgraph.checkpoint.postgres": {
+        "origin": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-postgres-reference/lib/python3.12/site-packages/langgraph/checkpoint/postgres/__init__.py",
+        "search_locations": [
+          "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-postgres-reference/lib/python3.12/site-packages/langgraph/checkpoint/postgres"
+        ]
+      }
+    }
+  },
+  "schema": "juncture-paired-wheel-origin-v1",
+  "side": "reference"
+}

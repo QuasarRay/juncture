@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.306" timestamp="2026-12-29T11:03:24.214235+11:00" hostname="astral"><testcase classname="tests.test_validate_memory" name="test_validate_memory" time="0.025" /></testsuite></testsuites>

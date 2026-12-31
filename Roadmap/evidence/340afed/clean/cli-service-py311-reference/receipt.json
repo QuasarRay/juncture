@@ -1,0 +1,9 @@
+{
+  "side": "reference",
+  "python": "3.11",
+  "example": "A",
+  "image": "juncture-parity-reference-py311-a",
+  "compose": "2.27.0",
+  "exit_code": 1,
+  "status": "fail"
+}

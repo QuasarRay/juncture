@@ -1,0 +1,104 @@
+{
+  "environments": [
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-checkpoint-candidate",
+      "library": "langgraph-checkpoint",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-checkpoint-candidate/libs/checkpoint",
+      "python": "/usr/bin/python3.14",
+      "side": "candidate"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-checkpoint-conformance-candidate",
+      "library": "langgraph-checkpoint-conformance",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-checkpoint-conformance-candidate/libs/checkpoint-conformance",
+      "python": "/usr/bin/python3.14",
+      "side": "candidate"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-checkpoint-postgres-candidate",
+      "library": "langgraph-checkpoint-postgres",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-checkpoint-postgres-candidate/libs/checkpoint-postgres",
+      "python": "/usr/bin/python3.14",
+      "side": "candidate"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-checkpoint-sqlite-candidate",
+      "library": "langgraph-checkpoint-sqlite",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-checkpoint-sqlite-candidate/libs/checkpoint-sqlite",
+      "python": "/usr/bin/python3.14",
+      "side": "candidate"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-cli-candidate",
+      "library": "langgraph-cli",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-cli-candidate/libs/cli",
+      "python": "/usr/bin/python3.14",
+      "side": "candidate"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-prebuilt-candidate",
+      "library": "langgraph-prebuilt",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-prebuilt-candidate/libs/prebuilt",
+      "python": "/usr/bin/python3.14",
+      "side": "candidate"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-sdk-candidate",
+      "library": "langgraph-sdk",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-sdk-candidate/libs/sdk-py",
+      "python": "/usr/bin/python3.14",
+      "side": "candidate"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-checkpoint-reference",
+      "library": "langgraph-checkpoint",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-checkpoint-reference/libs/checkpoint",
+      "python": "/usr/bin/python3.14",
+      "side": "reference"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-checkpoint-conformance-reference",
+      "library": "langgraph-checkpoint-conformance",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-checkpoint-conformance-reference/libs/checkpoint-conformance",
+      "python": "/usr/bin/python3.14",
+      "side": "reference"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-checkpoint-postgres-reference",
+      "library": "langgraph-checkpoint-postgres",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-checkpoint-postgres-reference/libs/checkpoint-postgres",
+      "python": "/usr/bin/python3.14",
+      "side": "reference"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-checkpoint-sqlite-reference",
+      "library": "langgraph-checkpoint-sqlite",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-checkpoint-sqlite-reference/libs/checkpoint-sqlite",
+      "python": "/usr/bin/python3.14",
+      "side": "reference"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-cli-reference",
+      "library": "langgraph-cli",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-cli-reference/libs/cli",
+      "python": "/usr/bin/python3.14",
+      "side": "reference"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-prebuilt-reference",
+      "library": "langgraph-prebuilt",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-prebuilt-reference/libs/prebuilt",
+      "python": "/usr/bin/python3.14",
+      "side": "reference"
+    },
+    {
+      "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/env-langgraph-sdk-reference",
+      "library": "langgraph-sdk",
+      "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp314/stage-langgraph-sdk-reference/libs/sdk-py",
+      "python": "/usr/bin/python3.14",
+      "side": "reference"
+    }
+  ],
+  "python": "3.14",
+  "schema": "juncture-downstream-environments-v1"
+}

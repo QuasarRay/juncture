@@ -1,0 +1,13 @@
+{
+  "artifact_path": "/home/astral/AI/.juncture-parity-work/langgraph-future-chain-pair-30e0b8c-cp312.so",
+  "artifact_sha256": "b41553e3fc959f4149f6aeeb84ba78f4cdeaad906f30eaebca38e67fb82fe69b",
+  "candidate_commit": "30e0b8c8c44b7ac52d402f58eebee7917ade93c9",
+  "candidate_tree": "8e0a907e30cc429761b5c9248ee17f3230f52b69",
+  "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+  "library": "langgraph",
+  "native_commit": "56dc87ac366986eba6cd7b04d6f323a798796721",
+  "native_tree": "1b40383407ea19686084e3f8c341981f7522dda2",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "schema": "juncture-native-build-v1"
+}

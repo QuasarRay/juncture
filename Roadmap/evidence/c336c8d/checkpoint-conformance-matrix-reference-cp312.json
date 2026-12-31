@@ -1,0 +1,32 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/AI/juncture/.juncture-parity-work/env-langgraph-reference-locked-cp312",
+  "errors": [],
+  "expected_ids": 1,
+  "failed_files": [],
+  "files": [
+    {
+      "expected": 1,
+      "file": "tests/test_validate_memory.py",
+      "observed": 1,
+      "receipt": "/home/astral/AI/.juncture-parity-artifacts/FILE-checkpoint-conformance-tests_test_validate_memory.py-reference-py312-bb8e8a76b6f74a49ae4f67eed425d14c.json",
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-29T10:05:46.174397+00:00",
+  "lane": "unit",
+  "library": "checkpoint-conformance",
+  "missing_nodes": [],
+  "observed_nodes": 1,
+  "passed_files": 1,
+  "python": "3.12",
+  "receipt": "/home/astral/AI/.juncture-parity-artifacts/MATRIX-checkpoint-conformance-reference-py312-unit-46db4b48fc9043ca846f44863831dfe4.json",
+  "requested_side": "reference",
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "reference",
+  "started_at": "2026-12-29T10:05:44.867358+00:00",
+  "status": "pass",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

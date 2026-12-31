@@ -1,0 +1,10 @@
+{
+  "function_module": "langgraph.types",
+  "function_signature": "(adapter: 'TypeAdapter[Any]', value: 'Any') -> 'Any'",
+  "invalid_error_classified": true,
+  "invalid_error_type": "ValidationError",
+  "native_calls": [],
+  "native_extension": null,
+  "unrelated_error_propagated_unmarked": true,
+  "valid_result": 7
+}

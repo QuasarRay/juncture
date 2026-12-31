@@ -1,0 +1,56 @@
+{
+  "cells": [
+    {
+      "candidate_matrix": "current-matrix-artifacts/MATRIX-checkpoint-postgres-candidate-py311-unit-de4cdda1de0345bba0f4bb86ff20d040.json",
+      "candidate_passed": 436,
+      "comparison": "checkpoint-postgres16-unit-matrix-compare-cp311.json",
+      "expected_ids": 436,
+      "files_per_side": 8,
+      "python": "3.11",
+      "reference_matrix": "current-matrix-artifacts/MATRIX-checkpoint-postgres-reference-py311-unit-e142b6a853394b009ae388cfa5ce3e28.json",
+      "reference_passed": 436,
+      "skipped_per_side": 0,
+      "status": "pass"
+    },
+    {
+      "candidate_matrix": "current-matrix-artifacts/MATRIX-checkpoint-postgres-candidate-py312-unit-e6959d5533ce4914ad07057da21eea86.json",
+      "candidate_passed": 436,
+      "comparison": "checkpoint-postgres16-unit-matrix-compare-cp312.json",
+      "expected_ids": 436,
+      "files_per_side": 8,
+      "python": "3.12",
+      "reference_matrix": "current-matrix-artifacts/MATRIX-checkpoint-postgres-reference-py312-unit-a711314ac6d142e1a2b89508940e5062.json",
+      "reference_passed": 436,
+      "skipped_per_side": 0,
+      "status": "pass"
+    },
+    {
+      "candidate_matrix": "current-matrix-artifacts/MATRIX-checkpoint-postgres-candidate-py313-unit-d6ef8309f61d405ba5298ccda55c31cd.json",
+      "candidate_passed": 436,
+      "comparison": "checkpoint-postgres16-unit-matrix-compare-cp313.json",
+      "expected_ids": 436,
+      "files_per_side": 8,
+      "python": "3.13",
+      "reference_matrix": "current-matrix-artifacts/MATRIX-checkpoint-postgres-reference-py313-unit-e12fe929882445d2ba3b3cd17f6af748.json",
+      "reference_passed": 436,
+      "skipped_per_side": 0,
+      "status": "pass"
+    },
+    {
+      "candidate_matrix": "current-matrix-artifacts/MATRIX-checkpoint-postgres-candidate-py314-unit-d716a148c85c4ee288762da71a23af22.json",
+      "candidate_passed": 436,
+      "comparison": "checkpoint-postgres16-unit-matrix-compare-cp314.json",
+      "expected_ids": 436,
+      "files_per_side": 8,
+      "python": "3.14",
+      "reference_matrix": "current-matrix-artifacts/MATRIX-checkpoint-postgres-reference-py314-unit-5b8a44b1f9eb4d71bdab5f60c7ad4384.json",
+      "reference_passed": 436,
+      "skipped_per_side": 0,
+      "status": "pass"
+    }
+  ],
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "postgres_version": "16",
+  "schema": "juncture-checkpoint-postgres-cross-version-v1",
+  "status": "pass"
+}

@@ -1,0 +1,19 @@
+{
+  "assignments": 24,
+  "candidate": "sdk-programs-postgres-cp312-candidate.json",
+  "candidate_passed": 22,
+  "matching_timeouts": [
+    "S013",
+    "S014"
+  ],
+  "outcome_mismatches": [],
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "python": "3.12",
+  "reference": "sdk-programs-postgres-cp312-reference.json",
+  "reference_passed": 22,
+  "runtime": "postgres",
+  "same_outcomes": true,
+  "schema": "juncture-sdk-integration-program-comparison-v1",
+  "service": "PostgreSQL 16 + Redis 7",
+  "status": "matching-upstream-timeouts"
+}

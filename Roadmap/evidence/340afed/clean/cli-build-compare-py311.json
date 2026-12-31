@@ -1,0 +1,78 @@
+{
+  "candidate": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/matrix.json",
+  "candidate_builds": 11,
+  "outcomes": [
+    {
+      "example": "A",
+      "exit_code": 0,
+      "expected_failure": false,
+      "status": "pass"
+    },
+    {
+      "example": "B",
+      "exit_code": 0,
+      "expected_failure": false,
+      "status": "pass"
+    },
+    {
+      "example": "C",
+      "exit_code": 0,
+      "expected_failure": false,
+      "status": "pass"
+    },
+    {
+      "example": "D",
+      "exit_code": 0,
+      "expected_failure": false,
+      "status": "pass"
+    },
+    {
+      "example": "E",
+      "exit_code": 0,
+      "expected_failure": false,
+      "status": "pass"
+    },
+    {
+      "example": "F",
+      "exit_code": 0,
+      "expected_failure": false,
+      "status": "pass"
+    },
+    {
+      "example": "G",
+      "exit_code": 0,
+      "expected_failure": false,
+      "status": "pass"
+    },
+    {
+      "example": "H",
+      "exit_code": 0,
+      "expected_failure": false,
+      "status": "pass"
+    },
+    {
+      "example": "I",
+      "exit_code": 1,
+      "expected_failure": true,
+      "status": "pass"
+    },
+    {
+      "example": "U",
+      "exit_code": 0,
+      "expected_failure": false,
+      "status": "pass"
+    },
+    {
+      "example": "M",
+      "exit_code": 0,
+      "expected_failure": false,
+      "status": "pass"
+    }
+  ],
+  "python": "3.11",
+  "reference": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-reference/matrix.json",
+  "reference_builds": 11,
+  "same_build_cases_and_outcomes": true,
+  "schema": "juncture-cli-build-comparison-v1",
+  "status": "pass"
+}

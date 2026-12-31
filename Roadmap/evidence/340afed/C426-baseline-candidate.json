@@ -1,0 +1,32 @@
+{
+  "backend": "postgres",
+  "backend_metadata": {
+    "backend": "postgres",
+    "postgres_server_version_num": 160016
+  },
+  "case": "transcript::test_carried_pointer_to_unknown_transcript_is_invalid",
+  "exception_message": "step 0: expected invalid, got None",
+  "exception_type": "AssertionError",
+  "extended_profile_passed": false,
+  "id": "C426",
+  "module_origins": {
+    "langgraph.checkpoint.base": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+    "langgraph.checkpoint.conformance.validate": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+    "langgraph.checkpoint.postgres.aio": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+  },
+  "note": "product baseline failure; isolated extended fixture is not installed",
+  "offline_network": {
+    "blocked_attempts": [],
+    "simulated_requests": []
+  },
+  "outcome": "assertion_failed",
+  "profile": "extended",
+  "python": {
+    "executable": "/home/astral/AI/juncture/../.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/bin/python",
+    "version": "3.12.16"
+  },
+  "source_commit": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "source_root": "/home/astral/AI/.worktrees/juncture-task-status-candidate",
+  "source_side": "candidate",
+  "source_tree": "907ee769f22ef7ca917fbc84e5379bd7123ee043"
+}

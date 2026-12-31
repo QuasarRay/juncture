@@ -1,0 +1,25 @@
+{
+  "candidate_reference_match": true,
+  "errors": [],
+  "expected_side_runs": 8,
+  "external_network_attempts": 0,
+  "limitations": [
+    "The upstream manual test keeps its skip marker and its stale astream_events(version='v2') call is retained in the matched-failure receipt.",
+    "The offline adapter maps that stale v2 call to the supported astream(version='v2') method; it does not change the pinned test source.",
+    "The fixture creates the update_state thread because the local API returns 404 when updating a nonexistent thread.",
+    "This establishes local protocol behavior, not a licensed managed-cloud deployment."
+  ],
+  "observed_side_runs": 8,
+  "python_versions": [
+    "3.11",
+    "3.12",
+    "3.13",
+    "3.14"
+  ],
+  "schema": "juncture-offline-remote-contract-interpreter-matrix-v1",
+  "scope": "RemoteGraph invoke, stream, adapted v2 stream projection, state read/update/history, and graph retrieval against a local pinned Agent Server",
+  "status": "pass",
+  "test_remote_graph_sha256": [
+    "548f1d07df38ee217ab5d87ba9f8e53029948426766cae82a438ff5afe942361"
+  ]
+}

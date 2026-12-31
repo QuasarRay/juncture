@@ -1,0 +1,98 @@
+{
+  "after_resume": {
+    "checkpoint": {
+      "checkpoint_id": "1f203c7f-d470-6798-8001-7461e14ab3ea",
+      "checkpoint_ns": "",
+      "thread_id": "roadmap-11.9-sync"
+    },
+    "interrupts": [],
+    "metadata": {
+      "parents": {},
+      "source": "loop",
+      "step": 1
+    },
+    "next": [],
+    "tasks": [],
+    "values": {
+      "first": "done",
+      "second": "done"
+    }
+  },
+  "before_resume": {
+    "checkpoint": {
+      "checkpoint_id": "1f203c7f-d447-689f-8000-cdd01601389f",
+      "checkpoint_ns": "",
+      "thread_id": "roadmap-11.9-sync"
+    },
+    "interrupts": [],
+    "metadata": {
+      "parents": {},
+      "source": "loop",
+      "step": 0
+    },
+    "next": [
+      "child"
+    ],
+    "tasks": [
+      {
+        "error": null,
+        "id": "74ec675b-3e03-3627-095e-bf171c742e7a",
+        "interrupts": [],
+        "name": "child",
+        "path": [
+          "__pregel_pull",
+          "child"
+        ],
+        "result": null,
+        "state": {
+          "checkpoint": {
+            "checkpoint_id": "1f203c7f-d455-60d2-8001-14e4e5f13d52",
+            "checkpoint_ns": "child:74ec675b-3e03-3627-095e-bf171c742e7a",
+            "thread_id": "roadmap-11.9-sync"
+          },
+          "interrupts": [],
+          "metadata": {
+            "parents": {
+              "": "1f203c7f-d447-689f-8000-cdd01601389f"
+            },
+            "source": "loop",
+            "step": 1
+          },
+          "next": [
+            "second"
+          ],
+          "tasks": [
+            {
+              "error": null,
+              "id": "9ca55113-da2e-f932-71c4-394a9357e322",
+              "interrupts": [],
+              "name": "second",
+              "path": [
+                "__pregel_pull",
+                "second"
+              ],
+              "result": null,
+              "state": null
+            }
+          ],
+          "values": {
+            "first": "done"
+          }
+        }
+      }
+    ],
+    "values": {}
+  },
+  "breakpoint": "after",
+  "child_runs": [
+    "second"
+  ],
+  "durability": "sync",
+  "first_result": null,
+  "fixture_source": "/home/astral/AI/langgraph/libs/langgraph/tests/test_runtime.py",
+  "native_loaded": false,
+  "second_result": {
+    "first": "done",
+    "second": "done"
+  }
+}

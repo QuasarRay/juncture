@@ -1,0 +1,119 @@
+{
+  "schema": "juncture-sdk-integration-program-matrix-v1",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "side": "candidate",
+  "python": "3.12",
+  "runtime": "inmem",
+  "graph_fixture": "libs/sdk-py/integration",
+  "results": [
+    {
+      "script": "test_cancel.py",
+      "ids": [],
+      "status": "pass",
+      "exit_code": 0,
+      "timeout_seconds": 120,
+      "stdout": "test_cancel.out.log",
+      "stderr": "test_cancel.err.log"
+    },
+    {
+      "script": "test_concurrent.py",
+      "ids": [],
+      "status": "pass",
+      "exit_code": 0,
+      "timeout_seconds": 120,
+      "stdout": "test_concurrent.out.log",
+      "stderr": "test_concurrent.err.log"
+    },
+    {
+      "script": "test_extensions.py",
+      "ids": [],
+      "status": "pass",
+      "exit_code": 0,
+      "timeout_seconds": 120,
+      "stdout": "test_extensions.out.log",
+      "stderr": "test_extensions.err.log"
+    },
+    {
+      "script": "test_helpers.py",
+      "ids": [],
+      "status": "pass",
+      "exit_code": 0,
+      "timeout_seconds": 120,
+      "stdout": "test_helpers.out.log",
+      "stderr": "test_helpers.err.log"
+    },
+    {
+      "script": "test_lifecycle.py",
+      "ids": [],
+      "status": "pass",
+      "exit_code": 0,
+      "timeout_seconds": 120,
+      "stdout": "test_lifecycle.out.log",
+      "stderr": "test_lifecycle.err.log"
+    },
+    {
+      "script": "test_messages.py",
+      "ids": [],
+      "status": "pass",
+      "exit_code": 0,
+      "timeout_seconds": 120,
+      "stdout": "test_messages.out.log",
+      "stderr": "test_messages.err.log"
+    },
+    {
+      "script": "test_reconnect.py",
+      "ids": [],
+      "status": "timeout",
+      "exit_code": null,
+      "timeout_seconds": 60,
+      "stdout": "test_reconnect.out.log",
+      "stderr": "test_reconnect.err.log"
+    },
+    {
+      "script": "test_subgraphs.py",
+      "ids": [],
+      "status": "pass",
+      "exit_code": 0,
+      "timeout_seconds": 120,
+      "stdout": "test_subgraphs.out.log",
+      "stderr": "test_subgraphs.err.log"
+    },
+    {
+      "script": "test_tools.py",
+      "ids": [],
+      "status": "pass",
+      "exit_code": 0,
+      "timeout_seconds": 120,
+      "stdout": "test_tools.out.log",
+      "stderr": "test_tools.err.log"
+    },
+    {
+      "script": "test_update_state.py",
+      "ids": [],
+      "status": "pass",
+      "exit_code": 0,
+      "timeout_seconds": 120,
+      "stdout": "test_update_state.out.log",
+      "stderr": "test_update_state.err.log"
+    },
+    {
+      "script": "test_values.py",
+      "ids": [],
+      "status": "pass",
+      "exit_code": 0,
+      "timeout_seconds": 120,
+      "stdout": "test_values.out.log",
+      "stderr": "test_values.err.log"
+    },
+    {
+      "script": "test_websocket.py",
+      "ids": [],
+      "status": "pass",
+      "exit_code": 0,
+      "timeout_seconds": 120,
+      "stdout": "test_websocket.out.log",
+      "stderr": "test_websocket.err.log"
+    }
+  ],
+  "status": "fail"
+}

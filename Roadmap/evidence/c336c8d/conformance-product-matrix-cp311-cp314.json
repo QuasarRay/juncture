@@ -1,0 +1,168 @@
+{
+  "schema": "juncture-checkpoint-conformance-cross-version-v1",
+  "source": "c336c8d",
+  "profile": "product",
+  "cells": [
+    {
+      "python": "3.11",
+      "backend": "memory",
+      "callback_count": 120,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-product-memory-compare-cp311.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.11",
+      "backend": "sqlite",
+      "callback_count": 69,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-product-sqlite-compare-cp311.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.11",
+      "backend": "postgres15",
+      "callback_count": 77,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-product-postgres15-compare-cp311.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.11",
+      "backend": "postgres16",
+      "callback_count": 77,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-product-postgres16-compare-cp311.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.12",
+      "backend": "memory",
+      "callback_count": 120,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-memory-compare-cp312.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.12",
+      "backend": "sqlite",
+      "callback_count": 69,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-sqlite-compare-cp312.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.12",
+      "backend": "postgres15",
+      "callback_count": 77,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-postgres15-compare-cp312.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.12",
+      "backend": "postgres16",
+      "callback_count": 77,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-postgres16-compare-cp312.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.13",
+      "backend": "memory",
+      "callback_count": 120,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-product-memory-compare-cp313.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.13",
+      "backend": "sqlite",
+      "callback_count": 69,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-product-sqlite-compare-cp313.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.13",
+      "backend": "postgres15",
+      "callback_count": 77,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-product-postgres15-compare-cp313.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.13",
+      "backend": "postgres16",
+      "callback_count": 77,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-product-postgres16-compare-cp313.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.14",
+      "backend": "memory",
+      "callback_count": 120,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-product-memory-compare-cp314.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.14",
+      "backend": "sqlite",
+      "callback_count": 69,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-product-sqlite-compare-cp314.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.14",
+      "backend": "postgres15",
+      "callback_count": 77,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-product-postgres15-compare-cp314.json",
+      "status": "pass"
+    },
+    {
+      "python": "3.14",
+      "backend": "postgres16",
+      "callback_count": 77,
+      "callbacks_reconciled": true,
+      "capabilities_and_events_match": true,
+      "source_paths_match": true,
+      "compare": "Roadmap/evidence/c336c8d/conformance-product-postgres16-compare-cp314.json",
+      "status": "pass"
+    }
+  ],
+  "status": "pass"
+}

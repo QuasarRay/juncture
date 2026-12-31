@@ -1,0 +1,116 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sqlite-candidate",
+  "errors": [],
+  "expected_ids": 197,
+  "failed_files": [],
+  "files": [
+    {
+      "expected": 3,
+      "file": "tests/test_aiosqlite.py",
+      "observed": 3,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/sqlite/candidate/artifacts/FILE-checkpoint-sqlite-tests_test_aiosqlite.py-candidate-py312-3b5cf994f6a446a6b2cfbade1bdac7fe.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 39,
+      "file": "tests/test_async_store.py",
+      "observed": 39,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/sqlite/candidate/artifacts/FILE-checkpoint-sqlite-tests_test_async_store.py-candidate-py312-88fdcf0bd95b460481ddf60300afdad5.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 1,
+      "file": "tests/test_conformance_delta.py",
+      "observed": 1,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/sqlite/candidate/artifacts/FILE-checkpoint-sqlite-tests_test_conformance_delta.py-candidate-py312-aac26440055842d3adbafb2d69da39c7.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 3,
+      "file": "tests/test_delta_channel_migration.py",
+      "observed": 3,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/sqlite/candidate/artifacts/FILE-checkpoint-sqlite-tests_test_delta_channel_migration.py-candidate-py312-29a94ccf697a48d4815fa57e28b582fb.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 9,
+      "file": "tests/test_delta_parent_walk.py",
+      "observed": 9,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/sqlite/candidate/artifacts/FILE-checkpoint-sqlite-tests_test_delta_parent_walk.py-candidate-py312-364a38c698ce4d3eac7718536cb3744f.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 7,
+      "file": "tests/test_get_delta_channel_history.py",
+      "observed": 7,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/sqlite/candidate/artifacts/FILE-checkpoint-sqlite-tests_test_get_delta_channel_history.py-candidate-py312-75ec855a83ad40d8903996faa16d1d19.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 9,
+      "file": "tests/test_sqlite.py",
+      "observed": 9,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/sqlite/candidate/artifacts/FILE-checkpoint-sqlite-tests_test_sqlite.py-candidate-py312-536cc7c1f50f44889cc7145dca08d074.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 107,
+      "file": "tests/test_store.py",
+      "observed": 107,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/sqlite/candidate/artifacts/FILE-checkpoint-sqlite-tests_test_store.py-candidate-py312-5951c65ccc6f4e349076a3439424726c.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 11,
+      "file": "tests/test_ttl.py",
+      "observed": 11,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/sqlite/candidate/artifacts/FILE-checkpoint-sqlite-tests_test_ttl.py-candidate-py312-5dd7a1bc0a304d22a6ae4f583b6308ea.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 8,
+      "file": "tests/test_writes_task_path_migration.py",
+      "observed": 8,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/sqlite/candidate/artifacts/FILE-checkpoint-sqlite-tests_test_writes_task_path_migration.py-candidate-py312-07722d2206b84b2584e3b7f62db79442.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-30T19:37:19.053709+00:00",
+  "lane": "unit",
+  "library": "checkpoint-sqlite",
+  "missing_nodes": [],
+  "observed_nodes": 197,
+  "offline": true,
+  "passed_files": 10,
+  "python": "3.12",
+  "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/sqlite/candidate/artifacts/MATRIX-checkpoint-sqlite-candidate-py312-unit-4be6886d7956459b9fcdc3ae8492063d.json",
+  "requested_side": "candidate",
+  "resumed_files": 0,
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "candidate",
+  "started_at": "2026-12-30T19:36:28.708253+00:00",
+  "status": "pass",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

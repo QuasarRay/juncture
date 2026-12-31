@@ -1,0 +1,27 @@
+{
+  "approved_root": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-conformance-candidate",
+  "distribution": "langgraph-checkpoint-conformance",
+  "library": "conformance",
+  "module": "langgraph.checkpoint.conformance",
+  "python": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-conformance-candidate/bin/python",
+  "report": {
+    "distributions": [
+      {
+        "location": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-conformance-candidate/lib/python3.12/site-packages",
+        "name": "langgraph-checkpoint-conformance",
+        "record_files_checked": 26,
+        "version": "0.0.3"
+      }
+    ],
+    "modules": {
+      "langgraph.checkpoint.conformance": {
+        "origin": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-conformance-candidate/lib/python3.12/site-packages/langgraph/checkpoint/conformance/__init__.py",
+        "search_locations": [
+          "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-conformance-candidate/lib/python3.12/site-packages/langgraph/checkpoint/conformance"
+        ]
+      }
+    }
+  },
+  "schema": "juncture-paired-wheel-origin-v1",
+  "side": "candidate"
+}

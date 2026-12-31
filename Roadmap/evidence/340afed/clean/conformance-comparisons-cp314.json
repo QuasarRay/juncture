@@ -1,0 +1,37 @@
+{
+  "candidate_callbacks": 343,
+  "comparisons": [
+    {
+      "backend": "memory",
+      "callbacks": 120,
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/340afed/conformance-callbacks-py314/compare-memory.json",
+      "postgres_version": null,
+      "status": "pass"
+    },
+    {
+      "backend": "sqlite",
+      "callbacks": 69,
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/340afed/conformance-callbacks-py314/compare-sqlite.json",
+      "postgres_version": null,
+      "status": "pass"
+    },
+    {
+      "backend": "postgres",
+      "callbacks": 77,
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/340afed/conformance-callbacks-py314/compare-postgres15.json",
+      "postgres_version": "15",
+      "status": "pass"
+    },
+    {
+      "backend": "postgres",
+      "callbacks": 77,
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/340afed/conformance-callbacks-py314/compare-postgres16.json",
+      "postgres_version": "16",
+      "status": "pass"
+    }
+  ],
+  "python": "3.14",
+  "reference_callbacks": 343,
+  "schema": "juncture-product-conformance-comparisons-v1",
+  "status": "pass"
+}

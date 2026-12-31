@@ -1,0 +1,67 @@
+{
+  "schema": "juncture-clean-drain-breakpoint-comparison-v1",
+  "probes": [
+    {
+      "breakpoint": "before",
+      "durability": "sync",
+      "candidate_native_loaded": true,
+      "reference_native_loaded": false,
+      "observations_match_after_generated_uuid_mask": true,
+      "child_runs": [
+        "second"
+      ]
+    },
+    {
+      "breakpoint": "after",
+      "durability": "sync",
+      "candidate_native_loaded": true,
+      "reference_native_loaded": false,
+      "observations_match_after_generated_uuid_mask": true,
+      "child_runs": [
+        "second"
+      ]
+    },
+    {
+      "breakpoint": "before",
+      "durability": "async",
+      "candidate_native_loaded": true,
+      "reference_native_loaded": false,
+      "observations_match_after_generated_uuid_mask": true,
+      "child_runs": [
+        "second"
+      ]
+    },
+    {
+      "breakpoint": "after",
+      "durability": "async",
+      "candidate_native_loaded": true,
+      "reference_native_loaded": false,
+      "observations_match_after_generated_uuid_mask": true,
+      "child_runs": [
+        "second"
+      ]
+    },
+    {
+      "breakpoint": "before",
+      "durability": "exit",
+      "candidate_native_loaded": true,
+      "reference_native_loaded": false,
+      "observations_match_after_generated_uuid_mask": true,
+      "child_runs": [
+        "second"
+      ]
+    },
+    {
+      "breakpoint": "after",
+      "durability": "exit",
+      "candidate_native_loaded": true,
+      "reference_native_loaded": false,
+      "observations_match_after_generated_uuid_mask": true,
+      "child_runs": [
+        "second"
+      ]
+    }
+  ],
+  "matched_cases": 6,
+  "outcome_mismatches": 0
+}

@@ -1,0 +1,22 @@
+{
+  "candidate": {
+    "outcomes": {
+      "passed": 5
+    },
+    "path": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-template-py313/candidate.xml",
+    "sha256": "cad81d2fb7d04e2b045fab00187c074170445074a6ac7908ac58c303e20ecb35",
+    "tests": 5
+  },
+  "extra_candidate_ids": [],
+  "missing_candidate_ids": [],
+  "outcome_mismatches": [],
+  "reference": {
+    "outcomes": {
+      "passed": 5
+    },
+    "path": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-template-py313/reference.xml",
+    "sha256": "5bc0537ec55d13003ac00ea438f44fd2ce896eaee337ded9dfa2e49890a26d97",
+    "tests": 5
+  },
+  "status": "pass"
+}

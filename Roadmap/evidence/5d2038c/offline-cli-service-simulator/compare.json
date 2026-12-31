@@ -1,0 +1,987 @@
+{
+  "comparisons": [
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W002",
+        "normalized_compose_input": "f23ead92ff5f8fbb31677cc05f5a95da29251b0a491030bb8a17597a0262f398",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-a",
+        "timed_out": false
+      },
+      "id": "W002",
+      "normalized_receipts_match": true,
+      "python": "3.11",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W002",
+        "normalized_compose_input": "f23ead92ff5f8fbb31677cc05f5a95da29251b0a491030bb8a17597a0262f398",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-a",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graphs/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W004",
+        "normalized_compose_input": "da88859b4b606e1b0322ebd9b564ea6ff96a77940f962240b05b4e024f41e0f1",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-b",
+        "timed_out": false
+      },
+      "id": "W004",
+      "normalized_receipts_match": true,
+      "python": "3.11",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graphs/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W004",
+        "normalized_compose_input": "da88859b4b606e1b0322ebd9b564ea6ff96a77940f962240b05b4e024f41e0f1",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-b",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graphs_reqs_a/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W006",
+        "normalized_compose_input": "c18b760a48c9a44652e7b757a8fabb11117e0bc1dce40a4ca859a7951bccaca1",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-c",
+        "timed_out": false
+      },
+      "id": "W006",
+      "normalized_receipts_match": true,
+      "python": "3.11",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graphs_reqs_a/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W006",
+        "normalized_compose_input": "c18b760a48c9a44652e7b757a8fabb11117e0bc1dce40a4ca859a7951bccaca1",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-c",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graphs_reqs_b/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W008",
+        "normalized_compose_input": "8bf539728e4ee62f05ab25b737d4f3cb20c1acde7d1d2f42af2306ec7bc98088",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-d",
+        "timed_out": false
+      },
+      "id": "W008",
+      "normalized_receipts_match": true,
+      "python": "3.11",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graphs_reqs_b/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W008",
+        "normalized_compose_input": "8bf539728e4ee62f05ab25b737d4f3cb20c1acde7d1d2f42af2306ec7bc98088",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-d",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/python-monorepo-example/apps/agent/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W012",
+        "normalized_compose_input": "f132d901216e933c41114fad6926565c491b899df982d21d6184e99bf16a2713",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-g",
+        "timed_out": false
+      },
+      "id": "W012",
+      "normalized_receipts_match": true,
+      "python": "3.11",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/python-monorepo-example/apps/agent/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W012",
+        "normalized_compose_input": "f132d901216e933c41114fad6926565c491b899df982d21d6184e99bf16a2713",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-g",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graph_prerelease_reqs/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W014",
+        "normalized_compose_input": "e213adfafaa04fe0ceaa0ed32fcee1a88833fe8e69818d1605fb3946b827382d",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-h",
+        "timed_out": false
+      },
+      "id": "W014",
+      "normalized_receipts_match": true,
+      "python": "3.11",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graph_prerelease_reqs/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W014",
+        "normalized_compose_input": "e213adfafaa04fe0ceaa0ed32fcee1a88833fe8e69818d1605fb3946b827382d",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-h",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/uv-examples/simple/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W017",
+        "normalized_compose_input": "18bed8b0bf3a81f347e3a13dbe12dcaa5aa247a1d713e5cd39dd3dee7de3b17b",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-uv-simple",
+        "timed_out": false
+      },
+      "id": "W017",
+      "normalized_receipts_match": true,
+      "python": "3.11",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/uv-examples/simple/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W017",
+        "normalized_compose_input": "18bed8b0bf3a81f347e3a13dbe12dcaa5aa247a1d713e5cd39dd3dee7de3b17b",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-uv-simple",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/uv-examples/monorepo/apps/agent/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W019",
+        "normalized_compose_input": "cb3d8430e0124d41dab2114cc2efcae6acc0c479d987ff18c02975e0ab5a99f2",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-uv-monorepo",
+        "timed_out": false
+      },
+      "id": "W019",
+      "normalized_receipts_match": true,
+      "python": "3.11",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/uv-examples/monorepo/apps/agent/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W019",
+        "normalized_compose_input": "cb3d8430e0124d41dab2114cc2efcae6acc0c479d987ff18c02975e0ab5a99f2",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-uv-monorepo",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W021",
+        "normalized_compose_input": "f23ead92ff5f8fbb31677cc05f5a95da29251b0a491030bb8a17597a0262f398",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-a",
+        "timed_out": false
+      },
+      "id": "W021",
+      "normalized_receipts_match": true,
+      "python": "3.14",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W021",
+        "normalized_compose_input": "f23ead92ff5f8fbb31677cc05f5a95da29251b0a491030bb8a17597a0262f398",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-a",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graphs/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W023",
+        "normalized_compose_input": "da88859b4b606e1b0322ebd9b564ea6ff96a77940f962240b05b4e024f41e0f1",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-b",
+        "timed_out": false
+      },
+      "id": "W023",
+      "normalized_receipts_match": true,
+      "python": "3.14",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graphs/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W023",
+        "normalized_compose_input": "da88859b4b606e1b0322ebd9b564ea6ff96a77940f962240b05b4e024f41e0f1",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-b",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graphs_reqs_a/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W025",
+        "normalized_compose_input": "c18b760a48c9a44652e7b757a8fabb11117e0bc1dce40a4ca859a7951bccaca1",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-c",
+        "timed_out": false
+      },
+      "id": "W025",
+      "normalized_receipts_match": true,
+      "python": "3.14",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graphs_reqs_a/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W025",
+        "normalized_compose_input": "c18b760a48c9a44652e7b757a8fabb11117e0bc1dce40a4ca859a7951bccaca1",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-c",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graphs_reqs_b/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W027",
+        "normalized_compose_input": "8bf539728e4ee62f05ab25b737d4f3cb20c1acde7d1d2f42af2306ec7bc98088",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-d",
+        "timed_out": false
+      },
+      "id": "W027",
+      "normalized_receipts_match": true,
+      "python": "3.14",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graphs_reqs_b/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W027",
+        "normalized_compose_input": "8bf539728e4ee62f05ab25b737d4f3cb20c1acde7d1d2f42af2306ec7bc98088",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-d",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/python-monorepo-example/apps/agent/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W031",
+        "normalized_compose_input": "f132d901216e933c41114fad6926565c491b899df982d21d6184e99bf16a2713",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-g",
+        "timed_out": false
+      },
+      "id": "W031",
+      "normalized_receipts_match": true,
+      "python": "3.14",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/python-monorepo-example/apps/agent/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W031",
+        "normalized_compose_input": "f132d901216e933c41114fad6926565c491b899df982d21d6184e99bf16a2713",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-g",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graph_prerelease_reqs/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W033",
+        "normalized_compose_input": "e213adfafaa04fe0ceaa0ed32fcee1a88833fe8e69818d1605fb3946b827382d",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-h",
+        "timed_out": false
+      },
+      "id": "W033",
+      "normalized_receipts_match": true,
+      "python": "3.14",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/examples/graph_prerelease_reqs/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W033",
+        "normalized_compose_input": "e213adfafaa04fe0ceaa0ed32fcee1a88833fe8e69818d1605fb3946b827382d",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-h",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/uv-examples/simple/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W036",
+        "normalized_compose_input": "18bed8b0bf3a81f347e3a13dbe12dcaa5aa247a1d713e5cd39dd3dee7de3b17b",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-uv-simple",
+        "timed_out": false
+      },
+      "id": "W036",
+      "normalized_receipts_match": true,
+      "python": "3.14",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/uv-examples/simple/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W036",
+        "normalized_compose_input": "18bed8b0bf3a81f347e3a13dbe12dcaa5aa247a1d713e5cd39dd3dee7de3b17b",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-uv-simple",
+        "timed_out": false
+      }
+    },
+    {
+      "candidate": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/uv-examples/monorepo/apps/agent/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W038",
+        "normalized_compose_input": "cb3d8430e0124d41dab2114cc2efcae6acc0c479d987ff18c02975e0ab5a99f2",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-uv-monorepo",
+        "timed_out": false
+      },
+      "id": "W038",
+      "normalized_receipts_match": true,
+      "python": "3.14",
+      "reference": {
+        "compose_transitions": [
+          "local-capability-profile",
+          "simulated-compose-up-ready",
+          "simulated-compose-down"
+        ],
+        "config_suffix": "/uv-examples/monorepo/apps/agent/langgraph.json",
+        "down_clean": true,
+        "external_credentials_present": false,
+        "external_network_attempts": 0,
+        "id": "W038",
+        "normalized_compose_input": "cb3d8430e0124d41dab2114cc2efcae6acc0c479d987ff18c02975e0ab5a99f2",
+        "ready_message": true,
+        "return_code": 0,
+        "service_responses": [
+          [
+            "GET /ok",
+            200
+          ],
+          [
+            "GET /ok",
+            200
+          ]
+        ],
+        "status": "pass",
+        "tag": "langgraph-test-uv-monorepo",
+        "timed_out": false
+      }
+    }
+  ],
+  "errors": [],
+  "expected_ids": 16,
+  "hosted_control_plane_or_licensed_runtime_claimed": false,
+  "observed_ids": 16,
+  "schema": "juncture-cli-offline-service-smoke-comparison-v1",
+  "scope": "CLI Compose wait and /ok readiness contract through a loopback-only simulator",
+  "status": "pass"
+}

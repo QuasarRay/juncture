@@ -1,0 +1,54 @@
+{
+  "schema": "juncture-pytest-matrix-cross-version-v1",
+  "library": "prebuilt",
+  "lane": "unit",
+  "service": "postgresql16+redis7",
+  "source": "c336c8d",
+  "cells": [
+    {
+      "python": "3.11",
+      "status": "pass",
+      "expected_ids": 461,
+      "observed_nodes": 461,
+      "same_file_set": true,
+      "same_inventory_ids": true,
+      "same_terminal_outcomes": true,
+      "same_provenance": true,
+      "compare": "Roadmap/evidence/c336c8d/prebuilt-unit-matrix-compare-cp311.json"
+    },
+    {
+      "python": "3.12",
+      "status": "pass",
+      "expected_ids": 461,
+      "observed_nodes": 461,
+      "same_file_set": true,
+      "same_inventory_ids": true,
+      "same_terminal_outcomes": true,
+      "same_provenance": true,
+      "compare": "Roadmap/evidence/c336c8d/prebuilt-unit-matrix-compare-cp312.json"
+    },
+    {
+      "python": "3.13",
+      "status": "pass",
+      "expected_ids": 461,
+      "observed_nodes": 461,
+      "same_file_set": true,
+      "same_inventory_ids": true,
+      "same_terminal_outcomes": true,
+      "same_provenance": true,
+      "compare": "Roadmap/evidence/c336c8d/prebuilt-unit-matrix-compare-cp313.json"
+    },
+    {
+      "python": "3.14",
+      "status": "pass",
+      "expected_ids": 459,
+      "observed_nodes": 459,
+      "same_file_set": true,
+      "same_inventory_ids": true,
+      "same_terminal_outcomes": true,
+      "same_provenance": true,
+      "compare": "Roadmap/evidence/c336c8d/prebuilt-unit-matrix-compare-cp314.json"
+    }
+  ],
+  "status": "pass"
+}

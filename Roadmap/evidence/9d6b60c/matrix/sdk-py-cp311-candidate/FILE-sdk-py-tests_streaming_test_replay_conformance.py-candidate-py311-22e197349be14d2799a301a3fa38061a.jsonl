@@ -1,0 +1,2 @@
+{"markers":[],"nodeid":"tests/streaming/test_replay_conformance.py::test_fake_server_replays_buffered_events","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"exit_status":4,"nodeid":"","outcome":"failed","phase":"session","schema":"juncture-pytest-event-v1","status":"failed","worker_id":"master"}

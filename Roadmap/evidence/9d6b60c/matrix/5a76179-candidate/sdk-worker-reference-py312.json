@@ -1,0 +1,24 @@
+{
+  "api_environment": "/home/astral/AI/.juncture-parity-work/langgraph-sdk-api-cp312",
+  "native_loaded": false,
+  "processes": [
+    {
+      "command": "/home/astral/AI/.juncture-parity-work/langgraph-sdk-api-cp312/bin/python /home/astral/AI/.juncture-parity-work/langgraph-sdk-api-cp312/bin/langgraph dev --config /home/astral/AI/.juncture-parity-work/sdk-integration-5a76179/reference-app/langgraph.json --no-browser --no-reload --server-log-level WARNING --port 2024",
+      "executable": "/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+      "loaded_native_paths": [],
+      "parent_pid": 1694399,
+      "pid": 1694400
+    },
+    {
+      "command": "/home/astral/AI/.juncture-parity-work/langgraph-sdk-api-cp312/lib/python3.12/site-packages/langgraph_api_core_bin/bin/core-server -apply-db-schema -exit-on-stdin-close -address-file /home/astral/AI/.juncture-parity-work/pytest-tmp-5a76179/langgraph-core-l53voc3z/address -sqlite-path .langgraph_api/core.sqlite",
+      "executable": "/home/astral/AI/.juncture-parity-work/langgraph-sdk-api-cp312/lib/python3.12/site-packages/langgraph_api_core_bin/bin/core-server",
+      "loaded_native_paths": [],
+      "parent_pid": 1694400,
+      "pid": 1694402
+    }
+  ],
+  "programs": [],
+  "python": "3.12",
+  "sdk_matrix_receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/MATRIX-sdk-py-reference-py312-integration-627caca9503f4c2ea9ac8174604a92f8.json",
+  "side": "reference"
+}

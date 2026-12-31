@@ -1,0 +1,19 @@
+{
+  "schema": "juncture-docstring-example-compare-v1",
+  "pair": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "group": "core",
+  "status": "matched-baseline",
+  "expected_ids": [
+    "E011"
+  ],
+  "candidate_pass_count": 0,
+  "candidate_fail_count": 1,
+  "reference_pass_count": 0,
+  "reference_fail_count": 1,
+  "ids_match": true,
+  "outcome_matches": {
+    "E011": true
+  },
+  "candidate": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/E-candidate-core-cp312.json",
+  "reference": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/E-reference-core-cp312.json"
+}

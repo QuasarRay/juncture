@@ -1,0 +1,25 @@
+{
+  "candidate_matrix": "current-matrix-artifacts/MATRIX-cli-candidate-py312-unit-ad21c49b44e448479435338a698ef312.json",
+  "comparison": "cli-unit-matrix-compare-cp312.json",
+  "native_source": "7f2770e5d7fd2c65d75ef390d4b9d82444e27a83",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "python": "3.12",
+  "reference_matrix": "current-matrix-artifacts/MATRIX-cli-reference-py312-unit-ad3eaeac689140d29709dc5514d27ca2.json",
+  "result": {
+    "candidate_passed": 784,
+    "expected_ids": 784,
+    "files_per_side": 17,
+    "id_differences": 0,
+    "missing_files": 0,
+    "node_differences": 0,
+    "outcome_differences": 0,
+    "provenance_mismatches": 0,
+    "reference_passed": 784,
+    "skipped_per_side": 0
+  },
+  "schema": "juncture-cli-unit-matrix-evidence-v1",
+  "test_environment": {
+    "docker_compose_version_probe": "version-only docker-compose --version --short shim reported 2.27.0"
+  },
+  "status": "pass"
+}

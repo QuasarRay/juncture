@@ -1,0 +1,29 @@
+{
+  "candidate": {
+    "checkpoint_id": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-candidate/lib/python3.12/site-packages/langgraph/checkpoint/base/id.py",
+    "langgraph_paths": [
+      "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-candidate/lib/python3.12/site-packages/langgraph"
+    ],
+    "native_loaded": true,
+    "native_origin": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-candidate/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+    "uuid6": "1f20438e-1bff-6cf9-8009-123456789abc",
+    "versions": {
+      "langgraph": "1.3.6",
+      "langgraph-checkpoint": "4.4.2"
+    }
+  },
+  "reference": {
+    "checkpoint_id": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-reference/lib/python3.12/site-packages/langgraph/checkpoint/base/id.py",
+    "langgraph_paths": [
+      "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-reference/lib/python3.12/site-packages/langgraph"
+    ],
+    "native_loaded": false,
+    "native_origin": null,
+    "uuid6": "1f20438e-1ffd-6539-8009-123456789abc",
+    "versions": {
+      "langgraph": "1.3.6",
+      "langgraph-checkpoint": "4.4.2"
+    }
+  },
+  "schema": "juncture-uuid6-installed-origins-v1"
+}

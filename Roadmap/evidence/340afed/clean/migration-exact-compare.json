@@ -1,0 +1,257 @@
+{
+  "schema": "juncture-clean-exact-comparison-v1",
+  "python_full_version": "3.12.16",
+  "pair_commit": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "candidate_source": "7a62e2483574c51133cebdad4c5762c3e5e735ca",
+  "native_source": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+  "reference_source": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "selected_ids": 9,
+  "candidate_passes": 9,
+  "reference_passes": 9,
+  "outcome_mismatches": 0,
+  "results": [
+    {
+      "id": "P1904",
+      "nodeid": "tests/test_checkpoint_migration.py::test_latest_checkpoint_state_graph[memory_migrate_sends]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_latest_checkpoint_state_graph[memory_migrate_sends]",
+        "receipt": "P1904-candidate-py312-clean.json",
+        "events": "P1904-candidate-py312-clean.jsonl",
+        "log": "P1904-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_latest_checkpoint_state_graph[memory_migrate_sends]",
+        "receipt": "P1904-reference-py312-clean.json",
+        "events": "P1904-reference-py312-clean.jsonl",
+        "log": "P1904-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P1915",
+      "nodeid": "tests/test_checkpoint_migration.py::test_migrate_checkpoints[2-quadratic-3]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_migrate_checkpoints[2-quadratic-3]",
+        "receipt": "P1915-candidate-py312-clean.json",
+        "events": "P1915-candidate-py312-clean.jsonl",
+        "log": "P1915-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_migrate_checkpoints[2-quadratic-3]",
+        "receipt": "P1915-reference-py312-clean.json",
+        "events": "P1915-reference-py312-clean.jsonl",
+        "log": "P1915-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P1916",
+      "nodeid": "tests/test_checkpoint_migration.py::test_migrate_checkpoints[2-start:*-3]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_migrate_checkpoints[2-start:*-3]",
+        "receipt": "P1916-candidate-py312-clean.json",
+        "events": "P1916-candidate-py312-clean.jsonl",
+        "log": "P1916-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_migrate_checkpoints[2-start:*-3]",
+        "receipt": "P1916-reference-py312-clean.json",
+        "events": "P1916-reference-py312-clean.jsonl",
+        "log": "P1916-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P1917",
+      "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph[memory-2-quadratic]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph[memory-2-quadratic]",
+        "receipt": "P1917-candidate-py312-clean.json",
+        "events": "P1917-candidate-py312-clean.jsonl",
+        "log": "P1917-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph[memory-2-quadratic]",
+        "receipt": "P1917-reference-py312-clean.json",
+        "events": "P1917-reference-py312-clean.jsonl",
+        "log": "P1917-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P1918",
+      "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph[memory-2-start:*]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph[memory-2-start:*]",
+        "receipt": "P1918-candidate-py312-clean.json",
+        "events": "P1918-candidate-py312-clean.jsonl",
+        "log": "P1918-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph[memory-2-start:*]",
+        "receipt": "P1918-reference-py312-clean.json",
+        "events": "P1918-reference-py312-clean.jsonl",
+        "log": "P1918-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P1919",
+      "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph[memory-3]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph[memory-3]",
+        "receipt": "P1919-candidate-py312-clean.json",
+        "events": "P1919-candidate-py312-clean.jsonl",
+        "log": "P1919-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph[memory-3]",
+        "receipt": "P1919-reference-py312-clean.json",
+        "events": "P1919-reference-py312-clean.jsonl",
+        "log": "P1919-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P1938",
+      "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph_async[memory-2-quadratic]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph_async[memory-2-quadratic]",
+        "receipt": "P1938-candidate-py312-clean.json",
+        "events": "P1938-candidate-py312-clean.jsonl",
+        "log": "P1938-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph_async[memory-2-quadratic]",
+        "receipt": "P1938-reference-py312-clean.json",
+        "events": "P1938-reference-py312-clean.jsonl",
+        "log": "P1938-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P1939",
+      "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph_async[memory-2-start:*]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph_async[memory-2-start:*]",
+        "receipt": "P1939-candidate-py312-clean.json",
+        "events": "P1939-candidate-py312-clean.jsonl",
+        "log": "P1939-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph_async[memory-2-start:*]",
+        "receipt": "P1939-reference-py312-clean.json",
+        "events": "P1939-reference-py312-clean.jsonl",
+        "log": "P1939-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P1940",
+      "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph_async[memory-3]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph_async[memory-3]",
+        "receipt": "P1940-candidate-py312-clean.json",
+        "events": "P1940-candidate-py312-clean.jsonl",
+        "log": "P1940-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_checkpoint_migration.py::test_saved_checkpoint_state_graph_async[memory-3]",
+        "receipt": "P1940-reference-py312-clean.json",
+        "events": "P1940-reference-py312-clean.jsonl",
+        "log": "P1940-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    }
+  ]
+}

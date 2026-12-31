@@ -1,0 +1,79 @@
+{
+  "all_candidate_and_reference_cases_passed": true,
+  "candidate_commit": "2e6aaa2ac915d4b693e4067b8fdee543cfb68447",
+  "python": "3.12.16",
+  "records": [
+    {
+      "id": "P4334",
+      "nodeid": "tests/test_pregel.py::test_interrupt_multiple[memory-map]",
+      "side": "candidate",
+      "status": "pass"
+    },
+    {
+      "id": "P4334",
+      "nodeid": "tests/test_pregel.py::test_interrupt_multiple[memory-map]",
+      "side": "reference",
+      "status": "pass"
+    },
+    {
+      "id": "P4335",
+      "nodeid": "tests/test_pregel.py::test_interrupt_multiple[memory-null]",
+      "side": "candidate",
+      "status": "pass"
+    },
+    {
+      "id": "P4335",
+      "nodeid": "tests/test_pregel.py::test_interrupt_multiple[memory-null]",
+      "side": "reference",
+      "status": "pass"
+    },
+    {
+      "id": "P6771",
+      "nodeid": "tests/test_strict_resume.py::test_a_second_interrupt_in_one_node_gets_its_own_id[memory]",
+      "side": "candidate",
+      "status": "pass"
+    },
+    {
+      "id": "P6771",
+      "nodeid": "tests/test_strict_resume.py::test_a_second_interrupt_in_one_node_gets_its_own_id[memory]",
+      "side": "reference",
+      "status": "pass"
+    },
+    {
+      "id": "P3445",
+      "nodeid": "tests/test_interrupt_migration.py::test_interrupt_legacy_ns",
+      "side": "candidate",
+      "status": "pass"
+    },
+    {
+      "id": "P3445",
+      "nodeid": "tests/test_interrupt_migration.py::test_interrupt_legacy_ns",
+      "side": "reference",
+      "status": "pass"
+    },
+    {
+      "id": "P3446",
+      "nodeid": "tests/test_interrupt_migration.py::test_serialization_roundtrip",
+      "side": "candidate",
+      "status": "pass"
+    },
+    {
+      "id": "P3446",
+      "nodeid": "tests/test_interrupt_migration.py::test_serialization_roundtrip",
+      "side": "reference",
+      "status": "pass"
+    },
+    {
+      "id": "P3447",
+      "nodeid": "tests/test_interrupt_migration.py::test_serialization_roundtrip_complex_ns",
+      "side": "candidate",
+      "status": "pass"
+    },
+    {
+      "id": "P3447",
+      "nodeid": "tests/test_interrupt_migration.py::test_serialization_roundtrip_complex_ns",
+      "side": "reference",
+      "status": "pass"
+    }
+  ]
+}

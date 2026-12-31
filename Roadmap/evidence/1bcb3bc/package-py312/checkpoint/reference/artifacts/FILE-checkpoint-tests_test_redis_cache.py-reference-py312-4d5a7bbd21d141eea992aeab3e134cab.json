@@ -1,0 +1,352 @@
+{
+  "attempt": 1,
+  "candidate_sha": "1bcb3bcdfabed63af73bc3ba344ea142c6121036",
+  "candidate_tree": "9eb2b5c9f8b04fcf306d5913fd0139d24f38527c",
+  "command": [
+    "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-checkpoint-reference/bin/python",
+    "-m",
+    "pytest",
+    "-p",
+    "parity.report",
+    "-p",
+    "parity.selector",
+    "-vv",
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--juncture-report",
+    "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/checkpoint/reference/artifacts/FILE-checkpoint-tests_test_redis_cache.py-reference-py312-4d5a7bbd21d141eea992aeab3e134cab.jsonl",
+    "--juncture-exact-file",
+    "tests/test_redis_cache.py",
+    "-p",
+    "parity.offline",
+    "-m",
+    "not integration",
+    "tests/test_redis_cache.py"
+  ],
+  "control_sha": "31ee41c37369a16fe4f33603dfca43bb09694920",
+  "control_tree": "502c7dee80d87f3799e7a7b370142f1968bd0c20",
+  "duplicate_nodes": [],
+  "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-checkpoint-reference",
+  "expected_ids": [
+    "P0171",
+    "P0172",
+    "P0173",
+    "P0174",
+    "P0175",
+    "P0176",
+    "P0177",
+    "P0178",
+    "P0179",
+    "P0180",
+    "P0181",
+    "P0182",
+    "P0183",
+    "P0184",
+    "P0185",
+    "P0186"
+  ],
+  "expected_nodes": [
+    "tests/test_redis_cache.py::TestRedisCache::test_async_clear",
+    "tests/test_redis_cache.py::TestRedisCache::test_async_operations",
+    "tests/test_redis_cache.py::TestRedisCache::test_basic_set_and_get",
+    "tests/test_redis_cache.py::TestRedisCache::test_batch_operations",
+    "tests/test_redis_cache.py::TestRedisCache::test_clear_all",
+    "tests/test_redis_cache.py::TestRedisCache::test_clear_by_namespace",
+    "tests/test_redis_cache.py::TestRedisCache::test_corrupted_data_handling",
+    "tests/test_redis_cache.py::TestRedisCache::test_empty_operations",
+    "tests/test_redis_cache.py::TestRedisCache::test_key_parsing_edge_cases",
+    "tests/test_redis_cache.py::TestRedisCache::test_large_data_serialization",
+    "tests/test_redis_cache.py::TestRedisCache::test_namespace_isolation",
+    "tests/test_redis_cache.py::TestRedisCache::test_nonexistent_keys",
+    "tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_async",
+    "tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_get",
+    "tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_set",
+    "tests/test_redis_cache.py::TestRedisCache::test_ttl_behavior"
+  ],
+  "file": "tests/test_redis_cache.py",
+  "finished_at": "2026-12-30T19:36:00.312751+00:00",
+  "lane": "unit",
+  "library": "checkpoint",
+  "lock_sha256": "sha256:c68ac44ad4905274fe6166876815115cfc0081f333086bb64de5eecf86bdc5f7",
+  "log": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/checkpoint/reference/artifacts/FILE-checkpoint-tests_test_redis_cache.py-reference-py312-4d5a7bbd21d141eea992aeab3e134cab.log",
+  "missing_nodes": [],
+  "native_sha": "39c8ffb432e2d2d709a674e213ec1531f67881f1",
+  "native_tree": "ecaf626e72cb5b2f64f8f51c89344c22c662b7f7",
+  "observed_nodes": [
+    "tests/test_redis_cache.py::TestRedisCache::test_async_clear",
+    "tests/test_redis_cache.py::TestRedisCache::test_async_operations",
+    "tests/test_redis_cache.py::TestRedisCache::test_basic_set_and_get",
+    "tests/test_redis_cache.py::TestRedisCache::test_batch_operations",
+    "tests/test_redis_cache.py::TestRedisCache::test_clear_all",
+    "tests/test_redis_cache.py::TestRedisCache::test_clear_by_namespace",
+    "tests/test_redis_cache.py::TestRedisCache::test_corrupted_data_handling",
+    "tests/test_redis_cache.py::TestRedisCache::test_empty_operations",
+    "tests/test_redis_cache.py::TestRedisCache::test_key_parsing_edge_cases",
+    "tests/test_redis_cache.py::TestRedisCache::test_large_data_serialization",
+    "tests/test_redis_cache.py::TestRedisCache::test_namespace_isolation",
+    "tests/test_redis_cache.py::TestRedisCache::test_nonexistent_keys",
+    "tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_async",
+    "tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_get",
+    "tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_set",
+    "tests/test_redis_cache.py::TestRedisCache::test_ttl_behavior"
+  ],
+  "offline": true,
+  "offline_blocked_attempts": [],
+  "offline_network_report": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/checkpoint/reference/artifacts/FILE-checkpoint-tests_test_redis_cache.py-reference-py312-4d5a7bbd21d141eea992aeab3e134cab.offline-network.json",
+  "offline_simulated_requests": [
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "nonexistent",
+      "operation": "DNS lookup",
+      "result": "NXDOMAIN"
+    }
+  ],
+  "python": "3.12",
+  "python_full_version": "3.12.16",
+  "report": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/checkpoint/reference/artifacts/FILE-checkpoint-tests_test_redis_cache.py-reference-py312-4d5a7bbd21d141eea992aeab3e134cab.jsonl",
+  "requested_side": "reference",
+  "returncode": 0,
+  "schema": "juncture-pytest-file-run-v1",
+  "side": "reference",
+  "skipped": 0,
+  "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+  "started_at": "2026-12-30T19:35:41.288188+00:00",
+  "status": "pass",
+  "terminal_records": 16,
+  "terminal_statuses": {
+    "tests/test_redis_cache.py::TestRedisCache::test_async_clear": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_async_operations": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_basic_set_and_get": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_batch_operations": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_clear_all": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_clear_by_namespace": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_corrupted_data_handling": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_empty_operations": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_key_parsing_edge_cases": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_large_data_serialization": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_namespace_isolation": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_nonexistent_keys": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_async": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_get": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_set": "passed",
+    "tests/test_redis_cache.py::TestRedisCache::test_ttl_behavior": "passed"
+  },
+  "unexpected_nodes": [],
+  "unexpected_terminal_nodes": []
+}

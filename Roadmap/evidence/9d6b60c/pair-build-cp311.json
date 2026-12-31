@@ -1,0 +1,13 @@
+{
+  "artifact_path": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/native-cp311.cpython-311-x86_64-linux-gnu.so",
+  "artifact_sha256": "891ce8775399ca892bba670920ea2c7c6c698ef9a34af65c2d33643493405f55",
+  "candidate_commit": "9d6b60c82670455753227f1e2c83980354e9ccb8",
+  "candidate_tree": "46d4f84dfef7b15e21ba8e3d170d27bd92181aaf",
+  "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+  "library": "langgraph",
+  "native_commit": "56d34fe7ffe7892267fcf5a33b76190866859e8c",
+  "native_tree": "5f11df313535894e9bc1f03b1ffed69179cf7397",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "schema": "juncture-native-build-v1"
+}

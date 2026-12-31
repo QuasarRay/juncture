@@ -1,0 +1,483 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/sdk-env-candidate",
+  "errors": [
+    "files did not pass: ['tests/streaming/test_sync_thread_stream.py', 'tests/streaming/test_thread_stream.py']",
+    "missing expected nodes: ['tests/streaming/test_sync_thread_stream.py::test_close_unblocks_active_subscription_before_lifecycle_join', 'tests/streaming/test_sync_thread_stream.py::test_interleave_projections_data_channel_scoped_to_root_namespace', 'tests/streaming/test_sync_thread_stream.py::test_interleave_projections_data_channels_yield_payloads', 'tests/streaming/test_sync_thread_stream.py::test_interleave_projections_inflight_subgraph_finished_on_terminal', 'tests/streaming/test_sync_thread_stream.py::test_interleave_projections_inflight_tool_call_failed_on_break', 'tests/streaming/test_sync_thread_stream.py::test_interleave_projections_mixes_builtin_and_extension', 'tests/streaming/test_sync_thread_stream.py::test_interleave_projections_rejects_reserved_channel[input]', 'tests/streaming/test_sync_thread_stream.py::test_interleave_projections_rejects_reserved_channel[lifecycle]', 'tests/streaming/test_sync_thread_stream.py::test_interleave_projections_rejects_reserved_channel[tools]', 'tests/streaming/test_sync_thread_stream.py::test_interleave_projections_single_channel_values', 'tests/streaming/test_sync_thread_stream.py::test_interleave_projections_subgraphs_discovers_child', 'tests/streaming/test_sync_thread_stream.py::test_interleave_projections_tool_calls_uses_public_name', 'tests/streaming/test_sync_thread_stream.py::test_interleave_projections_values_and_messages_arrival_order', 'tests/streaming/test_sync_thread_stream.py::test_sync_concurrent_commands_do_not_share_command_id', 'tests/streaming/test_sync_thread_stream.py::test_sync_concurrent_run_starts_start_one_lifecycle_watcher', 'tests/streaming/test_sync_thread_stream.py::test_sync_events_iterates_raw_events', 'tests/streaming/test_sync_thread_stream.py::test_sync_events_returns_fresh_iterator_each_access', 'tests/streaming/test_sync_thread_stream.py::test_sync_extensions_projection_closed_stream_yields_nothing', 'tests/streaming/test_sync_thread_stream.py::test_sync_extensions_projection_empty_name_raises', 'tests/streaming/test_sync_thread_stream.py::test_sync_lifecycle_clean_eof_fails_the_run_instead_of_blocking', 'tests/streaming/test_sync_thread_stream.py::test_sync_lifecycle_error_frame_becomes_the_run_error', 'tests/streaming/test_sync_thread_stream.py::test_sync_lifecycle_watcher_reconnects_with_since_after_transport_drop', 'tests/streaming/test_sync_thread_stream.py::test_sync_lifecycle_watcher_reports_the_error_frame_when_reconnects_run_out', 'tests/streaming/test_sync_thread_stream.py::test_sync_lifecycle_watcher_retries_a_404_that_arrives_after_run_start', 'tests/streaming/test_sync_thread_stream.py::test_sync_lifecycle_watcher_stops_on_a_404_without_retrying', 'tests/streaming/test_sync_thread_stream.py::test_sync_minted_thread_opens_the_lifecycle_stream_after_run_start', 'tests/streaming/test_sync_thread_stream.py::test_sync_reconnect_stops_on_a_404', 'tests/streaming/test_sync_thread_stream.py::test_sync_reconnect_uses_backoff_between_attempts', 'tests/streaming/test_sync_thread_stream.py::test_sync_rotation_does_not_lose_buffered_events', 'tests/streaming/test_sync_thread_stream.py::test_sync_run_start_restarts_a_watcher_stopped_by_a_404_for_a_new_thread', 'tests/streaming/test_sync_thread_stream.py::test_sync_run_start_sends_command', 'tests/streaming/test_sync_thread_stream.py::test_sync_subgraph_completed_event_does_not_end_run', 'tests/streaming/test_sync_thread_stream.py::test_sync_subscribe_before_run_start_waits_on_gate', 'tests/streaming/test_sync_thread_stream.py::test_sync_thread_agent_get_tree_fetches_assistant_graph', 'tests/streaming/test_sync_thread_stream.py::test_sync_thread_agent_get_tree_raises_after_close', 'tests/streaming/test_sync_thread_stream.py::test_sync_threads_stream_accepts_websocket_transport_option', 'tests/streaming/test_sync_thread_stream.py::test_sync_threads_stream_mints_uuid4_when_thread_id_none', 'tests/streaming/test_sync_thread_stream.py::test_sync_threads_stream_rejects_unknown_transport_option', 'tests/streaming/test_sync_thread_stream.py::test_v3_streaming_sync_surface_smoke', 'tests/streaming/test_thread_stream.py::test_aenter_constructs_transport_with_thread_id', 'tests/streaming/test_thread_stream.py::test_aenter_raises_after_close', 'tests/streaming/test_thread_stream.py::test_aenter_returns_self', 'tests/streaming/test_thread_stream.py::test_aenter_selects_websocket_transport', 'tests/streaming/test_thread_stream.py::test_aexit_closes_transport', 'tests/streaming/test_thread_stream.py::test_aexit_marks_closed', 'tests/streaming/test_thread_stream.py::test_aexit_preserves_original_exception_if_close_raises', 'tests/streaming/test_thread_stream.py::test_await_run_start_gate_honors_timeout', 'tests/streaming/test_thread_stream.py::test_await_run_start_gate_returns_when_gate_resolves_in_time', 'tests/streaming/test_thread_stream.py::test_close_is_idempotent', 'tests/streaming/test_thread_stream.py::test_command_ids_are_monotonic', 'tests/streaming/test_thread_stream.py::test_events_property_returns_fresh_iterator_each_access', 'tests/streaming/test_thread_stream.py::test_events_raises_outside_context_manager', 'tests/streaming/test_thread_stream.py::test_events_subscribes_to_all_channels', 'tests/streaming/test_thread_stream.py::test_events_terminates_on_aexit', 'tests/streaming/test_thread_stream.py::test_events_yields_raw_events_after_run_start', 'tests/streaming/test_thread_stream.py::test_extensions_projection_closed_stream_yields_nothing', 'tests/streaming/test_thread_stream.py::test_extensions_projection_empty_name_raises', 'tests/streaming/test_thread_stream.py::test_fresh_thread_happy_path_end_to_end', 'tests/streaming/test_thread_stream.py::test_interleave_projections_data_channel_scoped_to_root_namespace', 'tests/streaming/test_thread_stream.py::test_interleave_projections_data_channels_yield_payloads', 'tests/streaming/test_thread_stream.py::test_interleave_projections_inflight_subgraph_finished_on_terminal', 'tests/streaming/test_thread_stream.py::test_interleave_projections_inflight_tool_call_failed_on_break', 'tests/streaming/test_thread_stream.py::test_interleave_projections_mixes_builtin_and_extension', 'tests/streaming/test_thread_stream.py::test_interleave_projections_rejects_reserved_channel[input]', 'tests/streaming/test_thread_stream.py::test_interleave_projections_rejects_reserved_channel[lifecycle]', 'tests/streaming/test_thread_stream.py::test_interleave_projections_rejects_reserved_channel[tools]', 'tests/streaming/test_thread_stream.py::test_interleave_projections_single_channel_values', 'tests/streaming/test_thread_stream.py::test_interleave_projections_subgraphs_discovers_child', 'tests/streaming/test_thread_stream.py::test_interleave_projections_tool_calls_uses_public_name', 'tests/streaming/test_thread_stream.py::test_interleave_projections_values_and_messages_arrival_order', 'tests/streaming/test_thread_stream.py::test_no_headers_by_default', 'tests/streaming/test_thread_stream.py::test_output_cancellation_does_not_trigger_new_fetch', 'tests/streaming/test_thread_stream.py::test_output_with_timeout_raises_timeout_error', 'tests/streaming/test_thread_stream.py::test_output_with_timeout_returns_new_awaitable_not_self', 'tests/streaming/test_thread_stream.py::test_output_with_timeout_returns_value_when_lifecycle_completes_in_time', 'tests/streaming/test_thread_stream.py::test_register_subscription_assigns_monotonic_ids', 'tests/streaming/test_thread_stream.py::test_run_respond_dispatches_input_respond_command', 'tests/streaming/test_thread_stream.py::test_run_respond_raises_when_ambiguous_interrupt_id', 'tests/streaming/test_thread_stream.py::test_run_respond_raises_when_explicit_interrupt_id_not_outstanding', 'tests/streaming/test_thread_stream.py::test_run_respond_raises_when_no_outstanding_interrupts', 'tests/streaming/test_thread_stream.py::test_run_respond_snapshots_interrupts_under_lock', 'tests/streaming/test_thread_stream.py::test_run_respond_with_explicit_interrupt_id', 'tests/streaming/test_thread_stream.py::test_run_start_forwards_config_metadata_and_langsmith_tracing', 'tests/streaming/test_thread_stream.py::test_run_start_raises_on_error_envelope', 'tests/streaming/test_thread_stream.py::test_run_start_raises_outside_context_manager', 'tests/streaming/test_thread_stream.py::test_run_start_sends_command_with_assistant_id', 'tests/streaming/test_thread_stream.py::test_run_start_timeout_constructor_kwarg_forwarded_to_gate', 'tests/streaming/test_thread_stream.py::test_subscribe_waits_for_run_start_to_commit', 'tests/streaming/test_thread_stream.py::test_terminal_lifecycle_clear_acquires_interrupts_lock', 'tests/streaming/test_thread_stream.py::test_thread_agent_get_tree_fetches_assistant_graph', 'tests/streaming/test_thread_stream.py::test_thread_agent_get_tree_raises_after_close', 'tests/streaming/test_thread_stream.py::test_thread_stream_stores_thread_id_and_assistant_id', 'tests/streaming/test_thread_stream.py::test_threads_stream_accepts_websocket_transport_option', 'tests/streaming/test_thread_stream.py::test_threads_stream_headers_forwarded_to_commands', 'tests/streaming/test_thread_stream.py::test_threads_stream_headers_forwarded_to_stream_events', 'tests/streaming/test_thread_stream.py::test_threads_stream_mints_uuid4_when_thread_id_none', 'tests/streaming/test_thread_stream.py::test_threads_stream_rejects_unknown_transport_option', 'tests/streaming/test_thread_stream.py::test_threads_stream_requires_assistant_id', 'tests/streaming/test_thread_stream.py::test_threads_stream_returns_async_thread_stream_with_explicit_id', 'tests/streaming/test_thread_stream.py::test_unregister_subscription_removes_from_registry', 'tests/streaming/test_thread_stream.py::test_v3_streaming_async_surface_smoke']"
+  ],
+  "expected_ids": 711,
+  "failed_files": [
+    "tests/streaming/test_sync_thread_stream.py",
+    "tests/streaming/test_thread_stream.py"
+  ],
+  "files": [
+    {
+      "expected": 12,
+      "file": "tests/streaming/test_controller.py",
+      "observed": 12,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_controller.py-candidate-py312-81ac2ac7655d4b1796751f809ce2e4c6.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 37,
+      "file": "tests/streaming/test_decoders.py",
+      "observed": 37,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_decoders.py-candidate-py312-025cd9891584476eb557900f6d7567f4.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 2,
+      "file": "tests/streaming/test_extensions_projection.py",
+      "observed": 2,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_extensions_projection.py-candidate-py312-c9e4432e0562493e97013096134b4844.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 4,
+      "file": "tests/streaming/test_lifecycle_namespace.py",
+      "observed": 4,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_lifecycle_namespace.py-candidate-py312-b078523231c8452d9cf131fe6527e223.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 17,
+      "file": "tests/streaming/test_lifecycle_watcher.py",
+      "observed": 17,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_lifecycle_watcher.py-candidate-py312-57f179e4ecc44450bf110ddacdf4bf42.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 7,
+      "file": "tests/streaming/test_messages_projection.py",
+      "observed": 7,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_messages_projection.py-candidate-py312-a2bdc85c2c544f34bff08ae5e8a46fe4.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 5,
+      "file": "tests/streaming/test_multi_cursor_buffer.py",
+      "observed": 5,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_multi_cursor_buffer.py-candidate-py312-f0fd40ecc2f54179abb43e9554a2ef28.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 9,
+      "file": "tests/streaming/test_output.py",
+      "observed": 9,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_output.py-candidate-py312-ea6b1aa6f5194a049b6a0e469e25a1a9.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 1,
+      "file": "tests/streaming/test_replay_conformance.py",
+      "observed": 1,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_replay_conformance.py-candidate-py312-4e63ff929a2649bc85b4c6c0370c820c.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 17,
+      "file": "tests/streaming/test_scoped_handles.py",
+      "observed": 17,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_scoped_handles.py-candidate-py312-32e867a102a34cf280de15b893eed390.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 13,
+      "file": "tests/streaming/test_shared_stream.py",
+      "observed": 13,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_shared_stream.py-candidate-py312-a5ffb1050c2843e59035533bbebcabe9.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 14,
+      "file": "tests/streaming/test_stream_errors.py",
+      "observed": 14,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_stream_errors.py-candidate-py312-9bd260964a0b42688d89e12f6c04ba90.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 40,
+      "file": "tests/streaming/test_subscription.py",
+      "observed": 40,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_subscription.py-candidate-py312-ae8a6097a6d342cc986b7df41df5a682.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 2,
+      "file": "tests/streaming/test_sync_extensions_projection.py",
+      "observed": 2,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_sync_extensions_projection.py-candidate-py312-c5de2672989e4aeb82eff9e0fe9a3e5c.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 20,
+      "file": "tests/streaming/test_sync_projections.py",
+      "observed": 20,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_sync_projections.py-candidate-py312-1aa36bd260fb4e5182b8f96cf42ca9f2.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 20,
+      "file": "tests/streaming/test_sync_scoped_handles.py",
+      "observed": 20,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_sync_scoped_handles.py-candidate-py312-abc8b78f3d9e4b8db0c8ea01f8c79fc7.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 3,
+      "file": "tests/streaming/test_sync_shared_stream.py",
+      "observed": 3,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_sync_shared_stream.py-candidate-py312-87a52874b84443e28aea08e3059942ee.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "error": "offline network policy failed: /home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_sync_thread_stream.py-candidate-py312-7666f1bf02f242f5bbe0c0f501e76354.offline-network.json",
+      "expected": 39,
+      "file": "tests/streaming/test_sync_thread_stream.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "expected": 3,
+      "file": "tests/streaming/test_sync_transport_http.py",
+      "observed": 3,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_sync_transport_http.py-candidate-py312-552715556528476ab81f344ebeb34d2b.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 9,
+      "file": "tests/streaming/test_sync_transport_ws.py",
+      "observed": 9,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_sync_transport_ws.py-candidate-py312-dc0bfbdcc0164549a90654d8e04d2a54.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "error": "offline network policy failed: /home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_thread_stream.py-candidate-py312-a3a4c6a40351465fbd8df94763b5b36b.offline-network.json",
+      "expected": 62,
+      "file": "tests/streaming/test_thread_stream.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "expected": 4,
+      "file": "tests/streaming/test_thread_stream_path_encoding.py",
+      "observed": 4,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_thread_stream_path_encoding.py-candidate-py312-ba81aa4446fd412490a6798da07b48dd.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 10,
+      "file": "tests/streaming/test_tool_calls_projection.py",
+      "observed": 10,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_tool_calls_projection.py-candidate-py312-fab739f8d0e445c89b09e62f1e81c9b9.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 27,
+      "file": "tests/streaming/test_transport_http.py",
+      "observed": 27,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_transport_http.py-candidate-py312-f51a055d430b4a7e9c4bbe78bd904753.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 9,
+      "file": "tests/streaming/test_transport_path_encoding.py",
+      "observed": 9,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_transport_path_encoding.py-candidate-py312-1dd10e0025c74d0ab5b36146165d4a27.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 19,
+      "file": "tests/streaming/test_transport_ws.py",
+      "observed": 19,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_transport_ws.py-candidate-py312-1daba0c373e4460fb803adb1bc8da1ba.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 7,
+      "file": "tests/streaming/test_values_projection.py",
+      "observed": 7,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_streaming_test_values_projection.py-candidate-py312-e31bfb10aef04d1b9db1a5cdf99afac2.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 7,
+      "file": "tests/test_api_parity.py",
+      "observed": 7,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_api_parity.py-candidate-py312-c889e9702ee54c6488233cd3a1bb9b8e.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 3,
+      "file": "tests/test_assistants_client.py",
+      "observed": 3,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_assistants_client.py-candidate-py312-8ac56917c3d042308705d802de6a2607.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 18,
+      "file": "tests/test_auth.py",
+      "observed": 18,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_auth.py-candidate-py312-0db4a26d10a94a07b770618a41c656e2.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 3,
+      "file": "tests/test_cache.py",
+      "observed": 3,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_cache.py-candidate-py312-7ab5beae1f7b4d31957077faf438804b.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 3,
+      "file": "tests/test_client_exports.py",
+      "observed": 3,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_client_exports.py-candidate-py312-18582bc4f6044e8aaff725d1285499fd.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 124,
+      "file": "tests/test_client_stream.py",
+      "observed": 124,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_client_stream.py-candidate-py312-c4f4ad66f8aa408498d09f1ad3d7b0ff.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 26,
+      "file": "tests/test_crons_client.py",
+      "observed": 26,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_crons_client.py-candidate-py312-b16fc1fc77d9465ca2af2f82ef0ba53f.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 5,
+      "file": "tests/test_encryption.py",
+      "observed": 5,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_encryption.py-candidate-py312-d8f51f9367634cce8aa7ac406ef0e0b2.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 22,
+      "file": "tests/test_errors.py",
+      "observed": 22,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_errors.py-candidate-py312-ca9da7ca5c5f4318b304abcc9d5a4b52.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 5,
+      "file": "tests/test_langsmith_tracing.py",
+      "observed": 5,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_langsmith_tracing.py-candidate-py312-4f09c6e251ee41bd94e29dfbb3c19237.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 24,
+      "file": "tests/test_path_encoding.py",
+      "observed": 24,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_path_encoding.py-candidate-py312-13a31499031f4c03a6ed4510f1a61fe5.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 10,
+      "file": "tests/test_priority.py",
+      "observed": 10,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_priority.py-candidate-py312-d5b4e8e66bf24aa296180d06a26658c8.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 29,
+      "file": "tests/test_runs_client.py",
+      "observed": 29,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_runs_client.py-candidate-py312-eb2a081dc6a345c79b8e443b70d7046e.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 4,
+      "file": "tests/test_serde.py",
+      "observed": 4,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_serde.py-candidate-py312-1669bf1781bf4da095c957e7b32ee407.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 2,
+      "file": "tests/test_serde_schema.py",
+      "observed": 2,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_serde_schema.py-candidate-py312-65a5b303e7b24462953bfea5961da04c.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 6,
+      "file": "tests/test_skip_auto_load_api_key.py",
+      "observed": 6,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_skip_auto_load_api_key.py-candidate-py312-4610ba1d16c24000bc518dbe6b87d46a.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 8,
+      "file": "tests/test_threads_client.py",
+      "observed": 8,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/FILE-sdk-py-tests_test_threads_client.py-candidate-py312-57a8796c3a8b4a7085d0d6812663e32a.json",
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-30T05:05:17.227775+00:00",
+  "lane": "unit",
+  "library": "sdk-py",
+  "missing_nodes": [
+    "tests/streaming/test_sync_thread_stream.py::test_close_unblocks_active_subscription_before_lifecycle_join",
+    "tests/streaming/test_sync_thread_stream.py::test_interleave_projections_data_channel_scoped_to_root_namespace",
+    "tests/streaming/test_sync_thread_stream.py::test_interleave_projections_data_channels_yield_payloads",
+    "tests/streaming/test_sync_thread_stream.py::test_interleave_projections_inflight_subgraph_finished_on_terminal",
+    "tests/streaming/test_sync_thread_stream.py::test_interleave_projections_inflight_tool_call_failed_on_break",
+    "tests/streaming/test_sync_thread_stream.py::test_interleave_projections_mixes_builtin_and_extension",
+    "tests/streaming/test_sync_thread_stream.py::test_interleave_projections_rejects_reserved_channel[input]",
+    "tests/streaming/test_sync_thread_stream.py::test_interleave_projections_rejects_reserved_channel[lifecycle]",
+    "tests/streaming/test_sync_thread_stream.py::test_interleave_projections_rejects_reserved_channel[tools]",
+    "tests/streaming/test_sync_thread_stream.py::test_interleave_projections_single_channel_values",
+    "tests/streaming/test_sync_thread_stream.py::test_interleave_projections_subgraphs_discovers_child",
+    "tests/streaming/test_sync_thread_stream.py::test_interleave_projections_tool_calls_uses_public_name",
+    "tests/streaming/test_sync_thread_stream.py::test_interleave_projections_values_and_messages_arrival_order",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_concurrent_commands_do_not_share_command_id",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_concurrent_run_starts_start_one_lifecycle_watcher",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_events_iterates_raw_events",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_events_returns_fresh_iterator_each_access",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_extensions_projection_closed_stream_yields_nothing",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_extensions_projection_empty_name_raises",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_lifecycle_clean_eof_fails_the_run_instead_of_blocking",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_lifecycle_error_frame_becomes_the_run_error",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_lifecycle_watcher_reconnects_with_since_after_transport_drop",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_lifecycle_watcher_reports_the_error_frame_when_reconnects_run_out",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_lifecycle_watcher_retries_a_404_that_arrives_after_run_start",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_lifecycle_watcher_stops_on_a_404_without_retrying",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_minted_thread_opens_the_lifecycle_stream_after_run_start",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_reconnect_stops_on_a_404",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_reconnect_uses_backoff_between_attempts",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_rotation_does_not_lose_buffered_events",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_run_start_restarts_a_watcher_stopped_by_a_404_for_a_new_thread",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_run_start_sends_command",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_subgraph_completed_event_does_not_end_run",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_subscribe_before_run_start_waits_on_gate",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_thread_agent_get_tree_fetches_assistant_graph",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_thread_agent_get_tree_raises_after_close",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_threads_stream_accepts_websocket_transport_option",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_threads_stream_mints_uuid4_when_thread_id_none",
+    "tests/streaming/test_sync_thread_stream.py::test_sync_threads_stream_rejects_unknown_transport_option",
+    "tests/streaming/test_sync_thread_stream.py::test_v3_streaming_sync_surface_smoke",
+    "tests/streaming/test_thread_stream.py::test_aenter_constructs_transport_with_thread_id",
+    "tests/streaming/test_thread_stream.py::test_aenter_raises_after_close",
+    "tests/streaming/test_thread_stream.py::test_aenter_returns_self",
+    "tests/streaming/test_thread_stream.py::test_aenter_selects_websocket_transport",
+    "tests/streaming/test_thread_stream.py::test_aexit_closes_transport",
+    "tests/streaming/test_thread_stream.py::test_aexit_marks_closed",
+    "tests/streaming/test_thread_stream.py::test_aexit_preserves_original_exception_if_close_raises",
+    "tests/streaming/test_thread_stream.py::test_await_run_start_gate_honors_timeout",
+    "tests/streaming/test_thread_stream.py::test_await_run_start_gate_returns_when_gate_resolves_in_time",
+    "tests/streaming/test_thread_stream.py::test_close_is_idempotent",
+    "tests/streaming/test_thread_stream.py::test_command_ids_are_monotonic",
+    "tests/streaming/test_thread_stream.py::test_events_property_returns_fresh_iterator_each_access",
+    "tests/streaming/test_thread_stream.py::test_events_raises_outside_context_manager",
+    "tests/streaming/test_thread_stream.py::test_events_subscribes_to_all_channels",
+    "tests/streaming/test_thread_stream.py::test_events_terminates_on_aexit",
+    "tests/streaming/test_thread_stream.py::test_events_yields_raw_events_after_run_start",
+    "tests/streaming/test_thread_stream.py::test_extensions_projection_closed_stream_yields_nothing",
+    "tests/streaming/test_thread_stream.py::test_extensions_projection_empty_name_raises",
+    "tests/streaming/test_thread_stream.py::test_fresh_thread_happy_path_end_to_end",
+    "tests/streaming/test_thread_stream.py::test_interleave_projections_data_channel_scoped_to_root_namespace",
+    "tests/streaming/test_thread_stream.py::test_interleave_projections_data_channels_yield_payloads",
+    "tests/streaming/test_thread_stream.py::test_interleave_projections_inflight_subgraph_finished_on_terminal",
+    "tests/streaming/test_thread_stream.py::test_interleave_projections_inflight_tool_call_failed_on_break",
+    "tests/streaming/test_thread_stream.py::test_interleave_projections_mixes_builtin_and_extension",
+    "tests/streaming/test_thread_stream.py::test_interleave_projections_rejects_reserved_channel[input]",
+    "tests/streaming/test_thread_stream.py::test_interleave_projections_rejects_reserved_channel[lifecycle]",
+    "tests/streaming/test_thread_stream.py::test_interleave_projections_rejects_reserved_channel[tools]",
+    "tests/streaming/test_thread_stream.py::test_interleave_projections_single_channel_values",
+    "tests/streaming/test_thread_stream.py::test_interleave_projections_subgraphs_discovers_child",
+    "tests/streaming/test_thread_stream.py::test_interleave_projections_tool_calls_uses_public_name",
+    "tests/streaming/test_thread_stream.py::test_interleave_projections_values_and_messages_arrival_order",
+    "tests/streaming/test_thread_stream.py::test_no_headers_by_default",
+    "tests/streaming/test_thread_stream.py::test_output_cancellation_does_not_trigger_new_fetch",
+    "tests/streaming/test_thread_stream.py::test_output_with_timeout_raises_timeout_error",
+    "tests/streaming/test_thread_stream.py::test_output_with_timeout_returns_new_awaitable_not_self",
+    "tests/streaming/test_thread_stream.py::test_output_with_timeout_returns_value_when_lifecycle_completes_in_time",
+    "tests/streaming/test_thread_stream.py::test_register_subscription_assigns_monotonic_ids",
+    "tests/streaming/test_thread_stream.py::test_run_respond_dispatches_input_respond_command",
+    "tests/streaming/test_thread_stream.py::test_run_respond_raises_when_ambiguous_interrupt_id",
+    "tests/streaming/test_thread_stream.py::test_run_respond_raises_when_explicit_interrupt_id_not_outstanding",
+    "tests/streaming/test_thread_stream.py::test_run_respond_raises_when_no_outstanding_interrupts",
+    "tests/streaming/test_thread_stream.py::test_run_respond_snapshots_interrupts_under_lock",
+    "tests/streaming/test_thread_stream.py::test_run_respond_with_explicit_interrupt_id",
+    "tests/streaming/test_thread_stream.py::test_run_start_forwards_config_metadata_and_langsmith_tracing",
+    "tests/streaming/test_thread_stream.py::test_run_start_raises_on_error_envelope",
+    "tests/streaming/test_thread_stream.py::test_run_start_raises_outside_context_manager",
+    "tests/streaming/test_thread_stream.py::test_run_start_sends_command_with_assistant_id",
+    "tests/streaming/test_thread_stream.py::test_run_start_timeout_constructor_kwarg_forwarded_to_gate",
+    "tests/streaming/test_thread_stream.py::test_subscribe_waits_for_run_start_to_commit",
+    "tests/streaming/test_thread_stream.py::test_terminal_lifecycle_clear_acquires_interrupts_lock",
+    "tests/streaming/test_thread_stream.py::test_thread_agent_get_tree_fetches_assistant_graph",
+    "tests/streaming/test_thread_stream.py::test_thread_agent_get_tree_raises_after_close",
+    "tests/streaming/test_thread_stream.py::test_thread_stream_stores_thread_id_and_assistant_id",
+    "tests/streaming/test_thread_stream.py::test_threads_stream_accepts_websocket_transport_option",
+    "tests/streaming/test_thread_stream.py::test_threads_stream_headers_forwarded_to_commands",
+    "tests/streaming/test_thread_stream.py::test_threads_stream_headers_forwarded_to_stream_events",
+    "tests/streaming/test_thread_stream.py::test_threads_stream_mints_uuid4_when_thread_id_none",
+    "tests/streaming/test_thread_stream.py::test_threads_stream_rejects_unknown_transport_option",
+    "tests/streaming/test_thread_stream.py::test_threads_stream_requires_assistant_id",
+    "tests/streaming/test_thread_stream.py::test_threads_stream_returns_async_thread_stream_with_explicit_id",
+    "tests/streaming/test_thread_stream.py::test_unregister_subscription_removes_from_registry",
+    "tests/streaming/test_thread_stream.py::test_v3_streaming_async_surface_smoke"
+  ],
+  "observed_nodes": 610,
+  "offline": true,
+  "passed_files": 42,
+  "python": "3.12",
+  "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-sdk-unit-py312/candidate/artifacts/MATRIX-sdk-py-candidate-py312-unit-0abba7d78f074bc89b1fe6cda6686073.json",
+  "requested_side": "candidate",
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "candidate",
+  "started_at": "2026-12-30T05:04:40.270015+00:00",
+  "status": "fail",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

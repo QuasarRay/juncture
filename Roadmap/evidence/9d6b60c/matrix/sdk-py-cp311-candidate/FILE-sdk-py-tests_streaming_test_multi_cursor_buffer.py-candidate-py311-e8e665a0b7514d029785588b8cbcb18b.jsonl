@@ -1,0 +1,6 @@
+{"markers":[],"nodeid":"tests/streaming/test_multi_cursor_buffer.py::test_late_subscriber_replays_from_index_zero","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"markers":[],"nodeid":"tests/streaming/test_multi_cursor_buffer.py::test_two_iterators_each_get_full_log","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"markers":[],"nodeid":"tests/streaming/test_multi_cursor_buffer.py::test_iterator_waits_for_new_items","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"markers":[],"nodeid":"tests/streaming/test_multi_cursor_buffer.py::test_close_releases_waiting_iterators","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"markers":[],"nodeid":"tests/streaming/test_multi_cursor_buffer.py::test_len_reports_buffered_count","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"exit_status":4,"nodeid":"","outcome":"failed","phase":"session","schema":"juncture-pytest-event-v1","status":"failed","worker_id":"master"}

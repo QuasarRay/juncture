@@ -1,0 +1,26 @@
+{
+  "schema": "juncture-clean-response-validation-comparison-v1",
+  "equal_fields": [
+    "function_module",
+    "function_signature",
+    "invalid_error_classified",
+    "invalid_error_type",
+    "unrelated_error_propagated_unmarked",
+    "valid_result"
+  ],
+  "candidate_native_calls": 3,
+  "reference_native_calls": 0,
+  "candidate_probe": "response-probe-candidate.json",
+  "reference_probe": "response-probe-reference.json",
+  "candidate_exact_receipts": [
+    "P3646-candidate-py312-clean.json",
+    "P3743-candidate-py312-clean.json",
+    "P3748-candidate-py312-clean.json"
+  ],
+  "reference_exact_receipts": [
+    "P3646-reference-py312-clean.json",
+    "P3743-reference-py312-clean.json",
+    "P3748-reference-py312-clean.json"
+  ],
+  "outcome": "pass"
+}

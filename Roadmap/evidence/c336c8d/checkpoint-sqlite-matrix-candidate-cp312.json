@@ -1,0 +1,104 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/AI/juncture/.juncture-parity-work/env-langgraph-candidate-exact-cp312",
+  "errors": [],
+  "expected_ids": 197,
+  "failed_files": [],
+  "files": [
+    {
+      "expected": 3,
+      "file": "tests/test_aiosqlite.py",
+      "observed": 3,
+      "receipt": "/home/astral/AI/.juncture-parity-artifacts/FILE-checkpoint-sqlite-tests_test_aiosqlite.py-candidate-py312-e64e0f876e1e4554a03e9b32d4269488.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 39,
+      "file": "tests/test_async_store.py",
+      "observed": 39,
+      "receipt": "/home/astral/AI/.juncture-parity-artifacts/FILE-checkpoint-sqlite-tests_test_async_store.py-candidate-py312-92c6d2d7be7640169ab960c42b720c09.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 1,
+      "file": "tests/test_conformance_delta.py",
+      "observed": 1,
+      "receipt": "/home/astral/AI/.juncture-parity-artifacts/FILE-checkpoint-sqlite-tests_test_conformance_delta.py-candidate-py312-3f894709de8c4d8eb906f80795fe836b.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 3,
+      "file": "tests/test_delta_channel_migration.py",
+      "observed": 3,
+      "receipt": "/home/astral/AI/.juncture-parity-artifacts/FILE-checkpoint-sqlite-tests_test_delta_channel_migration.py-candidate-py312-033c55a788b7433882861896e74304dd.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 9,
+      "file": "tests/test_delta_parent_walk.py",
+      "observed": 9,
+      "receipt": "/home/astral/AI/.juncture-parity-artifacts/FILE-checkpoint-sqlite-tests_test_delta_parent_walk.py-candidate-py312-61dfcb98a0bd4d14803df1f45dbb4b25.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 7,
+      "file": "tests/test_get_delta_channel_history.py",
+      "observed": 7,
+      "receipt": "/home/astral/AI/.juncture-parity-artifacts/FILE-checkpoint-sqlite-tests_test_get_delta_channel_history.py-candidate-py312-410b93ebbc52466aa6bd93c9a8f98ca9.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 9,
+      "file": "tests/test_sqlite.py",
+      "observed": 9,
+      "receipt": "/home/astral/AI/.juncture-parity-artifacts/FILE-checkpoint-sqlite-tests_test_sqlite.py-candidate-py312-1eae6f681db24e74905e6b548f4b8a0d.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 107,
+      "file": "tests/test_store.py",
+      "observed": 107,
+      "receipt": "/home/astral/AI/.juncture-parity-artifacts/FILE-checkpoint-sqlite-tests_test_store.py-candidate-py312-efb42ac3da334e36a215db7d9e3924ce.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 11,
+      "file": "tests/test_ttl.py",
+      "observed": 11,
+      "receipt": "/home/astral/AI/.juncture-parity-artifacts/FILE-checkpoint-sqlite-tests_test_ttl.py-candidate-py312-dc0f63fee7c44f54a57af8958eda7d7d.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 8,
+      "file": "tests/test_writes_task_path_migration.py",
+      "observed": 8,
+      "receipt": "/home/astral/AI/.juncture-parity-artifacts/FILE-checkpoint-sqlite-tests_test_writes_task_path_migration.py-candidate-py312-bb81565ca8924028b114c114e62f5875.json",
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-29T10:04:37.603577+00:00",
+  "lane": "unit",
+  "library": "checkpoint-sqlite",
+  "missing_nodes": [],
+  "observed_nodes": 197,
+  "passed_files": 10,
+  "python": "3.12",
+  "receipt": "/home/astral/AI/.juncture-parity-artifacts/MATRIX-checkpoint-sqlite-candidate-py312-unit-2b187a69f9d74f45a31422db4573bfcd.json",
+  "requested_side": "candidate",
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "candidate",
+  "started_at": "2026-12-29T10:03:43.311367+00:00",
+  "status": "pass",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

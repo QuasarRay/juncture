@@ -1,0 +1,14 @@
+{
+  "side": "reference",
+  "python": "3.14",
+  "status": "pass",
+  "returncode": 0,
+  "tests": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "report": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/remote-graph-e2e-5a76179-reference-py314.xml",
+  "run_log": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/remote-graph-e2e-5a76179-reference-py314.log",
+  "api_log": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/remote-graph-api-5a76179-reference-py314.log",
+  "removed_skip_marker": "SKIP_PYTHON_314 on exactly the two selected upstream test IDs"
+}

@@ -1,0 +1,34 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/conformance-env-reference",
+  "errors": [],
+  "expected_ids": 1,
+  "failed_files": [],
+  "files": [
+    {
+      "expected": 1,
+      "file": "tests/test_validate_memory.py",
+      "observed": 1,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-conformance/reference/artifacts/FILE-checkpoint-conformance-tests_test_validate_memory.py-reference-py312-7aa3077f0fb445c4a6b36c8f5d7bdf56.json",
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-30T05:31:07.910881+00:00",
+  "lane": "unit",
+  "library": "checkpoint-conformance",
+  "missing_nodes": [],
+  "observed_nodes": 1,
+  "offline": true,
+  "passed_files": 1,
+  "python": "3.12",
+  "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-conformance/reference/artifacts/MATRIX-checkpoint-conformance-reference-py312-unit-16e324126cc6407c8a398e237c9f453e.json",
+  "requested_side": "reference",
+  "schema": "juncture-pytest-matrix-run-v1",
+  "service_receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-conformance/reference/service-containers.json",
+  "side": "reference",
+  "started_at": "2026-12-30T05:31:06.657946+00:00",
+  "status": "pass",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

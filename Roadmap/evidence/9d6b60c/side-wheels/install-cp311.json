@@ -1,0 +1,95 @@
+{
+  "candidate_pair": "9d6b60c82670455753227f1e2c83980354e9ccb8",
+  "candidate_source_revision": "bb8df8f797b2f1cf98136d3ecef61a23af327f89",
+  "candidate_tree": "46d4f84dfef7b15e21ba8e3d170d27bd92181aaf",
+  "environment": "/home/astral/.cache/juncture-test-envs/roadmap-00_3-candidate-langgraph-cp311",
+  "install_method": "uv pip install --offline --no-deps into the isolated candidate core test environment",
+  "installed_distributions": [
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_3-candidate-langgraph-cp311/lib/python3.11/site-packages",
+      "name": "langgraph",
+      "record_files_checked": 90,
+      "version": "1.3.6"
+    },
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_3-candidate-langgraph-cp311/lib/python3.11/site-packages",
+      "name": "langgraph-checkpoint",
+      "record_files_checked": 31,
+      "version": "4.4.2"
+    },
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_3-candidate-langgraph-cp311/lib/python3.11/site-packages",
+      "name": "langgraph-checkpoint-sqlite",
+      "record_files_checked": 17,
+      "version": "3.2.0"
+    },
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_3-candidate-langgraph-cp311/lib/python3.11/site-packages",
+      "name": "langgraph-checkpoint-postgres",
+      "record_files_checked": 19,
+      "version": "3.3.0"
+    },
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_3-candidate-langgraph-cp311/lib/python3.11/site-packages",
+      "name": "langgraph-prebuilt",
+      "record_files_checked": 16,
+      "version": "1.2.0"
+    },
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_3-candidate-langgraph-cp311/lib/python3.11/site-packages",
+      "name": "langgraph-sdk",
+      "record_files_checked": 57,
+      "version": "0.4.17"
+    }
+  ],
+  "origin_receipt": "origin.json",
+  "python": "3.11.18",
+  "schema": "juncture-test-side-wheels-v1",
+  "wheels": [
+    {
+      "distribution": "langgraph_checkpoint",
+      "lock_sha256": "sha256:c68ac44ad4905274fe6166876815115cfc0081f333086bb64de5eecf86bdc5f7",
+      "lockfile": "libs/checkpoint/uv.lock",
+      "path": "langgraph_checkpoint-4.4.2-py3-none-any.whl",
+      "sha256": "a236b1c79796a16cbb7ed8a28be52c17cbd5fd7e442c34fd9f35a35dcc9c74a9",
+      "source_project": "libs/checkpoint",
+      "version": "4.4.2"
+    },
+    {
+      "distribution": "langgraph_checkpoint_sqlite",
+      "lock_sha256": "sha256:3211812fc18f9d788d51fefe18c2573c5184f213a0f11bed21d74a12359e775f",
+      "lockfile": "libs/checkpoint-sqlite/uv.lock",
+      "path": "langgraph_checkpoint_sqlite-3.2.0-py3-none-any.whl",
+      "sha256": "0b55d2023e513b7999d52190af083006e382d522404fcf68b9f41891ca13aede",
+      "source_project": "libs/checkpoint-sqlite",
+      "version": "3.2.0"
+    },
+    {
+      "distribution": "langgraph_checkpoint_postgres",
+      "lock_sha256": "sha256:75c75c7f1e4ea8231a680207e4c9ad47a48f2e35c4101955ee4415b1204c3333",
+      "lockfile": "libs/checkpoint-postgres/uv.lock",
+      "path": "langgraph_checkpoint_postgres-3.3.0-py3-none-any.whl",
+      "sha256": "e53af9d85a5164ce70de8f5937edd8c68371d74eee1e1b8d64dbff7d2ad00249",
+      "source_project": "libs/checkpoint-postgres",
+      "version": "3.3.0"
+    },
+    {
+      "distribution": "langgraph_sdk",
+      "lock_sha256": "sha256:01fb0c79bc439409da20c74b8600276abe7509b3ffbc6f5f9b05f43bf6bad6dd",
+      "lockfile": "libs/sdk-py/uv.lock",
+      "path": "langgraph_sdk-0.4.17-py3-none-any.whl",
+      "sha256": "e73b9e9bc5724fd721a39cfe7e4cb8f2d9660595e2c6eb59bb878d271e725561",
+      "source_project": "libs/sdk-py",
+      "version": "0.4.17"
+    },
+    {
+      "distribution": "langgraph_prebuilt",
+      "lock_sha256": "sha256:787e32752babb9f19486b69286a52fdb66e689b5fd34f014059a77f0a48fa9db",
+      "lockfile": "libs/prebuilt/uv.lock",
+      "path": "langgraph_prebuilt-1.2.0-py3-none-any.whl",
+      "sha256": "a79f2561fe4731c71b406a68be92d6379e8937a7946e3c4f19b146d58ba6179e",
+      "source_project": "libs/prebuilt",
+      "version": "1.2.0"
+    }
+  ]
+}

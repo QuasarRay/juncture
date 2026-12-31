@@ -1,0 +1,5 @@
+{
+  "error": "child provenance check failed: langgraph namespace search path escaped approved roots: /home/astral/AI/langgraph/libs/langgraph/langgraph",
+  "injected_path": "/home/astral/AI/langgraph/libs/langgraph",
+  "status": "rejected"
+}

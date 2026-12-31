@@ -1,0 +1,188 @@
+{
+  "schema": "juncture-interrupt-error-selection-v1",
+  "python_full_version": "3.12.16",
+  "candidate_sha": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "candidate_tree": "907ee769f22ef7ca917fbc84e5379bd7123ee043",
+  "native_sha": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+  "native_tree": "beeed66df1696416e73838cb9e612f167cf63903",
+  "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+  "selected_ids": 4,
+  "candidate_passes": 4,
+  "reference_passes": 4,
+  "outcome_mismatches": 0,
+  "results": [
+    {
+      "id": "P3994",
+      "nodeid": "tests/test_pregel.py::test_checkpoint_errors",
+      "sides": {
+        "candidate": {
+          "status": "pass",
+          "terminal_status": "passed",
+          "returncode": 0,
+          "collection_matches": 1,
+          "nodeid": "tests/test_pregel.py::test_checkpoint_errors",
+          "receipt": "P3994-candidate-py312.json",
+          "events": "P3994-candidate-py312.jsonl",
+          "log": "P3994-candidate-py312.log",
+          "candidate_sha": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+          "candidate_tree": "907ee769f22ef7ca917fbc84e5379bd7123ee043",
+          "native_sha": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+          "native_tree": "beeed66df1696416e73838cb9e612f167cf63903",
+          "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+          "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+          "lock_sha256": "sha256:55140d05c43b4beadd54ae1db9d4eca55408d6e82b6929bb9dca0a90f3399501",
+          "python_full_version": "3.12.16"
+        },
+        "reference": {
+          "status": "pass",
+          "terminal_status": "passed",
+          "returncode": 0,
+          "collection_matches": 1,
+          "nodeid": "tests/test_pregel.py::test_checkpoint_errors",
+          "receipt": "P3994-reference-py312.json",
+          "events": "P3994-reference-py312.jsonl",
+          "log": "P3994-reference-py312.log",
+          "candidate_sha": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+          "candidate_tree": "907ee769f22ef7ca917fbc84e5379bd7123ee043",
+          "native_sha": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+          "native_tree": "beeed66df1696416e73838cb9e612f167cf63903",
+          "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+          "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+          "lock_sha256": "sha256:55140d05c43b4beadd54ae1db9d4eca55408d6e82b6929bb9dca0a90f3399501",
+          "python_full_version": "3.12.16"
+        }
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P5009",
+      "nodeid": "tests/test_pregel_async.py::test_checkpoint_errors",
+      "sides": {
+        "candidate": {
+          "status": "pass",
+          "terminal_status": "passed",
+          "returncode": 0,
+          "collection_matches": 1,
+          "nodeid": "tests/test_pregel_async.py::test_checkpoint_errors",
+          "receipt": "P5009-candidate-py312.json",
+          "events": "P5009-candidate-py312.jsonl",
+          "log": "P5009-candidate-py312.log",
+          "candidate_sha": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+          "candidate_tree": "907ee769f22ef7ca917fbc84e5379bd7123ee043",
+          "native_sha": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+          "native_tree": "beeed66df1696416e73838cb9e612f167cf63903",
+          "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+          "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+          "lock_sha256": "sha256:55140d05c43b4beadd54ae1db9d4eca55408d6e82b6929bb9dca0a90f3399501",
+          "python_full_version": "3.12.16"
+        },
+        "reference": {
+          "status": "pass",
+          "terminal_status": "passed",
+          "returncode": 0,
+          "collection_matches": 1,
+          "nodeid": "tests/test_pregel_async.py::test_checkpoint_errors",
+          "receipt": "P5009-reference-py312.json",
+          "events": "P5009-reference-py312.jsonl",
+          "log": "P5009-reference-py312.log",
+          "candidate_sha": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+          "candidate_tree": "907ee769f22ef7ca917fbc84e5379bd7123ee043",
+          "native_sha": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+          "native_tree": "beeed66df1696416e73838cb9e612f167cf63903",
+          "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+          "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+          "lock_sha256": "sha256:55140d05c43b4beadd54ae1db9d4eca55408d6e82b6929bb9dca0a90f3399501",
+          "python_full_version": "3.12.16"
+        }
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P5033",
+      "nodeid": "tests/test_pregel_async.py::test_checkpointer_null_pending_writes",
+      "sides": {
+        "candidate": {
+          "status": "pass",
+          "terminal_status": "passed",
+          "returncode": 0,
+          "collection_matches": 1,
+          "nodeid": "tests/test_pregel_async.py::test_checkpointer_null_pending_writes",
+          "receipt": "P5033-candidate-py312.json",
+          "events": "P5033-candidate-py312.jsonl",
+          "log": "P5033-candidate-py312.log",
+          "candidate_sha": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+          "candidate_tree": "907ee769f22ef7ca917fbc84e5379bd7123ee043",
+          "native_sha": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+          "native_tree": "beeed66df1696416e73838cb9e612f167cf63903",
+          "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+          "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+          "lock_sha256": "sha256:55140d05c43b4beadd54ae1db9d4eca55408d6e82b6929bb9dca0a90f3399501",
+          "python_full_version": "3.12.16"
+        },
+        "reference": {
+          "status": "pass",
+          "terminal_status": "passed",
+          "returncode": 0,
+          "collection_matches": 1,
+          "nodeid": "tests/test_pregel_async.py::test_checkpointer_null_pending_writes",
+          "receipt": "P5033-reference-py312.json",
+          "events": "P5033-reference-py312.jsonl",
+          "log": "P5033-reference-py312.log",
+          "candidate_sha": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+          "candidate_tree": "907ee769f22ef7ca917fbc84e5379bd7123ee043",
+          "native_sha": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+          "native_tree": "beeed66df1696416e73838cb9e612f167cf63903",
+          "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+          "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+          "lock_sha256": "sha256:55140d05c43b4beadd54ae1db9d4eca55408d6e82b6929bb9dca0a90f3399501",
+          "python_full_version": "3.12.16"
+        }
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P5456",
+      "nodeid": "tests/test_pregel_async.py::test_node_not_cancelled_on_other_node_interrupted[memory]",
+      "sides": {
+        "candidate": {
+          "status": "pass",
+          "terminal_status": "passed",
+          "returncode": 0,
+          "collection_matches": 1,
+          "nodeid": "tests/test_pregel_async.py::test_node_not_cancelled_on_other_node_interrupted[memory]",
+          "receipt": "P5456-candidate-py312.json",
+          "events": "P5456-candidate-py312.jsonl",
+          "log": "P5456-candidate-py312.log",
+          "candidate_sha": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+          "candidate_tree": "907ee769f22ef7ca917fbc84e5379bd7123ee043",
+          "native_sha": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+          "native_tree": "beeed66df1696416e73838cb9e612f167cf63903",
+          "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+          "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+          "lock_sha256": "sha256:55140d05c43b4beadd54ae1db9d4eca55408d6e82b6929bb9dca0a90f3399501",
+          "python_full_version": "3.12.16"
+        },
+        "reference": {
+          "status": "pass",
+          "terminal_status": "passed",
+          "returncode": 0,
+          "collection_matches": 1,
+          "nodeid": "tests/test_pregel_async.py::test_node_not_cancelled_on_other_node_interrupted[memory]",
+          "receipt": "P5456-reference-py312.json",
+          "events": "P5456-reference-py312.jsonl",
+          "log": "P5456-reference-py312.log",
+          "candidate_sha": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+          "candidate_tree": "907ee769f22ef7ca917fbc84e5379bd7123ee043",
+          "native_sha": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+          "native_tree": "beeed66df1696416e73838cb9e612f167cf63903",
+          "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+          "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+          "lock_sha256": "sha256:55140d05c43b4beadd54ae1db9d4eca55408d6e82b6929bb9dca0a90f3399501",
+          "python_full_version": "3.12.16"
+        }
+      },
+      "outcome_match": true
+    }
+  ]
+}

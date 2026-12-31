@@ -1,0 +1,3 @@
+{"markers":[],"nodeid":"tests/streaming/test_sync_extensions_projection.py::test_sync_extension_projection_yields_matching_custom_payloads","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"markers":[],"nodeid":"tests/streaming/test_sync_extensions_projection.py::test_sync_extension_projection_supports_namespace_scope_on_subgraph_handle","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"exit_status":4,"nodeid":"","outcome":"failed","phase":"session","schema":"juncture-pytest-event-v1","status":"failed","worker_id":"master"}

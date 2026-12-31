@@ -1,0 +1,35 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-conformance-candidate",
+  "errors": [],
+  "expected_ids": 1,
+  "failed_files": [],
+  "files": [
+    {
+      "expected": 1,
+      "file": "tests/test_validate_memory.py",
+      "observed": 1,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/checkpoint-conformance/candidate/artifacts/FILE-checkpoint-conformance-tests_test_validate_memory.py-candidate-py312-416710abca3d4914b383269218ee3fef.json",
+      "resumed": false,
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-30T19:36:17.101727+00:00",
+  "lane": "unit",
+  "library": "checkpoint-conformance",
+  "missing_nodes": [],
+  "observed_nodes": 1,
+  "offline": true,
+  "passed_files": 1,
+  "python": "3.12",
+  "receipt": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/package-py312/checkpoint-conformance/candidate/artifacts/MATRIX-checkpoint-conformance-candidate-py312-unit-a437e47f37594e29a7663295c26b6233.json",
+  "requested_side": "candidate",
+  "resumed_files": 0,
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "candidate",
+  "started_at": "2026-12-30T19:36:15.970980+00:00",
+  "status": "pass",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

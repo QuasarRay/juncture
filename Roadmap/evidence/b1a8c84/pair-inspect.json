@@ -1,0 +1,9 @@
+{
+  "candidate_commit": "b1a8c846d20c8655d1f2179699ae696fc1a35362",
+  "candidate_tree": "2929e746c6ef51df030f7988cdfb3d25d060e0b5",
+  "native_commit": "79db50ea5c7ebdfa29f0e6bfe3f19ce567e5c9d1",
+  "native_tree": "a22271cb26165cef2242e8ffef203ce93bfae8be",
+  "schema": "juncture-native-build-v1"
+}
+
+exit_code=0

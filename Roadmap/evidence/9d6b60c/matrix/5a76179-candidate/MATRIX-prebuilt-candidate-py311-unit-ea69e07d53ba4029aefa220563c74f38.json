@@ -1,0 +1,104 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-prebuilt-candidate-cp311",
+  "errors": [],
+  "expected_ids": 461,
+  "failed_files": [],
+  "files": [
+    {
+      "expected": 2,
+      "file": "tests/test_deprecation.py",
+      "observed": 2,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-prebuilt-tests_test_deprecation.py-candidate-py311-2308f4c91b2b401883953b62e306013d.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 6,
+      "file": "tests/test_injected_state_not_required.py",
+      "observed": 6,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-prebuilt-tests_test_injected_state_not_required.py-candidate-py311-99b75df33eab494b907d2ffeea5405c4.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 35,
+      "file": "tests/test_on_tool_call.py",
+      "observed": 35,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-prebuilt-tests_test_on_tool_call.py-candidate-py311-4de35e502dfe4a69b5195597735069b5.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 137,
+      "file": "tests/test_react_agent.py",
+      "observed": 137,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-prebuilt-tests_test_react_agent.py-candidate-py311-58dac4f923b749bcb03f15fec8da078d.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 16,
+      "file": "tests/test_react_agent_graph.py",
+      "observed": 16,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-prebuilt-tests_test_react_agent_graph.py-candidate-py311-ac1c84e02ab24af3841a1df2466f6f82.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 15,
+      "file": "tests/test_tool_call_transformer.py",
+      "observed": 15,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-prebuilt-tests_test_tool_call_transformer.py-candidate-py311-f98db8b6c90e4f6e9419daa43f599575.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 219,
+      "file": "tests/test_tool_node.py",
+      "observed": 219,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-prebuilt-tests_test_tool_node.py-candidate-py311-aa1915257c8e4b3cb330451902c1d206.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 15,
+      "file": "tests/test_tool_node_interceptor_unregistered.py",
+      "observed": 15,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-prebuilt-tests_test_tool_node_interceptor_unregistered.py-candidate-py311-d9048d54b19846dda057f2e9d3da1359.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 8,
+      "file": "tests/test_tool_node_validation_error_filtering.py",
+      "observed": 8,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-prebuilt-tests_test_tool_node_validation_error_filtering.py-candidate-py311-e0a0c413c0b244c3b85a8a4ca8fe288a.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 8,
+      "file": "tests/test_validation_node.py",
+      "observed": 8,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-prebuilt-tests_test_validation_node.py-candidate-py311-62840776abb94909827c02fbf9d51ac4.json",
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-29T04:59:14.177535+00:00",
+  "lane": "unit",
+  "library": "prebuilt",
+  "missing_nodes": [],
+  "observed_nodes": 461,
+  "passed_files": 10,
+  "python": "3.11",
+  "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/MATRIX-prebuilt-candidate-py311-unit-ea69e07d53ba4029aefa220563c74f38.json",
+  "requested_side": "candidate",
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "candidate",
+  "started_at": "2026-12-29T04:58:53.363265+00:00",
+  "status": "pass",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

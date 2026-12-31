@@ -1,0 +1,24 @@
+{
+  "candidate": {
+    "outcomes": {
+      "failure": 11,
+      "passed": 4
+    },
+    "path": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-focus-candidate-py312.xml",
+    "sha256": "cc5dd8bd6124f9694b4b9dd3ee1de9e9b3ec770e55c9d93018dfa1c6846d5bf1",
+    "tests": 15
+  },
+  "extra_candidate_ids": [],
+  "missing_candidate_ids": [],
+  "outcome_mismatches": [],
+  "reference": {
+    "outcomes": {
+      "failure": 11,
+      "passed": 4
+    },
+    "path": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-focus-reference-py312.xml",
+    "sha256": "677ecc7304d58d298e0c268c10c480b846ef2d228e5b06de6c3614989e9cb54d",
+    "tests": 15
+  },
+  "status": "pass"
+}

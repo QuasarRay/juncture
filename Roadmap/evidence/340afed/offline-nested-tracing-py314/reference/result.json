@@ -1,0 +1,14 @@
+{
+  "adapter": "local in-process LangSmith simulator parses multipart operations to the upstream test's normalized JSON view",
+  "external_network_attempts": 0,
+  "network_events": [],
+  "python": "3.14",
+  "schema": "juncture-offline-nested-tracing-probe-v1",
+  "side": "reference",
+  "status": "pass",
+  "stderr": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-nested-tracing-py314/reference/probe.stderr.log",
+  "stdout": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-nested-tracing-py314/reference/probe.stdout.log",
+  "test": "tests/test_tracing_interops.py::test_nested_tracing",
+  "test_file_sha256": "4f9e754353eafae40cf18eead21d712e748cf692b892e4cb142911de5b0577ef",
+  "test_returncode": 0
+}

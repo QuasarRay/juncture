@@ -1,0 +1,32 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/AI/juncture/.juncture-parity-work/env-langgraph-candidate-exact-cp312",
+  "errors": [],
+  "expected_ids": 1,
+  "failed_files": [],
+  "files": [
+    {
+      "expected": 1,
+      "file": "tests/test_validate_memory.py",
+      "observed": 1,
+      "receipt": "/home/astral/AI/.juncture-parity-artifacts/FILE-checkpoint-conformance-tests_test_validate_memory.py-candidate-py312-f42024e193ad4c6d8f77d64e4f257ddd.json",
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-29T10:05:46.170915+00:00",
+  "lane": "unit",
+  "library": "checkpoint-conformance",
+  "missing_nodes": [],
+  "observed_nodes": 1,
+  "passed_files": 1,
+  "python": "3.12",
+  "receipt": "/home/astral/AI/.juncture-parity-artifacts/MATRIX-checkpoint-conformance-candidate-py312-unit-19020b5db6c74c589abfeb9fe81adf86.json",
+  "requested_side": "candidate",
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "candidate",
+  "started_at": "2026-12-29T10:05:44.867554+00:00",
+  "status": "pass",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

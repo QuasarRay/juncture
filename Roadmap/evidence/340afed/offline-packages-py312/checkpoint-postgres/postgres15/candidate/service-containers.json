@@ -1,0 +1,18 @@
+{
+  "container_addresses": [
+    "172.19.0.2"
+  ],
+  "containers": [
+    "juncture-parity-b962b58b7b15-postgres"
+  ],
+  "group": "checkpoint-postgres",
+  "images": [
+    "pgvector/pgvector:pg15"
+  ],
+  "loopback_relays": [
+    "postgres"
+  ],
+  "network": "juncture-parity-b962b58b7b15-internal",
+  "network_internal": true,
+  "policy": "internal Docker network; loopback-only relays; cached images"
+}

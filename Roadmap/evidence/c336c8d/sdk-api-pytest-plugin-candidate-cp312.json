@@ -1,0 +1,24 @@
+{
+  "installed_versions": {
+    "deepagents": "0.7.56",
+    "langchain": "1.7.1",
+    "langchain-core": "1.9.8",
+    "langgraph": "1.3.6",
+    "langgraph-api": "0.20.1",
+    "langgraph-checkpoint": "4.4.2",
+    "langgraph-cli": "0.5.2",
+    "langgraph-sdk": "0.4.17",
+    "pytest": "9.2.0",
+    "pytest-asyncio": "1.5.0"
+  },
+  "interpreter": "/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+  "overlay": {
+    "pytest-asyncio": "1.5.0"
+  },
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "python": "3.12",
+  "schema": "juncture-sdk-integration-pytest-plugin-overlay-v1",
+  "side": "candidate",
+  "source_lock": "libs/sdk-py/uv.lock",
+  "status": "pass"
+}

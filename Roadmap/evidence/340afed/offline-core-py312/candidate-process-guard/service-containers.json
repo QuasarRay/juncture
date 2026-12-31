@@ -1,0 +1,12 @@
+{
+  "containers": [
+    "juncture-parity-cc57a40bcdbd-postgres",
+    "juncture-parity-cc57a40bcdbd-redis"
+  ],
+  "group": "core",
+  "images": [
+    "postgres:16",
+    "redis:7-alpine"
+  ],
+  "network_policy": "host test process guarded; services use cached local images"
+}

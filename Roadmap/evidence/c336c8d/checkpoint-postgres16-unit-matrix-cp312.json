@@ -1,0 +1,23 @@
+{
+  "candidate_matrix": "current-matrix-artifacts/MATRIX-checkpoint-postgres-candidate-py312-unit-e6959d5533ce4914ad07057da21eea86.json",
+  "comparison": "checkpoint-postgres16-unit-matrix-compare-cp312.json",
+  "native_source": "7f2770e5d7fd2c65d75ef390d4b9d82444e27a83",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "postgres_version": "16",
+  "python": "3.12",
+  "reference_matrix": "current-matrix-artifacts/MATRIX-checkpoint-postgres-reference-py312-unit-a711314ac6d142e1a2b89508940e5062.json",
+  "result": {
+    "candidate_passed": 436,
+    "expected_ids": 436,
+    "files_per_side": 8,
+    "id_differences": 0,
+    "missing_files": 0,
+    "node_differences": 0,
+    "outcome_differences": 0,
+    "provenance_mismatches": 0,
+    "reference_passed": 436,
+    "skipped_per_side": 0
+  },
+  "schema": "juncture-checkpoint-postgres-unit-matrix-evidence-v1",
+  "status": "pass"
+}

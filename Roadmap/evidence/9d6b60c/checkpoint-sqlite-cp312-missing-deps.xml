@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="7" failures="0" skipped="2" tests="18" time="1.143" timestamp="2026-12-28T15:38:51.078791+11:00" hostname="astral"><testcase classname="" name="tests.test_aiosqlite" time="0.000"><error message="collection failure">ImportError while importing test module '/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-sqlite/tests/test_aiosqlite.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_aiosqlite.py:12: in &lt;module&gt;
+    from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
+langgraph/checkpoint/sqlite/aio.py:18: in &lt;module&gt;
+    import aiosqlite
+E   ModuleNotFoundError: No module named 'aiosqlite'</error></testcase><testcase classname="" name="tests.test_async_store" time="0.000"><error message="collection failure">ImportError while importing test module '/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-sqlite/tests/test_async_store.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_async_store.py:20: in &lt;module&gt;
+    from langgraph.store.sqlite import AsyncSqliteStore
+langgraph/store/sqlite/__init__.py:1: in &lt;module&gt;
+    from langgraph.store.sqlite.aio import AsyncSqliteStore
+langgraph/store/sqlite/aio.py:11: in &lt;module&gt;
+    import aiosqlite
+E   ModuleNotFoundError: No module named 'aiosqlite'</error></testcase><testcase classname="" name="tests.test_conformance_delta" time="0.000"><error message="collection failure">ImportError while importing test module '/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-sqlite/tests/test_conformance_delta.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_conformance_delta.py:6: in &lt;module&gt;
+    from langgraph.checkpoint.conformance import validate
+E   ModuleNotFoundError: No module named 'langgraph.checkpoint.conformance'</error></testcase><testcase classname="" name="tests.test_delta_channel_migration" time="0.000"><skipped message="collection skipped">('/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-sqlite/tests/test_delta_channel_migration.py', 30, 'Skipped: langgraph core not installed')</skipped></testcase><testcase classname="" name="tests.test_delta_parent_walk" time="0.000"><error message="collection failure">ImportError while importing test module '/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-sqlite/tests/test_delta_parent_walk.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_delta_parent_walk.py:15: in &lt;module&gt;
+    from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
+langgraph/checkpoint/sqlite/aio.py:18: in &lt;module&gt;
+    import aiosqlite
+E   ModuleNotFoundError: No module named 'aiosqlite'</error></testcase><testcase classname="" name="tests.test_get_delta_channel_history" time="0.000"><skipped message="collection skipped">('/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-sqlite/tests/test_get_delta_channel_history.py', 33, 'Skipped: langgraph core not installed')</skipped></testcase><testcase classname="" name="tests.test_store" time="0.000"><error message="collection failure">ImportError while importing test module '/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-sqlite/tests/test_store.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_store.py:25: in &lt;module&gt;
+    from langgraph.store.sqlite import SqliteStore
+langgraph/store/sqlite/__init__.py:1: in &lt;module&gt;
+    from langgraph.store.sqlite.aio import AsyncSqliteStore
+langgraph/store/sqlite/aio.py:11: in &lt;module&gt;
+    import aiosqlite
+E   ModuleNotFoundError: No module named 'aiosqlite'</error></testcase><testcase classname="" name="tests.test_ttl" time="0.000"><error message="collection failure">ImportError while importing test module '/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-sqlite/tests/test_ttl.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ttl.py:12: in &lt;module&gt;
+    from langgraph.store.sqlite import SqliteStore
+langgraph/store/sqlite/__init__.py:1: in &lt;module&gt;
+    from langgraph.store.sqlite.aio import AsyncSqliteStore
+langgraph/store/sqlite/aio.py:11: in &lt;module&gt;
+    import aiosqlite
+E   ModuleNotFoundError: No module named 'aiosqlite'</error></testcase><testcase classname="" name="tests.test_writes_task_path_migration" time="0.000"><error message="collection failure">ImportError while importing test module '/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/checkpoint-sqlite/tests/test_writes_task_path_migration.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_writes_task_path_migration.py:6: in &lt;module&gt;
+    import aiosqlite
+E   ModuleNotFoundError: No module named 'aiosqlite'</error></testcase><testcase classname="tests.test_sqlite.TestSqliteSaver" name="test_combined_metadata" time="0.002" /><testcase classname="tests.test_sqlite.TestSqliteSaver" name="test_checkpoint_search_sql_injection_prevention" time="0.002" /><testcase classname="tests.test_sqlite.TestSqliteSaver" name="test_search_where" time="0.001" /><testcase classname="tests.test_sqlite.TestSqliteSaver" name="test_informative_async_errors" time="0.002" /><testcase classname="tests.test_sqlite.TestSqliteSaver" name="test_metadata_predicate" time="0.000" /><testcase classname="tests.test_sqlite.TestSqliteSaver" name="test_metadata_predicate_sql_injection_prevention" time="0.000" /><testcase classname="tests.test_sqlite.TestSqliteSaver" name="test_search" time="0.001" /><testcase classname="tests.test_sqlite.TestSqliteSaver" name="test_metadata_filter_keys_with_hyphens_and_digits" time="0.002" /><testcase classname="tests.test_sqlite.TestSqliteSaver" name="test_limit_parameter_sql_injection_prevention" time="0.002" /></testsuite></testsuites>

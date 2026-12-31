@@ -1,0 +1,311 @@
+{
+  "schema": "juncture-clean-exact-comparison-v1",
+  "python_full_version": "3.12.16",
+  "pair_commit": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "candidate_source": "7a62e2483574c51133cebdad4c5762c3e5e735ca",
+  "native_source": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+  "reference_source": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "selected_ids": 11,
+  "candidate_passes": 11,
+  "reference_passes": 11,
+  "outcome_mismatches": 0,
+  "results": [
+    {
+      "id": "P4719",
+      "nodeid": "tests/test_pregel.py::test_pending_writes_resume[memory-async]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_pending_writes_resume[memory-async]",
+        "receipt": "P4719-candidate-py312-clean.json",
+        "events": "P4719-candidate-py312-clean.jsonl",
+        "log": "P4719-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_pending_writes_resume[memory-async]",
+        "receipt": "P4719-reference-py312-clean.json",
+        "events": "P4719-reference-py312-clean.jsonl",
+        "log": "P4719-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P4720",
+      "nodeid": "tests/test_pregel.py::test_pending_writes_resume[memory-exit]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_pending_writes_resume[memory-exit]",
+        "receipt": "P4720-candidate-py312-clean.json",
+        "events": "P4720-candidate-py312-clean.jsonl",
+        "log": "P4720-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_pending_writes_resume[memory-exit]",
+        "receipt": "P4720-reference-py312-clean.json",
+        "events": "P4720-reference-py312-clean.jsonl",
+        "log": "P4720-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P4721",
+      "nodeid": "tests/test_pregel.py::test_pending_writes_resume[memory-sync]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_pending_writes_resume[memory-sync]",
+        "receipt": "P4721-candidate-py312-clean.json",
+        "events": "P4721-candidate-py312-clean.jsonl",
+        "log": "P4721-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_pending_writes_resume[memory-sync]",
+        "receipt": "P4721-reference-py312-clean.json",
+        "events": "P4721-reference-py312-clean.jsonl",
+        "log": "P4721-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P3951",
+      "nodeid": "tests/test_pregel.py::test_a_run_stops_once_an_async_save_has_failed",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_a_run_stops_once_an_async_save_has_failed",
+        "receipt": "P3951-candidate-py312-clean.json",
+        "events": "P3951-candidate-py312-clean.jsonl",
+        "log": "P3951-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_a_run_stops_once_an_async_save_has_failed",
+        "receipt": "P3951-reference-py312-clean.json",
+        "events": "P3951-reference-py312-clean.jsonl",
+        "log": "P3951-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P3994",
+      "nodeid": "tests/test_pregel.py::test_checkpoint_errors",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_checkpoint_errors",
+        "receipt": "P3994-candidate-py312-clean.json",
+        "events": "P3994-candidate-py312-clean.jsonl",
+        "log": "P3994-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_checkpoint_errors",
+        "receipt": "P3994-reference-py312-clean.json",
+        "events": "P3994-reference-py312-clean.jsonl",
+        "log": "P3994-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P5009",
+      "nodeid": "tests/test_pregel_async.py::test_checkpoint_errors",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel_async.py::test_checkpoint_errors",
+        "receipt": "P5009-candidate-py312-clean.json",
+        "events": "P5009-candidate-py312-clean.jsonl",
+        "log": "P5009-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel_async.py::test_checkpoint_errors",
+        "receipt": "P5009-reference-py312-clean.json",
+        "events": "P5009-reference-py312-clean.jsonl",
+        "log": "P5009-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P5033",
+      "nodeid": "tests/test_pregel_async.py::test_checkpointer_null_pending_writes",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel_async.py::test_checkpointer_null_pending_writes",
+        "receipt": "P5033-candidate-py312-clean.json",
+        "events": "P5033-candidate-py312-clean.jsonl",
+        "log": "P5033-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel_async.py::test_checkpointer_null_pending_writes",
+        "receipt": "P5033-reference-py312-clean.json",
+        "events": "P5033-reference-py312-clean.jsonl",
+        "log": "P5033-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P5456",
+      "nodeid": "tests/test_pregel_async.py::test_node_not_cancelled_on_other_node_interrupted[memory]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel_async.py::test_node_not_cancelled_on_other_node_interrupted[memory]",
+        "receipt": "P5456-candidate-py312-clean.json",
+        "events": "P5456-candidate-py312-clean.jsonl",
+        "log": "P5456-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel_async.py::test_node_not_cancelled_on_other_node_interrupted[memory]",
+        "receipt": "P5456-reference-py312-clean.json",
+        "events": "P5456-reference-py312-clean.jsonl",
+        "log": "P5456-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P3743",
+      "nodeid": "tests/test_interruption.py::test_invalid_resume_lets_other_answered_tasks_finish[memory]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_interruption.py::test_invalid_resume_lets_other_answered_tasks_finish[memory]",
+        "receipt": "P3743-candidate-py312-clean.json",
+        "events": "P3743-candidate-py312-clean.jsonl",
+        "log": "P3743-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_interruption.py::test_invalid_resume_lets_other_answered_tasks_finish[memory]",
+        "receipt": "P3743-reference-py312-clean.json",
+        "events": "P3743-reference-py312-clean.jsonl",
+        "log": "P3743-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P3748",
+      "nodeid": "tests/test_interruption.py::test_is_invalid_resume_ignores_other_errors",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_interruption.py::test_is_invalid_resume_ignores_other_errors",
+        "receipt": "P3748-candidate-py312-clean.json",
+        "events": "P3748-candidate-py312-clean.jsonl",
+        "log": "P3748-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_interruption.py::test_is_invalid_resume_ignores_other_errors",
+        "receipt": "P3748-reference-py312-clean.json",
+        "events": "P3748-reference-py312-clean.jsonl",
+        "log": "P3748-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P3646",
+      "nodeid": "tests/test_interruption.py::test_interrupt_response_schema[memory-pydantic]",
+      "candidate": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_interruption.py::test_interrupt_response_schema[memory-pydantic]",
+        "receipt": "P3646-candidate-py312-clean.json",
+        "events": "P3646-candidate-py312-clean.jsonl",
+        "log": "P3646-candidate-py312-clean.log"
+      },
+      "reference": {
+        "status": "pass",
+        "returncode": 0,
+        "collection_matches": 1,
+        "terminal_records": 1,
+        "terminal_status": "passed",
+        "nodeid": "tests/test_interruption.py::test_interrupt_response_schema[memory-pydantic]",
+        "receipt": "P3646-reference-py312-clean.json",
+        "events": "P3646-reference-py312-clean.jsonl",
+        "log": "P3646-reference-py312-clean.log"
+      },
+      "outcome_match": true
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--workspace",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "native_commit": "79db50ea5c7ebdfa29f0e6bfe3f19ce567e5c9d1",
+  "schema": "juncture-rust-validation-v1",
+  "status": "pass",
+  "test_counts": {
+    "checkpoint": 9,
+    "failed": 0,
+    "langgraph": 74
+  }
+}

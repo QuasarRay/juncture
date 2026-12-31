@@ -1,0 +1,65 @@
+{
+  "candidate_executions": 3327,
+  "comparisons": [
+    {
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/downstream-unit-checkpoint-compare-cp314.json",
+      "expected_ids": 303,
+      "library": "checkpoint",
+      "postgres_version": null,
+      "status": "pass"
+    },
+    {
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/downstream-unit-checkpoint-conformance-compare-cp314.json",
+      "expected_ids": 1,
+      "library": "checkpoint-conformance",
+      "postgres_version": null,
+      "status": "pass"
+    },
+    {
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/downstream-unit-postgres15-compare-cp314.json",
+      "expected_ids": 436,
+      "library": "checkpoint-postgres",
+      "postgres_version": "15",
+      "status": "pass"
+    },
+    {
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/downstream-unit-postgres16-compare-cp314.json",
+      "expected_ids": 436,
+      "library": "checkpoint-postgres",
+      "postgres_version": "16",
+      "status": "pass"
+    },
+    {
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/downstream-unit-checkpoint-sqlite-compare-cp314.json",
+      "expected_ids": 197,
+      "library": "checkpoint-sqlite",
+      "postgres_version": null,
+      "status": "pass"
+    },
+    {
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/downstream-unit-cli-compare-cp314.json",
+      "expected_ids": 784,
+      "library": "cli",
+      "postgres_version": null,
+      "status": "pass"
+    },
+    {
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/downstream-unit-prebuilt-compare-cp314.json",
+      "expected_ids": 459,
+      "library": "prebuilt",
+      "postgres_version": null,
+      "status": "pass"
+    },
+    {
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/downstream-unit-sdk-py-compare-cp314.json",
+      "expected_ids": 711,
+      "library": "sdk-py",
+      "postgres_version": null,
+      "status": "pass"
+    }
+  ],
+  "python": "3.14",
+  "reference_executions": 3327,
+  "schema": "juncture-downstream-unit-comparisons-v1",
+  "status": "pass"
+}

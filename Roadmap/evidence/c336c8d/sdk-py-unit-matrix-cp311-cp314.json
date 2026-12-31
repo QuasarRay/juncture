@@ -1,0 +1,54 @@
+{
+  "schema": "juncture-pytest-matrix-cross-version-v1",
+  "library": "sdk-py",
+  "lane": "unit",
+  "source": "c336c8d",
+  "runtime_edition": "inmem",
+  "cells": [
+    {
+      "python": "3.11",
+      "status": "pass",
+      "expected_ids": 711,
+      "observed_nodes": 711,
+      "same_file_set": true,
+      "same_inventory_ids": true,
+      "same_terminal_outcomes": true,
+      "same_provenance": true,
+      "compare": "Roadmap/evidence/c336c8d/sdk-py-unit-matrix-compare-cp311.json"
+    },
+    {
+      "python": "3.12",
+      "status": "pass",
+      "expected_ids": 711,
+      "observed_nodes": 711,
+      "same_file_set": true,
+      "same_inventory_ids": true,
+      "same_terminal_outcomes": true,
+      "same_provenance": true,
+      "compare": "Roadmap/evidence/c336c8d/sdk-py-unit-matrix-compare-cp312.json"
+    },
+    {
+      "python": "3.13",
+      "status": "pass",
+      "expected_ids": 711,
+      "observed_nodes": 711,
+      "same_file_set": true,
+      "same_inventory_ids": true,
+      "same_terminal_outcomes": true,
+      "same_provenance": true,
+      "compare": "Roadmap/evidence/c336c8d/sdk-py-unit-matrix-compare-cp313.json"
+    },
+    {
+      "python": "3.14",
+      "status": "pass",
+      "expected_ids": 711,
+      "observed_nodes": 711,
+      "same_file_set": true,
+      "same_inventory_ids": true,
+      "same_terminal_outcomes": true,
+      "same_provenance": true,
+      "compare": "Roadmap/evidence/c336c8d/sdk-py-unit-matrix-compare-cp314.json"
+    }
+  ],
+  "status": "pass"
+}

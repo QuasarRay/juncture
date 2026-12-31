@@ -1,0 +1,28 @@
+{
+  "fixture": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/langgraph/tests/test_strict_resume.py",
+  "fixture_sha256": "525b83d963b2449e1e18c8b8d61124d1f1cd17fab178d704b4997fd1b1784b01",
+  "native_calls": [],
+  "native_extension": null,
+  "refusal": {
+    "checkpoint_count_unchanged": true,
+    "interrupt_ids": [
+      "00000000000000000000000000000000"
+    ],
+    "pending_ids": [
+      "9015c456b1715270caaec97cae6786d3",
+      "dbb12cd949ab61c058f5133bd852404a"
+    ],
+    "reason": "not_pending",
+    "state_unchanged": true
+  },
+  "valid_resume": {
+    "advanced_question": "a?",
+    "answer": "yes",
+    "log": [
+      "a:yes"
+    ],
+    "remaining_pending": {
+      "b?": "9015c456b1715270caaec97cae6786d3"
+    }
+  }
+}

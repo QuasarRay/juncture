@@ -1,0 +1,36 @@
+{
+  "distributions": [
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-candidate-cp313/lib/python3.13/site-packages",
+      "name": "langgraph-checkpoint",
+      "record_files_checked": 31,
+      "version": "4.4.2"
+    },
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-candidate-cp313/lib/python3.13/site-packages",
+      "name": "redis",
+      "record_files_checked": 128,
+      "version": "8.2.0"
+    },
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-candidate-cp313/lib/python3.13/site-packages",
+      "name": "pycryptodome",
+      "record_files_checked": 312,
+      "version": "4.7.0"
+    }
+  ],
+  "modules": {
+    "langgraph.cache.redis": {
+      "origin": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-candidate-cp313/lib/python3.13/site-packages/langgraph/cache/redis/__init__.py",
+      "search_locations": [
+        "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-candidate-cp313/lib/python3.13/site-packages/langgraph/cache/redis"
+      ]
+    },
+    "langgraph.checkpoint.base": {
+      "origin": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-candidate-cp313/lib/python3.13/site-packages/langgraph/checkpoint/base/__init__.py",
+      "search_locations": [
+        "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-candidate-cp313/lib/python3.13/site-packages/langgraph/checkpoint/base"
+      ]
+    }
+  }
+}

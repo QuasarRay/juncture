@@ -1,0 +1,18 @@
+{
+  "distributions": [
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-cli-candidate-cp313/lib/python3.13/site-packages",
+      "name": "langgraph-cli",
+      "record_files_checked": 32,
+      "version": "0.5.2"
+    }
+  ],
+  "modules": {
+    "langgraph_cli": {
+      "origin": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-cli-candidate-cp313/lib/python3.13/site-packages/langgraph_cli/__init__.py",
+      "search_locations": [
+        "/home/astral/.cache/juncture-test-envs/roadmap-00_8-cli-candidate-cp313/lib/python3.13/site-packages/langgraph_cli"
+      ]
+    }
+  }
+}

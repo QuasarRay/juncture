@@ -1,0 +1,12 @@
+{
+  "schema": "juncture-test-dependency-overlay-v1",
+  "package": "checkpoint",
+  "side": "candidate",
+  "python": "3.14",
+  "distribution": "aiosqlite",
+  "version": "0.22.1",
+  "source_lock": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/checkpoint-sqlite/uv.lock",
+  "lock_sha256": "sha256:3211812fc18f9d788d51fefe18c2573c5184f213a0f11bed21d74a12359e775f",
+  "environment": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-candidate-exact-cp314",
+  "status": "pass"
+}

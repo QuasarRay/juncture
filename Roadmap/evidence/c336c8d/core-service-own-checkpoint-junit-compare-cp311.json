@@ -1,0 +1,24 @@
+{
+  "candidate": {
+    "outcomes": {
+      "passed": 6024,
+      "skipped": 4
+    },
+    "path": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-service-candidate-own-checkpoint-cp311.xml",
+    "sha256": "92c1ecf086da304148592a7a3ce8b18a39dd89e1694c60395e4c7b43fc7a241d",
+    "tests": 6028
+  },
+  "extra_candidate_ids": [],
+  "missing_candidate_ids": [],
+  "outcome_mismatches": [],
+  "reference": {
+    "outcomes": {
+      "passed": 6024,
+      "skipped": 4
+    },
+    "path": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-service-reference-own-checkpoint-cp311.xml",
+    "sha256": "3995208ca0cfb5cdcb57cdce89aaceebecb705124c4abb143d26079b25e531a4",
+    "tests": 6028
+  },
+  "status": "pass"
+}

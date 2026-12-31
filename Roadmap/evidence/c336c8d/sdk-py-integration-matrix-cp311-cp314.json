@@ -1,0 +1,75 @@
+{
+  "cells": [
+    {
+      "api_graph_dependencies": {
+        "candidate": "sdk-api-graph-deps-candidate-cp311.json",
+        "reference": "sdk-api-graph-deps-reference-cp311.json"
+      },
+      "api_python": "3.11",
+      "candidate_matrix": "current-matrix-artifacts/MATRIX-sdk-py-candidate-py311-integration-597906b458ec4b268098bf008057227d.json",
+      "candidate_passed": 55,
+      "comparison": "sdk-py-integration-matrix-compare-cp311.json",
+      "expected_ids": 55,
+      "files_per_side": 19,
+      "python": "3.11",
+      "reference_matrix": "current-matrix-artifacts/MATRIX-sdk-py-reference-py311-integration-28f96e16a18b468ebb2b0ae1ab0489a9.json",
+      "reference_passed": 55,
+      "skipped_per_side": 0,
+      "status": "pass"
+    },
+    {
+      "api_graph_dependencies": {
+        "candidate": "sdk-api-graph-deps-candidate-cp312.json",
+        "reference": "sdk-api-graph-deps-reference-cp312.json"
+      },
+      "api_python": "3.12",
+      "candidate_matrix": "current-matrix-artifacts/MATRIX-sdk-py-candidate-py312-integration-ce06b42580a24ac4bbf9cae4d2c17db2.json",
+      "candidate_passed": 55,
+      "comparison": "sdk-py-integration-matrix-compare-cp312.json",
+      "expected_ids": 55,
+      "files_per_side": 19,
+      "python": "3.12",
+      "reference_matrix": "current-matrix-artifacts/MATRIX-sdk-py-reference-py312-integration-d66d231fdd8a4c18a2f120e2eb92da91.json",
+      "reference_passed": 55,
+      "skipped_per_side": 0,
+      "status": "pass"
+    },
+    {
+      "api_graph_dependencies": {
+        "candidate": "sdk-api-graph-deps-candidate-cp313.json",
+        "reference": "sdk-api-graph-deps-reference-cp313.json"
+      },
+      "api_python": "3.13",
+      "candidate_matrix": "current-matrix-artifacts/MATRIX-sdk-py-candidate-py313-integration-eea1e83bedb2449a9a02c892dab789a2.json",
+      "candidate_passed": 55,
+      "comparison": "sdk-py-integration-matrix-compare-cp313.json",
+      "expected_ids": 55,
+      "files_per_side": 19,
+      "python": "3.13",
+      "reference_matrix": "current-matrix-artifacts/MATRIX-sdk-py-reference-py313-integration-dcbafe63ae824ff784e5d250a11dc565.json",
+      "reference_passed": 55,
+      "skipped_per_side": 0,
+      "status": "pass"
+    },
+    {
+      "api_graph_dependencies": {
+        "candidate": "sdk-api-graph-deps-candidate-cp313.json",
+        "reference": "sdk-api-graph-deps-reference-cp313.json"
+      },
+      "api_python": "3.13",
+      "candidate_matrix": "current-matrix-artifacts/MATRIX-sdk-py-candidate-py314-integration-fe2404fee0c44e4b9623d0a47ab4a231.json",
+      "candidate_passed": 55,
+      "comparison": "sdk-py-integration-matrix-compare-cp314.json",
+      "expected_ids": 55,
+      "files_per_side": 19,
+      "python": "3.14",
+      "reference_matrix": "current-matrix-artifacts/MATRIX-sdk-py-reference-py314-integration-9a7cd648eff245588092c4ef969e44fc.json",
+      "reference_passed": 55,
+      "skipped_per_side": 0,
+      "status": "pass"
+    }
+  ],
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "schema": "juncture-sdk-py-integration-cross-version-v1",
+  "status": "pass"
+}

@@ -1,0 +1,113 @@
+{
+  "candidate_checkpoint_wheel": {
+    "distribution": "langgraph-checkpoint",
+    "sha256": "a236b1c79796a16cbb7ed8a28be52c17cbd5fd7e442c34fd9f35a35dcc9c74a9",
+    "source_revision": "1c9b9b4b23c3adcb1edea85fec309466bc458fff",
+    "wheel": "/home/astral/AI/juncture/.juncture-parity-work/wheels-candidate-locked-cp312/langgraph_checkpoint-4.4.2-py3-none-any.whl"
+  },
+  "candidate_core_wheel": {
+    "native_revision": "7f2770e5d7fd2c65d75ef390d4b9d82444e27a83",
+    "sha256": "0a8898bbc07900553f84486e0d51378b15c290a21cea868e628f749a60b9d420",
+    "source_revision": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+    "wheel": "/home/astral/AI/juncture/.juncture-parity-work/wheels-c336c8d-cp312/langgraph-1.3.6-cp312-cp312-linux_x86_64.whl"
+  },
+  "companion_wheels": [
+    {
+      "sha256": "fa1db23d1c4754875950dc8a9b26b8848ce85737011f29a187a5011e047b63c6",
+      "source_revision": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+      "wheel": "/home/astral/AI/juncture/.juncture-parity-work/wheels-companions-ref-cp312/langgraph_checkpoint-4.4.2-py3-none-any.whl"
+    },
+    {
+      "sha256": "e53af9d85a5164ce70de8f5937edd8c68371d74eee1e1b8d64dbff7d2ad00249",
+      "source_revision": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+      "wheel": "/home/astral/AI/juncture/.juncture-parity-work/wheels-companions-ref-cp312/langgraph_checkpoint_postgres-3.3.0-py3-none-any.whl"
+    },
+    {
+      "sha256": "0b55d2023e513b7999d52190af083006e382d522404fcf68b9f41891ca13aede",
+      "source_revision": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+      "wheel": "/home/astral/AI/juncture/.juncture-parity-work/wheels-companions-ref-cp312/langgraph_checkpoint_sqlite-3.2.0-py3-none-any.whl"
+    },
+    {
+      "sha256": "43d78f1871a9989b4de25d40cce557d04f685ff831c04f56db2343b820b59901",
+      "source_revision": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+      "wheel": "/home/astral/AI/juncture/.juncture-parity-work/wheels-companions-ref-cp312/langgraph_cli-0.5.2-py3-none-any.whl"
+    },
+    {
+      "sha256": "a79f2561fe4731c71b406a68be92d6379e8937a7946e3c4f19b146d58ba6179e",
+      "source_revision": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+      "wheel": "/home/astral/AI/juncture/.juncture-parity-work/wheels-companions-ref-cp312/langgraph_prebuilt-1.2.0-py3-none-any.whl"
+    },
+    {
+      "sha256": "e73b9e9bc5724fd721a39cfe7e4cb8f2d9660595e2c6eb59bb878d271e725561",
+      "source_revision": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+      "wheel": "/home/astral/AI/juncture/.juncture-parity-work/wheels-companions-ref-cp312/langgraph_sdk-0.4.17-py3-none-any.whl"
+    }
+  ],
+  "environment_receipts": {
+    "candidate": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/candidate-env-exact-locked-cp312.json",
+    "reference": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/reference-env-locked-cp312.json"
+  },
+  "environments": {
+    "candidate": "/home/astral/AI/juncture/.juncture-parity-work/env-langgraph-candidate-exact-cp312",
+    "reference": "/home/astral/AI/juncture/.juncture-parity-work/env-langgraph-reference-locked-cp312"
+  },
+  "lock_sha256": "sha256:55140d05c43b4beadd54ae1db9d4eca55408d6e82b6929bb9dca0a90f3399501",
+  "native_commit": "7f2770e5d7fd2c65d75ef390d4b9d82444e27a83",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+  "reference_core_wheel": {
+    "sha256": "08916aa216b6da82669f1e4d733633ab32248398696c43eb60a0148c175b03d7",
+    "source_revision": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+    "wheel": "/home/astral/AI/juncture/.juncture-parity-work/wheels-reference-locked-cp312/langgraph-1.3.6-py3-none-any.whl"
+  },
+  "reports": {
+    "candidate": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-nodocker-candidate-locked-cp312.xml",
+    "candidate_remote_focus": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-remote-candidate-locked-cp312.xml",
+    "candidate_service": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-service-candidate-locked-cp312.xml",
+    "candidate_service_with_candidate_checkpoint_comparison": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-service-own-checkpoint-junit-compare-cp312.json",
+    "candidate_service_with_candidate_checkpoint_merged": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-service-candidate-merged-own-checkpoint-cp312.xml",
+    "candidate_service_with_candidate_checkpoint_partition_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-service-own-checkpoint-merged-compare-cp312.json",
+    "candidate_service_with_candidate_checkpoint_tail": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-service-candidate-tail-own-checkpoint-cp312.xml",
+    "comparison": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-nodocker-compare-locked-cp312.json",
+    "reference": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-nodocker-reference-locked-cp312.xml",
+    "reference_remote_focus": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-remote-reference-locked-cp312.xml",
+    "reference_service": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-service-reference-locked-cp312.xml",
+    "reference_service_with_candidate_checkpoint_tail": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-service-reference-tail-own-checkpoint-cp312.xml",
+    "service_comparison": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-service-compare-locked-cp312.json"
+  },
+  "schema": "juncture-locked-core-run-inputs-v1",
+  "service_suite_run": {
+    "environment": {
+      "LANGGRAPH_TEST_FAST": "0",
+      "NO_DOCKER": "false"
+    },
+    "pytest_arguments": [
+      "-q",
+      "--snapshot-warn-unused",
+      "tests"
+    ],
+    "python_version": "3.12.16",
+    "resource_group": "core",
+    "runner": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/run_core_service_pair.py",
+    "services": [
+      "postgres:16",
+      "redis:7-alpine",
+      "langgraph dev test app"
+    ]
+  },
+  "staged_test_projects": {
+    "candidate": "/home/astral/AI/juncture/.juncture-parity-work/langgraph-candidate-stage-exact-cp312/libs/langgraph",
+    "reference": "/home/astral/AI/juncture/.juncture-parity-work/langgraph-reference-stage-locked-cp312/libs/langgraph"
+  },
+  "suite_run": {
+    "environment": {
+      "NO_DOCKER": "true"
+    },
+    "pytest_arguments": [
+      "-q",
+      "--snapshot-warn-unused",
+      "tests"
+    ],
+    "python_version": "3.12.16"
+  }
+}

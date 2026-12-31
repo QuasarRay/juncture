@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="18" skipped="0" tests="182" time="152.910" timestamp="2026-12-28T16:25:04.412045+11:00" hostname="astral"><testcase classname="tests.test_encrypted" name="test_msgpack_method_pathlib_blocked_encrypted_strict" time="0.001"><failure message="OSError: [Errno 28] No space left on device">OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-astral/pytest-225/test_msgpack_method_pathlib_bl0')
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7fd9497ec810&gt;
+
+    def test_msgpack_method_pathlib_blocked_encrypted_strict(
+        tmp_path: pathlib.Path, caplog: pytest.LogCaptureFixture
+    ) -&gt; None:
+        target = tmp_path / "secret.txt"
+&gt;       target.write_text("secret")
+
+tests/test_encrypted.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-astral/pytest-225/test_msgpack_method_pathlib_bl0/secret.txt')
+data = 'secret', encoding = 'locale', errors = None, newline = None
+
+    def write_text(self, data, encoding=None, errors=None, newline=None):
+        """
+        Open the file in text mode, write to it, and close the file.
+        """
+        if not isinstance(data, str):
+            raise TypeError('data must be str, not %s' %
+                            data.__class__.__name__)
+        encoding = io.text_encoding(encoding)
+&gt;       with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+E       OSError: [Errno 28] No space left on device
+
+/home/astral/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py:1078: OSError</failure></testcase><testcase classname="tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist" name="test_safe_types_no_warning" time="0.001"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist object at 0x7fd9768dbc50&gt;
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7fd9497dc510&gt;
+
+    def test_safe_types_no_warning(self, caplog: pytest.LogCaptureFixture) -&gt; None:
+        """Test safe types deserialize without warnings through encryption."""
+&gt;       serde = _make_encrypted_serde()
+                ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_encrypted.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_encrypted.py:72: in _make_encrypted_serde
+    return EncryptedSerializer.from_pycryptodome_aes(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd9497dd110&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist" name="test_pydantic_warns_by_default" time="0.000"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist object at 0x7fd9768dc390&gt;
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7fd976785b10&gt;
+
+    def test_pydantic_warns_by_default(self, caplog: pytest.LogCaptureFixture) -&gt; None:
+        """Pydantic models not in allowlist should log warning but still deserialize."""
+        current = _lg_msgpack.STRICT_MSGPACK_ENABLED
+        _lg_msgpack.STRICT_MSGPACK_ENABLED = False
+&gt;       serde = _make_encrypted_serde()
+                ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_encrypted.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_encrypted.py:72: in _make_encrypted_serde
+    return EncryptedSerializer.from_pycryptodome_aes(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd9498199d0&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist" name="test_strict_mode_blocks_unregistered" time="0.000"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist object at 0x7fd9768dca90&gt;
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7fd9496c4c10&gt;
+
+    def test_strict_mode_blocks_unregistered(
+        self, caplog: pytest.LogCaptureFixture
+    ) -&gt; None:
+        """Strict mode should block unregistered types through encryption."""
+&gt;       serde = _make_encrypted_serde(allowed_msgpack_modules=None)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_encrypted.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_encrypted.py:72: in _make_encrypted_serde
+    return EncryptedSerializer.from_pycryptodome_aes(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd9496c4a90&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist" name="test_allowlist_silences_warning" time="0.001"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist object at 0x7fd9768dd1d0&gt;
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7fd949ce2d10&gt;
+
+    def test_allowlist_silences_warning(self, caplog: pytest.LogCaptureFixture) -&gt; None:
+        """Types in allowed_msgpack_modules should deserialize without warnings."""
+&gt;       serde = _make_encrypted_serde(
+            allowed_msgpack_modules=[
+                ("tests.test_encrypted", "MyPydantic"),
+                ("tests.test_encrypted", "InnerPydantic"),
+            ]
+        )
+
+tests/test_encrypted.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_encrypted.py:72: in _make_encrypted_serde
+    return EncryptedSerializer.from_pycryptodome_aes(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd949cbf310&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist" name="test_allowlist_blocks_non_listed" time="0.000"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist object at 0x7fd9768dd8d0&gt;
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7fd9497eda50&gt;
+
+    def test_allowlist_blocks_non_listed(
+        self, caplog: pytest.LogCaptureFixture
+    ) -&gt; None:
+        """Allowlists should block unregistered types even through encryption."""
+&gt;       serde = _make_encrypted_serde(
+            allowed_msgpack_modules=[("tests.test_encrypted", "MyPydantic")]
+        )
+
+tests/test_encrypted.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_encrypted.py:72: in _make_encrypted_serde
+    return EncryptedSerializer.from_pycryptodome_aes(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd9497ed490&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist" name="test_safe_types_value_equality" time="0.000"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist object at 0x7fd9768ddfd0&gt;
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7fd94986f090&gt;
+
+    def test_safe_types_value_equality(self, caplog: pytest.LogCaptureFixture) -&gt; None:
+        """Verify safe types are correctly restored with proper values through encryption."""
+&gt;       serde = _make_encrypted_serde(allowed_msgpack_modules=None)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_encrypted.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_encrypted.py:72: in _make_encrypted_serde
+    return EncryptedSerializer.from_pycryptodome_aes(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd94986f850&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist" name="test_regex_safe_type" time="0.000"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestEncryptedSerializerMsgpackAllowlist object at 0x7fd9768de6d0&gt;
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7fd94971ac90&gt;
+
+    def test_regex_safe_type(self, caplog: pytest.LogCaptureFixture) -&gt; None:
+        """re.compile patterns should deserialize without warnings as a safe type."""
+&gt;       serde = _make_encrypted_serde(allowed_msgpack_modules=None)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_encrypted.py:252: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_encrypted.py:72: in _make_encrypted_serde
+    return EncryptedSerializer.from_pycryptodome_aes(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd949718490&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted.TestWithMsgpackAllowlistEncrypted" name="test_propagates_allowlist_to_inner_serde" time="0.000"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestWithMsgpackAllowlistEncrypted object at 0x7fd9768deed0&gt;
+
+    def test_propagates_allowlist_to_inner_serde(self) -&gt; None:
+        """_with_msgpack_allowlist should propagate allowlist to inner JsonPlusSerializer."""
+        inner = JsonPlusSerializer(allowed_msgpack_modules=None)
+&gt;       encrypted = EncryptedSerializer.from_pycryptodome_aes(
+            serde=inner, key=b"1234567890123456"
+        )
+
+tests/test_encrypted.py:272: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd9496f5d90&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted.TestWithMsgpackAllowlistEncrypted" name="test_preserves_cipher" time="0.000"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestWithMsgpackAllowlistEncrypted object at 0x7fd9768df550&gt;
+
+    def test_preserves_cipher(self) -&gt; None:
+        """_with_msgpack_allowlist should preserve the cipher from the original."""
+        inner = JsonPlusSerializer(allowed_msgpack_modules=None)
+&gt;       encrypted = EncryptedSerializer.from_pycryptodome_aes(
+            serde=inner, key=b"1234567890123456"
+        )
+
+tests/test_encrypted.py:290: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd94986dc90&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted.TestWithMsgpackAllowlistEncrypted" name="test_returns_same_if_not_jsonplus_inner" time="0.000" /><testcase classname="tests.test_encrypted.TestWithMsgpackAllowlistEncrypted" name="test_warns_if_allowlist_unsupported" time="0.000" /><testcase classname="tests.test_encrypted.TestWithMsgpackAllowlistEncrypted" name="test_noop_allowlist_returns_same_encrypted_instance" time="0.000"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestWithMsgpackAllowlistEncrypted object at 0x7fd9768e8d50&gt;
+
+    def test_noop_allowlist_returns_same_encrypted_instance(self) -&gt; None:
+        inner = JsonPlusSerializer(allowed_msgpack_modules=None)
+&gt;       encrypted = EncryptedSerializer.from_pycryptodome_aes(
+            serde=inner, key=b"1234567890123456"
+        )
+
+tests/test_encrypted.py:343: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd9496c7e50&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted.TestWithMsgpackAllowlistEncrypted" name="test_functional_roundtrip_with_allowlist" time="0.000"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestWithMsgpackAllowlistEncrypted object at 0x7fd9768e9590&gt;
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7fd9496bced0&gt;
+
+    def test_functional_roundtrip_with_allowlist(
+        self, caplog: pytest.LogCaptureFixture
+    ) -&gt; None:
+        """End-to-end test: allowlist applied via _with_msgpack_allowlist works."""
+        inner = JsonPlusSerializer(allowed_msgpack_modules=None)
+&gt;       encrypted = EncryptedSerializer.from_pycryptodome_aes(
+            serde=inner, key=b"1234567890123456"
+        )
+
+tests/test_encrypted.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd9496bc5d0&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted.TestWithMsgpackAllowlistEncrypted" name="test_original_still_blocks_after_with_allowlist" time="0.000"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestWithMsgpackAllowlistEncrypted object at 0x7fd9768e9dd0&gt;
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7fd94972e5d0&gt;
+
+    def test_original_still_blocks_after_with_allowlist(
+        self, caplog: pytest.LogCaptureFixture
+    ) -&gt; None:
+        """Original serde should still block after _with_msgpack_allowlist creates a new one."""
+        inner = JsonPlusSerializer(allowed_msgpack_modules=None)
+&gt;       encrypted = EncryptedSerializer.from_pycryptodome_aes(
+            serde=inner, key=b"1234567890123456"
+        )
+
+tests/test_encrypted.py:385: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd94972c0d0&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted.TestEncryptedSerializerUnencryptedFallback" name="test_loads_unencrypted_data" time="0.000"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">self = &lt;tests.test_encrypted.TestEncryptedSerializerUnencryptedFallback object at 0x7fd9768ea590&gt;
+
+    def test_loads_unencrypted_data(self) -&gt; None:
+        """EncryptedSerializer should handle unencrypted data for backwards compat."""
+        plain = JsonPlusSerializer(allowed_msgpack_modules=None)
+&gt;       encrypted = _make_encrypted_serde(allowed_msgpack_modules=None)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_encrypted.py:412: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_encrypted.py:72: in _make_encrypted_serde
+    return EncryptedSerializer.from_pycryptodome_aes(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd94986fc10&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_encrypted" name="test_with_allowlist_uses_copy_protocol" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus" time="0.002" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_json_mode" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_bytes" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc2_json_safe_type_revives_without_allowlist" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_lc2_json_unknown_type_stays_blocked_without_allowlist" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_deserde_invalid_module" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc2_json_method_field_is_ignored" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc2_json_method_field_is_ignored_for_allowlisted_types" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc2_json_safe_type_init_still_works" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc2_json_legacy_pydantic_method_list_falls_back_to_default" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc2_json_legacy_construct_payload_logs_warning_when_default_init_rejects" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc2_json_safe_type_pickle_payload_does_not_execute" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_outside_allowlist_stays_a_dict[legacy-id-no-allowlist]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_outside_allowlist_stays_a_dict[legacy-id-other-class-allowlisted]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_outside_allowlist_stays_a_dict[class-path-id-no-allowlist]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_outside_allowlist_stays_a_dict[class-path-id-other-class-allowlisted]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_outside_allowlist_stays_a_dict[lc-true-no-allowlist]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_outside_allowlist_stays_a_dict[lc-true-other-class-allowlisted]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_outside_allowlist_stays_a_dict[lc-float-no-allowlist]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_outside_allowlist_stays_a_dict[lc-float-other-class-allowlisted]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_outside_allowlist_stays_a_dict[nested-in-state-no-allowlist]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_outside_allowlist_stays_a_dict[nested-in-state-other-class-allowlisted]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_outside_allowlist_stays_a_dict[nested-envelopes-no-allowlist]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_outside_allowlist_stays_a_dict[nested-envelopes-other-class-allowlisted]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_in_allowlist_revives[legacy-id-class-path-allowlisted]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_in_allowlist_revives[legacy-id-allow-all]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_in_allowlist_revives[class-path-id-class-path-allowlisted]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_constructor_in_allowlist_revives[class-path-id-allow-all]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_messages_and_documents_revive_without_allowlist" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_refusal_logs_the_allowlist_entry" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_json_refusal_warning_escapes_the_stored_id[lc1]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_json_refusal_warning_escapes_the_stored_id[lc2]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_secret_does_not_read_the_environment[no-allowlist]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_lc1_json_secret_does_not_read_the_environment[allow-all]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_bytearray" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_numpy_array[arr0]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_numpy_array[arr1]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_numpy_array[arr2]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_numpy_array_json_hook[arr0]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_numpy_array_json_hook[arr1]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df0]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df1]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df2]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df3]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df4]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df5]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df6]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df7]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df8]" time="0.003" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df9]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df10]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df11]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df12]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df13]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df14]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df15]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df16]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df17]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df18]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df19]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df20]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df21]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df22]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df23]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_dataframe[df24]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series0]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series1]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series2]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series3]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series4]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series5]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series6]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series7]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series8]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series9]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series10]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series11]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series12]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series13]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series14]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series15]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series16]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series17]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series18]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series19]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series20]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series21]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series22]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series23]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series24]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series25]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series26]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series27]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series28]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series29]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series30]" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_serde_jsonplus_pandas_series[series31]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_msgpack_safe_types_no_warning" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_msgpack_pydantic_warns_by_default" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_env_strict_default" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_allowlist_silences_warning" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_none_blocks_unregistered" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_allowlist_blocks_non_listed" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_blocked_emits_event" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_unregistered_allowed_emits_event" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_strict_allows_safe_types" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_strict_allows_core_langchain_messages" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_strict_allows_langchain_document" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_regex_safe_type" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_method_pathlib_blocked_in_strict" time="0.001"><failure message="OSError: [Errno 28] No space left on device">OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-astral/pytest-225/test_msgpack_method_pathlib_bl1')
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7fd949711c50&gt;
+
+    def test_msgpack_method_pathlib_blocked_in_strict(
+        tmp_path: pathlib.Path, caplog: pytest.LogCaptureFixture
+    ) -&gt; None:
+        target = tmp_path / "secret.txt"
+&gt;       target.write_text("secret")
+
+tests/test_jsonplus.py:1150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-astral/pytest-225/test_msgpack_method_pathlib_bl1/secret.txt')
+data = 'secret', encoding = 'locale', errors = None, newline = None
+
+    def write_text(self, data, encoding=None, errors=None, newline=None):
+        """
+        Open the file in text mode, write to it, and close the file.
+        """
+        if not isinstance(data, str):
+            raise TypeError('data must be str, not %s' %
+                            data.__class__.__name__)
+        encoding = io.text_encoding(encoding)
+&gt;       with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+E       OSError: [Errno 28] No space left on device
+
+/home/astral/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py:1078: OSError</failure></testcase><testcase classname="tests.test_jsonplus" name="test_msgpack_method_pathlib_blocked_default_mode" time="0.001"><failure message="OSError: [Errno 28] No space left on device">OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-astral/pytest-225/test_msgpack_method_pathlib_bl2')
+caplog = &lt;_pytest.logging.LogCaptureFixture object at 0x7fd9768e8e10&gt;
+
+    def test_msgpack_method_pathlib_blocked_default_mode(
+        tmp_path: pathlib.Path, caplog: pytest.LogCaptureFixture
+    ) -&gt; None:
+        target = tmp_path / "secret.txt"
+&gt;       target.write_text("secret")
+
+tests/test_jsonplus.py:1174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-astral/pytest-225/test_msgpack_method_pathlib_bl2/secret.txt')
+data = 'secret', encoding = 'locale', errors = None, newline = None
+
+    def write_text(self, data, encoding=None, errors=None, newline=None):
+        """
+        Open the file in text mode, write to it, and close the file.
+        """
+        if not isinstance(data, str):
+            raise TypeError('data must be str, not %s' %
+                            data.__class__.__name__)
+        encoding = io.text_encoding(encoding)
+&gt;       with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+E       OSError: [Errno 28] No space left on device
+
+/home/astral/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py:1078: OSError</failure></testcase><testcase classname="tests.test_jsonplus" name="test_msgpack_regex_still_works_strict" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_path_constructor_still_works" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_with_msgpack_allowlist_noop_returns_same_instance" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_with_msgpack_allowlist_supports_subclass_without_init_kwargs" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_with_msgpack_allowlist_rebuilds_default_unpack_hook" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_with_msgpack_allowlist_preserves_custom_unpack_hook" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_pydantic_v1_allowlist" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_dataclass_allowlist" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_safe_types_value_equality" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_msgpack_nested_pydantic_serializes_as_dict" time="0.000" /><testcase classname="tests.test_jsonplus" name="test_msgpack_dataclass_from_removed_module_restores_payload" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_msgpack_failed_reconstruction_returns_payload[0-tup0-x]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_msgpack_failed_reconstruction_returns_payload[1-tup1-expected1]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_msgpack_failed_reconstruction_returns_payload[2-tup2-expected2]" time="0.001" /><testcase classname="tests.test_jsonplus" name="test_msgpack_failed_reconstruction_returns_payload[3-tup3-not-a-date]" time="0.000" /><testcase classname="tests.test_memory.TestMemorySaver" name="test_combined_metadata" time="0.001" /><testcase classname="tests.test_memory.TestMemorySaver" name="test_search" time="0.001" /><testcase classname="tests.test_memory.TestMemorySaver" name="test_asearch" time="0.001" /><testcase classname="tests.test_memory" name="test_memory_saver" time="0.001" /><testcase classname="tests.test_memory" name="test_memory_saver_warns_on_unregistered_msgpack" time="0.000" /><testcase classname="tests.test_memory" name="test_memory_saver_allowlist_silences_warning" time="0.000" /><testcase classname="tests.test_memory" name="test_memory_saver_strict_blocks_unregistered" time="0.000" /><testcase classname="tests.test_memory" name="test_memory_saver_with_allowlist_proxy_isolated" time="0.000" /><testcase classname="tests.test_memory.TestInMemorySaverDeltaChannel" name="test_load_blobs_omits_delta_channel" time="0.000" /><testcase classname="tests.test_memory.TestInMemorySaverDeltaChannel" name="test_get_channel_writes_collects_ancestor_writes_only" time="0.000" /><testcase classname="tests.test_memory.TestInMemorySaverDeltaChannel" name="test_get_channel_writes_at_root_returns_empty" time="0.000" /><testcase classname="tests.test_memory.TestInMemorySaverDeltaChannel" name="test_get_channel_writes_without_checkpoint_id_reads_the_latest" time="0.000" /><testcase classname="tests.test_memory.TestBaseFallbackGetChannelWrites" name="test_fallback_returns_ancestor_writes_oldest_first" time="0.000" /><testcase classname="tests.test_memory.TestBaseFallbackGetChannelWrites" name="test_async_fallback_returns_ancestor_writes_oldest_first" time="0.001" /><testcase classname="tests.test_memory.TestBaseFallbackGetChannelWrites" name="test_async_fallback_concurrent_tasks_do_not_interfere" time="0.001" /><testcase classname="tests.test_memory.TestPreDeltaBlobTerminator" name="test_seed_from_pre_delta_ancestor_blob" time="0.000" /><testcase classname="tests.test_memory.TestPreDeltaBlobTerminator" name="test_seed_bounds_walk_without_dropping_its_own_writes" time="0.000" /><testcase classname="tests.test_memory" name="test_transcript_entries_round_trip_under_encryption" time="0.000"><failure message="ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.">def test_transcript_entries_round_trip_under_encryption() -&gt; None:
+        saver = InMemorySaver(
+&gt;           serde=EncryptedSerializer.from_pycryptodome_aes(key=b"1234567890123456")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+
+tests/test_memory.py:737: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'langgraph.checkpoint.serde.encrypted.EncryptedSerializer'&gt;
+serde = &lt;langgraph.checkpoint.serde.jsonplus.JsonPlusSerializer object at 0x7fd97684b6d0&gt;
+kwargs = {'key': b'1234567890123456'}
+
+    @classmethod
+    def from_pycryptodome_aes(
+        cls, serde: SerializerProtocol = JsonPlusSerializer(), **kwargs: Any
+    ) -&gt; "EncryptedSerializer":
+        """Create an `EncryptedSerializer` using AES encryption."""
+        try:
+            from Crypto.Cipher import AES
+        except ImportError:
+&gt;           raise ImportError(
+                "Pycryptodome is not installed. Please install it with `pip install pycryptodome`."
+            ) from None
+E           ImportError: Pycryptodome is not installed. Please install it with `pip install pycryptodome`.
+
+langgraph/checkpoint/serde/encrypted.py:46: ImportError</failure></testcase><testcase classname="tests.test_memory" name="test_transcript_entries_need_a_new_version" time="0.000" /><testcase classname="tests.test_memory" name="test_transcript_failed_put_stores_no_entries" time="0.000" /><testcase classname="tests.test_memory" name="test_transcript_bare_ref_is_checked" time="0.000" /><testcase classname="tests.test_memory" name="test_transcripts_persist_with_factory" time="0.001"><failure message="OSError: [Errno 28] No space left on device">tmp_path = PosixPath('/tmp/pytest-of-astral/pytest-225/test_transcripts_persist_with_0')
+
+    def test_transcripts_persist_with_factory(tmp_path: Path) -&gt; None:
+        def factory_for() -&gt; Any:
+            n = itertools.count()
+    
+            def factory(*args: Any) -&gt; PersistentDict:
+                d = PersistentDict(*args, filename=str(tmp_path / f"{next(n)}.pckl"))
+                if Path(d.filename).exists():
+                    d.load()
+                return d
+    
+            return factory
+    
+        config: RunnableConfig = {"configurable": {"thread_id": "t", "checkpoint_ns": ""}}
+        checkpoint = empty_checkpoint()
+        checkpoint["channel_values"] = {
+            "messages": _TranscriptWrite("T", 0, 1, [_TranscriptEntry(1, "m1", "a")])
+        }
+&gt;       with InMemorySaver(factory=factory_for()) as saver:
+
+tests/test_memory.py:802: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+langgraph/checkpoint/memory/__init__.py:136: in __exit__
+    return self.stack.__exit__(exc_type, exc_value, traceback)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/astral/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/contextlib.py:601: in __exit__
+    raise exc_details[1]
+/home/astral/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/contextlib.py:586: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+langgraph/checkpoint/memory/__init__.py:944: in __exit__
+    self.close()
+langgraph/checkpoint/memory/__init__.py:937: in close
+    self.sync()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PersistentDict(&lt;function InMemorySaver.__init__.&lt;locals&gt;.&lt;lambda&gt; at 0x7fd94969aac0&gt;, {'t': defaultdict(&lt;class 'dict'&gt;...nnel_versions\x80\xadversions_seen\x80\xadpending_sends\x90\xb0updated_channels\xc0'), ('msgpack', b'\x80'), None)}})})
+
+    def sync(self) -&gt; None:
+        "Write dict to disk"
+        if self.flag == "r":
+            return
+        tempname = self.filename + ".tmp"
+        fileobj = open(tempname, "wb" if self.format == "pickle" else "w")
+        try:
+            self.dump(fileobj)
+        except Exception:
+            os.remove(tempname)
+            raise
+        finally:
+&gt;           fileobj.close()
+E           OSError: [Errno 28] No space left on device
+
+langgraph/checkpoint/memory/__init__.py:931: OSError</failure></testcase><testcase classname="tests.test_memory" name="test_transcript_ref_round_trips" time="0.000" /><testcase classname="tests.test_memory" name="test_transcript_write_is_not_serializable[False-False]" time="0.000" /><testcase classname="tests.test_memory" name="test_transcript_write_is_not_serializable[False-True]" time="0.000" /><testcase classname="tests.test_memory" name="test_transcript_write_is_not_serializable[True-False]" time="0.001" /><testcase classname="tests.test_memory" name="test_transcript_write_is_not_serializable[True-True]" time="0.000" /><testcase classname="tests.test_redis_cache.TestRedisCache" name="test_basic_set_and_get" time="0.005" /><testcase classname="tests.test_redis_cache.TestRedisCache" name="test_batch_operations" time="0.002" /><testcase classname="tests.test_redis_cache.TestRedisCache" name="test_ttl_behavior" time="1.103" /><testcase classname="tests.test_redis_cache.TestRedisCache" name="test_namespace_isolation" time="0.003" /><testcase classname="tests.test_redis_cache.TestRedisCache" name="test_clear_all" time="0.002" /><testcase classname="tests.test_redis_cache.TestRedisCache" name="test_clear_by_namespace" time="0.002" /><testcase classname="tests.test_redis_cache.TestRedisCache" name="test_empty_operations" time="0.001" /><testcase classname="tests.test_redis_cache.TestRedisCache" name="test_nonexistent_keys" time="0.002" /><testcase classname="tests.test_redis_cache.TestRedisCache" name="test_async_operations" time="0.003" /><testcase classname="tests.test_redis_cache.TestRedisCache" name="test_async_clear" time="0.003" /><testcase classname="tests.test_redis_cache.TestRedisCache" name="test_redis_unavailable_get" time="46.495" /><testcase classname="tests.test_redis_cache.TestRedisCache" name="test_redis_unavailable_set" time="46.999" /><testcase time="0.003" /></testsuite></testsuites>

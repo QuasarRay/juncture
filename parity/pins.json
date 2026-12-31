@@ -1,0 +1,74 @@
+{
+  "candidate": {
+    "locks": {
+      "libs/checkpoint-conformance/uv.lock": "sha256:ba8a3e0c2c4e2f949b37bfa15a38b1fe85c2f30ecc100b13d4f711fea400378d",
+      "libs/checkpoint-postgres/uv.lock": "sha256:75c75c7f1e4ea8231a680207e4c9ad47a48f2e35c4101955ee4415b1204c3333",
+      "libs/checkpoint-sqlite/uv.lock": "sha256:3211812fc18f9d788d51fefe18c2573c5184f213a0f11bed21d74a12359e775f",
+      "libs/checkpoint/uv.lock": "sha256:c68ac44ad4905274fe6166876815115cfc0081f333086bb64de5eecf86bdc5f7",
+      "libs/cli/js-examples/yarn.lock": "sha256:e71c5befa4fe4d9b0f59d7d9750347fa70838ad907f20c5e98c580ee23c51cc7",
+      "libs/cli/js-monorepo-example/yarn.lock": "sha256:4a30c60ecb72ae970c31574e47b94a5358e876f13ec5813a0a91b0a861309b75",
+      "libs/cli/uv-examples/monorepo/uv.lock": "sha256:0fe735d467eef392d492eae7584d5143dea340366d97be24f4dfe1237c7e045e",
+      "libs/cli/uv-examples/simple/uv.lock": "sha256:c541539f8b245eaf4e15d42f9e0cfb60c29ce85313ecb979408b2da66301b70e",
+      "libs/cli/uv.lock": "sha256:28852a3a9cb8bccb2e4bdf15d312a810e59b8f87bc5a000c41dc9f6fe17e60a0",
+      "libs/langgraph/uv.lock": "sha256:55140d05c43b4beadd54ae1db9d4eca55408d6e82b6929bb9dca0a90f3399501",
+      "libs/prebuilt/uv.lock": "sha256:787e32752babb9f19486b69286a52fdb66e689b5fd34f014059a77f0a48fa9db",
+      "libs/sdk-py/uv.lock": "sha256:01fb0c79bc439409da20c74b8600276abe7509b3ffbc6f5f9b05f43bf6bad6dd"
+    },
+    "path": "../.worktrees/juncture-task-status-candidate",
+    "revision": "b1a8c846d20c8655d1f2179699ae696fc1a35362",
+    "source_revision": "1f2234181fbabdd88fea82749778ac2b62dc750b",
+    "tree": "2929e746c6ef51df030f7988cdfb3d25d060e0b5"
+  },
+  "control": {
+    "locks": {
+      "Cargo.lock": "sha256:9e4186912e885ca256cba7dcd84a3a8f887cfa2d0bd6a104379f188b098d332e",
+      "benchmarks/python/uv.lock": "sha256:aa2bc59e168876a10c75c4f0d04d1ff03b1f3287235dc4ddb35602a0424fdf1c",
+      "examples/wasm-edge-cli/Cargo.lock": "sha256:8a1eae8487c6895634e97235391e8c62916a0aeafe0f717986c014a46b8821f2",
+      "examples/wasm-edge-server/Cargo.lock": "sha256:2d9bf650bc0bd9a958b1455268c8cb9e61d97964c90976df437a233f3ee27ac8",
+      "examples/wasm-example/Cargo.lock": "sha256:9299a86c61423549cea1b6ceefb5552dfbfd7e1dd4aaa173dd3f94fdb8f4f074"
+    },
+    "path": ".",
+    "revision": "31ee41c37369a16fe4f33603dfca43bb09694920",
+    "tree": "502c7dee80d87f3799e7a7b370142f1968bd0c20"
+  },
+  "native": {
+    "locks": {
+      "Cargo.lock": "sha256:c016afebd406d8262cc0ff40818eb65c1219457661083472f00cb1038a1f9080"
+    },
+    "path": "../.worktrees/juncture-task-status-native",
+    "revision": "79db50ea5c7ebdfa29f0e6bfe3f19ce567e5c9d1",
+    "tree": "a22271cb26165cef2242e8ffef203ce93bfae8be"
+  },
+  "reference": {
+    "locks": {
+      "libs/checkpoint-conformance/uv.lock": "sha256:ba8a3e0c2c4e2f949b37bfa15a38b1fe85c2f30ecc100b13d4f711fea400378d",
+      "libs/checkpoint-postgres/uv.lock": "sha256:75c75c7f1e4ea8231a680207e4c9ad47a48f2e35c4101955ee4415b1204c3333",
+      "libs/checkpoint-sqlite/uv.lock": "sha256:3211812fc18f9d788d51fefe18c2573c5184f213a0f11bed21d74a12359e775f",
+      "libs/checkpoint/uv.lock": "sha256:c68ac44ad4905274fe6166876815115cfc0081f333086bb64de5eecf86bdc5f7",
+      "libs/cli/js-examples/yarn.lock": "sha256:e71c5befa4fe4d9b0f59d7d9750347fa70838ad907f20c5e98c580ee23c51cc7",
+      "libs/cli/js-monorepo-example/yarn.lock": "sha256:4a30c60ecb72ae970c31574e47b94a5358e876f13ec5813a0a91b0a861309b75",
+      "libs/cli/uv-examples/monorepo/uv.lock": "sha256:0fe735d467eef392d492eae7584d5143dea340366d97be24f4dfe1237c7e045e",
+      "libs/cli/uv-examples/simple/uv.lock": "sha256:c541539f8b245eaf4e15d42f9e0cfb60c29ce85313ecb979408b2da66301b70e",
+      "libs/cli/uv.lock": "sha256:28852a3a9cb8bccb2e4bdf15d312a810e59b8f87bc5a000c41dc9f6fe17e60a0",
+      "libs/langgraph/uv.lock": "sha256:55140d05c43b4beadd54ae1db9d4eca55408d6e82b6929bb9dca0a90f3399501",
+      "libs/prebuilt/uv.lock": "sha256:787e32752babb9f19486b69286a52fdb66e689b5fd34f014059a77f0a48fa9db",
+      "libs/sdk-py/uv.lock": "sha256:01fb0c79bc439409da20c74b8600276abe7509b3ffbc6f5f9b05f43bf6bad6dd"
+    },
+    "path": "../langgraph",
+    "revision": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+    "tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c"
+  },
+  "schema": "juncture-source-pins-v1",
+  "starting_juncture": {
+    "locks": {
+      "Cargo.lock": "sha256:9e4186912e885ca256cba7dcd84a3a8f887cfa2d0bd6a104379f188b098d332e",
+      "benchmarks/python/uv.lock": "sha256:aa2bc59e168876a10c75c4f0d04d1ff03b1f3287235dc4ddb35602a0424fdf1c",
+      "examples/wasm-edge-cli/Cargo.lock": "sha256:8a1eae8487c6895634e97235391e8c62916a0aeafe0f717986c014a46b8821f2",
+      "examples/wasm-edge-server/Cargo.lock": "sha256:2d9bf650bc0bd9a958b1455268c8cb9e61d97964c90976df437a233f3ee27ac8",
+      "examples/wasm-example/Cargo.lock": "sha256:9299a86c61423549cea1b6ceefb5552dfbfd7e1dd4aaa173dd3f94fdb8f4f074"
+    },
+    "path": ".",
+    "revision": "31ee41c37369a16fe4f33603dfca43bb09694920",
+    "tree": "502c7dee80d87f3799e7a7b370142f1968bd0c20"
+  }
+}

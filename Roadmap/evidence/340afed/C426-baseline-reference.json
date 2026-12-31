@@ -1,0 +1,32 @@
+{
+  "backend": "postgres",
+  "backend_metadata": {
+    "backend": "postgres",
+    "postgres_server_version_num": 160016
+  },
+  "case": "transcript::test_carried_pointer_to_unknown_transcript_is_invalid",
+  "exception_message": "step 0: expected invalid, got None",
+  "exception_type": "AssertionError",
+  "extended_profile_passed": false,
+  "id": "C426",
+  "module_origins": {
+    "langgraph.checkpoint.base": "/home/astral/AI/langgraph/libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+    "langgraph.checkpoint.conformance.validate": "/home/astral/AI/langgraph/libs/checkpoint-conformance/langgraph/checkpoint/conformance/validate.py",
+    "langgraph.checkpoint.postgres.aio": "/home/astral/AI/langgraph/libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py"
+  },
+  "note": "product baseline failure; isolated extended fixture is not installed",
+  "offline_network": {
+    "blocked_attempts": [],
+    "simulated_requests": []
+  },
+  "outcome": "assertion_failed",
+  "profile": "extended",
+  "python": {
+    "executable": "/home/astral/AI/juncture/../.juncture-parity-work/clean-origin-340afed-cp312/reference-env/bin/python",
+    "version": "3.12.16"
+  },
+  "source_commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "source_root": "/home/astral/AI/langgraph",
+  "source_side": "oracle",
+  "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c"
+}

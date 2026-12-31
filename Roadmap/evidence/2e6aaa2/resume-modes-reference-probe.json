@@ -1,0 +1,11 @@
+{
+  "explicit_null_answer": null,
+  "final_log": [
+    "None,two"
+  ],
+  "first_id_differs_from_second_id": true,
+  "fixture": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/langgraph/tests/test_strict_resume.py",
+  "fixture_sha256": "525b83d963b2449e1e18c8b8d61124d1f1cd17fab178d704b4997fd1b1784b01",
+  "native_extension": null,
+  "second_interrupt_value": "second?"
+}

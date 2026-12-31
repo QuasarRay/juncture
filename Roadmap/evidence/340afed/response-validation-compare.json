@@ -1,0 +1,69 @@
+{
+  "candidate_native_calls": 3,
+  "candidate_source": "7a62e2483574c51133cebdad4c5762c3e5e735ca",
+  "exact_tests": {
+    "P3646": {
+      "candidate": {
+        "collection_matches": 1,
+        "nodeid": "tests/test_interruption.py::test_interrupt_response_schema[memory-pydantic]",
+        "status": "pass",
+        "terminal_records": 1,
+        "terminal_status": "passed"
+      },
+      "reference": {
+        "collection_matches": 1,
+        "nodeid": "tests/test_interruption.py::test_interrupt_response_schema[memory-pydantic]",
+        "status": "pass",
+        "terminal_records": 1,
+        "terminal_status": "passed"
+      }
+    },
+    "P3743": {
+      "candidate": {
+        "collection_matches": 1,
+        "nodeid": "tests/test_interruption.py::test_invalid_resume_lets_other_answered_tasks_finish[memory]",
+        "status": "pass",
+        "terminal_records": 1,
+        "terminal_status": "passed"
+      },
+      "reference": {
+        "collection_matches": 1,
+        "nodeid": "tests/test_interruption.py::test_invalid_resume_lets_other_answered_tasks_finish[memory]",
+        "status": "pass",
+        "terminal_records": 1,
+        "terminal_status": "passed"
+      }
+    },
+    "P3748": {
+      "candidate": {
+        "collection_matches": 1,
+        "nodeid": "tests/test_interruption.py::test_is_invalid_resume_ignores_other_errors",
+        "status": "pass",
+        "terminal_records": 1,
+        "terminal_status": "passed"
+      },
+      "reference": {
+        "collection_matches": 1,
+        "nodeid": "tests/test_interruption.py::test_is_invalid_resume_ignores_other_errors",
+        "status": "pass",
+        "terminal_records": 1,
+        "terminal_status": "passed"
+      }
+    }
+  },
+  "native_source": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+  "outcome": "pass",
+  "pair_commit": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "probe_equal_fields": [
+    "function_module",
+    "function_signature",
+    "invalid_error_classified",
+    "invalid_error_type",
+    "unrelated_error_propagated_unmarked",
+    "valid_result"
+  ],
+  "python": "3.12.16",
+  "reference_native_calls": 0,
+  "reference_source": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "schema": "juncture-response-validation-compare-v1"
+}

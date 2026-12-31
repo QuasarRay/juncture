@@ -1,0 +1,27 @@
+{
+  "schema": "juncture-docstring-example-compare-v1",
+  "pair": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "group": "sqlite",
+  "status": "matched-baseline",
+  "expected_ids": [
+    "E006",
+    "E007",
+    "E008",
+    "E009",
+    "E010"
+  ],
+  "candidate_pass_count": 0,
+  "candidate_fail_count": 5,
+  "reference_pass_count": 0,
+  "reference_fail_count": 5,
+  "ids_match": true,
+  "outcome_matches": {
+    "E006": true,
+    "E007": true,
+    "E008": true,
+    "E009": true,
+    "E010": true
+  },
+  "candidate": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/E-candidate-sqlite-cp312.json",
+  "reference": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/E-reference-sqlite-cp312.json"
+}

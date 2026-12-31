@@ -1,0 +1,92 @@
+{
+  "distributions": [
+    {
+      "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages",
+      "name": "langgraph",
+      "record_files_checked": 90,
+      "version": "1.3.6"
+    },
+    {
+      "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages",
+      "name": "langgraph-checkpoint",
+      "record_files_checked": 31,
+      "version": "4.4.2"
+    },
+    {
+      "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages",
+      "name": "langgraph-checkpoint-sqlite",
+      "record_files_checked": 17,
+      "version": "3.2.0"
+    },
+    {
+      "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages",
+      "name": "langgraph-checkpoint-postgres",
+      "record_files_checked": 19,
+      "version": "3.3.0"
+    },
+    {
+      "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages",
+      "name": "langgraph-prebuilt",
+      "record_files_checked": 16,
+      "version": "1.2.0"
+    },
+    {
+      "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages",
+      "name": "langgraph-sdk",
+      "record_files_checked": 57,
+      "version": "0.4.17"
+    }
+  ],
+  "modules": {
+    "langgraph": {
+      "origin": null,
+      "search_locations": [
+        "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph"
+      ]
+    },
+    "langgraph.cache.sqlite": {
+      "origin": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph/cache/sqlite/__init__.py",
+      "search_locations": [
+        "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph/cache/sqlite"
+      ]
+    },
+    "langgraph.checkpoint.memory": {
+      "origin": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph/checkpoint/memory/__init__.py",
+      "search_locations": [
+        "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph/checkpoint/memory"
+      ]
+    },
+    "langgraph.checkpoint.postgres": {
+      "origin": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph/checkpoint/postgres/__init__.py",
+      "search_locations": [
+        "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph/checkpoint/postgres"
+      ]
+    },
+    "langgraph.checkpoint.sqlite": {
+      "origin": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph/checkpoint/sqlite/__init__.py",
+      "search_locations": [
+        "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph/checkpoint/sqlite"
+      ]
+    },
+    "langgraph.graph.state": {
+      "origin": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph/graph/state.py",
+      "search_locations": []
+    },
+    "langgraph.prebuilt": {
+      "origin": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph/prebuilt/__init__.py",
+      "search_locations": [
+        "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph/prebuilt"
+      ]
+    },
+    "langgraph.pregel.main": {
+      "origin": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph/pregel/main.py",
+      "search_locations": []
+    },
+    "langgraph_sdk": {
+      "origin": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph_sdk/__init__.py",
+      "search_locations": [
+        "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/candidate-env/lib/python3.12/site-packages/langgraph_sdk"
+      ]
+    }
+  }
+}

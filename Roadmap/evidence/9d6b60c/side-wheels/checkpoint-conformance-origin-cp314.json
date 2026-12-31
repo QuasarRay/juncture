@@ -1,0 +1,30 @@
+{
+  "distributions": [
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-conformance-candidate-cp314/lib/python3.14/site-packages",
+      "name": "langgraph-checkpoint",
+      "record_files_checked": 31,
+      "version": "4.4.2"
+    },
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-conformance-candidate-cp314/lib/python3.14/site-packages",
+      "name": "langgraph-checkpoint-conformance",
+      "record_files_checked": 26,
+      "version": "0.0.3"
+    }
+  ],
+  "modules": {
+    "langgraph.checkpoint.conformance": {
+      "origin": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-conformance-candidate-cp314/lib/python3.14/site-packages/langgraph/checkpoint/conformance/__init__.py",
+      "search_locations": [
+        "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-conformance-candidate-cp314/lib/python3.14/site-packages/langgraph/checkpoint/conformance"
+      ]
+    },
+    "langgraph.checkpoint.memory": {
+      "origin": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-conformance-candidate-cp314/lib/python3.14/site-packages/langgraph/checkpoint/memory/__init__.py",
+      "search_locations": [
+        "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-conformance-candidate-cp314/lib/python3.14/site-packages/langgraph/checkpoint/memory"
+      ]
+    }
+  }
+}

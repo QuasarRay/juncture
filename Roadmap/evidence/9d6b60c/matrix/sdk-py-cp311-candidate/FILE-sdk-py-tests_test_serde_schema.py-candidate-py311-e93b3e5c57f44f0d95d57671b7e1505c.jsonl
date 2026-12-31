@@ -1,0 +1,3 @@
+{"markers":[],"nodeid":"tests/test_serde_schema.py::test_base_model_like","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"markers":[],"nodeid":"tests/test_serde_schema.py::test_dataclass_like","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"exit_status":4,"nodeid":"","outcome":"failed","phase":"session","schema":"juncture-pytest-event-v1","status":"failed","worker_id":"master"}

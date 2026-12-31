@@ -1,0 +1,15 @@
+{
+  "side": "reference",
+  "python": "3.12",
+  "returncode": 1,
+  "status": "failed",
+  "timed_out": false,
+  "target": "tests/test_tracing_interops.py::test_nested_tracing",
+  "removed_skip_marker": "skip on exactly the selected nested tracing ID",
+  "report": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/nested-tracing-5a76179-reference-py312.xml",
+  "run_log": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/nested-tracing-5a76179-reference-py312.log",
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0
+}

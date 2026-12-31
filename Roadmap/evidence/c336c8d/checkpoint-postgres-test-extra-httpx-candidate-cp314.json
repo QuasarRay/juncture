@@ -1,0 +1,12 @@
+{
+  "schema": "juncture-test-dependency-overlay-v1",
+  "package": "checkpoint-postgres",
+  "side": "candidate",
+  "python": "3.14",
+  "distribution": "httpx",
+  "version": "0.29.0",
+  "source_lock": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/sdk-py/uv.lock",
+  "lock_sha256": "sha256:01fb0c79bc439409da20c74b8600276abe7509b3ffbc6f5f9b05f43bf6bad6dd",
+  "environment": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314",
+  "status": "pass"
+}

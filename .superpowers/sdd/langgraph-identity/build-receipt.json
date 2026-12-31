@@ -1,0 +1,13 @@
+{
+  "artifact_path": "/home/astral/AI/juncture/.superpowers/sdd/langgraph-identity/liblanggraph.so",
+  "artifact_sha256": "cb735025dabdcaed0a0011ae4c63e96b2fc5ec6955254bb426e975f7dfd529f1",
+  "candidate_commit": "dc2ca20c049e872870971698114afc2ca84ed0e4",
+  "candidate_tree": "a3c62bb6ff8687051b27c10712c7fe0ddf6d0526",
+  "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+  "library": "langgraph",
+  "native_commit": "c258dc6877fdf548a182bd6bb68fa9197e23642b",
+  "native_tree": "c73696738e16af472ef4021d65e879ee5c134cdd",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "schema": "juncture-native-build-v1"
+}

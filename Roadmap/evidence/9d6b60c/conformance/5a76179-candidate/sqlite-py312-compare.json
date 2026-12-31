@@ -1,0 +1,15 @@
+{
+  "backend": "sqlite",
+  "backend_metadata": {
+    "backend": "sqlite"
+  },
+  "callback_count": 69,
+  "callbacks_reconciled": true,
+  "candidate_commit": "e7d38adef3e84fd29f72fc1f7dc4afa5e0e21938",
+  "candidate_report_sha256": "282527260ccd4500587bb617621cd29adeab8a75b78161c309b6a063e7290d95",
+  "capabilities_and_events_match": true,
+  "oracle_commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "oracle_report_sha256": "9f697a0736dfe192b4f0c9376dcf1d3901ac8ac43cfe66baa089e3798f3d023b",
+  "profile": "product",
+  "source_paths_match": true
+}

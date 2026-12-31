@@ -1,0 +1,101 @@
+{
+  "candidate_source": "1c9b9b4b23c3adcb1edea85fec309466bc458fff",
+  "native_source": "7f2770e5d7fd2c65d75ef390d4b9d82444e27a83",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "per_python_version": [
+    {
+      "candidate_environment_python": "Python 3.11.18",
+      "candidate_environment_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/candidate-env-exact-locked-cp311.json",
+      "candidate_report": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/task-status-candidate-service-cp311.xml",
+      "candidate_tests": {
+        "passed": 196
+      },
+      "candidate_wheel_sha256": "7c9a25bd401e31580fdef80bf9fd86d60103ad37ccaddb13e4510969e88e0fae",
+      "comparison_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/task-status-service-compare-cp311.json",
+      "comparison_sha256": "c14417959839419de1427a6dab128121ba5a4582b2b79b60a7e2ff5e08cf05b4",
+      "native_artifact_sha256": "d3c29a5883737e26d85e17406cad51d74fb3b6c2a78ffb04c240ea64497a2110",
+      "python": "3.11",
+      "reference_environment_python": "Python 3.11.18",
+      "reference_environment_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/reference-env-exact-locked-cp311.json",
+      "reference_report": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/task-status-reference-service-cp311.xml",
+      "reference_tests": {
+        "passed": 196
+      },
+      "status": "pass",
+      "test_count": 196
+    },
+    {
+      "candidate_environment_python": "Python 3.12.16",
+      "candidate_environment_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/candidate-env-exact-locked-cp312.json",
+      "candidate_report": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/task-status-candidate-service-cp312.xml",
+      "candidate_tests": {
+        "passed": 196
+      },
+      "candidate_wheel_sha256": "0a8898bbc07900553f84486e0d51378b15c290a21cea868e628f749a60b9d420",
+      "comparison_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/task-status-service-compare-cp312.json",
+      "comparison_sha256": "a5a5654b26836155108fe5ddecc72bfd00210a976803895f59f717128f882faf",
+      "native_artifact_sha256": "b57bcd475ce87bd4eb3ee27146468b96757ddc770fb45a3b16c2d9fea485ce8e",
+      "python": "3.12",
+      "reference_environment_python": "Python 3.12.16",
+      "reference_environment_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/reference-env-locked-cp312.json",
+      "reference_report": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/task-status-reference-service-cp312.xml",
+      "reference_tests": {
+        "passed": 196
+      },
+      "status": "pass",
+      "test_count": 196
+    },
+    {
+      "candidate_environment_python": "Python 3.13.18",
+      "candidate_environment_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/candidate-env-exact-locked-cp313.json",
+      "candidate_report": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/task-status-candidate-service-cp313.xml",
+      "candidate_tests": {
+        "passed": 196
+      },
+      "candidate_wheel_sha256": "4aa0281903b971751ccc20b2cd5cfb43e4dca0f31f40ff4c93848f30410b4ada",
+      "comparison_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/task-status-service-compare-cp313.json",
+      "comparison_sha256": "1711590c722909c722cb3b53b72c60451551f1cefc81f6427db6fe4e72aedd55",
+      "native_artifact_sha256": "b81c3d53ca2bdc3b0666d954c9c0fb8996f086fcebc41686866866c6254d9681",
+      "python": "3.13",
+      "reference_environment_python": "Python 3.13.18",
+      "reference_environment_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/reference-env-exact-locked-cp313.json",
+      "reference_report": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/task-status-reference-service-cp313.xml",
+      "reference_tests": {
+        "passed": 196
+      },
+      "status": "pass",
+      "test_count": 196
+    },
+    {
+      "candidate_environment_python": "Python 3.14.10",
+      "candidate_environment_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/candidate-env-exact-locked-cp314.json",
+      "candidate_report": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/task-status-candidate-service-cp314.xml",
+      "candidate_tests": {
+        "passed": 196
+      },
+      "candidate_wheel_sha256": "8a2e3eeab6c8f01b287b5f16b8d0b5a3e9b5f5e56c644e5bd71a541343678385",
+      "comparison_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/task-status-service-compare-cp314.json",
+      "comparison_sha256": "bb268101b317a444190b05aed476baebb2cfc7e4ddbe8d9ca52de9fb39190a19",
+      "native_artifact_sha256": "bf210424c7393c05f4921455ff71fc2ca42bf3b19c14a9b9f0332183fb5bfd3f",
+      "python": "3.14",
+      "reference_environment_python": "Python 3.14.10",
+      "reference_environment_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/reference-env-exact-locked-cp314.json",
+      "reference_report": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/task-status-reference-service-cp314.xml",
+      "reference_tests": {
+        "passed": 196
+      },
+      "status": "pass",
+      "test_count": 196
+    }
+  ],
+  "schema": "juncture-task-status-interpreter-matrix-v1",
+  "services": [
+    "postgres:16",
+    "redis:7-alpine"
+  ],
+  "side_by_side_tests": 196,
+  "status": "pass",
+  "suite": "libs/langgraph/tests/test_interrupt_state.py",
+  "total_candidate_tests": 784,
+  "total_reference_tests": 784
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "juncture-clean-file-comparison-v1",
+  "python_full_version": "3.12.16",
+  "file": "tests/test_runtime.py",
+  "candidate": {
+    "status": "pass",
+    "selected": 49,
+    "passed": 49,
+    "skipped": 0,
+    "receipt": "FILE-runtime-candidate-py312-clean.json",
+    "events": "FILE-runtime-candidate-py312-clean.jsonl",
+    "log": "FILE-runtime-candidate-py312-clean.log"
+  },
+  "reference": {
+    "status": "pass",
+    "selected": 49,
+    "passed": 49,
+    "skipped": 0,
+    "receipt": "FILE-runtime-reference-py312-clean.json",
+    "events": "FILE-runtime-reference-py312-clean.jsonl",
+    "log": "FILE-runtime-reference-py312-clean.log"
+  },
+  "node_sets_match": true,
+  "outcome_mismatches": 0
+}

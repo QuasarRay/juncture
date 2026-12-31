@@ -1,0 +1,9 @@
+{
+  "candidate": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-remote-probe/candidate/result.json",
+  "candidate_error": "TypeError: 'async for' requires an object with __aiter__ method, got coroutine",
+  "reference": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-remote-probe/reference/result.json",
+  "reference_error": "TypeError: 'async for' requires an object with __aiter__ method, got coroutine",
+  "same_failure_and_no_egress": true,
+  "schema": "juncture-offline-remote-probe-comparison-v1",
+  "status": "matched-upstream-stale-contract"
+}

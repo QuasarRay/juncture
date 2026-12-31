@@ -1,0 +1,31 @@
+{
+  "candidate_matrix": "current-matrix-artifacts/MATRIX-checkpoint-candidate-py312-unit-85fd38bce93240a5974e1b3a778de6ad.json",
+  "comparison": "checkpoint-redis-unit-matrix-compare-cp312.json",
+  "native_source": "7f2770e5d7fd2c65d75ef390d4b9d82444e27a83",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "python": "3.12",
+  "reference_matrix": "current-matrix-artifacts/MATRIX-checkpoint-reference-py312-unit-3598dd5352de4245bbfc1ed2236fe429.json",
+  "result": {
+    "candidate_passed": 303,
+    "expected_ids": 303,
+    "files_per_side": 5,
+    "id_differences": 0,
+    "missing_files": 0,
+    "node_differences": 0,
+    "outcome_differences": 0,
+    "provenance_mismatches": 0,
+    "reference_passed": 303,
+    "skipped_per_side": 0
+  },
+  "schema": "juncture-checkpoint-redis-unit-matrix-evidence-v1",
+  "services": ["Redis 7"],
+  "test_dependency_overlay": {
+    "dataclasses_json": "0.6.7",
+    "marshmallow": "3.26.2",
+    "mypy_extensions": "1.1.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "typing_inspect": "0.9.0"
+  },
+  "status": "pass"
+}

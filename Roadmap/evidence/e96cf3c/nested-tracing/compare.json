@@ -1,0 +1,9 @@
+{
+  "candidate_external_network_attempts": 0,
+  "candidate_status": "pass",
+  "reference_external_network_attempts": 0,
+  "reference_status": "pass",
+  "schema": "juncture-nested-tracing-comparison-v1",
+  "shared_inputs_match": true,
+  "status": "pass"
+}

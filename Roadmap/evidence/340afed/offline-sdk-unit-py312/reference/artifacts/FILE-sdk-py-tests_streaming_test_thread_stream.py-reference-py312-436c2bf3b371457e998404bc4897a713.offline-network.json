@@ -1,0 +1,27 @@
+{
+  "blocked_attempts": [],
+  "guard": "loopback-only Python sockets; child Python and package tools offline",
+  "schema": "juncture-offline-network-v1",
+  "simulated_requests": [
+    {
+      "host": "b'test'",
+      "operation": "DNS lookup",
+      "pid": 94207,
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "b'test'",
+      "operation": "DNS lookup",
+      "pid": 94207,
+      "result": "NXDOMAIN"
+    },
+    {
+      "host": "b'test'",
+      "operation": "DNS lookup",
+      "pid": 94207,
+      "result": "NXDOMAIN"
+    }
+  ],
+  "simulator": "pinned LangGraph template URL HEAD responses",
+  "status": "pass"
+}

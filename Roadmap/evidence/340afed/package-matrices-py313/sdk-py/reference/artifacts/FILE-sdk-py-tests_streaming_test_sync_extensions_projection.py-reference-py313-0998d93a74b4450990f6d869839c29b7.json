@@ -1,0 +1,69 @@
+{
+  "attempt": 1,
+  "candidate_sha": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "candidate_tree": "907ee769f22ef7ca917fbc84e5379bd7123ee043",
+  "command": [
+    "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-sdk-reference/bin/python",
+    "-m",
+    "pytest",
+    "-p",
+    "parity.report",
+    "-p",
+    "parity.selector",
+    "-vv",
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--juncture-report",
+    "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py313/sdk-py/reference/artifacts/FILE-sdk-py-tests_streaming_test_sync_extensions_projection.py-reference-py313-0998d93a74b4450990f6d869839c29b7.jsonl",
+    "--juncture-exact-file",
+    "tests/streaming/test_sync_extensions_projection.py",
+    "-m",
+    "not integration",
+    "tests/streaming/test_sync_extensions_projection.py"
+  ],
+  "control_sha": "31ee41c37369a16fe4f33603dfca43bb09694920",
+  "control_tree": "502c7dee80d87f3799e7a7b370142f1968bd0c20",
+  "duplicate_nodes": [],
+  "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-sdk-reference",
+  "expected_ids": [
+    "P8444",
+    "P8445"
+  ],
+  "expected_nodes": [
+    "tests/streaming/test_sync_extensions_projection.py::test_sync_extension_projection_supports_namespace_scope_on_subgraph_handle",
+    "tests/streaming/test_sync_extensions_projection.py::test_sync_extension_projection_yields_matching_custom_payloads"
+  ],
+  "file": "tests/streaming/test_sync_extensions_projection.py",
+  "finished_at": "2026-12-30T01:19:51.505876+00:00",
+  "lane": "unit",
+  "library": "sdk-py",
+  "lock_sha256": "sha256:01fb0c79bc439409da20c74b8600276abe7509b3ffbc6f5f9b05f43bf6bad6dd",
+  "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py313/sdk-py/reference/artifacts/FILE-sdk-py-tests_streaming_test_sync_extensions_projection.py-reference-py313-0998d93a74b4450990f6d869839c29b7.log",
+  "missing_nodes": [],
+  "native_sha": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+  "native_tree": "beeed66df1696416e73838cb9e612f167cf63903",
+  "observed_nodes": [
+    "tests/streaming/test_sync_extensions_projection.py::test_sync_extension_projection_supports_namespace_scope_on_subgraph_handle",
+    "tests/streaming/test_sync_extensions_projection.py::test_sync_extension_projection_yields_matching_custom_payloads"
+  ],
+  "python": "3.13",
+  "python_full_version": "3.13.18",
+  "report": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py313/sdk-py/reference/artifacts/FILE-sdk-py-tests_streaming_test_sync_extensions_projection.py-reference-py313-0998d93a74b4450990f6d869839c29b7.jsonl",
+  "requested_side": "reference",
+  "returncode": 0,
+  "schema": "juncture-pytest-file-run-v1",
+  "side": "reference",
+  "skipped": 0,
+  "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+  "started_at": "2026-12-30T01:19:50.821100+00:00",
+  "status": "pass",
+  "terminal_records": 2,
+  "terminal_statuses": {
+    "tests/streaming/test_sync_extensions_projection.py::test_sync_extension_projection_supports_namespace_scope_on_subgraph_handle": "passed",
+    "tests/streaming/test_sync_extensions_projection.py::test_sync_extension_projection_yields_matching_custom_payloads": "passed"
+  },
+  "unexpected_nodes": [],
+  "unexpected_terminal_nodes": []
+}

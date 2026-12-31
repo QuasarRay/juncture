@@ -1,0 +1,13 @@
+{
+  "artifact_path": "/home/astral/AI/.juncture-parity-work/langgraph-future-exception-pair-5fb522f-cp312.so",
+  "artifact_sha256": "4761e689750a62fecfc1adb9db28a14aca2a6444edfab933a5dd4c77b496e2a7",
+  "candidate_commit": "5fb522fba5adbed61de810a46c72ac402df3b09f",
+  "candidate_tree": "059544217baed9b4d612b66216fe3742df550a62",
+  "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+  "library": "langgraph",
+  "native_commit": "9b4adf7ef0907b5d4833f8b9acf82e8f2a91b362",
+  "native_tree": "5086650bfe2c7e8b539fc734a83568f720d8fe52",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "schema": "juncture-native-build-v1"
+}

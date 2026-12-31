@@ -1,0 +1,10 @@
+{
+  "example": "U",
+  "project": "uv-examples/simple",
+  "tag": "juncture-ci-reference-py314-u",
+  "exit_code": 0,
+  "expected_failure": false,
+  "accepted": true,
+  "status": "pass",
+  "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py314-reference/U.log"
+}

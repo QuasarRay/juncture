@@ -1,0 +1,4 @@
+{"markers":[],"nodeid":"tests/streaming/test_sync_shared_stream.py::test_sync_controller_fans_out_to_subscription","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"markers":[],"nodeid":"tests/streaming/test_sync_shared_stream.py::test_sync_send_command_applied_through_seq_seeds_shared_stream_since","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"markers":[],"nodeid":"tests/streaming/test_sync_shared_stream.py::test_sync_shared_stream_reconnects_with_since_after_transport_drop","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"exit_status":4,"nodeid":"","outcome":"failed","phase":"session","schema":"juncture-pytest-event-v1","status":"failed","worker_id":"master"}

@@ -1,0 +1,22 @@
+{
+  "build_stderr": "Building wheel...\nSuccessfully built /home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/wheelhouse/langgraph-checkpoint-postgres/langgraph_checkpoint_postgres-3.3.0-py3-none-any.whl\n",
+  "build_stdout": "",
+  "candidate_commit": "5d2038c92b4f903aec87c228e7f16fd4f404d17b",
+  "candidate_tree": "9eb2b5c9f8b04fcf306d5913fd0139d24f38527c",
+  "command": [
+    "uv",
+    "build",
+    "--wheel",
+    "--offline",
+    "--python",
+    "/home/astral/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12",
+    "--out-dir",
+    "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/wheelhouse/langgraph-checkpoint-postgres",
+    "/tmp/juncture-package-wheel-5udwhm2k/libs/checkpoint-postgres"
+  ],
+  "library": "langgraph-checkpoint-postgres",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12",
+  "schema": "juncture-source-wheel-v1",
+  "wheel_path": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/wheels/langgraph_checkpoint_postgres-3.3.0-py3-none-any.whl",
+  "wheel_sha256": "e53af9d85a5164ce70de8f5937edd8c68371d74eee1e1b8d64dbff7d2ad00249"
+}

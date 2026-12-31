@@ -1,0 +1,5 @@
+{"markers":[],"nodeid":"tests/streaming/test_thread_stream_path_encoding.py::test_async_output_encodes_thread_id","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"markers":[],"nodeid":"tests/streaming/test_thread_stream_path_encoding.py::test_async_agent_get_tree_encodes_assistant_id","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"markers":[],"nodeid":"tests/streaming/test_thread_stream_path_encoding.py::test_sync_output_encodes_thread_id","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"markers":[],"nodeid":"tests/streaming/test_thread_stream_path_encoding.py::test_sync_agent_get_tree_encodes_assistant_id","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"exit_status":4,"nodeid":"","outcome":"failed","phase":"session","schema":"juncture-pytest-event-v1","status":"failed","worker_id":"master"}

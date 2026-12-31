@@ -1,0 +1,12 @@
+{
+  "api_log": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/core-api-reference-py312-full.log",
+  "collected": 6028,
+  "errors": 0,
+  "failures": 0,
+  "python": "3.12",
+  "report": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/core-service-reference-py312.xml",
+  "returncode": 0,
+  "run_log": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/core-service-reference-py312.log",
+  "skipped": 4,
+  "status": "pass"
+}

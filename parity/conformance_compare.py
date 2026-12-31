@@ -186,6 +186,19 @@ def compare(candidate_path: Path, oracle_path: Path) -> dict[str, Any]:
 
     candidate_root = source_is_current(candidate, "candidate")
     oracle_root = source_is_current(oracle, "oracle")
+    candidate_network = candidate.get("offline_network")
+    oracle_network = oracle.get("offline_network")
+    if candidate_network is not None or oracle_network is not None:
+        if not isinstance(candidate_network, dict) or not isinstance(
+            oracle_network, dict
+        ):
+            raise ConformanceMismatch("both reports need offline network evidence")
+        if candidate_network.get("blocked_attempts") != []:
+            raise ConformanceMismatch("candidate report records blocked outbound access")
+        if oracle_network.get("blocked_attempts") != []:
+            raise ConformanceMismatch("oracle report records blocked outbound access")
+        if candidate_network != oracle_network:
+            raise ConformanceMismatch("candidate and oracle offline network evidence differs")
     candidate_origins = normalized_origins(candidate, candidate_root)
     oracle_origins = normalized_origins(oracle, oracle_root)
     if candidate_origins != oracle_origins:

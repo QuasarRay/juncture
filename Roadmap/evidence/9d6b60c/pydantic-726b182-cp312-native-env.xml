@@ -1,0 +1,3856 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="3" failures="0" skipped="0" tests="19" time="0.649" timestamp="2026-12-29T12:12:55.087628+11:00" hostname="astral"><testcase classname="tests.test_pydantic" name="test_create_model_preserves_concurrent_warnings[cached-fields]" time="0.002" /><testcase classname="tests.test_pydantic" name="test_create_model_preserves_concurrent_warnings[cached-root]" time="0.001" /><testcase classname="tests.test_pydantic" name="test_create_model_preserves_concurrent_warnings[uncached-fields]" time="0.001" /><testcase classname="tests.test_pydantic" name="test_create_model_preserves_concurrent_warnings[uncached-root]" time="0.001" /><testcase classname="tests.test_pydantic" name="test_create_model_model_fields[cached]" time="0.002" /><testcase classname="tests.test_pydantic" name="test_create_model_model_fields[uncached]" time="0.001" /><testcase classname="tests.test_pydantic" name="test_create_root_model_defaults[cached]" time="0.001" /><testcase classname="tests.test_pydantic" name="test_create_root_model_defaults[uncached]" time="0.001" /><testcase classname="tests.test_pydantic" name="test_create_model_preserves_schema_warnings" time="0.001" /><testcase classname="tests.test_pydantic" name="test_is_supported_by_pydantic" time="0.001" /><testcase classname="tests.test_pydantic" name="test_nested_pydantic_models" time="0.022" /><testcase classname="tests.test_pydantic" name="test_pydantic_state_field_validator" time="0.003" /><testcase classname="tests.test_pydantic" name="test_interrupt_functional_pydantic[memory]" time="0.010" /><testcase classname="tests.test_pydantic" name="test_interrupt_functional_pydantic[memory_migrate_sends]" time="0.008" /><testcase classname="tests.test_pydantic" name="test_interrupt_functional_pydantic[sqlite]" time="0.013" /><testcase classname="tests.test_pydantic" name="test_interrupt_functional_pydantic[sqlite_aes]" time="0.022" /><testcase classname="tests.test_pydantic" name="test_interrupt_functional_pydantic[postgres]" time="0.002"><error message="failed on setup with &quot;psycopg.OperationalError: connection failed: connection to server at &quot;127.0.0.1&quot;, port 5442 failed: Connection refused&#10;&#09;Is the server running on that host and accepting TCP/IP connections?&#10;Multiple connection attempts failed. All failures were:&#10;- host: 'localhost', port: '5442', hostaddr: '::1': connection failed: connection to server at &quot;::1&quot;, port 5442 failed: Connection refused&#10;&#09;Is the server running on that host and accepting TCP/IP connections?&#10;[+2 more lines; full report in element text]">cls = &lt;class '_pytest.runner.CallInfo'&gt;
+func = &lt;function call_and_report.&lt;locals&gt;.&lt;lambda&gt; at 0x7f4894556ac0&gt;
+when = 'setup'
+reraise = (&lt;class '_pytest.outcomes.Exit'&gt;, &lt;class 'KeyboardInterrupt'&gt;)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: Callable[[], TResult],
+        when: Literal["collect", "setup", "call", "teardown"],
+        reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+    ) -&gt; CallInfo[TResult]:
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :type func: Callable[[], _pytest.runner.TResult]
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        instant = timing.Instant()
+        try:
+&gt;           result: TResult | None = func()
+                                     ^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/runner.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+&gt;       lambda: runtest_hook(item=item, **kwds),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        when=when,
+        reraise=get_reraise_exceptions(item.config),
+    )
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/runner.py:250: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;HookCaller 'pytest_runtest_setup'&gt;
+kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres]&gt;}
+
+    def __call__(self, **kwargs: object) -&gt; Any:
+        """Call the hook.
+    
+        Only accepts keyword arguments, which should match the hook
+        specification.
+    
+        Returns the result(s) of calling all registered plugins, see
+        :ref:`calling`.
+        """
+        assert not self.is_historic(), (
+            "Cannot directly call a historic hook - use call_historic instead."
+        )
+        self._verify_all_args_are_provided(kwargs)
+        firstresult = self.spec.opts.get("firstresult", False) if self.spec else False
+        # Copy because plugins may register other plugins during iteration (#438).
+&gt;       return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_hooks.py:512: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_pytest.config.PytestPluginManager object at 0x7f489b62dac0&gt;
+hook_name = 'pytest_runtest_setup'
+methods = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres]&gt;}
+firstresult = False
+
+    def _hookexec(
+        self,
+        hook_name: str,
+        methods: Sequence[HookImpl],
+        kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        # called from all hookcaller instances.
+        # enable_tracing will set its own wrapping function at self._inner_hookexec
+&gt;       return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_manager.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_runtest_setup'
+hook_impls = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+caller_kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres]&gt;}
+firstresult = False
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+                            teardown.throw(exception)
+                        except RuntimeError as re:
+                            # StopIteration from generator causes RuntimeError
+                            # even for coroutine usage - see #544
+                            if (
+                                isinstance(exception, StopIteration)
+                                and re.__cause__ is exception
+                            ):
+                                teardown.close()
+                                continue
+                            else:
+                                raise
+                    else:
+                        teardown.send(result)
+                    # Following is unreachable for a well behaved hook wrapper.
+                    # Try to force finalizers otherwise postponed till GC action.
+                    # Note: close() may raise if generator handles GeneratorExit.
+                    teardown.close()
+                except StopIteration as si:
+                    result = si.value
+                    exception = None
+                    continue
+                except BaseException as e:
+                    exception = e
+                    continue
+                _raise_wrapfail(teardown, "has second yield")
+    
+        if exception is not None:
+&gt;           raise exception
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_runtest_setup'
+hook_impls = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+caller_kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres]&gt;}
+firstresult = False
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+&gt;                           teardown.throw(exception)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;
+item = &lt;Function test_interrupt_functional_pydantic[postgres]&gt;
+
+    @hookimpl(wrapper=True)
+    def pytest_runtest_setup(self, item: nodes.Item) -&gt; Generator[None]:
+        self.log_cli_handler.set_when("setup")
+    
+        empty: dict[str, list[logging.LogRecord]] = {}
+        item.stash[caplog_records_key] = empty
+        with self._runtest_for(item, "setup"):
+&gt;           yield
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/logging.py:871: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_runtest_setup'
+hook_impls = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+caller_kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres]&gt;}
+firstresult = False
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+&gt;                           teardown.throw(exception)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;CaptureManager _method='fd' _global_capturing=&lt;MultiCapture out=&lt;FDCapture 1 oldfd=5 _state='suspended' tmpfile=&lt;_io....xtIOWrapper name='/dev/null' mode='r' encoding='utf-8'&gt;&gt; _state='suspended' _in_suspended=False&gt; _capture_fixture=None&gt;
+item = &lt;Function test_interrupt_functional_pydantic[postgres]&gt;
+
+    @hookimpl(wrapper=True)
+    def pytest_runtest_setup(self, item: Item) -&gt; Generator[None]:
+        with self.item_capture("setup", item):
+&gt;           return (yield)
+                    ^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/capture.py:901: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_runtest_setup'
+hook_impls = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+caller_kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres]&gt;}
+firstresult = False
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+&gt;                       res = hook_impl.function(*args)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = &lt;Function test_interrupt_functional_pydantic[postgres]&gt;
+
+    def pytest_runtest_setup(item: Item) -&gt; None:
+        _update_current_test_var(item, "setup")
+&gt;       item.session._setupstate.setup(item)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/runner.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_pytest.runner.SetupState object at 0x7f489884bd10&gt;
+item = &lt;Function test_interrupt_functional_pydantic[postgres]&gt;
+
+    def setup(self, item: Item) -&gt; None:
+        """Setup objects along the collector chain to the item."""
+        needed_collectors = item.listchain()
+    
+        # If a collector fails its setup, fail its entire subtree of items.
+        # The setup is not retried for each item - the same exception is used.
+        for col, (finalizers, exc) in self.stack.items():
+            assert col in needed_collectors, "previous item was not torn down properly"
+            if exc:
+                raise exc[0].with_traceback(exc[1])
+    
+        for col in needed_collectors[len(self.stack) :]:
+            assert col not in self.stack
+            # Push onto the stack.
+            self.stack[col] = ([col.teardown], None)
+            try:
+&gt;               col.setup()
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/runner.py:536: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Function test_interrupt_functional_pydantic[postgres]&gt;
+
+    def setup(self) -&gt; None:
+&gt;       self._request._fillfixtures()
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/python.py:1801: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;FixtureRequest for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;
+
+    def _fillfixtures(self) -&gt; None:
+        item = self._pyfuncitem
+        for argname in item.fixturenames:
+            if argname not in item.funcargs:
+&gt;               item.funcargs[argname] = self.getfixturevalue(argname)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;FixtureRequest for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;
+argname = 'sync_checkpointer'
+
+    def getfixturevalue(self, argname: str) -&gt; Any:
+        """Dynamically run a named fixture function.
+    
+        Declaring fixtures via function argument is recommended where possible.
+        But if you can only decide whether to use another fixture at test
+        setup time, you may use this function to retrieve it inside a fixture
+        or test function body.
+    
+        This method can be used during the test setup phase or the test run
+        phase. Avoid using it during the teardown phase.
+    
+        .. versionchanged:: 9.1
+            Calling ``request.getfixturevalue()`` during teardown to request a
+            fixture that was not already requested
+            :ref:`is deprecated &lt;dynamic-fixture-request-during-teardown&gt;`.
+    
+        :param argname:
+            The fixture name.
+        :raises pytest.FixtureLookupError:
+            If the given fixture could not be found.
+        """
+        # Note that in addition to the use case described in the docstring,
+        # getfixturevalue() is also called by pytest itself during item and fixture
+        # setup to evaluate the fixtures that are requested statically
+        # (using function parameters, autouse, etc).
+    
+&gt;       fixturedef = self._get_active_fixturedef(argname)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;FixtureRequest for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;
+argname = 'sync_checkpointer'
+
+    def _get_active_fixturedef(self, argname: str) -&gt; FixtureDef[object]:
+        if argname == "request":
+            return RequestFixtureDef(self)
+    
+        # If we already finished computing a fixture by this name in this item,
+        # return it.
+        fixturedef = self._fixture_defs.get(argname)
+        if fixturedef is not None:
+            self._check_scope(fixturedef, fixturedef._scope)
+            return fixturedef
+    
+        # Find the appropriate fixturedef.
+        fixturedefs = self._arg2fixturedefs.get(argname, None)
+        if fixturedefs is None:
+            # We arrive here because of a dynamic call to
+            # getfixturevalue(argname) which was naturally
+            # not known at parsing/collection time.
+            fixturedefs = self._fixturemanager.getfixturedefs(argname, self._pyfuncitem)
+        # No fixtures defined with this name.
+        if fixturedefs is None:
+            raise FixtureLookupError(argname, self)
+        # The are no fixtures with this name visible for the item.
+        if not fixturedefs:
+            raise FixtureLookupError(argname, self)
+    
+        # A fixture may override another fixture with the same name, e.g. a
+        # fixture in a module can override a fixture in a conftest, a fixture in
+        # a class can override a fixture in the module, and so on.
+        # An overriding fixture can request its own name (possibly indirectly);
+        # in this case it gets the value of the fixture it overrides, one level
+        # up.
+        # Check how many `argname`s deep we are, and take the next one.
+        # `fixturedefs` is sorted from furthest to closest, so use negative
+        # indexing to go in reverse.
+        index = -1
+        for request in self._iter_chain():
+            if request.fixturename == argname:
+                index -= 1
+        # If already consumed all of the available levels, fail.
+        if -index &gt; len(fixturedefs):
+            raise FixtureLookupError(argname, self)
+        fixturedef = fixturedefs[index]
+    
+        # Prepare a SubRequest object for calling the fixture.
+        try:
+            callspec = self._pyfuncitem.callspec
+        except AttributeError:
+            callspec = None
+        if callspec is not None and argname in callspec.params:
+            param = callspec.params[argname]
+            param_index = callspec.indices[argname]
+            # The parametrize invocation scope overrides the fixture's scope.
+            scope = callspec._arg2scope[argname]
+        else:
+            param = NOTSET
+            param_index = 0
+            scope = fixturedef._scope
+            self._check_fixturedef_without_param(fixturedef)
+        # The parametrize invocation scope only controls caching behavior while
+        # allowing wider-scoped fixtures to keep depending on the parametrized
+        # fixture. Scope control is enforced for parametrized fixtures
+        # by recreating the whole fixture tree on parameter change.
+        # Hence `fixturedef._scope`, not `scope`.
+        self._check_scope(fixturedef, fixturedef._scope)
+        subrequest = SubRequest(
+            self, scope, param, param_index, fixturedef, _ispytest=True
+        )
+    
+        if not self.session._setupstate.is_node_active(self.node):
+            # TODO(pytest10.1): Remove the `warn` and `if` and call
+            # _raise_teardown_lookup_error unconditionally.
+            warnings.warn(
+                FIXTURE_GETFIXTUREVALUE_DURING_TEARDOWN.format(argname=argname),
+                stacklevel=3,
+            )
+            if subrequest.node not in self.session._setupstate.stack:
+                self._raise_teardown_lookup_error(argname)
+    
+        # Make sure the fixture value is cached, running it if it isn't
+&gt;       fixturedef.execute(request=subrequest)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:797: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;
+
+    def execute(self, request: SubRequest) -&gt; FixtureValue:
+        """Return the value of this fixture, executing it if not cached."""
+        # Ensure that the dependent fixtures requested by this fixture are loaded.
+        # This needs to be done before checking if we have a cached value, since
+        # if a dependent fixture has their cache invalidated, e.g. due to
+        # parametrization, they finalize themselves and fixtures depending on it
+        # (which will likely include this fixture) setting `self.cached_result = None`.
+        # See #4871
+        requested_fixtures_that_should_finalize_us = []
+        for argname in self.argnames:
+            fixturedef = request._get_active_fixturedef(argname)
+            # Saves requested fixtures in a list so we later can add our finalizer
+            # to them, ensuring that if a requested fixture gets torn down we get torn
+            # down first. This is generally handled by SetupState, but still currently
+            # needed when this fixture is not parametrized but depends on a parametrized
+            # fixture.
+            requested_fixtures_that_should_finalize_us.append(fixturedef)
+    
+        # Check for (and return) cached value/exception.
+        if self.cached_result is not None:
+            request_cache_key = self.cache_key(request)
+            cache_key = self.cached_result[1]
+            try:
+                # Attempt to make a normal == check: this might fail for objects
+                # which do not implement the standard comparison (like numpy arrays -- #6497).
+                cache_hit = bool(request_cache_key == cache_key)
+            except (ValueError, RuntimeError):
+                # If the comparison raises, use 'is' as fallback.
+                cache_hit = request_cache_key is cache_key
+    
+            if cache_hit:
+                if self.cached_result[2] is not None:
+                    exc, exc_tb = self.cached_result[2]
+                    raise exc.with_traceback(exc_tb)
+                else:
+                    return self.cached_result[0]
+            # We have a previous but differently parametrized fixture instance
+            # so we need to tear it down before creating a new one.
+            self.finish(request)
+            assert self.cached_result is None
+    
+        # Add finalizer to requested fixtures we saved previously.
+        # We make sure to do this after checking for cached value to avoid
+        # adding our finalizer multiple times. (#12135)
+        finalizer = functools.partial(self.finish, request=request)
+        for parent_fixture in requested_fixtures_that_should_finalize_us:
+            parent_fixture.addfinalizer(finalizer)
+    
+        # Register the pytest_fixture_post_finalizer as the first finalizer,
+        # which is executed last.
+        assert not self._finalizers
+        self.addfinalizer(
+            lambda: request.node.ihook.pytest_fixture_post_finalizer(
+                fixturedef=self, request=request
+            )
+        )
+    
+        ihook = request.node.ihook
+        try:
+            # Setup the fixture, run the code in it, and cache the value
+            # in self.cached_result.
+&gt;           result: FixtureValue = ihook.pytest_fixture_setup(
+                fixturedef=self, request=request
+            )
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:1301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;HookCaller 'pytest_fixture_setup'&gt;
+kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;}
+
+    def __call__(self, **kwargs: object) -&gt; Any:
+        """Call the hook.
+    
+        Only accepts keyword arguments, which should match the hook
+        specification.
+    
+        Returns the result(s) of calling all registered plugins, see
+        :ref:`calling`.
+        """
+        assert not self.is_historic(), (
+            "Cannot directly call a historic hook - use call_historic instead."
+        )
+        self._verify_all_args_are_provided(kwargs)
+        firstresult = self.spec.opts.get("firstresult", False) if self.spec else False
+        # Copy because plugins may register other plugins during iteration (#438).
+&gt;       return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_hooks.py:512: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_pytest.config.PytestPluginManager object at 0x7f489b62dac0&gt;
+hook_name = 'pytest_fixture_setup'
+methods = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;}
+firstresult = True
+
+    def _hookexec(
+        self,
+        hook_name: str,
+        methods: Sequence[HookImpl],
+        kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        # called from all hookcaller instances.
+        # enable_tracing will set its own wrapping function at self._inner_hookexec
+&gt;       return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_manager.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_fixture_setup'
+hook_impls = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+caller_kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;}
+firstresult = True
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+                            teardown.throw(exception)
+                        except RuntimeError as re:
+                            # StopIteration from generator causes RuntimeError
+                            # even for coroutine usage - see #544
+                            if (
+                                isinstance(exception, StopIteration)
+                                and re.__cause__ is exception
+                            ):
+                                teardown.close()
+                                continue
+                            else:
+                                raise
+                    else:
+                        teardown.send(result)
+                    # Following is unreachable for a well behaved hook wrapper.
+                    # Try to force finalizers otherwise postponed till GC action.
+                    # Note: close() may raise if generator handles GeneratorExit.
+                    teardown.close()
+                except StopIteration as si:
+                    result = si.value
+                    exception = None
+                    continue
+                except BaseException as e:
+                    exception = e
+                    continue
+                _raise_wrapfail(teardown, "has second yield")
+    
+        if exception is not None:
+&gt;           raise exception
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_fixture_setup'
+hook_impls = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+caller_kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;}
+firstresult = True
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+&gt;                           teardown.throw(exception)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_impl = &lt;HookImpl plugin_name='anyio', plugin=&lt;module 'anyio.pytest_plugin' from '/home/astral/.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;
+hook_name = 'pytest_fixture_setup'
+args = [&lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;]
+
+    def run_old_style_hookwrapper(
+        hook_impl: HookImpl, hook_name: str, args: Sequence[object]
+    ) -&gt; Teardown:
+        """
+        backward compatibility wrapper to run a old style hookwrapper as a wrapper
+        """
+    
+        teardown: Teardown = cast(Teardown, hook_impl.function(*args))
+        try:
+            next(teardown)
+        except StopIteration:
+            _raise_wrapfail(teardown, "did not yield")
+        try:
+            res = yield
+            result = Result(res, None)
+        except BaseException as exc:
+            result = Result(None, exc)
+        try:
+            teardown.send(result)
+        except StopIteration:
+            pass
+        except BaseException as e:
+            _warn_teardown_exception(hook_name, hook_impl, e)
+            raise
+        else:
+            _raise_wrapfail(teardown, "has second yield")
+        finally:
+            teardown.close()
+&gt;       return result.get_result()
+               ^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;pluggy._result.Result object at 0x7f489444d600&gt;
+
+    def get_result(self) -&gt; ResultType:
+        """Get the result(s) for this hook call.
+    
+        If the hook was marked as a ``firstresult`` only a single value
+        will be returned, otherwise a list of results.
+        """
+        __tracebackhide__ = True
+        exc = self._exception
+        tb = self._traceback
+        if exc is None:
+            return cast(ResultType, self._result)
+        else:
+&gt;           raise exc.with_traceback(tb)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_result.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_impl = &lt;HookImpl plugin_name='anyio', plugin=&lt;module 'anyio.pytest_plugin' from '/home/astral/.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;
+hook_name = 'pytest_fixture_setup'
+args = [&lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;]
+
+    def run_old_style_hookwrapper(
+        hook_impl: HookImpl, hook_name: str, args: Sequence[object]
+    ) -&gt; Teardown:
+        """
+        backward compatibility wrapper to run a old style hookwrapper as a wrapper
+        """
+    
+        teardown: Teardown = cast(Teardown, hook_impl.function(*args))
+        try:
+            next(teardown)
+        except StopIteration:
+            _raise_wrapfail(teardown, "did not yield")
+        try:
+&gt;           res = yield
+                  ^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_fixture_setup'
+hook_impls = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+caller_kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;}
+firstresult = True
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+&gt;                           teardown.throw(exception)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixturedef = &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(
+        fixturedef: FixtureDef[object], request: SubRequest
+    ) -&gt; Generator[None, object, object]:
+        try:
+&gt;           return (yield)
+                    ^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/setuponly.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_fixture_setup'
+hook_impls = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+caller_kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;}
+firstresult = True
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+&gt;                       res = hook_impl.function(*args)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixturedef = &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;
+
+    def pytest_fixture_setup(
+        fixturedef: FixtureDef[FixtureValue], request: SubRequest
+    ) -&gt; FixtureValue:
+        """Execution of fixture setup."""
+        kwargs = {}
+        for argname in fixturedef.argnames:
+            kwargs[argname] = request.getfixturevalue(argname)
+    
+        fixturefunc = resolve_fixture_function(fixturedef, request)
+        my_cache_key = fixturedef.cache_key(request)
+    
+        if inspect.isasyncgenfunction(fixturefunc) or inspect.iscoroutinefunction(
+            fixturefunc
+        ):
+            auto_str = " with autouse=True" if fixturedef._autouse else ""
+            fail(
+                f"{request.node.name!r} requested an async fixture {request.fixturename!r}{auto_str}, "
+                "with no plugin or hook that handled it. This is an error, as pytest does not natively support it.\n"
+                "See: https://docs.pytest.org/en/stable/deprecations.html#sync-test-depending-on-async-fixture",
+                pytrace=False,
+            )
+    
+        try:
+&gt;           result = call_fixture_func(fixturefunc, request, kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:1407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixturefunc = &lt;function sync_checkpointer at 0x7f4896f8c400&gt;
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;
+kwargs = {'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;}
+
+    def call_fixture_func(
+        fixturefunc: _FixtureFunc[FixtureValue], request: FixtureRequest, kwargs
+    ) -&gt; FixtureValue:
+        if inspect.isgeneratorfunction(fixturefunc):
+            fixturefunc = cast(Callable[..., Generator[FixtureValue]], fixturefunc)
+            generator = fixturefunc(**kwargs)
+            try:
+&gt;               fixture_result = next(generator)
+                                 ^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:1067: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres]&gt;&gt;
+
+    @pytest.fixture(
+        scope="function",
+        params=[
+            "memory",
+            "sqlite",
+            "sqlite_aes",
+        ]
+        if NO_DOCKER
+        else [
+            "memory",
+            "memory_migrate_sends",
+            "sqlite",
+            "sqlite_aes",
+            "postgres",
+            "postgres_pipe",
+            "postgres_pool",
+        ],
+    )
+    def sync_checkpointer(
+        request: pytest.FixtureRequest,
+    ) -&gt; Iterator[BaseCheckpointSaver]:
+        checkpointer_name = request.param
+        if checkpointer_name == "memory":
+            with _checkpointer_memory() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "memory_migrate_sends":
+            with _checkpointer_memory_migrate_sends() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "sqlite":
+            with _checkpointer_sqlite() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "sqlite_aes":
+            with _checkpointer_sqlite_aes() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "postgres":
+&gt;           with _checkpointer_postgres() as checkpointer:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+
+libs/langgraph/tests/conftest.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;contextlib._GeneratorContextManager object at 0x7f48945b62a0&gt;
+
+    def __enter__(self):
+        # do not keep args and kwds alive unnecessarily
+        # they are only needed for recreation, which is not possible anymore
+        del self.args, self.kwds, self.func
+        try:
+&gt;           return next(self.gen)
+                   ^^^^^^^^^^^^^^
+
+../../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @contextmanager
+    def _checkpointer_postgres():
+        database = f"test_{uuid4().hex[:16]}"
+        # create unique db
+&gt;       with Connection.connect(DEFAULT_POSTGRES_URI, autocommit=True) as conn:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+libs/langgraph/tests/conftest_checkpointer.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'psycopg.Connection'&gt;
+conninfo = 'user=postgres password=postgres host=localhost port=5442 hostaddr=127.0.0.1'
+autocommit = True, prepare_threshold = 5, context = None, row_factory = None
+cursor_factory = None, kwargs = {}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -&gt; Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo, timeout=timeout)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL)
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+                raise last_ex.with_traceback(None)
+    
+            # Create a new exception with the same type as the last one, containing
+            # all attempt errors while preserving backward compatibility.
+            lines = [str(last_ex)]
+            lines.append("Multiple connection attempts failed. All failures were:")
+            lines.extend((f"- {descr}: {error}" for error, descr in conn_errors))
+            new_ex = type(last_ex)("\n".join(lines), pgconn=last_ex.pgconn)
+&gt;           raise new_ex.with_traceback(None)
+E           psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5442 failed: Connection refused
+E           	Is the server running on that host and accepting TCP/IP connections?
+E           Multiple connection attempts failed. All failures were:
+E           - host: 'localhost', port: '5442', hostaddr: '::1': connection failed: connection to server at "::1", port 5442 failed: Connection refused
+E           	Is the server running on that host and accepting TCP/IP connections?
+E           - host: 'localhost', port: '5442', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5442 failed: Connection refused
+E           	Is the server running on that host and accepting TCP/IP connections?
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/psycopg/connection.py:130: OperationalError</error></testcase><testcase classname="tests.test_pydantic" name="test_interrupt_functional_pydantic[postgres_pipe]" time="0.002"><error message="failed on setup with &quot;psycopg.OperationalError: connection failed: connection to server at &quot;127.0.0.1&quot;, port 5442 failed: Connection refused&#10;&#09;Is the server running on that host and accepting TCP/IP connections?&#10;Multiple connection attempts failed. All failures were:&#10;- host: 'localhost', port: '5442', hostaddr: '::1': connection failed: connection to server at &quot;::1&quot;, port 5442 failed: Connection refused&#10;&#09;Is the server running on that host and accepting TCP/IP connections?&#10;[+2 more lines; full report in element text]">cls = &lt;class '_pytest.runner.CallInfo'&gt;
+func = &lt;function call_and_report.&lt;locals&gt;.&lt;lambda&gt; at 0x7f48945aba60&gt;
+when = 'setup'
+reraise = (&lt;class '_pytest.outcomes.Exit'&gt;, &lt;class 'KeyboardInterrupt'&gt;)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: Callable[[], TResult],
+        when: Literal["collect", "setup", "call", "teardown"],
+        reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+    ) -&gt; CallInfo[TResult]:
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :type func: Callable[[], _pytest.runner.TResult]
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        instant = timing.Instant()
+        try:
+&gt;           result: TResult | None = func()
+                                     ^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/runner.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+&gt;       lambda: runtest_hook(item=item, **kwds),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        when=when,
+        reraise=get_reraise_exceptions(item.config),
+    )
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/runner.py:250: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;HookCaller 'pytest_runtest_setup'&gt;
+kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;}
+
+    def __call__(self, **kwargs: object) -&gt; Any:
+        """Call the hook.
+    
+        Only accepts keyword arguments, which should match the hook
+        specification.
+    
+        Returns the result(s) of calling all registered plugins, see
+        :ref:`calling`.
+        """
+        assert not self.is_historic(), (
+            "Cannot directly call a historic hook - use call_historic instead."
+        )
+        self._verify_all_args_are_provided(kwargs)
+        firstresult = self.spec.opts.get("firstresult", False) if self.spec else False
+        # Copy because plugins may register other plugins during iteration (#438).
+&gt;       return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_hooks.py:512: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_pytest.config.PytestPluginManager object at 0x7f489b62dac0&gt;
+hook_name = 'pytest_runtest_setup'
+methods = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;}
+firstresult = False
+
+    def _hookexec(
+        self,
+        hook_name: str,
+        methods: Sequence[HookImpl],
+        kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        # called from all hookcaller instances.
+        # enable_tracing will set its own wrapping function at self._inner_hookexec
+&gt;       return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_manager.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_runtest_setup'
+hook_impls = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+caller_kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;}
+firstresult = False
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+                            teardown.throw(exception)
+                        except RuntimeError as re:
+                            # StopIteration from generator causes RuntimeError
+                            # even for coroutine usage - see #544
+                            if (
+                                isinstance(exception, StopIteration)
+                                and re.__cause__ is exception
+                            ):
+                                teardown.close()
+                                continue
+                            else:
+                                raise
+                    else:
+                        teardown.send(result)
+                    # Following is unreachable for a well behaved hook wrapper.
+                    # Try to force finalizers otherwise postponed till GC action.
+                    # Note: close() may raise if generator handles GeneratorExit.
+                    teardown.close()
+                except StopIteration as si:
+                    result = si.value
+                    exception = None
+                    continue
+                except BaseException as e:
+                    exception = e
+                    continue
+                _raise_wrapfail(teardown, "has second yield")
+    
+        if exception is not None:
+&gt;           raise exception
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_runtest_setup'
+hook_impls = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+caller_kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;}
+firstresult = False
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+&gt;                           teardown.throw(exception)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;
+item = &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;
+
+    @hookimpl(wrapper=True)
+    def pytest_runtest_setup(self, item: nodes.Item) -&gt; Generator[None]:
+        self.log_cli_handler.set_when("setup")
+    
+        empty: dict[str, list[logging.LogRecord]] = {}
+        item.stash[caplog_records_key] = empty
+        with self._runtest_for(item, "setup"):
+&gt;           yield
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/logging.py:871: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_runtest_setup'
+hook_impls = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+caller_kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;}
+firstresult = False
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+&gt;                           teardown.throw(exception)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;CaptureManager _method='fd' _global_capturing=&lt;MultiCapture out=&lt;FDCapture 1 oldfd=5 _state='suspended' tmpfile=&lt;_io....xtIOWrapper name='/dev/null' mode='r' encoding='utf-8'&gt;&gt; _state='suspended' _in_suspended=False&gt; _capture_fixture=None&gt;
+item = &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;
+
+    @hookimpl(wrapper=True)
+    def pytest_runtest_setup(self, item: Item) -&gt; Generator[None]:
+        with self.item_capture("setup", item):
+&gt;           return (yield)
+                    ^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/capture.py:901: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_runtest_setup'
+hook_impls = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+caller_kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;}
+firstresult = False
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+&gt;                       res = hook_impl.function(*args)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;
+
+    def pytest_runtest_setup(item: Item) -&gt; None:
+        _update_current_test_var(item, "setup")
+&gt;       item.session._setupstate.setup(item)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/runner.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_pytest.runner.SetupState object at 0x7f489884bd10&gt;
+item = &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;
+
+    def setup(self, item: Item) -&gt; None:
+        """Setup objects along the collector chain to the item."""
+        needed_collectors = item.listchain()
+    
+        # If a collector fails its setup, fail its entire subtree of items.
+        # The setup is not retried for each item - the same exception is used.
+        for col, (finalizers, exc) in self.stack.items():
+            assert col in needed_collectors, "previous item was not torn down properly"
+            if exc:
+                raise exc[0].with_traceback(exc[1])
+    
+        for col in needed_collectors[len(self.stack) :]:
+            assert col not in self.stack
+            # Push onto the stack.
+            self.stack[col] = ([col.teardown], None)
+            try:
+&gt;               col.setup()
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/runner.py:536: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;
+
+    def setup(self) -&gt; None:
+&gt;       self._request._fillfixtures()
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/python.py:1801: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;FixtureRequest for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;
+
+    def _fillfixtures(self) -&gt; None:
+        item = self._pyfuncitem
+        for argname in item.fixturenames:
+            if argname not in item.funcargs:
+&gt;               item.funcargs[argname] = self.getfixturevalue(argname)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;FixtureRequest for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;
+argname = 'sync_checkpointer'
+
+    def getfixturevalue(self, argname: str) -&gt; Any:
+        """Dynamically run a named fixture function.
+    
+        Declaring fixtures via function argument is recommended where possible.
+        But if you can only decide whether to use another fixture at test
+        setup time, you may use this function to retrieve it inside a fixture
+        or test function body.
+    
+        This method can be used during the test setup phase or the test run
+        phase. Avoid using it during the teardown phase.
+    
+        .. versionchanged:: 9.1
+            Calling ``request.getfixturevalue()`` during teardown to request a
+            fixture that was not already requested
+            :ref:`is deprecated &lt;dynamic-fixture-request-during-teardown&gt;`.
+    
+        :param argname:
+            The fixture name.
+        :raises pytest.FixtureLookupError:
+            If the given fixture could not be found.
+        """
+        # Note that in addition to the use case described in the docstring,
+        # getfixturevalue() is also called by pytest itself during item and fixture
+        # setup to evaluate the fixtures that are requested statically
+        # (using function parameters, autouse, etc).
+    
+&gt;       fixturedef = self._get_active_fixturedef(argname)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;FixtureRequest for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;
+argname = 'sync_checkpointer'
+
+    def _get_active_fixturedef(self, argname: str) -&gt; FixtureDef[object]:
+        if argname == "request":
+            return RequestFixtureDef(self)
+    
+        # If we already finished computing a fixture by this name in this item,
+        # return it.
+        fixturedef = self._fixture_defs.get(argname)
+        if fixturedef is not None:
+            self._check_scope(fixturedef, fixturedef._scope)
+            return fixturedef
+    
+        # Find the appropriate fixturedef.
+        fixturedefs = self._arg2fixturedefs.get(argname, None)
+        if fixturedefs is None:
+            # We arrive here because of a dynamic call to
+            # getfixturevalue(argname) which was naturally
+            # not known at parsing/collection time.
+            fixturedefs = self._fixturemanager.getfixturedefs(argname, self._pyfuncitem)
+        # No fixtures defined with this name.
+        if fixturedefs is None:
+            raise FixtureLookupError(argname, self)
+        # The are no fixtures with this name visible for the item.
+        if not fixturedefs:
+            raise FixtureLookupError(argname, self)
+    
+        # A fixture may override another fixture with the same name, e.g. a
+        # fixture in a module can override a fixture in a conftest, a fixture in
+        # a class can override a fixture in the module, and so on.
+        # An overriding fixture can request its own name (possibly indirectly);
+        # in this case it gets the value of the fixture it overrides, one level
+        # up.
+        # Check how many `argname`s deep we are, and take the next one.
+        # `fixturedefs` is sorted from furthest to closest, so use negative
+        # indexing to go in reverse.
+        index = -1
+        for request in self._iter_chain():
+            if request.fixturename == argname:
+                index -= 1
+        # If already consumed all of the available levels, fail.
+        if -index &gt; len(fixturedefs):
+            raise FixtureLookupError(argname, self)
+        fixturedef = fixturedefs[index]
+    
+        # Prepare a SubRequest object for calling the fixture.
+        try:
+            callspec = self._pyfuncitem.callspec
+        except AttributeError:
+            callspec = None
+        if callspec is not None and argname in callspec.params:
+            param = callspec.params[argname]
+            param_index = callspec.indices[argname]
+            # The parametrize invocation scope overrides the fixture's scope.
+            scope = callspec._arg2scope[argname]
+        else:
+            param = NOTSET
+            param_index = 0
+            scope = fixturedef._scope
+            self._check_fixturedef_without_param(fixturedef)
+        # The parametrize invocation scope only controls caching behavior while
+        # allowing wider-scoped fixtures to keep depending on the parametrized
+        # fixture. Scope control is enforced for parametrized fixtures
+        # by recreating the whole fixture tree on parameter change.
+        # Hence `fixturedef._scope`, not `scope`.
+        self._check_scope(fixturedef, fixturedef._scope)
+        subrequest = SubRequest(
+            self, scope, param, param_index, fixturedef, _ispytest=True
+        )
+    
+        if not self.session._setupstate.is_node_active(self.node):
+            # TODO(pytest10.1): Remove the `warn` and `if` and call
+            # _raise_teardown_lookup_error unconditionally.
+            warnings.warn(
+                FIXTURE_GETFIXTUREVALUE_DURING_TEARDOWN.format(argname=argname),
+                stacklevel=3,
+            )
+            if subrequest.node not in self.session._setupstate.stack:
+                self._raise_teardown_lookup_error(argname)
+    
+        # Make sure the fixture value is cached, running it if it isn't
+&gt;       fixturedef.execute(request=subrequest)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:797: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;
+
+    def execute(self, request: SubRequest) -&gt; FixtureValue:
+        """Return the value of this fixture, executing it if not cached."""
+        # Ensure that the dependent fixtures requested by this fixture are loaded.
+        # This needs to be done before checking if we have a cached value, since
+        # if a dependent fixture has their cache invalidated, e.g. due to
+        # parametrization, they finalize themselves and fixtures depending on it
+        # (which will likely include this fixture) setting `self.cached_result = None`.
+        # See #4871
+        requested_fixtures_that_should_finalize_us = []
+        for argname in self.argnames:
+            fixturedef = request._get_active_fixturedef(argname)
+            # Saves requested fixtures in a list so we later can add our finalizer
+            # to them, ensuring that if a requested fixture gets torn down we get torn
+            # down first. This is generally handled by SetupState, but still currently
+            # needed when this fixture is not parametrized but depends on a parametrized
+            # fixture.
+            requested_fixtures_that_should_finalize_us.append(fixturedef)
+    
+        # Check for (and return) cached value/exception.
+        if self.cached_result is not None:
+            request_cache_key = self.cache_key(request)
+            cache_key = self.cached_result[1]
+            try:
+                # Attempt to make a normal == check: this might fail for objects
+                # which do not implement the standard comparison (like numpy arrays -- #6497).
+                cache_hit = bool(request_cache_key == cache_key)
+            except (ValueError, RuntimeError):
+                # If the comparison raises, use 'is' as fallback.
+                cache_hit = request_cache_key is cache_key
+    
+            if cache_hit:
+                if self.cached_result[2] is not None:
+                    exc, exc_tb = self.cached_result[2]
+                    raise exc.with_traceback(exc_tb)
+                else:
+                    return self.cached_result[0]
+            # We have a previous but differently parametrized fixture instance
+            # so we need to tear it down before creating a new one.
+            self.finish(request)
+            assert self.cached_result is None
+    
+        # Add finalizer to requested fixtures we saved previously.
+        # We make sure to do this after checking for cached value to avoid
+        # adding our finalizer multiple times. (#12135)
+        finalizer = functools.partial(self.finish, request=request)
+        for parent_fixture in requested_fixtures_that_should_finalize_us:
+            parent_fixture.addfinalizer(finalizer)
+    
+        # Register the pytest_fixture_post_finalizer as the first finalizer,
+        # which is executed last.
+        assert not self._finalizers
+        self.addfinalizer(
+            lambda: request.node.ihook.pytest_fixture_post_finalizer(
+                fixturedef=self, request=request
+            )
+        )
+    
+        ihook = request.node.ihook
+        try:
+            # Setup the fixture, run the code in it, and cache the value
+            # in self.cached_result.
+&gt;           result: FixtureValue = ihook.pytest_fixture_setup(
+                fixturedef=self, request=request
+            )
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:1301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;HookCaller 'pytest_fixture_setup'&gt;
+kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;}
+
+    def __call__(self, **kwargs: object) -&gt; Any:
+        """Call the hook.
+    
+        Only accepts keyword arguments, which should match the hook
+        specification.
+    
+        Returns the result(s) of calling all registered plugins, see
+        :ref:`calling`.
+        """
+        assert not self.is_historic(), (
+            "Cannot directly call a historic hook - use call_historic instead."
+        )
+        self._verify_all_args_are_provided(kwargs)
+        firstresult = self.spec.opts.get("firstresult", False) if self.spec else False
+        # Copy because plugins may register other plugins during iteration (#438).
+&gt;       return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_hooks.py:512: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_pytest.config.PytestPluginManager object at 0x7f489b62dac0&gt;
+hook_name = 'pytest_fixture_setup'
+methods = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;}
+firstresult = True
+
+    def _hookexec(
+        self,
+        hook_name: str,
+        methods: Sequence[HookImpl],
+        kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        # called from all hookcaller instances.
+        # enable_tracing will set its own wrapping function at self._inner_hookexec
+&gt;       return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_manager.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_fixture_setup'
+hook_impls = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+caller_kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;}
+firstresult = True
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+                            teardown.throw(exception)
+                        except RuntimeError as re:
+                            # StopIteration from generator causes RuntimeError
+                            # even for coroutine usage - see #544
+                            if (
+                                isinstance(exception, StopIteration)
+                                and re.__cause__ is exception
+                            ):
+                                teardown.close()
+                                continue
+                            else:
+                                raise
+                    else:
+                        teardown.send(result)
+                    # Following is unreachable for a well behaved hook wrapper.
+                    # Try to force finalizers otherwise postponed till GC action.
+                    # Note: close() may raise if generator handles GeneratorExit.
+                    teardown.close()
+                except StopIteration as si:
+                    result = si.value
+                    exception = None
+                    continue
+                except BaseException as e:
+                    exception = e
+                    continue
+                _raise_wrapfail(teardown, "has second yield")
+    
+        if exception is not None:
+&gt;           raise exception
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_fixture_setup'
+hook_impls = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+caller_kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;}
+firstresult = True
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+&gt;                           teardown.throw(exception)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_impl = &lt;HookImpl plugin_name='anyio', plugin=&lt;module 'anyio.pytest_plugin' from '/home/astral/.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;
+hook_name = 'pytest_fixture_setup'
+args = [&lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;]
+
+    def run_old_style_hookwrapper(
+        hook_impl: HookImpl, hook_name: str, args: Sequence[object]
+    ) -&gt; Teardown:
+        """
+        backward compatibility wrapper to run a old style hookwrapper as a wrapper
+        """
+    
+        teardown: Teardown = cast(Teardown, hook_impl.function(*args))
+        try:
+            next(teardown)
+        except StopIteration:
+            _raise_wrapfail(teardown, "did not yield")
+        try:
+            res = yield
+            result = Result(res, None)
+        except BaseException as exc:
+            result = Result(None, exc)
+        try:
+            teardown.send(result)
+        except StopIteration:
+            pass
+        except BaseException as e:
+            _warn_teardown_exception(hook_name, hook_impl, e)
+            raise
+        else:
+            _raise_wrapfail(teardown, "has second yield")
+        finally:
+            teardown.close()
+&gt;       return result.get_result()
+               ^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;pluggy._result.Result object at 0x7f488df7e100&gt;
+
+    def get_result(self) -&gt; ResultType:
+        """Get the result(s) for this hook call.
+    
+        If the hook was marked as a ``firstresult`` only a single value
+        will be returned, otherwise a list of results.
+        """
+        __tracebackhide__ = True
+        exc = self._exception
+        tb = self._traceback
+        if exc is None:
+            return cast(ResultType, self._result)
+        else:
+&gt;           raise exc.with_traceback(tb)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_result.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_impl = &lt;HookImpl plugin_name='anyio', plugin=&lt;module 'anyio.pytest_plugin' from '/home/astral/.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;
+hook_name = 'pytest_fixture_setup'
+args = [&lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;]
+
+    def run_old_style_hookwrapper(
+        hook_impl: HookImpl, hook_name: str, args: Sequence[object]
+    ) -&gt; Teardown:
+        """
+        backward compatibility wrapper to run a old style hookwrapper as a wrapper
+        """
+    
+        teardown: Teardown = cast(Teardown, hook_impl.function(*args))
+        try:
+            next(teardown)
+        except StopIteration:
+            _raise_wrapfail(teardown, "did not yield")
+        try:
+&gt;           res = yield
+                  ^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_fixture_setup'
+hook_impls = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+caller_kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;}
+firstresult = True
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+&gt;                           teardown.throw(exception)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixturedef = &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(
+        fixturedef: FixtureDef[object], request: SubRequest
+    ) -&gt; Generator[None, object, object]:
+        try:
+&gt;           return (yield)
+                    ^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/setuponly.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_fixture_setup'
+hook_impls = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+caller_kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;}
+firstresult = True
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+&gt;                       res = hook_impl.function(*args)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixturedef = &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;
+
+    def pytest_fixture_setup(
+        fixturedef: FixtureDef[FixtureValue], request: SubRequest
+    ) -&gt; FixtureValue:
+        """Execution of fixture setup."""
+        kwargs = {}
+        for argname in fixturedef.argnames:
+            kwargs[argname] = request.getfixturevalue(argname)
+    
+        fixturefunc = resolve_fixture_function(fixturedef, request)
+        my_cache_key = fixturedef.cache_key(request)
+    
+        if inspect.isasyncgenfunction(fixturefunc) or inspect.iscoroutinefunction(
+            fixturefunc
+        ):
+            auto_str = " with autouse=True" if fixturedef._autouse else ""
+            fail(
+                f"{request.node.name!r} requested an async fixture {request.fixturename!r}{auto_str}, "
+                "with no plugin or hook that handled it. This is an error, as pytest does not natively support it.\n"
+                "See: https://docs.pytest.org/en/stable/deprecations.html#sync-test-depending-on-async-fixture",
+                pytrace=False,
+            )
+    
+        try:
+&gt;           result = call_fixture_func(fixturefunc, request, kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:1407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixturefunc = &lt;function sync_checkpointer at 0x7f4896f8c400&gt;
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;
+kwargs = {'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;}
+
+    def call_fixture_func(
+        fixturefunc: _FixtureFunc[FixtureValue], request: FixtureRequest, kwargs
+    ) -&gt; FixtureValue:
+        if inspect.isgeneratorfunction(fixturefunc):
+            fixturefunc = cast(Callable[..., Generator[FixtureValue]], fixturefunc)
+            generator = fixturefunc(**kwargs)
+            try:
+&gt;               fixture_result = next(generator)
+                                 ^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:1067: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pipe]&gt;&gt;
+
+    @pytest.fixture(
+        scope="function",
+        params=[
+            "memory",
+            "sqlite",
+            "sqlite_aes",
+        ]
+        if NO_DOCKER
+        else [
+            "memory",
+            "memory_migrate_sends",
+            "sqlite",
+            "sqlite_aes",
+            "postgres",
+            "postgres_pipe",
+            "postgres_pool",
+        ],
+    )
+    def sync_checkpointer(
+        request: pytest.FixtureRequest,
+    ) -&gt; Iterator[BaseCheckpointSaver]:
+        checkpointer_name = request.param
+        if checkpointer_name == "memory":
+            with _checkpointer_memory() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "memory_migrate_sends":
+            with _checkpointer_memory_migrate_sends() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "sqlite":
+            with _checkpointer_sqlite() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "sqlite_aes":
+            with _checkpointer_sqlite_aes() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "postgres":
+            with _checkpointer_postgres() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "postgres_pipe":
+&gt;           with _checkpointer_postgres_pipe() as checkpointer:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+libs/langgraph/tests/conftest.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;contextlib._GeneratorContextManager object at 0x7f48945e3740&gt;
+
+    def __enter__(self):
+        # do not keep args and kwds alive unnecessarily
+        # they are only needed for recreation, which is not possible anymore
+        del self.args, self.kwds, self.func
+        try:
+&gt;           return next(self.gen)
+                   ^^^^^^^^^^^^^^
+
+../../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @contextmanager
+    def _checkpointer_postgres_pipe():
+        database = f"test_{uuid4().hex[:16]}"
+        # create unique db
+&gt;       with Connection.connect(DEFAULT_POSTGRES_URI, autocommit=True) as conn:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+libs/langgraph/tests/conftest_checkpointer.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'psycopg.Connection'&gt;
+conninfo = 'user=postgres password=postgres host=localhost port=5442 hostaddr=127.0.0.1'
+autocommit = True, prepare_threshold = 5, context = None, row_factory = None
+cursor_factory = None, kwargs = {}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -&gt; Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo, timeout=timeout)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL)
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+                raise last_ex.with_traceback(None)
+    
+            # Create a new exception with the same type as the last one, containing
+            # all attempt errors while preserving backward compatibility.
+            lines = [str(last_ex)]
+            lines.append("Multiple connection attempts failed. All failures were:")
+            lines.extend((f"- {descr}: {error}" for error, descr in conn_errors))
+            new_ex = type(last_ex)("\n".join(lines), pgconn=last_ex.pgconn)
+&gt;           raise new_ex.with_traceback(None)
+E           psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5442 failed: Connection refused
+E           	Is the server running on that host and accepting TCP/IP connections?
+E           Multiple connection attempts failed. All failures were:
+E           - host: 'localhost', port: '5442', hostaddr: '::1': connection failed: connection to server at "::1", port 5442 failed: Connection refused
+E           	Is the server running on that host and accepting TCP/IP connections?
+E           - host: 'localhost', port: '5442', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5442 failed: Connection refused
+E           	Is the server running on that host and accepting TCP/IP connections?
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/psycopg/connection.py:130: OperationalError</error></testcase><testcase classname="tests.test_pydantic" name="test_interrupt_functional_pydantic[postgres_pool]" time="0.002"><error message="failed on setup with &quot;psycopg.OperationalError: connection failed: connection to server at &quot;127.0.0.1&quot;, port 5442 failed: Connection refused&#10;&#09;Is the server running on that host and accepting TCP/IP connections?&#10;Multiple connection attempts failed. All failures were:&#10;- host: 'localhost', port: '5442', hostaddr: '::1': connection failed: connection to server at &quot;::1&quot;, port 5442 failed: Connection refused&#10;&#09;Is the server running on that host and accepting TCP/IP connections?&#10;[+2 more lines; full report in element text]">cls = &lt;class '_pytest.runner.CallInfo'&gt;
+func = &lt;function call_and_report.&lt;locals&gt;.&lt;lambda&gt; at 0x7f48963b0680&gt;
+when = 'setup'
+reraise = (&lt;class '_pytest.outcomes.Exit'&gt;, &lt;class 'KeyboardInterrupt'&gt;)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: Callable[[], TResult],
+        when: Literal["collect", "setup", "call", "teardown"],
+        reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+    ) -&gt; CallInfo[TResult]:
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :type func: Callable[[], _pytest.runner.TResult]
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        instant = timing.Instant()
+        try:
+&gt;           result: TResult | None = func()
+                                     ^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/runner.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+&gt;       lambda: runtest_hook(item=item, **kwds),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        when=when,
+        reraise=get_reraise_exceptions(item.config),
+    )
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/runner.py:250: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;HookCaller 'pytest_runtest_setup'&gt;
+kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;}
+
+    def __call__(self, **kwargs: object) -&gt; Any:
+        """Call the hook.
+    
+        Only accepts keyword arguments, which should match the hook
+        specification.
+    
+        Returns the result(s) of calling all registered plugins, see
+        :ref:`calling`.
+        """
+        assert not self.is_historic(), (
+            "Cannot directly call a historic hook - use call_historic instead."
+        )
+        self._verify_all_args_are_provided(kwargs)
+        firstresult = self.spec.opts.get("firstresult", False) if self.spec else False
+        # Copy because plugins may register other plugins during iteration (#438).
+&gt;       return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_hooks.py:512: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_pytest.config.PytestPluginManager object at 0x7f489b62dac0&gt;
+hook_name = 'pytest_runtest_setup'
+methods = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;}
+firstresult = False
+
+    def _hookexec(
+        self,
+        hook_name: str,
+        methods: Sequence[HookImpl],
+        kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        # called from all hookcaller instances.
+        # enable_tracing will set its own wrapping function at self._inner_hookexec
+&gt;       return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_manager.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_runtest_setup'
+hook_impls = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+caller_kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;}
+firstresult = False
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+                            teardown.throw(exception)
+                        except RuntimeError as re:
+                            # StopIteration from generator causes RuntimeError
+                            # even for coroutine usage - see #544
+                            if (
+                                isinstance(exception, StopIteration)
+                                and re.__cause__ is exception
+                            ):
+                                teardown.close()
+                                continue
+                            else:
+                                raise
+                    else:
+                        teardown.send(result)
+                    # Following is unreachable for a well behaved hook wrapper.
+                    # Try to force finalizers otherwise postponed till GC action.
+                    # Note: close() may raise if generator handles GeneratorExit.
+                    teardown.close()
+                except StopIteration as si:
+                    result = si.value
+                    exception = None
+                    continue
+                except BaseException as e:
+                    exception = e
+                    continue
+                _raise_wrapfail(teardown, "has second yield")
+    
+        if exception is not None:
+&gt;           raise exception
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_runtest_setup'
+hook_impls = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+caller_kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;}
+firstresult = False
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+&gt;                           teardown.throw(exception)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;
+item = &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;
+
+    @hookimpl(wrapper=True)
+    def pytest_runtest_setup(self, item: nodes.Item) -&gt; Generator[None]:
+        self.log_cli_handler.set_when("setup")
+    
+        empty: dict[str, list[logging.LogRecord]] = {}
+        item.stash[caplog_records_key] = empty
+        with self._runtest_for(item, "setup"):
+&gt;           yield
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/logging.py:871: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_runtest_setup'
+hook_impls = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+caller_kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;}
+firstresult = False
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+&gt;                           teardown.throw(exception)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;CaptureManager _method='fd' _global_capturing=&lt;MultiCapture out=&lt;FDCapture 1 oldfd=5 _state='suspended' tmpfile=&lt;_io....xtIOWrapper name='/dev/null' mode='r' encoding='utf-8'&gt;&gt; _state='suspended' _in_suspended=False&gt; _capture_fixture=None&gt;
+item = &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;
+
+    @hookimpl(wrapper=True)
+    def pytest_runtest_setup(self, item: Item) -&gt; Generator[None]:
+        with self.item_capture("setup", item):
+&gt;           return (yield)
+                    ^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/capture.py:901: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_runtest_setup'
+hook_impls = [&lt;HookImpl plugin_name='threadexception', plugin=&lt;module '_pytest.threadexception' from '/home/astral/.cache/juncture-...xture=None&gt;&gt;, &lt;HookImpl plugin_name='logging-plugin', plugin=&lt;_pytest.logging.LoggingPlugin object at 0x7f4897314620&gt;&gt;]
+caller_kwargs = {'item': &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;}
+firstresult = False
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+&gt;                       res = hook_impl.function(*args)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;
+
+    def pytest_runtest_setup(item: Item) -&gt; None:
+        _update_current_test_var(item, "setup")
+&gt;       item.session._setupstate.setup(item)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/runner.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_pytest.runner.SetupState object at 0x7f489884bd10&gt;
+item = &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;
+
+    def setup(self, item: Item) -&gt; None:
+        """Setup objects along the collector chain to the item."""
+        needed_collectors = item.listchain()
+    
+        # If a collector fails its setup, fail its entire subtree of items.
+        # The setup is not retried for each item - the same exception is used.
+        for col, (finalizers, exc) in self.stack.items():
+            assert col in needed_collectors, "previous item was not torn down properly"
+            if exc:
+                raise exc[0].with_traceback(exc[1])
+    
+        for col in needed_collectors[len(self.stack) :]:
+            assert col not in self.stack
+            # Push onto the stack.
+            self.stack[col] = ([col.teardown], None)
+            try:
+&gt;               col.setup()
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/runner.py:536: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;
+
+    def setup(self) -&gt; None:
+&gt;       self._request._fillfixtures()
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/python.py:1801: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;FixtureRequest for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;
+
+    def _fillfixtures(self) -&gt; None:
+        item = self._pyfuncitem
+        for argname in item.fixturenames:
+            if argname not in item.funcargs:
+&gt;               item.funcargs[argname] = self.getfixturevalue(argname)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;FixtureRequest for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;
+argname = 'sync_checkpointer'
+
+    def getfixturevalue(self, argname: str) -&gt; Any:
+        """Dynamically run a named fixture function.
+    
+        Declaring fixtures via function argument is recommended where possible.
+        But if you can only decide whether to use another fixture at test
+        setup time, you may use this function to retrieve it inside a fixture
+        or test function body.
+    
+        This method can be used during the test setup phase or the test run
+        phase. Avoid using it during the teardown phase.
+    
+        .. versionchanged:: 9.1
+            Calling ``request.getfixturevalue()`` during teardown to request a
+            fixture that was not already requested
+            :ref:`is deprecated &lt;dynamic-fixture-request-during-teardown&gt;`.
+    
+        :param argname:
+            The fixture name.
+        :raises pytest.FixtureLookupError:
+            If the given fixture could not be found.
+        """
+        # Note that in addition to the use case described in the docstring,
+        # getfixturevalue() is also called by pytest itself during item and fixture
+        # setup to evaluate the fixtures that are requested statically
+        # (using function parameters, autouse, etc).
+    
+&gt;       fixturedef = self._get_active_fixturedef(argname)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;FixtureRequest for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;
+argname = 'sync_checkpointer'
+
+    def _get_active_fixturedef(self, argname: str) -&gt; FixtureDef[object]:
+        if argname == "request":
+            return RequestFixtureDef(self)
+    
+        # If we already finished computing a fixture by this name in this item,
+        # return it.
+        fixturedef = self._fixture_defs.get(argname)
+        if fixturedef is not None:
+            self._check_scope(fixturedef, fixturedef._scope)
+            return fixturedef
+    
+        # Find the appropriate fixturedef.
+        fixturedefs = self._arg2fixturedefs.get(argname, None)
+        if fixturedefs is None:
+            # We arrive here because of a dynamic call to
+            # getfixturevalue(argname) which was naturally
+            # not known at parsing/collection time.
+            fixturedefs = self._fixturemanager.getfixturedefs(argname, self._pyfuncitem)
+        # No fixtures defined with this name.
+        if fixturedefs is None:
+            raise FixtureLookupError(argname, self)
+        # The are no fixtures with this name visible for the item.
+        if not fixturedefs:
+            raise FixtureLookupError(argname, self)
+    
+        # A fixture may override another fixture with the same name, e.g. a
+        # fixture in a module can override a fixture in a conftest, a fixture in
+        # a class can override a fixture in the module, and so on.
+        # An overriding fixture can request its own name (possibly indirectly);
+        # in this case it gets the value of the fixture it overrides, one level
+        # up.
+        # Check how many `argname`s deep we are, and take the next one.
+        # `fixturedefs` is sorted from furthest to closest, so use negative
+        # indexing to go in reverse.
+        index = -1
+        for request in self._iter_chain():
+            if request.fixturename == argname:
+                index -= 1
+        # If already consumed all of the available levels, fail.
+        if -index &gt; len(fixturedefs):
+            raise FixtureLookupError(argname, self)
+        fixturedef = fixturedefs[index]
+    
+        # Prepare a SubRequest object for calling the fixture.
+        try:
+            callspec = self._pyfuncitem.callspec
+        except AttributeError:
+            callspec = None
+        if callspec is not None and argname in callspec.params:
+            param = callspec.params[argname]
+            param_index = callspec.indices[argname]
+            # The parametrize invocation scope overrides the fixture's scope.
+            scope = callspec._arg2scope[argname]
+        else:
+            param = NOTSET
+            param_index = 0
+            scope = fixturedef._scope
+            self._check_fixturedef_without_param(fixturedef)
+        # The parametrize invocation scope only controls caching behavior while
+        # allowing wider-scoped fixtures to keep depending on the parametrized
+        # fixture. Scope control is enforced for parametrized fixtures
+        # by recreating the whole fixture tree on parameter change.
+        # Hence `fixturedef._scope`, not `scope`.
+        self._check_scope(fixturedef, fixturedef._scope)
+        subrequest = SubRequest(
+            self, scope, param, param_index, fixturedef, _ispytest=True
+        )
+    
+        if not self.session._setupstate.is_node_active(self.node):
+            # TODO(pytest10.1): Remove the `warn` and `if` and call
+            # _raise_teardown_lookup_error unconditionally.
+            warnings.warn(
+                FIXTURE_GETFIXTUREVALUE_DURING_TEARDOWN.format(argname=argname),
+                stacklevel=3,
+            )
+            if subrequest.node not in self.session._setupstate.stack:
+                self._raise_teardown_lookup_error(argname)
+    
+        # Make sure the fixture value is cached, running it if it isn't
+&gt;       fixturedef.execute(request=subrequest)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:797: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;
+
+    def execute(self, request: SubRequest) -&gt; FixtureValue:
+        """Return the value of this fixture, executing it if not cached."""
+        # Ensure that the dependent fixtures requested by this fixture are loaded.
+        # This needs to be done before checking if we have a cached value, since
+        # if a dependent fixture has their cache invalidated, e.g. due to
+        # parametrization, they finalize themselves and fixtures depending on it
+        # (which will likely include this fixture) setting `self.cached_result = None`.
+        # See #4871
+        requested_fixtures_that_should_finalize_us = []
+        for argname in self.argnames:
+            fixturedef = request._get_active_fixturedef(argname)
+            # Saves requested fixtures in a list so we later can add our finalizer
+            # to them, ensuring that if a requested fixture gets torn down we get torn
+            # down first. This is generally handled by SetupState, but still currently
+            # needed when this fixture is not parametrized but depends on a parametrized
+            # fixture.
+            requested_fixtures_that_should_finalize_us.append(fixturedef)
+    
+        # Check for (and return) cached value/exception.
+        if self.cached_result is not None:
+            request_cache_key = self.cache_key(request)
+            cache_key = self.cached_result[1]
+            try:
+                # Attempt to make a normal == check: this might fail for objects
+                # which do not implement the standard comparison (like numpy arrays -- #6497).
+                cache_hit = bool(request_cache_key == cache_key)
+            except (ValueError, RuntimeError):
+                # If the comparison raises, use 'is' as fallback.
+                cache_hit = request_cache_key is cache_key
+    
+            if cache_hit:
+                if self.cached_result[2] is not None:
+                    exc, exc_tb = self.cached_result[2]
+                    raise exc.with_traceback(exc_tb)
+                else:
+                    return self.cached_result[0]
+            # We have a previous but differently parametrized fixture instance
+            # so we need to tear it down before creating a new one.
+            self.finish(request)
+            assert self.cached_result is None
+    
+        # Add finalizer to requested fixtures we saved previously.
+        # We make sure to do this after checking for cached value to avoid
+        # adding our finalizer multiple times. (#12135)
+        finalizer = functools.partial(self.finish, request=request)
+        for parent_fixture in requested_fixtures_that_should_finalize_us:
+            parent_fixture.addfinalizer(finalizer)
+    
+        # Register the pytest_fixture_post_finalizer as the first finalizer,
+        # which is executed last.
+        assert not self._finalizers
+        self.addfinalizer(
+            lambda: request.node.ihook.pytest_fixture_post_finalizer(
+                fixturedef=self, request=request
+            )
+        )
+    
+        ihook = request.node.ihook
+        try:
+            # Setup the fixture, run the code in it, and cache the value
+            # in self.cached_result.
+&gt;           result: FixtureValue = ihook.pytest_fixture_setup(
+                fixturedef=self, request=request
+            )
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:1301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;HookCaller 'pytest_fixture_setup'&gt;
+kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;}
+
+    def __call__(self, **kwargs: object) -&gt; Any:
+        """Call the hook.
+    
+        Only accepts keyword arguments, which should match the hook
+        specification.
+    
+        Returns the result(s) of calling all registered plugins, see
+        :ref:`calling`.
+        """
+        assert not self.is_historic(), (
+            "Cannot directly call a historic hook - use call_historic instead."
+        )
+        self._verify_all_args_are_provided(kwargs)
+        firstresult = self.spec.opts.get("firstresult", False) if self.spec else False
+        # Copy because plugins may register other plugins during iteration (#438).
+&gt;       return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_hooks.py:512: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;_pytest.config.PytestPluginManager object at 0x7f489b62dac0&gt;
+hook_name = 'pytest_fixture_setup'
+methods = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;}
+firstresult = True
+
+    def _hookexec(
+        self,
+        hook_name: str,
+        methods: Sequence[HookImpl],
+        kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        # called from all hookcaller instances.
+        # enable_tracing will set its own wrapping function at self._inner_hookexec
+&gt;       return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_manager.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_fixture_setup'
+hook_impls = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+caller_kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;}
+firstresult = True
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+                            teardown.throw(exception)
+                        except RuntimeError as re:
+                            # StopIteration from generator causes RuntimeError
+                            # even for coroutine usage - see #544
+                            if (
+                                isinstance(exception, StopIteration)
+                                and re.__cause__ is exception
+                            ):
+                                teardown.close()
+                                continue
+                            else:
+                                raise
+                    else:
+                        teardown.send(result)
+                    # Following is unreachable for a well behaved hook wrapper.
+                    # Try to force finalizers otherwise postponed till GC action.
+                    # Note: close() may raise if generator handles GeneratorExit.
+                    teardown.close()
+                except StopIteration as si:
+                    result = si.value
+                    exception = None
+                    continue
+                except BaseException as e:
+                    exception = e
+                    continue
+                _raise_wrapfail(teardown, "has second yield")
+    
+        if exception is not None:
+&gt;           raise exception
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_fixture_setup'
+hook_impls = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+caller_kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;}
+firstresult = True
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+&gt;                           teardown.throw(exception)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_impl = &lt;HookImpl plugin_name='anyio', plugin=&lt;module 'anyio.pytest_plugin' from '/home/astral/.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;
+hook_name = 'pytest_fixture_setup'
+args = [&lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;]
+
+    def run_old_style_hookwrapper(
+        hook_impl: HookImpl, hook_name: str, args: Sequence[object]
+    ) -&gt; Teardown:
+        """
+        backward compatibility wrapper to run a old style hookwrapper as a wrapper
+        """
+    
+        teardown: Teardown = cast(Teardown, hook_impl.function(*args))
+        try:
+            next(teardown)
+        except StopIteration:
+            _raise_wrapfail(teardown, "did not yield")
+        try:
+            res = yield
+            result = Result(res, None)
+        except BaseException as exc:
+            result = Result(None, exc)
+        try:
+            teardown.send(result)
+        except StopIteration:
+            pass
+        except BaseException as e:
+            _warn_teardown_exception(hook_name, hook_impl, e)
+            raise
+        else:
+            _raise_wrapfail(teardown, "has second yield")
+        finally:
+            teardown.close()
+&gt;       return result.get_result()
+               ^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;pluggy._result.Result object at 0x7f488e2a9300&gt;
+
+    def get_result(self) -&gt; ResultType:
+        """Get the result(s) for this hook call.
+    
+        If the hook was marked as a ``firstresult`` only a single value
+        will be returned, otherwise a list of results.
+        """
+        __tracebackhide__ = True
+        exc = self._exception
+        tb = self._traceback
+        if exc is None:
+            return cast(ResultType, self._result)
+        else:
+&gt;           raise exc.with_traceback(tb)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_result.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_impl = &lt;HookImpl plugin_name='anyio', plugin=&lt;module 'anyio.pytest_plugin' from '/home/astral/.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;
+hook_name = 'pytest_fixture_setup'
+args = [&lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;]
+
+    def run_old_style_hookwrapper(
+        hook_impl: HookImpl, hook_name: str, args: Sequence[object]
+    ) -&gt; Teardown:
+        """
+        backward compatibility wrapper to run a old style hookwrapper as a wrapper
+        """
+    
+        teardown: Teardown = cast(Teardown, hook_impl.function(*args))
+        try:
+            next(teardown)
+        except StopIteration:
+            _raise_wrapfail(teardown, "did not yield")
+        try:
+&gt;           res = yield
+                  ^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_fixture_setup'
+hook_impls = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+caller_kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;}
+firstresult = True
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+                        res = hook_impl.function(*args)
+                        if res is not None:
+                            results.append(res)
+                            if firstresult:  # halt further impl calls
+                                break
+            except BaseException as exc:
+                exception = exc
+        finally:
+            if firstresult:  # first result hooks return a single value
+                result = results[0] if results else None
+            else:
+                result = results
+    
+            # run all wrapper post-yield blocks
+            for teardown in reversed(teardowns):
+                try:
+                    if exception is not None:
+                        try:
+&gt;                           teardown.throw(exception)
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixturedef = &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(
+        fixturedef: FixtureDef[object], request: SubRequest
+    ) -&gt; Generator[None, object, object]:
+        try:
+&gt;           return (yield)
+                    ^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/setuponly.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+hook_name = 'pytest_fixture_setup'
+hook_impls = [&lt;HookImpl plugin_name='fixtures', plugin=&lt;module '_pytest.fixtures' from '/home/astral/.cache/juncture-test-envs/road...he/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/anyio/pytest_plugin.py'&gt;&gt;]
+caller_kwargs = {'fixturedef': &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;, 'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;}
+firstresult = True
+
+    def _multicall(
+        hook_name: str,
+        hook_impls: Sequence[HookImpl],
+        caller_kwargs: Mapping[str, object],
+        firstresult: bool,
+    ) -&gt; object | list[object]:
+        """Execute a call into multiple python functions/methods and return the
+        result(s).
+    
+        ``caller_kwargs`` comes from HookCaller.__call__().
+        """
+        __tracebackhide__ = True
+        results: list[object] = []
+        exception = None
+        try:  # run impl and wrapper setup functions in a loop
+            teardowns: list[Teardown] = []
+            try:
+                for hook_impl in reversed(hook_impls):
+                    try:
+                        args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+                    except KeyError as e:
+                        # coverage bug - this is tested
+                        for argname in hook_impl.argnames:  # pragma: no cover
+                            if argname not in caller_kwargs:
+                                raise HookCallError(
+                                    f"hook call must provide argument {argname!r}"
+                                ) from e
+    
+                    if hook_impl.hookwrapper:
+                        function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+    
+                        next(function_gen)  # first yield
+                        teardowns.append(function_gen)
+    
+                    elif hook_impl.wrapper:
+                        try:
+                            # If this cast is not valid, a type error is raised below,
+                            # which is the desired response.
+                            res = hook_impl.function(*args)
+                            function_gen = cast(Generator[None, object, object], res)
+                            next(function_gen)  # first yield
+                            teardowns.append(function_gen)
+                        except StopIteration:
+                            _raise_wrapfail(function_gen, "did not yield")
+                    else:
+&gt;                       res = hook_impl.function(*args)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/pluggy/_callers.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixturedef = &lt;FixtureDef argname='sync_checkpointer' scope='function' baseid='tests'&gt;
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;
+
+    def pytest_fixture_setup(
+        fixturedef: FixtureDef[FixtureValue], request: SubRequest
+    ) -&gt; FixtureValue:
+        """Execution of fixture setup."""
+        kwargs = {}
+        for argname in fixturedef.argnames:
+            kwargs[argname] = request.getfixturevalue(argname)
+    
+        fixturefunc = resolve_fixture_function(fixturedef, request)
+        my_cache_key = fixturedef.cache_key(request)
+    
+        if inspect.isasyncgenfunction(fixturefunc) or inspect.iscoroutinefunction(
+            fixturefunc
+        ):
+            auto_str = " with autouse=True" if fixturedef._autouse else ""
+            fail(
+                f"{request.node.name!r} requested an async fixture {request.fixturename!r}{auto_str}, "
+                "with no plugin or hook that handled it. This is an error, as pytest does not natively support it.\n"
+                "See: https://docs.pytest.org/en/stable/deprecations.html#sync-test-depending-on-async-fixture",
+                pytrace=False,
+            )
+    
+        try:
+&gt;           result = call_fixture_func(fixturefunc, request, kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:1407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixturefunc = &lt;function sync_checkpointer at 0x7f4896f8c400&gt;
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;
+kwargs = {'request': &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;}
+
+    def call_fixture_func(
+        fixturefunc: _FixtureFunc[FixtureValue], request: FixtureRequest, kwargs
+    ) -&gt; FixtureValue:
+        if inspect.isgeneratorfunction(fixturefunc):
+            fixturefunc = cast(Callable[..., Generator[FixtureValue]], fixturefunc)
+            generator = fixturefunc(**kwargs)
+            try:
+&gt;               fixture_result = next(generator)
+                                 ^^^^^^^^^^^^^^^
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/_pytest/fixtures.py:1067: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = &lt;SubRequest 'sync_checkpointer' for &lt;Function test_interrupt_functional_pydantic[postgres_pool]&gt;&gt;
+
+    @pytest.fixture(
+        scope="function",
+        params=[
+            "memory",
+            "sqlite",
+            "sqlite_aes",
+        ]
+        if NO_DOCKER
+        else [
+            "memory",
+            "memory_migrate_sends",
+            "sqlite",
+            "sqlite_aes",
+            "postgres",
+            "postgres_pipe",
+            "postgres_pool",
+        ],
+    )
+    def sync_checkpointer(
+        request: pytest.FixtureRequest,
+    ) -&gt; Iterator[BaseCheckpointSaver]:
+        checkpointer_name = request.param
+        if checkpointer_name == "memory":
+            with _checkpointer_memory() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "memory_migrate_sends":
+            with _checkpointer_memory_migrate_sends() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "sqlite":
+            with _checkpointer_sqlite() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "sqlite_aes":
+            with _checkpointer_sqlite_aes() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "postgres":
+            with _checkpointer_postgres() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "postgres_pipe":
+            with _checkpointer_postgres_pipe() as checkpointer:
+                yield checkpointer
+        elif checkpointer_name == "postgres_pool":
+&gt;           with _checkpointer_postgres_pool() as checkpointer:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+libs/langgraph/tests/conftest.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;contextlib._GeneratorContextManager object at 0x7f4894453e60&gt;
+
+    def __enter__(self):
+        # do not keep args and kwds alive unnecessarily
+        # they are only needed for recreation, which is not possible anymore
+        del self.args, self.kwds, self.func
+        try:
+&gt;           return next(self.gen)
+                   ^^^^^^^^^^^^^^
+
+../../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @contextmanager
+    def _checkpointer_postgres_pool():
+        database = f"test_{uuid4().hex[:16]}"
+        # create unique db
+&gt;       with Connection.connect(DEFAULT_POSTGRES_URI, autocommit=True) as conn:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+libs/langgraph/tests/conftest_checkpointer.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class 'psycopg.Connection'&gt;
+conninfo = 'user=postgres password=postgres host=localhost port=5442 hostaddr=127.0.0.1'
+autocommit = True, prepare_threshold = 5, context = None, row_factory = None
+cursor_factory = None, kwargs = {}
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -&gt; Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo, timeout=timeout)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL)
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+                raise last_ex.with_traceback(None)
+    
+            # Create a new exception with the same type as the last one, containing
+            # all attempt errors while preserving backward compatibility.
+            lines = [str(last_ex)]
+            lines.append("Multiple connection attempts failed. All failures were:")
+            lines.extend((f"- {descr}: {error}" for error, descr in conn_errors))
+            new_ex = type(last_ex)("\n".join(lines), pgconn=last_ex.pgconn)
+&gt;           raise new_ex.with_traceback(None)
+E           psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5442 failed: Connection refused
+E           	Is the server running on that host and accepting TCP/IP connections?
+E           Multiple connection attempts failed. All failures were:
+E           - host: 'localhost', port: '5442', hostaddr: '::1': connection failed: connection to server at "::1", port 5442 failed: Connection refused
+E           	Is the server running on that host and accepting TCP/IP connections?
+E           - host: 'localhost', port: '5442', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5442 failed: Connection refused
+E           	Is the server running on that host and accepting TCP/IP connections?
+
+../../../.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp312/lib/python3.12/site-packages/psycopg/connection.py:130: OperationalError</error></testcase></testsuite></testsuites>

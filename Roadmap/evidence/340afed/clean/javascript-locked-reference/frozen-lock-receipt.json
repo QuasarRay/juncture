@@ -1,0 +1,10 @@
+{
+  "side": "reference",
+  "node": "v26.15.0",
+  "jest": "30.5.2",
+  "ts_jest": "29.4.15",
+  "locked_typescript": "7.0.2",
+  "unit_exit": 1,
+  "integration_exit": 1,
+  "status": "fail"
+}

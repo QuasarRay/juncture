@@ -1,0 +1,17 @@
+{
+  "candidate_external_attempts": 0,
+  "candidate_status": "pass",
+  "errors": [],
+  "limitations": [
+    "The upstream manual test remains skipped and its stale astream_events(version='v2') call is retained in the original matched-failure receipt.",
+    "The local fixture creates the update_state thread explicitly because the local API returns 404 for an update to a nonexistent thread.",
+    "This is local Agent Server protocol coverage, not managed LangGraph Cloud deployment evidence."
+  ],
+  "reference_external_attempts": 0,
+  "reference_status": "pass",
+  "same_local_server_contract": true,
+  "same_test_adapter": true,
+  "schema": "juncture-offline-remote-local-contract-comparison-v1",
+  "scope": "RemoteGraph invoke, stream, v2 stream projection, state read/update/history, and graph retrieval against pinned local Agent Server",
+  "status": "pass"
+}

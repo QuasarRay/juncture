@@ -1,0 +1,43 @@
+{
+  "schema": "juncture-package-wheel-install-v1",
+  "package": "checkpoint",
+  "side": "reference",
+  "python": "3.3",
+  "environment": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-reference-exact-cp313",
+  "source_revision": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "wheel_count": 8,
+  "wheels": [
+    {
+      "path": ".juncture-parity-work/wheels-c336-cp314-reference/langgraph-1.3.6-py3-none-any.whl",
+      "sha256": "sha256:dfccb0082eef5a248378e643945088c7a69fc89f0033e384d60f4b4b2fa06e56"
+    },
+    {
+      "path": ".juncture-parity-work/wheels-c336-cp314-reference/langgraph_checkpoint_conformance-0.0.3-py3-none-any.whl",
+      "sha256": "sha256:840cb9d9ed767805407a53612551a7178ee06b86777df18ae4efeab8aece7a9e"
+    },
+    {
+      "path": ".juncture-parity-work/wheels-c336-cp314-reference/langgraph_checkpoint_postgres-3.3.0-py3-none-any.whl",
+      "sha256": "sha256:388892207e96a0962a20201cf0b5997af41f43452e8297699fd531209a6bcd26"
+    },
+    {
+      "path": ".juncture-parity-work/wheels-c336-cp314-reference/langgraph_checkpoint_sqlite-3.2.0-py3-none-any.whl",
+      "sha256": "sha256:83232042b60cecdd059b2818451488829ffe89bd526db5c18a6fc48b21575f6d"
+    },
+    {
+      "path": ".juncture-parity-work/wheels-c336-cp314-reference/langgraph_checkpoint-4.4.2-py3-none-any.whl",
+      "sha256": "sha256:02e22dbe2189c89b57e6fce4f335cae7f08969f6795ec3252ca1f03b1fafc361"
+    },
+    {
+      "path": ".juncture-parity-work/wheels-c336-cp314-reference/langgraph_cli-0.5.2-py3-none-any.whl",
+      "sha256": "sha256:3df714e7bbc62f0d7214d20197a989cb9bfa4dad898423a8e10dc59d8ff7d6f2"
+    },
+    {
+      "path": ".juncture-parity-work/wheels-c336-cp314-reference/langgraph_prebuilt-1.2.0-py3-none-any.whl",
+      "sha256": "sha256:8d082d5e9f09dfed72ddeeb534854c1deb2118bb2f568a99ecfd73ca4fd63368"
+    },
+    {
+      "path": ".juncture-parity-work/wheels-c336-cp314-reference/langgraph_sdk-0.4.17-py3-none-any.whl",
+      "sha256": "sha256:38e51b633f1787b89d8e467f75928c8458b0ae55f144861ca87d978aabfebab6"
+    }
+  ]
+}

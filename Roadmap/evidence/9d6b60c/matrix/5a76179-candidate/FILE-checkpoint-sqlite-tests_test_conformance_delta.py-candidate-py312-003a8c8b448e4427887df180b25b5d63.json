@@ -1,0 +1,65 @@
+{
+  "attempt": 1,
+  "candidate_sha": "5a761790db6bd27fc1e729a8b98c993bdf62cadc",
+  "candidate_tree": "1a38f221e36223827d144e80ac7602edaf416782",
+  "command": [
+    "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-sqlite-candidate-cp312/bin/python",
+    "-m",
+    "pytest",
+    "-p",
+    "parity.report",
+    "-p",
+    "parity.selector",
+    "-vv",
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--juncture-report",
+    "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-checkpoint-sqlite-tests_test_conformance_delta.py-candidate-py312-003a8c8b448e4427887df180b25b5d63.jsonl",
+    "--juncture-exact-file",
+    "tests/test_conformance_delta.py",
+    "-m",
+    "not integration",
+    "tests/test_conformance_delta.py"
+  ],
+  "control_sha": "31ee41c37369a16fe4f33603dfca43bb09694920",
+  "control_tree": "502c7dee80d87f3799e7a7b370142f1968bd0c20",
+  "duplicate_nodes": [],
+  "environment": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-sqlite-candidate-cp312",
+  "expected_ids": [
+    "P0783"
+  ],
+  "expected_nodes": [
+    "tests/test_conformance_delta.py::test_delta_channel_conformance"
+  ],
+  "file": "tests/test_conformance_delta.py",
+  "finished_at": "2026-12-29T03:16:03.501664+00:00",
+  "lane": "unit",
+  "library": "checkpoint-sqlite",
+  "lock_sha256": "sha256:3211812fc18f9d788d51fefe18c2573c5184f213a0f11bed21d74a12359e775f",
+  "log": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-checkpoint-sqlite-tests_test_conformance_delta.py-candidate-py312-003a8c8b448e4427887df180b25b5d63.log",
+  "missing_nodes": [],
+  "native_sha": "4487b2d0608b6058cbc69d68091b7c7c790e2600",
+  "native_tree": "7f484378f5213d857bdf96167655279200cc8cd8",
+  "observed_nodes": [
+    "tests/test_conformance_delta.py::test_delta_channel_conformance"
+  ],
+  "python": "3.12",
+  "python_full_version": "3.12.16",
+  "report": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-checkpoint-sqlite-tests_test_conformance_delta.py-candidate-py312-003a8c8b448e4427887df180b25b5d63.jsonl",
+  "requested_side": "candidate",
+  "returncode": 0,
+  "schema": "juncture-pytest-file-run-v1",
+  "side": "candidate",
+  "skipped": 0,
+  "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+  "started_at": "2026-12-29T03:16:02.792286+00:00",
+  "status": "pass",
+  "terminal_records": 1,
+  "terminal_statuses": {
+    "tests/test_conformance_delta.py::test_delta_channel_conformance": "passed"
+  },
+  "unexpected_nodes": [],
+  "unexpected_terminal_nodes": []
+}

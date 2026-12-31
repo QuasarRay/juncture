@@ -1,0 +1,25 @@
+{
+  "approved_root": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sdk-candidate",
+  "python": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sdk-candidate/bin/python",
+  "report": {
+    "distributions": [
+      {
+        "location": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sdk-candidate/lib/python3.12/site-packages",
+        "name": "langgraph-sdk",
+        "record_files_checked": 57,
+        "version": "0.4.17"
+      }
+    ],
+    "modules": {
+      "langgraph_sdk": {
+        "origin": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sdk-candidate/lib/python3.12/site-packages/langgraph_sdk/__init__.py",
+        "search_locations": [
+          "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sdk-candidate/lib/python3.12/site-packages/langgraph_sdk"
+        ]
+      }
+    }
+  },
+  "role": "client",
+  "schema": "juncture-sdk-integration-origin-v1",
+  "side": "candidate"
+}

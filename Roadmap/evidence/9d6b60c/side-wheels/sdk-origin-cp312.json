@@ -1,0 +1,18 @@
+{
+  "distributions": [
+    {
+      "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp312/lib/python3.12/site-packages",
+      "name": "langgraph-sdk",
+      "record_files_checked": 57,
+      "version": "0.4.17"
+    }
+  ],
+  "modules": {
+    "langgraph_sdk": {
+      "origin": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp312/lib/python3.12/site-packages/langgraph_sdk/__init__.py",
+      "search_locations": [
+        "/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp312/lib/python3.12/site-packages/langgraph_sdk"
+      ]
+    }
+  }
+}

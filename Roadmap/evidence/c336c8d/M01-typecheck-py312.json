@@ -1,0 +1,42 @@
+{
+  "schema": "juncture-typecheck-probe-v1",
+  "pair": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "python": "3.12.16",
+  "ty": "ty 0.0.95",
+  "status": "pass",
+  "candidate": {
+    "side": "candidate",
+    "python": "Python 3.12.16",
+    "ty": "ty 0.0.95",
+    "cases": {
+      "tests/test_type_checking.py": {
+        "exit_code": 0,
+        "stdout": "All checks passed!",
+        "stderr": ""
+      },
+      "tests/test_stream_events_v3.py": {
+        "exit_code": 1,
+        "stdout": "tests/test_stream_events_v3.py:75:40: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `StateT@StateGraph`\ntests/test_stream_events_v3.py:75:59: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `InputT@StateGraph`\ntests/test_stream_events_v3.py:75:72: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `OutputT@StateGraph`\ntests/test_stream_events_v3.py:92:5: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `StateT@StateGraph`\ntests/test_stream_events_v3.py:92:26: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `InputT@StateGraph`\ntests/test_stream_events_v3.py:92:41: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `OutputT@StateGraph`\nFound 6 diagnostics",
+        "stderr": ""
+      }
+    }
+  },
+  "reference": {
+    "side": "reference",
+    "python": "Python 3.12.16",
+    "ty": "ty 0.0.95",
+    "cases": {
+      "tests/test_type_checking.py": {
+        "exit_code": 0,
+        "stdout": "All checks passed!",
+        "stderr": ""
+      },
+      "tests/test_stream_events_v3.py": {
+        "exit_code": 1,
+        "stdout": "tests/test_stream_events_v3.py:75:40: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `StateT@StateGraph`\ntests/test_stream_events_v3.py:75:59: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `InputT@StateGraph`\ntests/test_stream_events_v3.py:75:72: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `OutputT@StateGraph`\ntests/test_stream_events_v3.py:92:5: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `StateT@StateGraph`\ntests/test_stream_events_v3.py:92:26: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `InputT@StateGraph`\ntests/test_stream_events_v3.py:92:41: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `OutputT@StateGraph`\nFound 6 diagnostics",
+        "stderr": ""
+      }
+    }
+  },
+  "comparison": "candidate and reference diagnostics match"
+}

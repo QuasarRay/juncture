@@ -1,0 +1,24 @@
+{
+  "api_server_log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-remote-probe/candidate/api-server.log",
+  "blocked_attempts": [],
+  "probe_log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-remote-probe/candidate/probe.log",
+  "schema": "juncture-offline-remote-probe-v1",
+  "server": "local langgraph dev with the upstream deterministic example graph",
+  "server_command": [
+    "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/api-env-candidate/bin/langgraph",
+    "dev",
+    "--config",
+    ".juncture-offline-remote-simulator.json",
+    "--no-browser",
+    "--no-reload",
+    "--server-log-level",
+    "WARNING",
+    "--port",
+    "8123"
+  ],
+  "server_url": "http://127.0.0.1:8123",
+  "side": "candidate",
+  "status": "fail",
+  "test": "tests/test_remote_graph.py::test_langgraph_cloud_integration",
+  "test_returncode": 1
+}

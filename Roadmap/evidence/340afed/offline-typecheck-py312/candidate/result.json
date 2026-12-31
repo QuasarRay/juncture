@@ -1,0 +1,24 @@
+{
+  "cases": {
+    "tests/test_stream_events_v3.py": {
+      "exit_code": 1,
+      "stderr": "",
+      "stdout": "tests/test_stream_events_v3.py:75:40: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `StateT@StateGraph`\ntests/test_stream_events_v3.py:75:59: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `InputT@StateGraph`\ntests/test_stream_events_v3.py:75:72: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `OutputT@StateGraph`\ntests/test_stream_events_v3.py:92:5: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `StateT@StateGraph`\ntests/test_stream_events_v3.py:92:26: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `InputT@StateGraph`\ntests/test_stream_events_v3.py:92:41: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `OutputT@StateGraph`\nFound 6 diagnostics"
+    },
+    "tests/test_type_checking.py": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "All checks passed!"
+    }
+  },
+  "python": "3.12",
+  "python_version": "Python 3.12.16",
+  "schema": "juncture-offline-typecheck-probe-v1",
+  "side": "candidate",
+  "status": "pass",
+  "test_files": {
+    "tests/test_stream_events_v3.py": "0ab03d94f19adaf2e1f3efe2cac43151ad3eb34a1b2391b8bbf83691e1b7412e",
+    "tests/test_type_checking.py": "1b5dbc9b0388b0199a23808047a832f820ebc9e4f84c86dbe0f906f32dc401de"
+  },
+  "ty": "ty 0.0.95 (cached; uvx --offline)"
+}

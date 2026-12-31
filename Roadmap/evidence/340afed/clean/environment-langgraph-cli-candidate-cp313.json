@@ -1,0 +1,617 @@
+{
+  "dependency_source_links": [
+    "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/checkpoint",
+    "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/checkpoint-conformance",
+    "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/checkpoint-postgres",
+    "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/checkpoint-sqlite",
+    "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/langgraph",
+    "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/prebuilt",
+    "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/sdk-py"
+  ],
+  "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate",
+  "library": "langgraph-cli",
+  "lock_sha256": "sha256:28852a3a9cb8bccb2e4bdf15d312a810e59b8f87bc5a000c41dc9f6fe17e60a0",
+  "lockfile": "libs/cli/uv.lock",
+  "offline": false,
+  "pre_wheel_probe": {
+    "distributions": [
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "annotated-types",
+        "version": "0.7.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "anyio",
+        "version": "4.14.2"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "blockbuster",
+        "version": "1.5.26"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "certifi",
+        "version": "2026.10.19"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "cffi",
+        "version": "2.0.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "charset-normalizer",
+        "version": "3.4.7"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "click",
+        "version": "8.5.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "cloudpickle",
+        "version": "3.1.2"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "colorama",
+        "version": "0.4.6"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "croniter",
+        "version": "6.2.2"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "cryptography",
+        "version": "50.0.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "distro",
+        "version": "1.9.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "docopt",
+        "version": "0.6.2"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "forbiddenfruit",
+        "version": "0.1.4"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "googleapis-common-protos",
+        "version": "1.74.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "grpcio",
+        "version": "1.85.4"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "grpcio-health-checking",
+        "version": "1.81.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "grpcio-tools",
+        "version": "1.81.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "httpcore2",
+        "version": "2.12.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "httptools",
+        "version": "0.7.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "httpx",
+        "version": "0.29.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "httpx2",
+        "version": "2.12.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "idna",
+        "version": "3.18"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "iniconfig",
+        "version": "2.3.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "jsonpatch",
+        "version": "1.33"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "jsonpointer",
+        "version": "3.1.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "jsonschema",
+        "version": "4.26.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "jsonschema_rs",
+        "version": "0.44.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "langchain-core",
+        "version": "1.7.3"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "langchain-protocol",
+        "version": "0.0.20"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "langgraph-api",
+        "version": "0.20.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "langgraph-api-core-bin",
+        "version": "0.20.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "langsmith",
+        "version": "0.16.12"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "mcp",
+        "version": "2.3.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "mcp-types",
+        "version": "2.3.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "meteorjson",
+        "version": "3.13.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "msgspec",
+        "version": "0.23.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "opentelemetry-api",
+        "version": "1.45.2"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "opentelemetry-exporter-http-transport",
+        "version": "0.66b1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "opentelemetry-exporter-otlp-common",
+        "version": "0.66b1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "opentelemetry-exporter-otlp-proto-common",
+        "version": "1.45.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "opentelemetry-exporter-otlp-proto-http",
+        "version": "1.45.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "opentelemetry-exporter-prometheus",
+        "version": "0.66b1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "opentelemetry-proto",
+        "version": "1.45.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "opentelemetry-sdk",
+        "version": "1.45.2"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "opentelemetry-semantic-conventions",
+        "version": "0.66b2"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "ormsgpack",
+        "version": "1.12.2"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "packaging",
+        "version": "26.3"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "pathspec",
+        "version": "1.1.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "pluggy",
+        "version": "1.6.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "prometheus_client",
+        "version": "0.26.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "protobuf",
+        "version": "6.33.6"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "pycparser",
+        "version": "3.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "pydantic",
+        "version": "2.13.2"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "pydantic_core",
+        "version": "2.46.2"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "Pygments",
+        "version": "2.20.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "PyJWT",
+        "version": "2.15.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "pytest-asyncio",
+        "version": "1.5.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "pytest-mock",
+        "version": "3.17.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "pytest-watch",
+        "version": "4.2.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "python-dateutil",
+        "version": "2.9.0.post0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "python-dotenv",
+        "version": "1.2.4"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "python-multipart",
+        "version": "0.0.34"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "PyYAML",
+        "version": "6.0.3"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "referencing",
+        "version": "0.37.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "requests",
+        "version": "2.33.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "requests-toolbelt",
+        "version": "1.0.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "rpds-py",
+        "version": "2026.9.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "setuptools",
+        "version": "84.1.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "six",
+        "version": "1.17.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "sniffio",
+        "version": "1.3.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "sse-starlette",
+        "version": "3.3.4"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "starlette",
+        "version": "1.3.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "structlog",
+        "version": "25.5.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "tenacity",
+        "version": "9.1.4"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "truststore",
+        "version": "0.10.4"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "typing-inspection",
+        "version": "0.4.2"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "urllib3",
+        "version": "2.8.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "uuid_utils",
+        "version": "0.19.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "uvicorn",
+        "version": "0.44.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "uvloop",
+        "version": "0.22.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "watchdog",
+        "version": "6.0.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "watchfiles",
+        "version": "1.1.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "websockets",
+        "version": "15.0.1"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "xxhash",
+        "version": "3.6.0"
+      },
+      {
+        "editable": false,
+        "location": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages",
+        "name": "zstandard",
+        "version": "0.25.0"
+      }
+    ],
+    "product_modules": {},
+    "sys_path": [
+      "/home/astral/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python313.zip",
+      "/home/astral/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13",
+      "/home/astral/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/lib-dynload",
+      "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/env-langgraph-cli-candidate/lib/python3.13/site-packages"
+    ]
+  },
+  "project": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/stage-langgraph-cli-candidate/libs/cli",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/bin/python3.13",
+  "python_version": "Python 3.13.18",
+  "schema": "juncture-test-environment-v1",
+  "side": "candidate",
+  "source_revision": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "uv_command": [
+    "/usr/bin/uv",
+    "sync",
+    "--project",
+    "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp313/stage-langgraph-cli-candidate/libs/cli",
+    "--frozen",
+    "--no-default-groups",
+    "--group",
+    "test",
+    "--all-extras",
+    "--no-install-project",
+    "--no-install-workspace",
+    "--no-editable",
+    "--python",
+    "/home/astral/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/bin/python3.13",
+    "--no-install-package",
+    "langgraph",
+    "--no-install-package",
+    "langgraph-checkpoint",
+    "--no-install-package",
+    "langgraph-checkpoint-conformance",
+    "--no-install-package",
+    "langgraph-checkpoint-postgres",
+    "--no-install-package",
+    "langgraph-checkpoint-sqlite",
+    "--no-install-package",
+    "langgraph-cli",
+    "--no-install-package",
+    "langgraph-prebuilt",
+    "--no-install-package",
+    "langgraph-sdk"
+  ]
+}

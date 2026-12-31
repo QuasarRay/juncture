@@ -1,0 +1,24 @@
+{
+  "candidate_reference_match": true,
+  "errors": [],
+  "expected_side_runs": 8,
+  "external_network_attempts": 0,
+  "limitations": [
+    "The upstream test keeps its skip marker; this report records direct execution of its unchanged function body.",
+    "The in-process simulator parses the LangSmith multipart batch into the normalized JSON view expected by the pinned test helper.",
+    "This establishes local tracing payload semantics, not hosted LangSmith service behavior."
+  ],
+  "observed_side_runs": 8,
+  "python_versions": [
+    "3.11",
+    "3.12",
+    "3.13",
+    "3.14"
+  ],
+  "schema": "juncture-offline-nested-tracing-interpreter-matrix-v1",
+  "scope": "nested graph and traceable callback propagation, parent-child dotted order, parent IDs, and shared trace ID through a local LangSmith multipart simulator",
+  "status": "pass",
+  "test_tracing_interops_sha256": [
+    "4f9e754353eafae40cf18eead21d712e748cf692b892e4cb142911de5b0577ef"
+  ]
+}

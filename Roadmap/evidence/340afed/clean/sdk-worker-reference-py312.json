@@ -1,0 +1,23 @@
+{
+  "api_environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/sdk-api-env-reference",
+  "captured_at_unix": 1798584847.7459166,
+  "matrix_receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/sdk-integration-reference/MATRIX-sdk-py-reference-py312-integration-8b4b071ac53745b1a004c36e86c76064.json",
+  "native_loaded": false,
+  "processes": [
+    {
+      "command": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/sdk-api-env-reference/bin/python /home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/sdk-api-env-reference/bin/langgraph dev --config langgraph.json --no-browser --no-reload --server-log-level WARNING --port 2024",
+      "loaded_native_paths": [],
+      "parent_pid": 874031,
+      "pid": 874055
+    },
+    {
+      "command": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/sdk-api-env-reference/lib/python3.12/site-packages/langgraph_api_core_bin/bin/core-server -apply-db-schema -exit-on-stdin-close -address-file /tmp/langgraph-core-enya4ctt/address -sqlite-path .langgraph_api/core.sqlite",
+      "loaded_native_paths": [],
+      "parent_pid": 874055,
+      "pid": 874058
+    }
+  ],
+  "root_pid": 874055,
+  "schema": "juncture-sdk-api-process-snapshot-v1",
+  "side": "reference"
+}

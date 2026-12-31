@@ -1,0 +1,90 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/postgres-env-candidate",
+  "errors": [],
+  "expected_ids": 436,
+  "failed_files": [],
+  "files": [
+    {
+      "expected": 23,
+      "file": "tests/test_async.py",
+      "observed": 23,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-postgres/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_async.py-candidate-py312-9d210252e961417b82014a688add0f7c.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 106,
+      "file": "tests/test_async_store.py",
+      "observed": 106,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-postgres/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_async_store.py-candidate-py312-4af0b040bfc348e3808b564c5c8bdf2e.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 1,
+      "file": "tests/test_conformance_delta.py",
+      "observed": 1,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-postgres/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_conformance_delta.py-candidate-py312-f79c41c28b9b4ebf874a036434d39d9d.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 13,
+      "file": "tests/test_delta_pagination.py",
+      "observed": 13,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-postgres/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_delta_pagination.py-candidate-py312-44ac8b5c692a4d29823f8f3b6bb5d2a0.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 5,
+      "file": "tests/test_delta_plain_value_seed.py",
+      "observed": 5,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-postgres/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_delta_plain_value_seed.py-candidate-py312-c10fe84b28b64296ac7f2c5cd0026628.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 71,
+      "file": "tests/test_prune.py",
+      "observed": 71,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-postgres/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_prune.py-candidate-py312-40c57463767a4d549c72528fea3378b1.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 198,
+      "file": "tests/test_store.py",
+      "observed": 198,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-postgres/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_store.py-candidate-py312-bf215d82ee79417182ed959720a87666.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 19,
+      "file": "tests/test_sync.py",
+      "observed": 19,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-postgres/postgres16/candidate/artifacts/FILE-checkpoint-postgres-tests_test_sync.py-candidate-py312-428a925127d54a8d9b03769aca01cec5.json",
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-30T06:08:58.046418+00:00",
+  "lane": "unit",
+  "library": "checkpoint-postgres",
+  "missing_nodes": [],
+  "observed_nodes": 436,
+  "offline": true,
+  "passed_files": 8,
+  "python": "3.12",
+  "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-postgres/postgres16/candidate/artifacts/MATRIX-checkpoint-postgres-candidate-py312-unit-3abf4918ddd04a8e9630fe261ad4c539.json",
+  "requested_side": "candidate",
+  "schema": "juncture-pytest-matrix-run-v1",
+  "service_receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint-postgres/postgres16/candidate/service-containers.json",
+  "side": "candidate",
+  "started_at": "2026-12-30T06:00:36.341943+00:00",
+  "status": "pass",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

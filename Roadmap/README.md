@@ -2,7 +2,11 @@
 
 **Start with [the identity contract](IDENTITY.md) and [26.1](STEPS.md#26-repository-layout-and-pairing).** The goal is to make Juncture follow LangGraph’s exact repository layout, API design, names, packages and behavior while implementing the runtime in Rust. Passing the suite is one required check. Every missing or surplus path, public name, parameter, default, overload and behavior must also be accounted for.
 
-This roadmap provides **23,717 individually addressable prompts across 31 tracks**. Every earlier assignment keeps its ID. Reissue previously copied prompts from this revision. The instructions now retire conflicting Juncture conventions. Execution is underway; [the execution record](EXECUTION.md) lists verified results and open gates.
+This roadmap provides **23,718 individually addressable prompts across 31 tracks**. Every earlier assignment keeps its ID. Reissue previously copied prompts from this revision. The latest exact pair is `b1a8c846d20c8655d1f2179699ae696fc1a35362` with native source `79db50ea5c7ebdfa29f0e6bfe3f19ce567e5c9d1`. Its Python API/layout projection has zero static differences. Rust formatting, Clippy with warnings denied, and all 83 workspace tests pass. Its offline CPython 3.12 core matrix matches the pinned reference for all 6,028 IDs across 68 files: 6,024 passes and four upstream skips per side. The native projection still has 144 required paths missing plus one workspace-membership mismatch. Other current-pair interpreter/package/platform lanes, conformance, distributed-agent tests, and full native repository/API parity remain open. See the [latest pair evidence](evidence/b1a8c84/README.md), [core matrix](evidence/b1a8c84/offline-core-py312/README.md), and [execution record](EXECUTION.md).
+
+## Offline-first execution status
+
+The latest `b1a8c84` pair runs the full CPython 3.12 core test matrix offline on candidate and reference with exact results. Its Rust cache extension loads through the existing Python owner, and Clippy passes with warnings denied. Local API, PostgreSQL and Redis fixtures keep the matrix self-contained; the offline network guard records no blocked external requests. Core interpreter matrices for Python 3.11, 3.13 and 3.14, remaining package and workflow lanes, distributed-agent tests, independent extended Rust conformance, and identical native repository/API layout remain open. See the [latest pair evidence](evidence/b1a8c84/README.md), [core comparison](evidence/b1a8c84/offline-core-py312/comparison.json), [earlier package evidence](evidence/e96cf3c/package-py312/README.md), and [execution record](EXECUTION.md).
 
 | Reference | Revision |
 | --- | --- |
@@ -108,7 +112,7 @@ The pytest inventory includes the 34 local stream E2E items, 55 SDK integration 
 | R001–R008 | 8 | One isolated distribution check. |
 | B001–B061 and D001–D020 | 81 | One benchmark name or delta scenario. |
 | L001–L004 and E001–E011 | 15 | Supplemental latency checks and docstring example groups. |
-| **Total** | **23,717** | **Assignments, including engineering and verification work.** |
+| **Total** | **23,718** | **Assignments, including engineering and verification work.** |
 
 M01–M04 in the runbook are companion checks on the four always-skipped pytest IDs. The 33,516 selectable source points across P IDs include assertions, exception checks and call sites. Neither category inflates the prompt count. The local `libs/sdk-js` contains a relocation notice. The two actual Jest tests live under `libs/cli/js-examples`.
 

@@ -1,0 +1,54 @@
+{
+  "schema": "juncture-pytest-matrix-cross-version-v1",
+  "library": "checkpoint",
+  "lane": "unit",
+  "service": "redis7",
+  "source": "c336c8d",
+  "cells": [
+    {
+      "python": "3.11",
+      "status": "pass",
+      "expected_ids": 303,
+      "observed_nodes": 303,
+      "same_file_set": true,
+      "same_inventory_ids": true,
+      "same_terminal_outcomes": true,
+      "same_provenance": true,
+      "compare": "Roadmap/evidence/c336c8d/checkpoint-redis-unit-matrix-compare-cp311.json"
+    },
+    {
+      "python": "3.12",
+      "status": "pass",
+      "expected_ids": 303,
+      "observed_nodes": 303,
+      "same_file_set": true,
+      "same_inventory_ids": true,
+      "same_terminal_outcomes": true,
+      "same_provenance": true,
+      "compare": "Roadmap/evidence/c336c8d/checkpoint-redis-unit-matrix-compare-cp312.json"
+    },
+    {
+      "python": "3.13",
+      "status": "pass",
+      "expected_ids": 303,
+      "observed_nodes": 303,
+      "same_file_set": true,
+      "same_inventory_ids": true,
+      "same_terminal_outcomes": true,
+      "same_provenance": true,
+      "compare": "Roadmap/evidence/c336c8d/checkpoint-redis-unit-matrix-compare-cp313.json"
+    },
+    {
+      "python": "3.14",
+      "status": "pass",
+      "expected_ids": 303,
+      "observed_nodes": 303,
+      "same_file_set": true,
+      "same_inventory_ids": true,
+      "same_terminal_outcomes": true,
+      "same_provenance": true,
+      "compare": "Roadmap/evidence/c336c8d/checkpoint-redis-unit-matrix-compare-cp314.json"
+    }
+  ],
+  "status": "pass"
+}

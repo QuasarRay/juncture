@@ -1,0 +1,13 @@
+{
+  "candidate_commit": "9d6b60c82670455753227f1e2c83980354e9ccb8",
+  "candidate_tree": "46d4f84dfef7b15e21ba8e3d170d27bd92181aaf",
+  "library": "langgraph",
+  "native_artifact_sha256": "ddecd2a1234debef89979c4a9ab44fc916eab20e9ea284842f9b34f34de91e7b",
+  "native_commit": "56d34fe7ffe7892267fcf5a33b76190866859e8c",
+  "native_tree": "5f11df313535894e9bc1f03b1ffed69179cf7397",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+  "python_tag": "cp311-cp311-linux_x86_64",
+  "schema": "juncture-native-build-v1",
+  "wheel_path": "/home/astral/AI/.juncture-parity-work/roadmap-01_1/wheels/langgraph-1.3.6-cp311-cp311-linux_x86_64.whl",
+  "wheel_sha256": "887179ef4a0b52386ef6f5e722332809c1de047ba04ae39cd14efbc37d4f35c6"
+}

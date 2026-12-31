@@ -1,0 +1,29 @@
+{
+  "candidate_reference_match": true,
+  "errors": [],
+  "expected_side_runs": 8,
+  "limitations": [
+    "The direct test_type_checking.py check passes; test_stream_events_v3.py retains the same six upstream checker diagnostics on both sides and all four interpreters.",
+    "This is a manual type-check gate, not a pytest pass count."
+  ],
+  "observed_side_runs": 8,
+  "python_versions": [
+    "3.11",
+    "3.12",
+    "3.13",
+    "3.14"
+  ],
+  "schema": "juncture-offline-typecheck-interpreter-matrix-v1",
+  "status": "pass",
+  "test_file_sha256": {
+    "tests/test_stream_events_v3.py": [
+      "0ab03d94f19adaf2e1f3efe2cac43151ad3eb34a1b2391b8bbf83691e1b7412e"
+    ],
+    "tests/test_type_checking.py": [
+      "1b5dbc9b0388b0199a23808047a832f820ebc9e4f84c86dbe0f906f32dc401de"
+    ]
+  },
+  "upstream_stream_events_v3_diagnostics": [
+    "tests/test_stream_events_v3.py:75:40: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `StateT@StateGraph`\ntests/test_stream_events_v3.py:75:59: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `InputT@StateGraph`\ntests/test_stream_events_v3.py:75:72: error[invalid-type-arguments] Type `SimpleState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `OutputT@StateGraph`\ntests/test_stream_events_v3.py:92:5: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `StateT@StateGraph`\ntests/test_stream_events_v3.py:92:26: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `InputT@StateGraph`\ntests/test_stream_events_v3.py:92:41: error[invalid-type-arguments] Type `MessagesState` is not assignable to upper bound `TypedDictLikeV1 | TypedDictLikeV2 | DataclassLike | BaseModel` of type variable `OutputT@StateGraph`\nFound 6 diagnostics"
+  ]
+}

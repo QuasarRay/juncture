@@ -1,0 +1,23 @@
+{
+  "build_stderr": "Building wheel...\nSuccessfully built /home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/wheelhouse-candidate/langgraph-checkpoint-conformance/langgraph_checkpoint_conformance-0.0.3-py3-none-any.whl\n",
+  "build_stdout": "",
+  "command": [
+    "uv",
+    "build",
+    "--wheel",
+    "--offline",
+    "--python",
+    "/home/astral/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12",
+    "--out-dir",
+    "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/wheelhouse-candidate/langgraph-checkpoint-conformance",
+    "/tmp/juncture-conformance-wheel-56apuf1_/libs/checkpoint-conformance"
+  ],
+  "library": "langgraph-checkpoint-conformance",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12",
+  "revision": "5d2038c92b4f903aec87c228e7f16fd4f404d17b",
+  "schema": "juncture-source-wheel-v1",
+  "side": "candidate",
+  "tree": "9eb2b5c9f8b04fcf306d5913fd0139d24f38527c",
+  "wheel_path": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/wheels/langgraph_checkpoint_conformance-0.0.3-py3-none-any.whl",
+  "wheel_sha256": "3cf50ec2fd2fa964ca7754823f4b296195fbbf91dd72bcf91faeb9387c38c087"
+}

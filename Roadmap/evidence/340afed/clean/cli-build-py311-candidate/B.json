@@ -1,0 +1,10 @@
+{
+  "example": "B",
+  "project": "examples/graphs",
+  "tag": "juncture-ci-candidate-py311-b",
+  "exit_code": 0,
+  "expected_failure": false,
+  "accepted": true,
+  "status": "pass",
+  "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-candidate/B.log"
+}

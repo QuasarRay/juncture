@@ -1,0 +1,13 @@
+{
+  "artifact_path": "/home/astral/AI/.juncture-parity-work/langgraph-error-pair-43ff5-cp312.so",
+  "artifact_sha256": "72731a732a63311eb943c901708397f4922abdd5d7f252d9c15f50c3751499d8",
+  "candidate_commit": "43ff5adc97059e1cc21f85452c5505ce2ae7d5e5",
+  "candidate_tree": "28a99093add52e5c4a3138e6b1974af042ed1c59",
+  "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+  "library": "langgraph",
+  "native_commit": "8976b406edceb6cceacdb80e1162057d94623bc2",
+  "native_tree": "b48ca39a86ebaf76d7789ae79d818dc054d04071",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "schema": "juncture-native-build-v1"
+}

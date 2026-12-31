@@ -1,0 +1,12 @@
+{
+  "candidate": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/javascript-example-candidate/jest-unit-compatible.json",
+  "candidate_sha256": "407d36dcb7b6cb870cde44c20cfe84d8d50f4be0bf838ded9621dac8e6695b00",
+  "candidate_tests": 1,
+  "case_differences": [],
+  "reference": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/javascript-example-reference/jest-unit-compatible.json",
+  "reference_sha256": "34e14d15bee5aaef479cc97e1c1c6c4041a9c23cf857f2a6223cda52eb38dca2",
+  "reference_tests": 1,
+  "same_test_ids_and_outcomes": true,
+  "schema": "juncture-jest-example-comparison-v1",
+  "status": "pass"
+}

@@ -1,0 +1,229 @@
+{
+  "schema": "juncture-cli-build-matrix-compare-v1",
+  "pair": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "status": "pass",
+  "build_rows_expected": 22,
+  "build_rows_present": 22,
+  "build_rows_passed": 22,
+  "service_rows_pending": [
+    "W002",
+    "W004",
+    "W006",
+    "W008",
+    "W012",
+    "W014",
+    "W017",
+    "W019",
+    "W021",
+    "W023",
+    "W025",
+    "W027",
+    "W031",
+    "W033",
+    "W036",
+    "W038"
+  ],
+  "service_rows_pending_count": 16,
+  "candidate_cli_source": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/cli",
+  "results": {
+    "W001": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W001-cp311.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W003": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W003-cp311.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W005": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W005-cp311.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W007": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W007-cp311.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W009": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W009-cp311.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W010": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W010-cp311.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W011": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W011-cp311.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W013": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W013-cp311.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W015": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W015-cp311.json",
+      "image_present": false,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 1,
+      "expected_image": false
+    },
+    "W016": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W016-cp311.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W018": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W018-cp311.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W020": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W020-cp314.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W022": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W022-cp314.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W024": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W024-cp314.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W026": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W026-cp314.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W028": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W028-cp314.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W029": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W029-cp314.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W030": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W030-cp314.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W032": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W032-cp314.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W034": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W034-cp314.json",
+      "image_present": false,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 1,
+      "expected_image": false
+    },
+    "W035": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W035-cp314.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    },
+    "W037": {
+      "status": "pass",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W037-cp314.json",
+      "image_present": true,
+      "cli_origin_verified": true,
+      "candidate_executable_verified": true,
+      "expected_exit": 0,
+      "expected_image": true
+    }
+  },
+  "failures": []
+}

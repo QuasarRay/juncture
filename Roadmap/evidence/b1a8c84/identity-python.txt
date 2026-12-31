@@ -1,0 +1,5 @@
+
+[stderr]
+Compared commit b1a8c846d20c8655d1f2179699ae696fc1a35362. 0 static differences. Build, Rust, runtime and provenance checks still required.
+
+exit_code=0

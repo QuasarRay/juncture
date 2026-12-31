@@ -1,0 +1,236 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311",
+  "errors": [
+    "files did not pass: ['tests/integration/test_assistants.py', 'tests/integration/test_cancel.py', 'tests/integration/test_concurrent.py', 'tests/integration/test_crons.py', 'tests/integration/test_extensions.py', 'tests/integration/test_factory_graph.py', 'tests/integration/test_helpers.py', 'tests/integration/test_lifecycle.py', 'tests/integration/test_messages.py', 'tests/integration/test_reconnect.py', 'tests/integration/test_remote_graph_v3.py', 'tests/integration/test_runs.py', 'tests/integration/test_store.py', 'tests/integration/test_subgraphs.py', 'tests/integration/test_threads_crud.py', 'tests/integration/test_tools.py', 'tests/integration/test_update_state.py', 'tests/integration/test_values.py', 'tests/integration/test_websocket.py']",
+    "missing expected nodes: ['tests/integration/test_assistants.py::test_assistants_crud_async', 'tests/integration/test_assistants.py::test_assistants_crud_sync', 'tests/integration/test_assistants.py::test_assistants_graph_introspection_async', 'tests/integration/test_assistants.py::test_assistants_graph_introspection_sync', 'tests/integration/test_cancel.py::test_cancel_async', 'tests/integration/test_cancel.py::test_cancel_sync', 'tests/integration/test_concurrent.py::test_concurrent_streams_async', 'tests/integration/test_concurrent.py::test_concurrent_streams_sync', 'tests/integration/test_crons.py::test_crons_create_search_delete_async', 'tests/integration/test_crons.py::test_crons_create_search_delete_sync', 'tests/integration/test_extensions.py::test_extensions_async', 'tests/integration/test_extensions.py::test_extensions_sync', 'tests/integration/test_factory_graph.py::test_factory_graph_executes_async', 'tests/integration/test_factory_graph.py::test_factory_graph_executes_sync', 'tests/integration/test_helpers.py::test_get_tree_and_extensions_cache_async', 'tests/integration/test_helpers.py::test_get_tree_and_extensions_cache_sync', 'tests/integration/test_lifecycle.py::test_lifecycle_async', 'tests/integration/test_lifecycle.py::test_lifecycle_sync', 'tests/integration/test_messages.py::test_messages_async', 'tests/integration/test_messages.py::test_messages_sync', 'tests/integration/test_reconnect.py::test_close_mid_iteration_async', 'tests/integration/test_reconnect.py::test_close_mid_iteration_sync', 'tests/integration/test_remote_graph_v3.py::test_abort_mid_run_cancels_server_side', 'tests/integration/test_remote_graph_v3.py::test_async_happy_path_yields_output', 'tests/integration/test_remote_graph_v3.py::test_async_interrupt_path_surfaces_interrupts', 'tests/integration/test_remote_graph_v3.py::test_async_resume_after_interrupt', 'tests/integration/test_remote_graph_v3.py::test_sync_happy_path_yields_output', 'tests/integration/test_runs.py::test_runs_create_get_list_async', 'tests/integration/test_runs.py::test_runs_create_get_list_sync', 'tests/integration/test_runs.py::test_runs_wait_async', 'tests/integration/test_runs.py::test_runs_wait_sync', 'tests/integration/test_store.py::test_store_put_get_delete_async', 'tests/integration/test_store.py::test_store_put_get_delete_sync', 'tests/integration/test_store.py::test_store_search_and_list_namespaces_async', 'tests/integration/test_store.py::test_store_search_and_list_namespaces_sync', 'tests/integration/test_subgraphs.py::test_subgraphs_agent_async', 'tests/integration/test_subgraphs.py::test_subgraphs_agent_sync', 'tests/integration/test_subgraphs.py::test_subgraphs_deep_agent_async', 'tests/integration/test_subgraphs.py::test_subgraphs_deep_agent_sync', 'tests/integration/test_threads_crud.py::test_threads_copy_async', 'tests/integration/test_threads_crud.py::test_threads_copy_sync', 'tests/integration/test_threads_crud.py::test_threads_create_get_delete_async', 'tests/integration/test_threads_crud.py::test_threads_create_get_delete_sync', 'tests/integration/test_threads_crud.py::test_threads_history_after_run_async', 'tests/integration/test_threads_crud.py::test_threads_history_after_run_sync', 'tests/integration/test_threads_crud.py::test_threads_search_async', 'tests/integration/test_threads_crud.py::test_threads_search_sync', 'tests/integration/test_tools.py::test_tools_async', 'tests/integration/test_tools.py::test_tools_sync', 'tests/integration/test_update_state.py::test_update_state_async', 'tests/integration/test_update_state.py::test_update_state_sync', 'tests/integration/test_values.py::test_values_async', 'tests/integration/test_values.py::test_values_sync', 'tests/integration/test_websocket.py::test_websocket_async', 'tests/integration/test_websocket.py::test_websocket_sync']"
+  ],
+  "expected_ids": 55,
+  "failed_files": [
+    "tests/integration/test_assistants.py",
+    "tests/integration/test_cancel.py",
+    "tests/integration/test_concurrent.py",
+    "tests/integration/test_crons.py",
+    "tests/integration/test_extensions.py",
+    "tests/integration/test_factory_graph.py",
+    "tests/integration/test_helpers.py",
+    "tests/integration/test_lifecycle.py",
+    "tests/integration/test_messages.py",
+    "tests/integration/test_reconnect.py",
+    "tests/integration/test_remote_graph_v3.py",
+    "tests/integration/test_runs.py",
+    "tests/integration/test_store.py",
+    "tests/integration/test_subgraphs.py",
+    "tests/integration/test_threads_crud.py",
+    "tests/integration/test_tools.py",
+    "tests/integration/test_update_state.py",
+    "tests/integration/test_values.py",
+    "tests/integration/test_websocket.py"
+  ],
+  "files": [
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 4,
+      "file": "tests/integration/test_assistants.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_cancel.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_concurrent.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_crons.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_extensions.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_factory_graph.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_helpers.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_lifecycle.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_messages.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_reconnect.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 5,
+      "file": "tests/integration/test_remote_graph_v3.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 4,
+      "file": "tests/integration/test_runs.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 4,
+      "file": "tests/integration/test_store.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 4,
+      "file": "tests/integration/test_subgraphs.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 8,
+      "file": "tests/integration/test_threads_crud.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_tools.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_update_state.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_values.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/astral/.cache/juncture-test-envs/roadmap-00_8-sdk-candidate-cp311'",
+      "expected": 2,
+      "file": "tests/integration/test_websocket.py",
+      "observed": 0,
+      "status": "fail"
+    }
+  ],
+  "finished_at": "2026-12-29T04:20:03.968318+00:00",
+  "lane": "integration",
+  "library": "sdk-py",
+  "missing_nodes": [
+    "tests/integration/test_assistants.py::test_assistants_crud_async",
+    "tests/integration/test_assistants.py::test_assistants_crud_sync",
+    "tests/integration/test_assistants.py::test_assistants_graph_introspection_async",
+    "tests/integration/test_assistants.py::test_assistants_graph_introspection_sync",
+    "tests/integration/test_cancel.py::test_cancel_async",
+    "tests/integration/test_cancel.py::test_cancel_sync",
+    "tests/integration/test_concurrent.py::test_concurrent_streams_async",
+    "tests/integration/test_concurrent.py::test_concurrent_streams_sync",
+    "tests/integration/test_crons.py::test_crons_create_search_delete_async",
+    "tests/integration/test_crons.py::test_crons_create_search_delete_sync",
+    "tests/integration/test_extensions.py::test_extensions_async",
+    "tests/integration/test_extensions.py::test_extensions_sync",
+    "tests/integration/test_factory_graph.py::test_factory_graph_executes_async",
+    "tests/integration/test_factory_graph.py::test_factory_graph_executes_sync",
+    "tests/integration/test_helpers.py::test_get_tree_and_extensions_cache_async",
+    "tests/integration/test_helpers.py::test_get_tree_and_extensions_cache_sync",
+    "tests/integration/test_lifecycle.py::test_lifecycle_async",
+    "tests/integration/test_lifecycle.py::test_lifecycle_sync",
+    "tests/integration/test_messages.py::test_messages_async",
+    "tests/integration/test_messages.py::test_messages_sync",
+    "tests/integration/test_reconnect.py::test_close_mid_iteration_async",
+    "tests/integration/test_reconnect.py::test_close_mid_iteration_sync",
+    "tests/integration/test_remote_graph_v3.py::test_abort_mid_run_cancels_server_side",
+    "tests/integration/test_remote_graph_v3.py::test_async_happy_path_yields_output",
+    "tests/integration/test_remote_graph_v3.py::test_async_interrupt_path_surfaces_interrupts",
+    "tests/integration/test_remote_graph_v3.py::test_async_resume_after_interrupt",
+    "tests/integration/test_remote_graph_v3.py::test_sync_happy_path_yields_output",
+    "tests/integration/test_runs.py::test_runs_create_get_list_async",
+    "tests/integration/test_runs.py::test_runs_create_get_list_sync",
+    "tests/integration/test_runs.py::test_runs_wait_async",
+    "tests/integration/test_runs.py::test_runs_wait_sync",
+    "tests/integration/test_store.py::test_store_put_get_delete_async",
+    "tests/integration/test_store.py::test_store_put_get_delete_sync",
+    "tests/integration/test_store.py::test_store_search_and_list_namespaces_async",
+    "tests/integration/test_store.py::test_store_search_and_list_namespaces_sync",
+    "tests/integration/test_subgraphs.py::test_subgraphs_agent_async",
+    "tests/integration/test_subgraphs.py::test_subgraphs_agent_sync",
+    "tests/integration/test_subgraphs.py::test_subgraphs_deep_agent_async",
+    "tests/integration/test_subgraphs.py::test_subgraphs_deep_agent_sync",
+    "tests/integration/test_threads_crud.py::test_threads_copy_async",
+    "tests/integration/test_threads_crud.py::test_threads_copy_sync",
+    "tests/integration/test_threads_crud.py::test_threads_create_get_delete_async",
+    "tests/integration/test_threads_crud.py::test_threads_create_get_delete_sync",
+    "tests/integration/test_threads_crud.py::test_threads_history_after_run_async",
+    "tests/integration/test_threads_crud.py::test_threads_history_after_run_sync",
+    "tests/integration/test_threads_crud.py::test_threads_search_async",
+    "tests/integration/test_threads_crud.py::test_threads_search_sync",
+    "tests/integration/test_tools.py::test_tools_async",
+    "tests/integration/test_tools.py::test_tools_sync",
+    "tests/integration/test_update_state.py::test_update_state_async",
+    "tests/integration/test_update_state.py::test_update_state_sync",
+    "tests/integration/test_values.py::test_values_async",
+    "tests/integration/test_values.py::test_values_sync",
+    "tests/integration/test_websocket.py::test_websocket_async",
+    "tests/integration/test_websocket.py::test_websocket_sync"
+  ],
+  "observed_nodes": 0,
+  "passed_files": 0,
+  "python": "3.11",
+  "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/MATRIX-sdk-py-candidate-py311-integration-dff38781f47e42ce908e1719e5408418.json",
+  "requested_side": "candidate",
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "candidate",
+  "started_at": "2026-12-29T04:20:03.727213+00:00",
+  "status": "fail",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

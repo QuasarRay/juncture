@@ -1,0 +1,140 @@
+{
+  "schema": "juncture-clean-exact-comparison-v1",
+  "python_full_version": "3.12.16",
+  "pair_commit": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "candidate_source": "7a62e2483574c51133cebdad4c5762c3e5e735ca",
+  "native_source": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+  "reference_source": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "selected_ids": 6,
+  "candidate_passes": 6,
+  "reference_passes": 6,
+  "outcome_mismatches": 0,
+  "results": [
+    {
+      "id": "P4763",
+      "nodeid": "tests/test_pregel.py::test_request_drain_allows_inflight_call_scheduling[memory]",
+      "candidate": {
+        "status": "pass",
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_request_drain_allows_inflight_call_scheduling[memory]",
+        "receipt": "P4763-candidate-py312-be9ac9564e314474adfd3c4ea157b3f2.json",
+        "events": "P4763-candidate-py312-be9ac9564e314474adfd3c4ea157b3f2.jsonl",
+        "log": "P4763-candidate-py312-be9ac9564e314474adfd3c4ea157b3f2.log"
+      },
+      "reference": {
+        "status": "pass",
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_request_drain_allows_inflight_call_scheduling[memory]",
+        "receipt": "P4763-reference-py312-504b08b70b3541d49ede71f615500778.json",
+        "events": "P4763-reference-py312-504b08b70b3541d49ede71f615500778.jsonl",
+        "log": "P4763-reference-py312-504b08b70b3541d49ede71f615500778.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P4764",
+      "nodeid": "tests/test_pregel.py::test_request_drain_allows_inflight_call_scheduling[memory_migrate_sends]",
+      "candidate": {
+        "status": "pass",
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_request_drain_allows_inflight_call_scheduling[memory_migrate_sends]",
+        "receipt": "P4764-candidate-py312-64c29ac621f44cca97fbcfad9329984b.json",
+        "events": "P4764-candidate-py312-64c29ac621f44cca97fbcfad9329984b.jsonl",
+        "log": "P4764-candidate-py312-64c29ac621f44cca97fbcfad9329984b.log"
+      },
+      "reference": {
+        "status": "pass",
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_request_drain_allows_inflight_call_scheduling[memory_migrate_sends]",
+        "receipt": "P4764-reference-py312-581ff0c0573e4127bc52ad3f9579f18d.json",
+        "events": "P4764-reference-py312-581ff0c0573e4127bc52ad3f9579f18d.jsonl",
+        "log": "P4764-reference-py312-581ff0c0573e4127bc52ad3f9579f18d.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P4768",
+      "nodeid": "tests/test_pregel.py::test_request_drain_allows_inflight_call_scheduling[sqlite]",
+      "candidate": {
+        "status": "pass",
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_request_drain_allows_inflight_call_scheduling[sqlite]",
+        "receipt": "P4768-candidate-py312-3e520014a25a4d61bd4fc6d3c742c47e.json",
+        "events": "P4768-candidate-py312-3e520014a25a4d61bd4fc6d3c742c47e.jsonl",
+        "log": "P4768-candidate-py312-3e520014a25a4d61bd4fc6d3c742c47e.log"
+      },
+      "reference": {
+        "status": "pass",
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_request_drain_allows_inflight_call_scheduling[sqlite]",
+        "receipt": "P4768-reference-py312-f3e5fd6d2c224d0d8a8f19833199b7a6.json",
+        "events": "P4768-reference-py312-f3e5fd6d2c224d0d8a8f19833199b7a6.jsonl",
+        "log": "P4768-reference-py312-f3e5fd6d2c224d0d8a8f19833199b7a6.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P4769",
+      "nodeid": "tests/test_pregel.py::test_request_drain_allows_inflight_call_scheduling[sqlite_aes]",
+      "candidate": {
+        "status": "pass",
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_request_drain_allows_inflight_call_scheduling[sqlite_aes]",
+        "receipt": "P4769-candidate-py312-eb42ca9f23f2434da64f2153dbea1267.json",
+        "events": "P4769-candidate-py312-eb42ca9f23f2434da64f2153dbea1267.jsonl",
+        "log": "P4769-candidate-py312-eb42ca9f23f2434da64f2153dbea1267.log"
+      },
+      "reference": {
+        "status": "pass",
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel.py::test_request_drain_allows_inflight_call_scheduling[sqlite_aes]",
+        "receipt": "P4769-reference-py312-db5ae7b6dbcb4b49b62eefa1a730711d.json",
+        "events": "P4769-reference-py312-db5ae7b6dbcb4b49b62eefa1a730711d.jsonl",
+        "log": "P4769-reference-py312-db5ae7b6dbcb4b49b62eefa1a730711d.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P5549",
+      "nodeid": "tests/test_pregel_async.py::test_request_drain_allows_inflight_acall_scheduling[memory]",
+      "candidate": {
+        "status": "pass",
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel_async.py::test_request_drain_allows_inflight_acall_scheduling[memory]",
+        "receipt": "P5549-candidate-py312-c146b0baba4a42c98179e85e95aad9f3.json",
+        "events": "P5549-candidate-py312-c146b0baba4a42c98179e85e95aad9f3.jsonl",
+        "log": "P5549-candidate-py312-c146b0baba4a42c98179e85e95aad9f3.log"
+      },
+      "reference": {
+        "status": "pass",
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel_async.py::test_request_drain_allows_inflight_acall_scheduling[memory]",
+        "receipt": "P5549-reference-py312-8c39882918064a429c694da753911f4b.json",
+        "events": "P5549-reference-py312-8c39882918064a429c694da753911f4b.jsonl",
+        "log": "P5549-reference-py312-8c39882918064a429c694da753911f4b.log"
+      },
+      "outcome_match": true
+    },
+    {
+      "id": "P5553",
+      "nodeid": "tests/test_pregel_async.py::test_request_drain_allows_inflight_acall_scheduling[sqlite_aio]",
+      "candidate": {
+        "status": "pass",
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel_async.py::test_request_drain_allows_inflight_acall_scheduling[sqlite_aio]",
+        "receipt": "P5553-candidate-py312-84dcef5dfb504d4289a5a4cfd169bc64.json",
+        "events": "P5553-candidate-py312-84dcef5dfb504d4289a5a4cfd169bc64.jsonl",
+        "log": "P5553-candidate-py312-84dcef5dfb504d4289a5a4cfd169bc64.log"
+      },
+      "reference": {
+        "status": "pass",
+        "terminal_status": "passed",
+        "nodeid": "tests/test_pregel_async.py::test_request_drain_allows_inflight_acall_scheduling[sqlite_aio]",
+        "receipt": "P5553-reference-py312-11a3bfa6b5514274a4bea94a05187069.json",
+        "events": "P5553-reference-py312-11a3bfa6b5514274a4bea94a05187069.jsonl",
+        "log": "P5553-reference-py312-11a3bfa6b5514274a4bea94a05187069.log"
+      },
+      "outcome_match": true
+    }
+  ]
+}

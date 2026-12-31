@@ -1,0 +1,98 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-postgres-candidate-exact-cp314",
+  "errors": [
+    "files did not pass: ['tests/test_async_store.py', 'tests/test_conformance_delta.py', 'tests/test_delta_pagination.py', 'tests/test_delta_plain_value_seed.py', 'tests/test_prune.py', 'tests/test_store.py', 'tests/test_sync.py']"
+  ],
+  "expected_ids": 436,
+  "failed_files": [
+    "tests/test_async_store.py",
+    "tests/test_conformance_delta.py",
+    "tests/test_delta_pagination.py",
+    "tests/test_delta_plain_value_seed.py",
+    "tests/test_prune.py",
+    "tests/test_store.py",
+    "tests/test_sync.py"
+  ],
+  "files": [
+    {
+      "expected": 23,
+      "file": "tests/test_async.py",
+      "observed": 23,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/current-matrix-artifacts/FILE-checkpoint-postgres-tests_test_async.py-candidate-py314-590b4c39b0df4bafaa02818c067cac2c.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 106,
+      "file": "tests/test_async_store.py",
+      "observed": 106,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/current-matrix-artifacts/FILE-checkpoint-postgres-tests_test_async_store.py-candidate-py314-cbde832bf14b44ad8874289d84024722.json",
+      "skipped": 0,
+      "status": "fail"
+    },
+    {
+      "expected": 1,
+      "file": "tests/test_conformance_delta.py",
+      "observed": 1,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/current-matrix-artifacts/FILE-checkpoint-postgres-tests_test_conformance_delta.py-candidate-py314-e2cf97e08cf740208cc0efe01abe7aa3.json",
+      "skipped": 0,
+      "status": "fail"
+    },
+    {
+      "expected": 13,
+      "file": "tests/test_delta_pagination.py",
+      "observed": 13,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/current-matrix-artifacts/FILE-checkpoint-postgres-tests_test_delta_pagination.py-candidate-py314-b75f32248c634bf7893fdcb00b80c532.json",
+      "skipped": 0,
+      "status": "fail"
+    },
+    {
+      "expected": 5,
+      "file": "tests/test_delta_plain_value_seed.py",
+      "observed": 5,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/current-matrix-artifacts/FILE-checkpoint-postgres-tests_test_delta_plain_value_seed.py-candidate-py314-a76885772c6f40ea9e34d841f0e99b1a.json",
+      "skipped": 0,
+      "status": "fail"
+    },
+    {
+      "expected": 71,
+      "file": "tests/test_prune.py",
+      "observed": 71,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/current-matrix-artifacts/FILE-checkpoint-postgres-tests_test_prune.py-candidate-py314-8f923c0e5d9a48e084c93552d0e1af72.json",
+      "skipped": 0,
+      "status": "fail"
+    },
+    {
+      "expected": 198,
+      "file": "tests/test_store.py",
+      "observed": 198,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/current-matrix-artifacts/FILE-checkpoint-postgres-tests_test_store.py-candidate-py314-063502b992044a7abf5ad7f4565639d4.json",
+      "skipped": 0,
+      "status": "fail"
+    },
+    {
+      "expected": 19,
+      "file": "tests/test_sync.py",
+      "observed": 19,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/current-matrix-artifacts/FILE-checkpoint-postgres-tests_test_sync.py-candidate-py314-d0a1faf0c84746339966f718a2c4ac65.json",
+      "skipped": 0,
+      "status": "fail"
+    }
+  ],
+  "finished_at": "2026-12-29T15:10:39.365066+00:00",
+  "lane": "unit",
+  "library": "checkpoint-postgres",
+  "missing_nodes": [],
+  "observed_nodes": 436,
+  "passed_files": 1,
+  "python": "3.14",
+  "receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/current-matrix-artifacts/MATRIX-checkpoint-postgres-candidate-py314-unit-b888d790d4064d2fa9c4360e65d13c4b.json",
+  "requested_side": "candidate",
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "candidate",
+  "started_at": "2026-12-29T15:09:53.088173+00:00",
+  "status": "fail",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

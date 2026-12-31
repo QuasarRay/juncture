@@ -1,0 +1,13 @@
+{
+  "artifact_path": "Roadmap/evidence/6abe0a2/native-cp314.so",
+  "artifact_sha256": "89455bcb04d7b25b8408004f0604b1b337dc9118e1dbbded0b60887952830edb",
+  "candidate_commit": "6abe0a2e47e557660c2be1113fd9a2c7f61e7ec2",
+  "candidate_tree": "84700388d6de40b7d0692108516ca5cb4c49c568",
+  "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+  "library": "langgraph",
+  "native_commit": "2827438c57b99e2787955d5ccf9e0225408239b4",
+  "native_tree": "7d06b9fefc1b1a07169a7e2d7e4f339b68a35e55",
+  "python": "/usr/bin/python3.14",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "schema": "juncture-native-build-v1"
+}

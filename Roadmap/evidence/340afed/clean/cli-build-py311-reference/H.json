@@ -1,0 +1,10 @@
+{
+  "example": "H",
+  "project": "examples/graph_prerelease_reqs",
+  "tag": "juncture-ci-reference-py311-h",
+  "exit_code": 0,
+  "expected_failure": false,
+  "accepted": true,
+  "status": "pass",
+  "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/cli-build-py311-reference/H.log"
+}

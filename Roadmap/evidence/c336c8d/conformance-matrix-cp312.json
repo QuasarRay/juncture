@@ -1,0 +1,46 @@
+{
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "postgres_versions": [
+    15,
+    16
+  ],
+  "profile": "product",
+  "python": "3.12.16",
+  "rows": [
+    {
+      "backend": "memory",
+      "callback_count": 120,
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/conformance-memory-compare-cp312.json",
+      "expected_callbacks": 120,
+      "pass": true,
+      "sha256": "f44c0770adc8972eaf51fa579ba8152055a25e208e2c1513538646a1b8d97125"
+    },
+    {
+      "backend": "sqlite",
+      "callback_count": 69,
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/conformance-sqlite-compare-cp312.json",
+      "expected_callbacks": 69,
+      "pass": true,
+      "sha256": "65c87dd02d760b23885a8f56f36edecf2506c880b19f8aacf2593d22ebf7ffcc"
+    },
+    {
+      "backend": "postgres15",
+      "callback_count": 77,
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/conformance-postgres15-compare-cp312.json",
+      "expected_callbacks": 77,
+      "pass": true,
+      "sha256": "d0af78f950b4ff3fd1fe5a3db77aa94d203d83ac1dd445465eef8ce85392eca0"
+    },
+    {
+      "backend": "postgres16",
+      "callback_count": 77,
+      "comparison": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/conformance-postgres16-compare-cp312.json",
+      "expected_callbacks": 77,
+      "pass": true,
+      "sha256": "3021decca49ffc896d6abfa9d869f4c09ab6e39fb3bde269cf56ed1e828fc475"
+    }
+  ],
+  "schema": "juncture-checkpoint-conformance-matrix-v1",
+  "status": "pass",
+  "total_callbacks": 343
+}

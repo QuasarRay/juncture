@@ -1,0 +1,12 @@
+{
+  "errors": [],
+  "expected": 1,
+  "lane": "unit",
+  "observed": 1,
+  "passed": 1,
+  "python": "3.11",
+  "schema": "juncture-reconciliation-v1",
+  "skipped": 0,
+  "status": "pass",
+  "unique_observed": 1
+}

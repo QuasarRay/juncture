@@ -20,6 +20,12 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+CONTROL_ROOT = Path(__file__).resolve().parents[1]
+if str(CONTROL_ROOT) not in sys.path:
+    sys.path.insert(0, str(CONTROL_ROOT))
+offline_guard = importlib.import_module("parity.offline")
+offline_guard._install_socket_guard()
+
 CAPABILITIES = (
     "put",
     "put_writes",
@@ -308,6 +314,17 @@ async def run_extended_case(
             "module_origins": module_origins(root, backend),
             "backend_metadata": await backend_metadata(backend),
         }
+    except AssertionError as error:
+        return {
+            "case": f"{capability}::{name}",
+            "outcome": "assertion_failed",
+            "exception_type": type(error).__name__,
+            "exception_message": str(error),
+            "extended_profile_passed": False,
+            "note": "product baseline failure; isolated extended fixture is not installed",
+            "module_origins": module_origins(root, backend),
+            "backend_metadata": await backend_metadata(backend),
+        }
     result["outcome"] = "passed"
     result["extended_profile_passed"] = False
     result["note"] = "product probe only; isolated extended fixture is not installed"
@@ -412,6 +429,10 @@ def main(argv: list[str] | None = None) -> int:
             "version": sys.version.split()[0],
         }
         output.update(result)
+        output["offline_network"] = {
+            "blocked_attempts": list(offline_guard._REPORT["blocked_attempts"]),
+            "simulated_requests": list(offline_guard._REPORT["simulated_requests"]),
+        }
     except (
         ImportError,
         OSError,
@@ -444,6 +465,8 @@ def main(argv: list[str] | None = None) -> int:
                 sort_keys=True,
             )
         )
+    if output["offline_network"]["blocked_attempts"]:
+        return 2
     if output.get("extended_profile_passed") is False:
         return 1
     report = output.get("report")

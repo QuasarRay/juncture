@@ -1,0 +1,17 @@
+Pair: c336c8dbd3008e124ef0ccc0fe93d92fce177b7e
+Candidate source: 1c9b9b4 (Use native task status reader when available)
+Native source: 7f2770e5d7fd2c65d75ef390d4b9d82444e27a83
+
+Commands run from the isolated native worktree:
+  cargo fmt --all -- --check
+  cargo test --locked -p langgraph -- --test-threads=1
+  cargo clippy --locked -p langgraph -- -D warnings
+
+Results:
+  Formatting: passed
+  Locked Rust crate suite: 53 passed, 0 failed
+  Clippy with warnings denied: passed
+
+The single-threaded test run avoids an existing shared-interpreter race among
+parallel PyO3 module-registration tests. A default parallel run can fail the
+deprecated type-alias warning-category identity test; the serial run passes.

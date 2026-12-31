@@ -1,0 +1,9 @@
+{
+  "side": "candidate",
+  "python": "3.11",
+  "example": "A",
+  "image": "juncture-parity-candidate-py311-a",
+  "compose": "2.27.0",
+  "exit_code": 1,
+  "status": "fail"
+}

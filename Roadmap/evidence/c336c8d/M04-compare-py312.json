@@ -1,0 +1,19 @@
+{
+  "schema": "juncture-manual-benchmark-compare-v1",
+  "pair": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "python": "3.12.16",
+  "postgres_image": "postgres:16",
+  "status": "complete",
+  "expected_ids": 20,
+  "candidate_ids": 20,
+  "reference_ids": 20,
+  "candidate_duplicates": 0,
+  "reference_duplicates": 0,
+  "missing_candidate": [],
+  "missing_reference": [],
+  "extra_candidate": [],
+  "extra_reference": [],
+  "scenario_keys_match": true,
+  "candidate": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/M04-candidate-py312.json",
+  "reference": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/M04-reference-py312.json"
+}

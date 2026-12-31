@@ -1,0 +1,24 @@
+{
+  "blocked_attempts": [
+    {
+      "host": "b'test'",
+      "operation": "DNS lookup",
+      "pid": 14018
+    },
+    {
+      "host": "b'test'",
+      "operation": "DNS lookup",
+      "pid": 14018
+    },
+    {
+      "host": "b'test'",
+      "operation": "DNS lookup",
+      "pid": 14018
+    }
+  ],
+  "guard": "loopback-only Python sockets; child Python and package tools offline",
+  "schema": "juncture-offline-network-v1",
+  "simulated_requests": [],
+  "simulator": "pinned LangGraph template URL HEAD responses",
+  "status": "fail"
+}

@@ -1,0 +1,22 @@
+{
+  "build_stderr": "Building wheel...\nSuccessfully built /home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/wheelhouse/langgraph-sdk/langgraph_sdk-0.4.17-py3-none-any.whl\n",
+  "build_stdout": "",
+  "candidate_commit": "5d2038c92b4f903aec87c228e7f16fd4f404d17b",
+  "candidate_tree": "9eb2b5c9f8b04fcf306d5913fd0139d24f38527c",
+  "command": [
+    "uv",
+    "build",
+    "--wheel",
+    "--offline",
+    "--python",
+    "/home/astral/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12",
+    "--out-dir",
+    "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/wheelhouse/langgraph-sdk",
+    "/tmp/juncture-package-wheel-spx7lxsj/libs/sdk-py"
+  ],
+  "library": "langgraph-sdk",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12",
+  "schema": "juncture-source-wheel-v1",
+  "wheel_path": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/wheels/langgraph_sdk-0.4.17-py3-none-any.whl",
+  "wheel_sha256": "e73b9e9bc5724fd721a39cfe7e4cb8f2d9660595e2c6eb59bb878d271e725561"
+}

@@ -1,0 +1,341 @@
+import operator
+import sys
+
+import pytest
+
+from langgraph._internal._typing import MISSING
+from langgraph.channels.ephemeral_value import EphemeralValue
+from langgraph.channels.last_value import LastValue, LastValueAfterFinish
+from langgraph.channels.binop import BinaryOperatorAggregate
+from langgraph.channels.any_value import AnyValue
+from langgraph.channels.delta import DeltaChannel
+from langgraph.channels.named_barrier_value import (
+    NamedBarrierValue,
+    NamedBarrierValueAfterFinish,
+)
+from langgraph.channels.topic import Topic
+from langgraph.channels.untracked_value import UntrackedValue
+from langgraph.errors import EmptyChannelError, InvalidUpdateError
+from langgraph.types import Overwrite
+
+
+_NATIVE_CALLS: list[str] = []
+
+
+def _profile_native_calls(frame, event, argument):
+    if event == "c_call" and getattr(argument, "__module__", None) == "_langgraph_native":
+        _NATIVE_CALLS.append(argument.__name__)
+
+
+sys.setprofile(_profile_native_calls)
+
+
+def native_count():
+    return len(_NATIVE_CALLS)
+
+
+def test_upstream_last_value_contract_runs_through_native():
+    channel = LastValue(int, "numbers").from_checkpoint(MISSING)
+    before = native_count()
+
+    assert channel.update([]) is False
+    assert native_count() == before + 1
+    with pytest.raises(EmptyChannelError):
+        channel.get()
+    assert native_count() == before + 2
+
+    values = [3]
+    assert channel.update(values) is True
+    assert native_count() == before + 3
+    assert channel.get() == 3
+    assert native_count() == before + 4
+
+    previous = channel.value
+    with pytest.raises(InvalidUpdateError):
+        channel.update([5, 6])
+    assert channel.value is previous
+    assert native_count() == before + 5
+
+    assert channel.update([4]) is True
+    assert channel.checkpoint() == 4
+    resumed = LastValue(int, "numbers").from_checkpoint(channel.checkpoint())
+    assert resumed.get() == 4
+    assert native_count() == before + 7
+
+
+
+def test_last_value_after_finish_contract_runs_through_native():
+    channel = LastValueAfterFinish(int, "numbers").from_checkpoint(MISSING)
+    before = native_count()
+
+    assert channel.update([]) is False
+    assert native_count() == before + 1
+    assert channel.is_available() is False
+    with pytest.raises(EmptyChannelError):
+        channel.get()
+
+    assert channel.update([11]) is True
+    assert channel.is_available() is False
+    with pytest.raises(EmptyChannelError):
+        channel.get()
+
+    assert channel.finish() is True
+    assert channel.is_available() is True
+    assert channel.get() == 11
+    checkpoint = channel.checkpoint()
+    assert checkpoint == (11, True)
+
+    resumed = LastValueAfterFinish(int, "numbers").from_checkpoint(checkpoint)
+    assert resumed.get() == 11
+    assert resumed.finish() is False
+    assert channel.consume() is True
+    assert channel.consume() is False
+    assert channel.is_available() is False
+    assert native_count() == before + 15
+
+
+def test_ephemeral_value_contract_runs_through_native():
+    channel = EphemeralValue(int, guard=True)
+    channel.key = "numbers"
+    before = native_count()
+
+    assert channel.update([]) is False
+    assert native_count() == before + 1
+    assert channel.is_available() is False
+    assert channel.update([3]) is True
+    assert channel.get() == 3
+    assert channel.checkpoint() == 3
+    assert channel.is_available() is True
+    assert native_count() == before + 6
+
+    previous = channel.value
+    with pytest.raises(InvalidUpdateError):
+        channel.update([5, 6])
+    assert channel.value is previous
+    assert native_count() == before + 7
+
+    assert channel.update([]) is True
+    with pytest.raises(EmptyChannelError):
+        channel.get()
+    assert channel.is_available() is False
+    assert channel.update([]) is False
+    assert native_count() == before + 11
+
+    permissive = EphemeralValue(int, guard=False).from_checkpoint(MISSING)
+    assert permissive.update([7, 8]) is True
+    assert permissive.get() == 8
+    assert native_count() == before + 13
+
+
+def test_untracked_value_contract_runs_through_native():
+    channel = UntrackedValue(dict, guard=True)
+    channel.key = "session"
+    before = native_count()
+
+    assert channel.update([]) is False
+    assert channel.is_available() is False
+    with pytest.raises(EmptyChannelError):
+        channel.get()
+    data = {"session": "first"}
+    assert channel.update([data]) is True
+    assert channel.get() is data
+    assert channel.checkpoint() is MISSING
+    assert channel.is_available() is True
+    assert channel.update([]) is False
+    assert channel.get() is data
+
+    with pytest.raises(InvalidUpdateError):
+        channel.update([data, {"session": "rejected"}])
+    assert channel.get() is data
+
+    permissive = UntrackedValue(dict, guard=False)
+    assert permissive.update([data, {"session": "last"}]) is True
+    assert permissive.get() == {"session": "last"}
+    restored = UntrackedValue(dict).from_checkpoint(permissive.checkpoint())
+    with pytest.raises(EmptyChannelError):
+        restored.get()
+    assert native_count() == before + 15
+
+
+def test_topic_contract_runs_through_native():
+    channel = Topic(str).from_checkpoint(MISSING)
+    before = native_count()
+
+    assert channel.update([]) is False
+    with pytest.raises(EmptyChannelError):
+        channel.get()
+    assert channel.is_available() is False
+    assert native_count() == before + 3
+
+    assert channel.update(["a", ["b", "c"]]) is True
+    returned = channel.get()
+    assert returned == ["a", "b", "c"]
+    returned.append("outside")
+    assert channel.get() == ["a", "b", "c"]
+    checkpoint = channel.checkpoint()
+    resumed = Topic(str).from_checkpoint(checkpoint)
+    assert resumed.get() == ["a", "b", "c"]
+    assert native_count() == before + 8
+
+    assert channel.update([[]]) is True
+    assert channel.is_available() is False
+    assert channel.update([]) is False
+    with pytest.raises(EmptyChannelError):
+        channel.get()
+
+    accumulating = Topic(str, accumulate=True).from_checkpoint(MISSING)
+    assert accumulating.update(["x", ["y"]]) is True
+    assert accumulating.update([]) is False
+    assert accumulating.get() == ["x", "y"]
+    accumulated_checkpoint = accumulating.checkpoint()
+    assert accumulating.update(["z"]) is True
+    assert accumulated_checkpoint == ["x", "y", "z"]
+    assert Topic(str, accumulate=True).from_checkpoint(
+        accumulated_checkpoint
+    ).get() == ["x", "y", "z"]
+    assert native_count() == before + 18
+
+
+def test_binary_operator_contract_runs_through_native():
+    channel = BinaryOperatorAggregate(int, operator.add)
+    before = native_count()
+
+    assert channel.update([]) is False
+    assert channel.get() == 0
+    assert channel.is_available() is True
+    assert channel.checkpoint() == 0
+    assert channel.update([1, 2, 3]) is True
+    assert channel.get() == 6
+    assert channel.update([4]) is True
+    checkpoint = channel.checkpoint()
+    resumed = BinaryOperatorAggregate(int, operator.add).from_checkpoint(checkpoint)
+    assert resumed.get() == 10
+
+    assert channel.update([5, Overwrite(100), 200]) is True
+    assert channel.get() == 100
+    with pytest.raises(InvalidUpdateError):
+        channel.update([Overwrite(8), Overwrite(9)])
+    assert channel.get() == 8
+    assert native_count() == before + 13
+
+    def fail_on_two(left, right):
+        if right == 2:
+            raise RuntimeError("reducer failed")
+        return left + right
+
+    partial = BinaryOperatorAggregate(int, fail_on_two)
+    with pytest.raises(RuntimeError, match="reducer failed"):
+        partial.update([1, 2])
+    assert partial.value == 1
+    assert native_count() == before + 14
+
+
+def test_named_barrier_contract_runs_through_native():
+    channel = NamedBarrierValue(str, {"a", "b"})
+    channel.key = "barrier"
+    before = native_count()
+
+    assert channel.update(["a", "a"]) is True
+    checkpoint = channel.checkpoint()
+    assert channel.is_available() is False
+    with pytest.raises(EmptyChannelError):
+        channel.get()
+    assert channel.update(["b"]) is True
+    assert checkpoint == {"a", "b"}
+    assert channel.is_available() is True
+    assert channel.get() is None
+    assert channel.consume() is True
+    assert checkpoint == {"a", "b"}
+    assert channel.is_available() is False
+    assert channel.consume() is False
+
+    with pytest.raises(InvalidUpdateError):
+        channel.update(["c"])
+    assert channel.checkpoint() == set()
+    with pytest.raises(InvalidUpdateError):
+        channel.update(["a", "c"])
+    assert channel.checkpoint() == {"a"}
+    assert native_count() == before + 14
+
+
+def test_named_barrier_after_finish_contract_runs_through_native():
+    channel = NamedBarrierValueAfterFinish(str, {"done"})
+    before = native_count()
+
+    assert channel.update([]) is False
+    assert channel.finish() is False
+    assert channel.is_available() is False
+    with pytest.raises(EmptyChannelError):
+        channel.get()
+    assert channel.update(["done"]) is True
+    assert channel.finish() is True
+    assert channel.is_available() is True
+    assert channel.get() is None
+    checkpoint = channel.checkpoint()
+    assert checkpoint == ({"done"}, True)
+    resumed = NamedBarrierValueAfterFinish(str, {"done"}).from_checkpoint(checkpoint)
+    assert resumed.is_available() is True
+    assert resumed.finish() is False
+    assert channel.consume() is True
+    assert channel.is_available() is False
+    assert channel.consume() is False
+    assert channel.finish() is False
+
+    empty = NamedBarrierValueAfterFinish(str, set())
+    assert empty.finish() is True
+    assert empty.is_available() is True
+    assert empty.get() is None
+    assert native_count() == before + 18
+
+
+def test_any_value_contract_runs_through_native():
+    channel = AnyValue(object, "any").from_checkpoint(MISSING)
+    before = native_count()
+
+    assert channel.update([]) is False
+    with pytest.raises(EmptyChannelError):
+        channel.get()
+    assert channel.is_available() is False
+    assert channel.update([1, 2]) is True
+    assert channel.get() == 2
+    assert channel.checkpoint() == 2
+    assert channel.update([]) is True
+    assert channel.is_available() is False
+    assert channel.checkpoint() is MISSING
+    assert channel.update([None]) is True
+    assert channel.get() is None
+    assert channel.is_available() is True
+    assert native_count() == before + 12
+
+
+def test_delta_channel_contract_runs_through_native():
+    def reducer(state, values):
+        return state + values
+
+    channel = DeltaChannel(reducer, list).from_checkpoint(MISSING)
+    before = native_count()
+
+    assert channel.update([]) is False
+    assert channel.update(["a", "b"]) is True
+    assert channel.get() == ["a", "b"]
+    assert channel.is_available() is True
+    assert channel.checkpoint() is MISSING
+    assert channel.update([Overwrite(["reset"]), "ignored"]) is True
+    assert channel.get() == ["reset"]
+    with pytest.raises(InvalidUpdateError):
+        channel.update([Overwrite(["first"]), Overwrite(["second"])])
+    assert channel.value == ["reset"]
+
+    assert channel.replay_writes(
+        [("task-a", "items", "x"), ("task-b", "items", "y")]
+    ) is None
+    assert channel.get() == ["reset", "x", "y"]
+    assert channel.replay_writes(
+        [
+            ("task-a", "items", "ignored"),
+            ("task-b", "items", Overwrite(["base"])),
+            ("task-c", "items", "z"),
+        ]
+    ) is None
+    assert channel.get() == ["base", "z"]
+    assert native_count() == before + 12

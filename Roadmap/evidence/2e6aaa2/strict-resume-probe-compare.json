@@ -1,0 +1,26 @@
+{
+  "candidate_native_calls": [
+    {
+      "pending_ids": 2,
+      "resume_keys": 2
+    },
+    {
+      "pending_ids": 2,
+      "resume_keys": 1
+    }
+  ],
+  "fixture_sha256": "525b83d963b2449e1e18c8b8d61124d1f1cd17fab178d704b4997fd1b1784b01",
+  "reference_and_candidate_fixture_bytes_equal": true,
+  "reference_and_candidate_observations_equal": true,
+  "reference_native_calls": [],
+  "shared_observations": {
+    "checkpoint_count_unchanged": true,
+    "refusal_reason": "not_pending",
+    "remaining_question": "b?",
+    "stale_interrupt_ids": [
+      "00000000000000000000000000000000"
+    ],
+    "state_unchanged": true,
+    "valid_answer": "a:yes"
+  }
+}

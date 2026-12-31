@@ -1,0 +1,579 @@
+{
+  "schema": "juncture-manual-benchmark-compare-v1",
+  "pair": "5a761790db6bd27fc1e729a8b98c993bdf62cadc",
+  "candidate_source": "e7d38adef3e84fd29f72fc1f7dc4afa5e0e21938",
+  "reference_source": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "python": "3.12.16",
+  "postgres_image": "postgres:16",
+  "status": "complete",
+  "expected_ids": 20,
+  "candidate_ids": 20,
+  "reference_ids": 20,
+  "missing_candidate": [],
+  "missing_reference": [],
+  "extra_candidate": [],
+  "extra_reference": [],
+  "scenario_keys_match": true,
+  "rows": [
+    {
+      "id": "D001",
+      "saver": "InMemory",
+      "scenario": "K=1, freq=50",
+      "turns": 100,
+      "candidate": {
+        "K": 1,
+        "turns": 100,
+        "write_total_s": 0.22186303901253268,
+        "write_per_invoke_ms": 2.218630390125327,
+        "read_avg_ms": 3.3825742022600025,
+        "storage_bytes": 59626,
+        "peak_mem_bytes": 217282,
+        "scenario": "K=1, freq=50",
+        "saver": "InMemory"
+      },
+      "reference": {
+        "K": 1,
+        "turns": 100,
+        "write_total_s": 0.17114079499151558,
+        "write_per_invoke_ms": 1.7114079499151558,
+        "read_avg_ms": 3.519241197500378,
+        "storage_bytes": 59626,
+        "peak_mem_bytes": 221844,
+        "scenario": "K=1, freq=50",
+        "saver": "InMemory"
+      }
+    },
+    {
+      "id": "D002",
+      "saver": "InMemory",
+      "scenario": "K=1, freq=50",
+      "turns": 500,
+      "candidate": {
+        "K": 1,
+        "turns": 500,
+        "write_total_s": 1.8272245109837968,
+        "write_per_invoke_ms": 3.6544490219675936,
+        "read_avg_ms": 16.646953200688586,
+        "storage_bytes": 1093673,
+        "peak_mem_bytes": 1032919,
+        "scenario": "K=1, freq=50",
+        "saver": "InMemory"
+      },
+      "reference": {
+        "K": 1,
+        "turns": 500,
+        "write_total_s": 1.5631259119836614,
+        "write_per_invoke_ms": 3.1262518239673227,
+        "read_avg_ms": 17.26294119725935,
+        "storage_bytes": 1093673,
+        "peak_mem_bytes": 1034522,
+        "scenario": "K=1, freq=50",
+        "saver": "InMemory"
+      }
+    },
+    {
+      "id": "D003",
+      "saver": "InMemory",
+      "scenario": "K=3, freq=50 uniform",
+      "turns": 100,
+      "candidate": {
+        "K": 3,
+        "turns": 100,
+        "write_total_s": 0.3027830549981445,
+        "write_per_invoke_ms": 3.027830549981445,
+        "read_avg_ms": 9.81576059712097,
+        "storage_bytes": 178678,
+        "peak_mem_bytes": 551092,
+        "scenario": "K=3, freq=50 uniform",
+        "saver": "InMemory"
+      },
+      "reference": {
+        "K": 3,
+        "turns": 100,
+        "write_total_s": 0.24903144399286248,
+        "write_per_invoke_ms": 2.490314439928625,
+        "read_avg_ms": 10.033076000399888,
+        "storage_bytes": 178678,
+        "peak_mem_bytes": 547038,
+        "scenario": "K=3, freq=50 uniform",
+        "saver": "InMemory"
+      }
+    },
+    {
+      "id": "D004",
+      "saver": "InMemory",
+      "scenario": "K=3, freq=50 uniform",
+      "turns": 500,
+      "candidate": {
+        "K": 3,
+        "turns": 500,
+        "write_total_s": 4.202348377992166,
+        "write_per_invoke_ms": 8.404696755984332,
+        "read_avg_ms": 50.45985939796083,
+        "storage_bytes": 3280019,
+        "peak_mem_bytes": 2645702,
+        "scenario": "K=3, freq=50 uniform",
+        "saver": "InMemory"
+      },
+      "reference": {
+        "K": 3,
+        "turns": 500,
+        "write_total_s": 3.8494350140099414,
+        "write_per_invoke_ms": 7.698870028019883,
+        "read_avg_ms": 51.232971198624,
+        "storage_bytes": 3280019,
+        "peak_mem_bytes": 2646239,
+        "scenario": "K=3, freq=50 uniform",
+        "saver": "InMemory"
+      }
+    },
+    {
+      "id": "D005",
+      "saver": "InMemory",
+      "scenario": "K=3, freq=mixed",
+      "turns": 100,
+      "candidate": {
+        "K": 3,
+        "turns": 100,
+        "write_total_s": 0.4000813080056105,
+        "write_per_invoke_ms": 4.000813080056105,
+        "read_avg_ms": 21.034566598245874,
+        "storage_bytes": 59626,
+        "peak_mem_bytes": 578390,
+        "scenario": "K=3, freq=mixed",
+        "saver": "InMemory"
+      },
+      "reference": {
+        "K": 3,
+        "turns": 100,
+        "write_total_s": 0.3024074870045297,
+        "write_per_invoke_ms": 3.024074870045297,
+        "read_avg_ms": 17.364956001983956,
+        "storage_bytes": 59626,
+        "peak_mem_bytes": 574149,
+        "scenario": "K=3, freq=mixed",
+        "saver": "InMemory"
+      }
+    },
+    {
+      "id": "D006",
+      "saver": "InMemory",
+      "scenario": "K=3, freq=mixed",
+      "turns": 500,
+      "candidate": {
+        "K": 3,
+        "turns": 500,
+        "write_total_s": 6.398219847003929,
+        "write_per_invoke_ms": 12.796439694007859,
+        "read_avg_ms": 102.54962380276993,
+        "storage_bytes": 1332193,
+        "peak_mem_bytes": 2697525,
+        "scenario": "K=3, freq=mixed",
+        "saver": "InMemory"
+      },
+      "reference": {
+        "K": 3,
+        "turns": 500,
+        "write_total_s": 5.008116580022033,
+        "write_per_invoke_ms": 10.016233160044067,
+        "read_avg_ms": 86.77489020046778,
+        "storage_bytes": 1332193,
+        "peak_mem_bytes": 2696945,
+        "scenario": "K=3, freq=mixed",
+        "saver": "InMemory"
+      }
+    },
+    {
+      "id": "D007",
+      "saver": "InMemory",
+      "scenario": "K=8, freq=50 uniform",
+      "turns": 100,
+      "candidate": {
+        "K": 8,
+        "turns": 100,
+        "write_total_s": 0.6242884189996403,
+        "write_per_invoke_ms": 6.242884189996403,
+        "read_avg_ms": 27.17758360086009,
+        "storage_bytes": 476308,
+        "peak_mem_bytes": 1359935,
+        "scenario": "K=8, freq=50 uniform",
+        "saver": "InMemory"
+      },
+      "reference": {
+        "K": 8,
+        "turns": 100,
+        "write_total_s": 0.49062844199943356,
+        "write_per_invoke_ms": 4.906284419994336,
+        "read_avg_ms": 29.85150659806095,
+        "storage_bytes": 476308,
+        "peak_mem_bytes": 1362187,
+        "scenario": "K=8, freq=50 uniform",
+        "saver": "InMemory"
+      }
+    },
+    {
+      "id": "D008",
+      "saver": "InMemory",
+      "scenario": "K=8, freq=50 uniform",
+      "turns": 500,
+      "candidate": {
+        "K": 8,
+        "turns": 500,
+        "write_total_s": 10.409795771993231,
+        "write_per_invoke_ms": 20.819591543986462,
+        "read_avg_ms": 156.3874690036755,
+        "storage_bytes": 8745884,
+        "peak_mem_bytes": 6683128,
+        "scenario": "K=8, freq=50 uniform",
+        "saver": "InMemory"
+      },
+      "reference": {
+        "K": 8,
+        "turns": 500,
+        "write_total_s": 9.596994772990001,
+        "write_per_invoke_ms": 19.193989545980003,
+        "read_avg_ms": 140.94483020016924,
+        "storage_bytes": 8745884,
+        "peak_mem_bytes": 6682067,
+        "scenario": "K=8, freq=50 uniform",
+        "saver": "InMemory"
+      }
+    },
+    {
+      "id": "D009",
+      "saver": "InMemory",
+      "scenario": "K=8, freq=mixed",
+      "turns": 100,
+      "candidate": {
+        "K": 8,
+        "turns": 100,
+        "write_total_s": 0.77292189799482,
+        "write_per_invoke_ms": 7.7292189799482,
+        "read_avg_ms": 46.69458599528298,
+        "storage_bytes": 198521,
+        "peak_mem_bytes": 1479725,
+        "scenario": "K=8, freq=mixed",
+        "saver": "InMemory"
+      },
+      "reference": {
+        "K": 8,
+        "turns": 100,
+        "write_total_s": 0.5446907579898834,
+        "write_per_invoke_ms": 5.446907579898834,
+        "read_avg_ms": 38.39233100297861,
+        "storage_bytes": 198521,
+        "peak_mem_bytes": 1480521,
+        "scenario": "K=8, freq=mixed",
+        "saver": "InMemory"
+      }
+    },
+    {
+      "id": "D010",
+      "saver": "InMemory",
+      "scenario": "K=8, freq=mixed",
+      "turns": 500,
+      "candidate": {
+        "K": 8,
+        "turns": 500,
+        "write_total_s": 20.85374942497583,
+        "write_per_invoke_ms": 41.70749884995166,
+        "read_avg_ms": 281.71602560323663,
+        "storage_bytes": 4214254,
+        "peak_mem_bytes": 7015550,
+        "scenario": "K=8, freq=mixed",
+        "saver": "InMemory"
+      },
+      "reference": {
+        "K": 8,
+        "turns": 500,
+        "write_total_s": 12.47407721899799,
+        "write_per_invoke_ms": 24.94815443799598,
+        "read_avg_ms": 228.140232199803,
+        "storage_bytes": 4214254,
+        "peak_mem_bytes": 7015224,
+        "scenario": "K=8, freq=mixed",
+        "saver": "InMemory"
+      }
+    },
+    {
+      "id": "D011",
+      "saver": "Postgres",
+      "scenario": "K=1, freq=50",
+      "turns": 100,
+      "candidate": {
+        "K": 1,
+        "turns": 100,
+        "write_total_s": 0.5579993639839813,
+        "write_per_invoke_ms": 5.579993639839813,
+        "read_avg_ms": 5.282196396728978,
+        "storage_bytes": 367690,
+        "peak_mem_bytes": 280976,
+        "scenario": "K=1, freq=50",
+        "saver": "Postgres"
+      },
+      "reference": {
+        "K": 1,
+        "turns": 100,
+        "write_total_s": 0.4743554249871522,
+        "write_per_invoke_ms": 4.743554249871522,
+        "read_avg_ms": 5.063639400759712,
+        "storage_bytes": 367716,
+        "peak_mem_bytes": 280923,
+        "scenario": "K=1, freq=50",
+        "saver": "Postgres"
+      }
+    },
+    {
+      "id": "D012",
+      "saver": "Postgres",
+      "scenario": "K=1, freq=50",
+      "turns": 500,
+      "candidate": {
+        "K": 1,
+        "turns": 500,
+        "write_total_s": 5.62204326200299,
+        "write_per_invoke_ms": 11.24408652400598,
+        "read_avg_ms": 17.64347880380228,
+        "storage_bytes": 1868812,
+        "peak_mem_bytes": 1243116,
+        "scenario": "K=1, freq=50",
+        "saver": "Postgres"
+      },
+      "reference": {
+        "K": 1,
+        "turns": 500,
+        "write_total_s": 5.923166197986575,
+        "write_per_invoke_ms": 11.84633239597315,
+        "read_avg_ms": 21.72977520385757,
+        "storage_bytes": 1868324,
+        "peak_mem_bytes": 1245929,
+        "scenario": "K=1, freq=50",
+        "saver": "Postgres"
+      }
+    },
+    {
+      "id": "D013",
+      "saver": "Postgres",
+      "scenario": "K=3, freq=50 uniform",
+      "turns": 100,
+      "candidate": {
+        "K": 3,
+        "turns": 100,
+        "write_total_s": 0.7279912070080172,
+        "write_per_invoke_ms": 7.279912070080172,
+        "read_avg_ms": 12.573591200634837,
+        "storage_bytes": 556630,
+        "peak_mem_bytes": 683299,
+        "scenario": "K=3, freq=50 uniform",
+        "saver": "Postgres"
+      },
+      "reference": {
+        "K": 3,
+        "turns": 100,
+        "write_total_s": 0.8940408060152549,
+        "write_per_invoke_ms": 8.94040806015255,
+        "read_avg_ms": 13.321708998410031,
+        "storage_bytes": 556527,
+        "peak_mem_bytes": 686558,
+        "scenario": "K=3, freq=50 uniform",
+        "saver": "Postgres"
+      }
+    },
+    {
+      "id": "D014",
+      "saver": "Postgres",
+      "scenario": "K=3, freq=50 uniform",
+      "turns": 500,
+      "candidate": {
+        "K": 3,
+        "turns": 500,
+        "write_total_s": 8.286196475004544,
+        "write_per_invoke_ms": 16.57239295000909,
+        "read_avg_ms": 53.74126299866475,
+        "storage_bytes": 2870509,
+        "peak_mem_bytes": 3264360,
+        "scenario": "K=3, freq=50 uniform",
+        "saver": "Postgres"
+      },
+      "reference": {
+        "K": 3,
+        "turns": 500,
+        "write_total_s": 13.183077821013285,
+        "write_per_invoke_ms": 26.36615564202657,
+        "read_avg_ms": 55.216010397998616,
+        "storage_bytes": 2870262,
+        "peak_mem_bytes": 3255970,
+        "scenario": "K=3, freq=50 uniform",
+        "saver": "Postgres"
+      }
+    },
+    {
+      "id": "D015",
+      "saver": "Postgres",
+      "scenario": "K=3, freq=mixed",
+      "turns": 100,
+      "candidate": {
+        "K": 3,
+        "turns": 100,
+        "write_total_s": 1.0905979569943156,
+        "write_per_invoke_ms": 10.905979569943156,
+        "read_avg_ms": 28.224231401691213,
+        "storage_bytes": 546471,
+        "peak_mem_bytes": 1038077,
+        "scenario": "K=3, freq=mixed",
+        "saver": "Postgres"
+      },
+      "reference": {
+        "K": 3,
+        "turns": 100,
+        "write_total_s": 0.990319106989773,
+        "write_per_invoke_ms": 9.90319106989773,
+        "read_avg_ms": 26.85260659782216,
+        "storage_bytes": 546692,
+        "peak_mem_bytes": 1040045,
+        "scenario": "K=3, freq=mixed",
+        "saver": "Postgres"
+      }
+    },
+    {
+      "id": "D016",
+      "saver": "Postgres",
+      "scenario": "K=3, freq=mixed",
+      "turns": 500,
+      "candidate": {
+        "K": 3,
+        "turns": 500,
+        "write_total_s": 18.097062793996884,
+        "write_per_invoke_ms": 36.19412558799377,
+        "read_avg_ms": 142.33256700099446,
+        "storage_bytes": 2774587,
+        "peak_mem_bytes": 4472340,
+        "scenario": "K=3, freq=mixed",
+        "saver": "Postgres"
+      },
+      "reference": {
+        "K": 3,
+        "turns": 500,
+        "write_total_s": 16.345175806985935,
+        "write_per_invoke_ms": 32.69035161397187,
+        "read_avg_ms": 113.1549367972184,
+        "storage_bytes": 2774988,
+        "peak_mem_bytes": 4472065,
+        "scenario": "K=3, freq=mixed",
+        "saver": "Postgres"
+      }
+    },
+    {
+      "id": "D017",
+      "saver": "Postgres",
+      "scenario": "K=8, freq=50 uniform",
+      "turns": 100,
+      "candidate": {
+        "K": 8,
+        "turns": 100,
+        "write_total_s": 1.9082460249774158,
+        "write_per_invoke_ms": 19.082460249774158,
+        "read_avg_ms": 27.831738599343225,
+        "storage_bytes": 1013070,
+        "peak_mem_bytes": 1693707,
+        "scenario": "K=8, freq=50 uniform",
+        "saver": "Postgres"
+      },
+      "reference": {
+        "K": 8,
+        "turns": 100,
+        "write_total_s": 1.745673650992103,
+        "write_per_invoke_ms": 17.45673650992103,
+        "read_avg_ms": 28.82748599513434,
+        "storage_bytes": 1013562,
+        "peak_mem_bytes": 1694122,
+        "scenario": "K=8, freq=50 uniform",
+        "saver": "Postgres"
+      }
+    },
+    {
+      "id": "D018",
+      "saver": "Postgres",
+      "scenario": "K=8, freq=50 uniform",
+      "turns": 500,
+      "candidate": {
+        "K": 8,
+        "turns": 500,
+        "write_total_s": 29.526059830008307,
+        "write_per_invoke_ms": 59.052119660016615,
+        "read_avg_ms": 149.12679380504414,
+        "storage_bytes": 5295663,
+        "peak_mem_bytes": 8286023,
+        "scenario": "K=8, freq=50 uniform",
+        "saver": "Postgres"
+      },
+      "reference": {
+        "K": 8,
+        "turns": 500,
+        "write_total_s": 28.852148224017583,
+        "write_per_invoke_ms": 57.704296448035166,
+        "read_avg_ms": 149.55118639627472,
+        "storage_bytes": 5295296,
+        "peak_mem_bytes": 8286095,
+        "scenario": "K=8, freq=50 uniform",
+        "saver": "Postgres"
+      }
+    },
+    {
+      "id": "D019",
+      "saver": "Postgres",
+      "scenario": "K=8, freq=mixed",
+      "turns": 100,
+      "candidate": {
+        "K": 8,
+        "turns": 100,
+        "write_total_s": 2.07202126600896,
+        "write_per_invoke_ms": 20.7202126600896,
+        "read_avg_ms": 83.95058480091393,
+        "storage_bytes": 992333,
+        "peak_mem_bytes": 2493267,
+        "scenario": "K=8, freq=mixed",
+        "saver": "Postgres"
+      },
+      "reference": {
+        "K": 8,
+        "turns": 100,
+        "write_total_s": 2.15916297500371,
+        "write_per_invoke_ms": 21.5916297500371,
+        "read_avg_ms": 63.90120799769647,
+        "storage_bytes": 992477,
+        "peak_mem_bytes": 2492916,
+        "scenario": "K=8, freq=mixed",
+        "saver": "Postgres"
+      }
+    },
+    {
+      "id": "D020",
+      "saver": "Postgres",
+      "scenario": "K=8, freq=mixed",
+      "turns": 500,
+      "candidate": {
+        "K": 8,
+        "turns": 500,
+        "write_total_s": 36.1937377039867,
+        "write_per_invoke_ms": 72.3874754079734,
+        "read_avg_ms": 283.4343106020242,
+        "storage_bytes": 5084493,
+        "peak_mem_bytes": 10565131,
+        "scenario": "K=8, freq=mixed",
+        "saver": "Postgres"
+      },
+      "reference": {
+        "K": 8,
+        "turns": 500,
+        "write_total_s": 32.72571894299472,
+        "write_per_invoke_ms": 65.45143788598944,
+        "read_avg_ms": 272.1487506001722,
+        "storage_bytes": 5084242,
+        "peak_mem_bytes": 10564684,
+        "scenario": "K=8, freq=mixed",
+        "saver": "Postgres"
+      }
+    }
+  ]
+}

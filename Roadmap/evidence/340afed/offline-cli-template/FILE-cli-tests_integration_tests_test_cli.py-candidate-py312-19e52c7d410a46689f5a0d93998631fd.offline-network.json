@@ -1,0 +1,33 @@
+{
+  "blocked_attempts": [],
+  "schema": "juncture-offline-network-v1",
+  "simulated_requests": [
+    {
+      "method": "HEAD",
+      "status_code": 302,
+      "url": "https://github.com/langchain-ai/deep-agent-template/archive/refs/heads/main.zip"
+    },
+    {
+      "method": "HEAD",
+      "status_code": 302,
+      "url": "https://github.com/langchain-ai/deep-agent-template-js/archive/refs/heads/main.zip"
+    },
+    {
+      "method": "HEAD",
+      "status_code": 302,
+      "url": "https://github.com/langchain-ai/simple-agent-template/archive/refs/heads/main.zip"
+    },
+    {
+      "method": "HEAD",
+      "status_code": 302,
+      "url": "https://github.com/langchain-ai/new-langgraph-project/archive/refs/heads/main.zip"
+    },
+    {
+      "method": "HEAD",
+      "status_code": 302,
+      "url": "https://github.com/langchain-ai/new-langgraphjs-project/archive/refs/heads/main.zip"
+    }
+  ],
+  "simulator": "pinned LangGraph template URL HEAD responses",
+  "status": "pass"
+}

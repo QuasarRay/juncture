@@ -1,0 +1,16 @@
+{
+  "backend": "postgres",
+  "backend_metadata": {
+    "backend": "postgres",
+    "postgres_server_version_num": 150020
+  },
+  "callback_count": 77,
+  "callbacks_reconciled": true,
+  "candidate_commit": "e7d38adef3e84fd29f72fc1f7dc4afa5e0e21938",
+  "candidate_report_sha256": "112a05f8832a4cd7771c16b0771d836d88047d2d47b8cad30767689fe99d8bd1",
+  "capabilities_and_events_match": true,
+  "oracle_commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "oracle_report_sha256": "c2e0b0375d453448ea8810d55c34b1ce1b32d5813428d240fe323b6657836ecf",
+  "profile": "product",
+  "source_paths_match": true
+}

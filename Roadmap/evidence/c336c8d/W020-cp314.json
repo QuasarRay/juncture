@@ -1,0 +1,39 @@
+{
+  "schema": "juncture-cli-image-build-receipt-v1",
+  "pair": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "status": "pass",
+  "exit_code": 0,
+  "expected_exit": 0,
+  "python": "3.14.10",
+  "cli_version": "0.5.2",
+  "cli_module_origin": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/cli/langgraph_cli/cli.py",
+  "cli_package_origin": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/cli/langgraph_cli/__init__.py",
+  "cli_executable": "/home/astral/AI/juncture/.juncture-parity-work/env-cli-candidate-exact-cp314/bin/langgraph",
+  "cli_executable_shebang": "#!/home/astral/AI/juncture/.juncture-parity-work/env-cli-candidate-exact-cp314/bin/python",
+  "execution_method": "venv-console-script",
+  "candidate_cli_source": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/cli",
+  "workdir": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/cli/examples",
+  "tag": "langgraph-test-a",
+  "cli_arguments": [
+    "build",
+    "-t",
+    "langgraph-test-a"
+  ],
+  "expected_image": "present",
+  "elapsed_seconds": 2.8701146189996507,
+  "image_before": {
+    "image_id": "sha256:93aae2b69ab68568562db85319a9659b24500a0728061239a914527bb2b54060",
+    "size_bytes": 1463022286,
+    "repo_digests": [
+      "langgraph-test-a@sha256:93aae2b69ab68568562db85319a9659b24500a0728061239a914527bb2b54060"
+    ]
+  },
+  "image_after": {
+    "image_id": "sha256:862743db5f4f5d06dc8e7758fa4974c4bc037c022142e4f87f6f65b356b5e8b1",
+    "size_bytes": 1463022286,
+    "repo_digests": [
+      "langgraph-test-a@sha256:862743db5f4f5d06dc8e7758fa4974c4bc037c022142e4f87f6f65b356b5e8b1"
+    ]
+  },
+  "log": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W020-cp314.log"
+}

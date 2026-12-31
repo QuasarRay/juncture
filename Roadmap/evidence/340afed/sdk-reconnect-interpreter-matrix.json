@@ -1,0 +1,18 @@
+{
+  "candidate_reference_match": true,
+  "errors": [],
+  "expected_case_executions_per_side": 8,
+  "external_network_attempts": 0,
+  "observed_pairs": 4,
+  "python_versions": [
+    "3.11",
+    "3.12",
+    "3.13",
+    "3.14"
+  ],
+  "schema": "juncture-sdk-reconnect-interpreter-matrix-v1",
+  "status": "pass",
+  "test_reconnect_body_hashes": [
+    "a56753ad2032a717c313e907fd1c01bea5b0a8b912516895a41223a41c12a9c0"
+  ]
+}

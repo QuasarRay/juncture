@@ -1,0 +1,45 @@
+{
+  "schema": "juncture-cli-image-build-receipt-v1",
+  "pair": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "status": "pass",
+  "exit_code": 0,
+  "expected_exit": 0,
+  "python": "3.11.18",
+  "cli_version": "0.5.2",
+  "cli_module_origin": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/cli/langgraph_cli/cli.py",
+  "cli_package_origin": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/cli/langgraph_cli/__init__.py",
+  "cli_executable": "/home/astral/AI/juncture/.juncture-parity-work/env-langgraph-candidate-exact-cp311/bin/langgraph",
+  "cli_executable_shebang": "#!/home/astral/AI/juncture/.juncture-parity-work/env-langgraph-candidate-exact-cp311/bin/python",
+  "execution_method": "venv-console-script",
+  "candidate_cli_source": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/cli",
+  "workdir": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/cli/js-monorepo-example",
+  "tag": "langgraph-test-f",
+  "cli_arguments": [
+    "build",
+    "-t",
+    "langgraph-test-f",
+    "-c",
+    "apps/agent/langgraph.json",
+    "--build-command",
+    "yarn run turbo build",
+    "--install-command",
+    "yarn install"
+  ],
+  "expected_image": "present",
+  "elapsed_seconds": 6.578825685000993,
+  "image_before": {
+    "image_id": "sha256:9340e51ad68b7ba336cb10a2014628c34000b160ef564e628e7d0709cb163251",
+    "size_bytes": 3951331250,
+    "repo_digests": [
+      "langgraph-test-f@sha256:9340e51ad68b7ba336cb10a2014628c34000b160ef564e628e7d0709cb163251"
+    ]
+  },
+  "image_after": {
+    "image_id": "sha256:105a9b00d4bf39db4d4c801f05415a879f00f288870a1a6cb337b0e3b409c129",
+    "size_bytes": 3951331250,
+    "repo_digests": [
+      "langgraph-test-f@sha256:105a9b00d4bf39db4d4c801f05415a879f00f288870a1a6cb337b0e3b409c129"
+    ]
+  },
+  "log": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/W010-cp311.log"
+}

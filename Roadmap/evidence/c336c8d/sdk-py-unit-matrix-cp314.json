@@ -1,0 +1,28 @@
+{
+  "schema": "juncture-sdk-py-unit-matrix-evidence-v1",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "candidate_source": "1c9b9b4b23c3adcb1edea85fec309466bc458fff",
+  "native_source": "7f2770e5d7fd2c65d75ef390d4b9d82444e27a83",
+  "python": "3.14",
+  "candidate_matrix": "current-matrix-artifacts/MATRIX-sdk-py-candidate-py314-unit-2564733b1aaa4e289aabb9b2d04667ac.json",
+  "reference_matrix": "current-matrix-artifacts/MATRIX-sdk-py-reference-py314-unit-33d8d6cd984e4adab250cca09a5e058d.json",
+  "comparison": "sdk-py-unit-matrix-compare-cp314.json",
+  "result": {
+    "candidate_passed": 711,
+    "reference_passed": 711,
+    "expected_ids": 711,
+    "files_per_side": 44,
+    "skipped_per_side": 0,
+    "id_differences": 0,
+    "node_differences": 0,
+    "outcome_differences": 0,
+    "provenance_mismatches": 0,
+    "missing_files": 0
+  },
+  "test_environment": {
+    "LANGGRAPH_RUNTIME_EDITION": "inmem",
+    "candidate": "/home/astral/AI/juncture/.juncture-parity-work/env-sdk-py-candidate-exact-cp314",
+    "reference": "/home/astral/AI/juncture/.juncture-parity-work/env-sdk-py-reference-exact-cp314"
+  },
+  "status": "pass"
+}

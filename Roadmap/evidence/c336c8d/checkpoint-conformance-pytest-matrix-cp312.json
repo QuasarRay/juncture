@@ -1,0 +1,23 @@
+{
+  "candidate_source": "1c9b9b4b23c3adcb1edea85fec309466bc458fff",
+  "candidate_matrix": "checkpoint-conformance-matrix-candidate-cp312.json",
+  "comparison": "checkpoint-conformance-matrix-compare-cp312.json",
+  "native_source": "7f2770e5d7fd2c65d75ef390d4b9d82444e27a83",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "python": "3.12",
+  "reference_matrix": "checkpoint-conformance-matrix-reference-cp312.json",
+  "result": {
+    "candidate_passed": 1,
+    "expected_ids": 1,
+    "extra_files": 0,
+    "id_differences": 0,
+    "missing_files": 0,
+    "node_differences": 0,
+    "outcome_differences": 0,
+    "provenance_mismatches": 0,
+    "reference_passed": 1,
+    "skipped_per_side": 0
+  },
+  "schema": "juncture-checkpoint-conformance-unit-matrix-evidence-v1",
+  "status": "pass"
+}

@@ -1,0 +1,24 @@
+{
+  "candidate": {
+    "outcomes": {
+      "passed": 3524,
+      "skipped": 43
+    },
+    "path": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-nodocker-candidate-own-checkpoint-cp314.xml",
+    "sha256": "bf3a8f899edb98b1a97c859090fd9f1252d5f0f9fd8be02cb04f193a589334e7",
+    "tests": 3567
+  },
+  "extra_candidate_ids": [],
+  "missing_candidate_ids": [],
+  "outcome_mismatches": [],
+  "reference": {
+    "outcomes": {
+      "passed": 3524,
+      "skipped": 43
+    },
+    "path": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/core-nodocker-reference-own-checkpoint-cp314.xml",
+    "sha256": "197f570d4a2aaa85e7c9ad6162b19728c5a7da42eb7c0284606d9fbe278274bc",
+    "tests": 3567
+  },
+  "status": "pass"
+}

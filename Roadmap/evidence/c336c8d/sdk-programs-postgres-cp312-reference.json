@@ -1,0 +1,157 @@
+{
+  "graph_fixture": "libs/sdk-py/integration",
+  "pair_commit": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "postgres_version": "16",
+  "python": "3.12",
+  "results": [
+    {
+      "exit_code": 0,
+      "ids": [
+        "S001",
+        "S002"
+      ],
+      "script": "test_cancel.py",
+      "status": "pass",
+      "stderr": "test_cancel.err.log",
+      "stdout": "test_cancel.out.log",
+      "timeout_seconds": 120
+    },
+    {
+      "exit_code": 0,
+      "ids": [
+        "S003",
+        "S004"
+      ],
+      "script": "test_concurrent.py",
+      "status": "pass",
+      "stderr": "test_concurrent.err.log",
+      "stdout": "test_concurrent.out.log",
+      "timeout_seconds": 120
+    },
+    {
+      "exit_code": 0,
+      "ids": [
+        "S005",
+        "S006"
+      ],
+      "script": "test_extensions.py",
+      "status": "pass",
+      "stderr": "test_extensions.err.log",
+      "stdout": "test_extensions.out.log",
+      "timeout_seconds": 120
+    },
+    {
+      "exit_code": 0,
+      "ids": [
+        "S007",
+        "S008"
+      ],
+      "script": "test_helpers.py",
+      "status": "pass",
+      "stderr": "test_helpers.err.log",
+      "stdout": "test_helpers.out.log",
+      "timeout_seconds": 120
+    },
+    {
+      "exit_code": 0,
+      "ids": [
+        "S009",
+        "S010"
+      ],
+      "script": "test_lifecycle.py",
+      "status": "pass",
+      "stderr": "test_lifecycle.err.log",
+      "stdout": "test_lifecycle.out.log",
+      "timeout_seconds": 120
+    },
+    {
+      "exit_code": 0,
+      "ids": [
+        "S011",
+        "S012"
+      ],
+      "script": "test_messages.py",
+      "status": "pass",
+      "stderr": "test_messages.err.log",
+      "stdout": "test_messages.out.log",
+      "timeout_seconds": 120
+    },
+    {
+      "exit_code": null,
+      "ids": [
+        "S013",
+        "S014"
+      ],
+      "script": "test_reconnect.py",
+      "status": "timeout",
+      "stderr": "test_reconnect.err.log",
+      "stdout": "test_reconnect.out.log",
+      "timeout_seconds": 60
+    },
+    {
+      "exit_code": 0,
+      "ids": [
+        "S015",
+        "S016"
+      ],
+      "script": "test_subgraphs.py",
+      "status": "pass",
+      "stderr": "test_subgraphs.err.log",
+      "stdout": "test_subgraphs.out.log",
+      "timeout_seconds": 120
+    },
+    {
+      "exit_code": 0,
+      "ids": [
+        "S017",
+        "S018"
+      ],
+      "script": "test_tools.py",
+      "status": "pass",
+      "stderr": "test_tools.err.log",
+      "stdout": "test_tools.out.log",
+      "timeout_seconds": 120
+    },
+    {
+      "exit_code": 0,
+      "ids": [
+        "S019",
+        "S020"
+      ],
+      "script": "test_update_state.py",
+      "status": "pass",
+      "stderr": "test_update_state.err.log",
+      "stdout": "test_update_state.out.log",
+      "timeout_seconds": 120
+    },
+    {
+      "exit_code": 0,
+      "ids": [
+        "S021",
+        "S022"
+      ],
+      "script": "test_values.py",
+      "status": "pass",
+      "stderr": "test_values.err.log",
+      "stdout": "test_values.out.log",
+      "timeout_seconds": 120
+    },
+    {
+      "exit_code": 0,
+      "ids": [
+        "S023",
+        "S024"
+      ],
+      "script": "test_websocket.py",
+      "status": "pass",
+      "stderr": "test_websocket.err.log",
+      "stdout": "test_websocket.out.log",
+      "timeout_seconds": 120
+    }
+  ],
+  "runtime": "postgres",
+  "schema": "juncture-sdk-integration-program-matrix-v1",
+  "service_group": "sdk-integration",
+  "side": "reference",
+  "status": "fail"
+}

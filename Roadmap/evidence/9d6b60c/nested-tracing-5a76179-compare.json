@@ -1,0 +1,22 @@
+{
+  "candidate": {
+    "outcomes": {
+      "failure": 1
+    },
+    "path": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/nested-tracing-5a76179-candidate-py312.xml",
+    "sha256": "c15b97a244403a23d0342eeccc4c709ced512b98ff5ce91b5dd3c2553239b358",
+    "tests": 1
+  },
+  "extra_candidate_ids": [],
+  "missing_candidate_ids": [],
+  "outcome_mismatches": [],
+  "reference": {
+    "outcomes": {
+      "failure": 1
+    },
+    "path": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/nested-tracing-5a76179-reference-py312.xml",
+    "sha256": "a2d915242d4712464ff521e36c9313d62e8f0a3e16145aba12b66d23235d67ce",
+    "tests": 1
+  },
+  "status": "pass"
+}

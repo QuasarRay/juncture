@@ -1,0 +1,8 @@
+Pinned native source: 559c0cefffb58fff6bdabcf52ff7747bfccd9444
+Workspace: /home/astral/AI/.worktrees/juncture-invalid-resume-native-clean
+
+PASS cargo fmt --all -- --check
+PASS cargo test --workspace --all-targets --locked -- --test-threads=1
+     58 passed, 0 failed; checkpoint crate has 0 tests
+PASS cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+PASS cargo doc --workspace --no-deps --locked

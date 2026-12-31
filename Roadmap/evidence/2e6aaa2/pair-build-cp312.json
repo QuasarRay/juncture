@@ -1,0 +1,13 @@
+{
+  "artifact_path": "/home/astral/AI/.juncture-parity-artifacts/strict-resume-2e6aaa2-cp312.so",
+  "artifact_sha256": "b347328da4d3c6b7bace6285041bd4a4448dc1dcaf56ad2f1dd2053c20ef3f20",
+  "candidate_commit": "2e6aaa2ac915d4b693e4067b8fdee543cfb68447",
+  "candidate_tree": "76ed1eb93d2180ce233aed2fea51a1b611f956c1",
+  "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+  "library": "langgraph",
+  "native_commit": "938190b2e7ce6a2896c68bcdc08b0051fabf3b02",
+  "native_tree": "0e8f60a69246cff9f4d1487e15760f5cdc50643b",
+  "python": "/home/astral/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "schema": "juncture-native-build-v1"
+}

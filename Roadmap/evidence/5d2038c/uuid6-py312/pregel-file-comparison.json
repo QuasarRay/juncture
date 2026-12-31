@@ -1,0 +1,19 @@
+{
+  "candidate_blocked_requests": 0,
+  "candidate_expected_ids": 1018,
+  "candidate_observed_nodes": 1018,
+  "candidate_receipt": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/runs/FILE-langgraph-tests_test_pregel.py-candidate-py312-7527ee73b4094cecac1550615cab1655.json",
+  "candidate_skipped": 0,
+  "candidate_status": "pass",
+  "file": "tests/test_pregel.py",
+  "identical": true,
+  "outcome_differences": {},
+  "python": "3.12",
+  "reference_blocked_requests": 0,
+  "reference_expected_ids": 1018,
+  "reference_observed_nodes": 1018,
+  "reference_receipt": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/runs/FILE-langgraph-tests_test_pregel.py-reference-py312-b4369f13ba7b49348fb862c4218e0c6c.json",
+  "reference_skipped": 0,
+  "reference_status": "pass",
+  "schema": "juncture-paired-file-comparison-v1"
+}

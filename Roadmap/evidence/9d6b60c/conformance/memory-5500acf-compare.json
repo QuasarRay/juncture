@@ -1,0 +1,15 @@
+{
+  "backend": "memory",
+  "backend_metadata": {
+    "backend": "memory"
+  },
+  "callback_count": 120,
+  "callbacks_reconciled": true,
+  "candidate_commit": "5500acf7fca56d4dfe0fbe644899b757579d8dfe",
+  "candidate_report_sha256": "ce99e4ede4d993ce6cfb8586ef64339e4fd2238602d24af20bdc09f978a82e19",
+  "capabilities_and_events_match": true,
+  "oracle_commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "oracle_report_sha256": "ca3c7217a0e795c308e6efe3c946ca511bc41327c6d3b321faed77982cbad7ca",
+  "profile": "product",
+  "source_paths_match": true
+}

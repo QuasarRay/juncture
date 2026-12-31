@@ -1,0 +1,14 @@
+{
+  "candidate_native_extension_loaded": "/home/astral/AI/.venv-juncture-strict-resume-cp312/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+  "expected_and_observed": {
+    "final_log": [
+      "None,two"
+    ],
+    "first_answer": null,
+    "second_interrupt_id_distinct": true,
+    "second_interrupt_value": "second?"
+  },
+  "fixture_sha256": "525b83d963b2449e1e18c8b8d61124d1f1cd17fab178d704b4997fd1b1784b01",
+  "observations_match": true,
+  "reference_native_extension_loaded": null
+}

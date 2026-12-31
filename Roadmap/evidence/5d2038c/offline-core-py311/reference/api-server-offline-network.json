@@ -1,0 +1,7 @@
+{
+  "blocked_attempts": [],
+  "guard": "loopback-only Python sockets; child Python and package tools offline",
+  "schema": "juncture-offline-network-v1",
+  "simulated_requests": [],
+  "status": "pass"
+}

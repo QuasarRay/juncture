@@ -1,0 +1,2 @@
+{"nodeid":"tests/test_remote_graph.py","outcome":"skipped","phase":"collection","schema":"juncture-pytest-event-v1","status":"skipped","worker_id":"master"}
+{"exit_status":4,"nodeid":"","outcome":"failed","phase":"session","schema":"juncture-pytest-event-v1","status":"failed","worker_id":"master"}

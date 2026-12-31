@@ -1,0 +1,12 @@
+{
+  "schema": "juncture-test-dependency-overlay-v1",
+  "package": "prebuilt",
+  "side": "candidate",
+  "python": "3.14",
+  "distribution": "httpx",
+  "version": "0.28.1",
+  "source_lock": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/prebuilt/uv.lock",
+  "lock_sha256": "sha256:787e32752babb9f19486b69286a52fdb66e689b5fd34f014059a77f0a48fa9db",
+  "environment": "/home/astral/AI/juncture/.juncture-parity-work/env-prebuilt-candidate-exact-cp314",
+  "status": "pass"
+}

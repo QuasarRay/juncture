@@ -766,7 +766,7 @@ def steps():
             require(key.startswith(number + ".") and key not in prompts, key)
             prompts[key] = task
     require(
-        len(prompts) == 242 and set(lines) == set(titles) and len(lines) == 31,
+        len(prompts) == 243 and set(lines) == set(titles) and len(lines) == 31,
         "Step mismatch",
     )
     return titles, prompts, lines
@@ -935,6 +935,6 @@ def artifacts(rows):
         "non-pytest rows",
     )
     todo = identity_ids + list(ids) + list(steps()[1])
-    require(len(todo) == len(set(todo)) == 23717, "Assignment coverage changed")
+    require(len(todo) == len(set(todo)) == 23718, "Assignment coverage changed")
     print(len(todo), "assignable IDs including engineering steps")
     return files

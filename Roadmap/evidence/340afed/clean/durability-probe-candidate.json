@@ -1,0 +1,714 @@
+{
+  "invoke_signature": "(self, input: 'InputT | Command | None', config: 'RunnableConfig | None' = None, *, context: 'ContextT | None' = None, stream_mode: 'StreamMode' = 'values', print_mode: 'StreamMode | Sequence[StreamMode]' = (), output_keys: 'str | Sequence[str] | None' = None, interrupt_before: 'All | Sequence[str] | None' = None, interrupt_after: 'All | Sequence[str] | None' = None, durability: 'Durability | None' = None, control: 'RunControl | None' = None, version: \"Literal['v1', 'v2']\" = 'v1', **kwargs: 'Any') -> 'dict[str, Any] | Any'",
+  "native_loaded": true,
+  "observations": [
+    {
+      "effective_default": true,
+      "interrupted": {
+        "checkpoint_count_at_end": 4,
+        "durability_argument": null,
+        "events": [
+          {
+            "kind": "put_begin",
+            "source": "input",
+            "step": -1,
+            "value": null
+          },
+          {
+            "kind": "node_start",
+            "node": "first"
+          },
+          {
+            "kind": "put_end",
+            "source": "input",
+            "step": -1,
+            "value": null
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 0,
+            "value": 0
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 0,
+            "value": 0
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "node_start",
+            "node": "second"
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          }
+        ],
+        "final_state": {
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 2
+          },
+          "next": [],
+          "values": {
+            "value": 2
+          }
+        },
+        "first_result": {
+          "value": 1
+        },
+        "interrupt_before_second": true,
+        "interrupted_checkpoint": {
+          "all_puts_finished_before_return": true,
+          "checkpoint_count": 3,
+          "interrupts": [],
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 1
+          },
+          "next": [
+            "second"
+          ],
+          "values": {
+            "value": 1
+          }
+        },
+        "resumed_result": {
+          "value": 2
+        }
+      },
+      "linear": {
+        "checkpoint_count_at_end": 4,
+        "durability_argument": null,
+        "events": [
+          {
+            "kind": "put_begin",
+            "source": "input",
+            "step": -1,
+            "value": null
+          },
+          {
+            "kind": "node_start",
+            "node": "first"
+          },
+          {
+            "kind": "node_start",
+            "node": "second"
+          },
+          {
+            "kind": "put_end",
+            "source": "input",
+            "step": -1,
+            "value": null
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 0,
+            "value": 0
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 0,
+            "value": 0
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          }
+        ],
+        "final_state": {
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 2
+          },
+          "next": [],
+          "values": {
+            "value": 2
+          }
+        },
+        "first_result": {
+          "value": 2
+        },
+        "interrupt_before_second": false,
+        "interrupted_checkpoint": {
+          "all_puts_finished_before_return": true,
+          "checkpoint_count": 4,
+          "interrupts": [],
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 2
+          },
+          "next": [],
+          "values": {
+            "value": 2
+          }
+        },
+        "resumed_result": null
+      },
+      "mode": "default"
+    },
+    {
+      "effective_default": false,
+      "interrupted": {
+        "checkpoint_count_at_end": 4,
+        "durability_argument": "sync",
+        "events": [
+          {
+            "kind": "put_begin",
+            "source": "input",
+            "step": -1,
+            "value": null
+          },
+          {
+            "kind": "put_end",
+            "source": "input",
+            "step": -1,
+            "value": null
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 0,
+            "value": 0
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 0,
+            "value": 0
+          },
+          {
+            "kind": "node_start",
+            "node": "first"
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "node_start",
+            "node": "second"
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          }
+        ],
+        "final_state": {
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 2
+          },
+          "next": [],
+          "values": {
+            "value": 2
+          }
+        },
+        "first_result": {
+          "value": 1
+        },
+        "interrupt_before_second": true,
+        "interrupted_checkpoint": {
+          "all_puts_finished_before_return": true,
+          "checkpoint_count": 3,
+          "interrupts": [],
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 1
+          },
+          "next": [
+            "second"
+          ],
+          "values": {
+            "value": 1
+          }
+        },
+        "resumed_result": {
+          "value": 2
+        }
+      },
+      "linear": {
+        "checkpoint_count_at_end": 4,
+        "durability_argument": "sync",
+        "events": [
+          {
+            "kind": "put_begin",
+            "source": "input",
+            "step": -1,
+            "value": null
+          },
+          {
+            "kind": "put_end",
+            "source": "input",
+            "step": -1,
+            "value": null
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 0,
+            "value": 0
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 0,
+            "value": 0
+          },
+          {
+            "kind": "node_start",
+            "node": "first"
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "node_start",
+            "node": "second"
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          }
+        ],
+        "final_state": {
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 2
+          },
+          "next": [],
+          "values": {
+            "value": 2
+          }
+        },
+        "first_result": {
+          "value": 2
+        },
+        "interrupt_before_second": false,
+        "interrupted_checkpoint": {
+          "all_puts_finished_before_return": true,
+          "checkpoint_count": 4,
+          "interrupts": [],
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 2
+          },
+          "next": [],
+          "values": {
+            "value": 2
+          }
+        },
+        "resumed_result": null
+      },
+      "mode": "sync"
+    },
+    {
+      "effective_default": false,
+      "interrupted": {
+        "checkpoint_count_at_end": 4,
+        "durability_argument": "async",
+        "events": [
+          {
+            "kind": "put_begin",
+            "source": "input",
+            "step": -1,
+            "value": null
+          },
+          {
+            "kind": "node_start",
+            "node": "first"
+          },
+          {
+            "kind": "put_end",
+            "source": "input",
+            "step": -1,
+            "value": null
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 0,
+            "value": 0
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 0,
+            "value": 0
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "node_start",
+            "node": "second"
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          }
+        ],
+        "final_state": {
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 2
+          },
+          "next": [],
+          "values": {
+            "value": 2
+          }
+        },
+        "first_result": {
+          "value": 1
+        },
+        "interrupt_before_second": true,
+        "interrupted_checkpoint": {
+          "all_puts_finished_before_return": true,
+          "checkpoint_count": 3,
+          "interrupts": [],
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 1
+          },
+          "next": [
+            "second"
+          ],
+          "values": {
+            "value": 1
+          }
+        },
+        "resumed_result": {
+          "value": 2
+        }
+      },
+      "linear": {
+        "checkpoint_count_at_end": 4,
+        "durability_argument": "async",
+        "events": [
+          {
+            "kind": "put_begin",
+            "source": "input",
+            "step": -1,
+            "value": null
+          },
+          {
+            "kind": "node_start",
+            "node": "first"
+          },
+          {
+            "kind": "node_start",
+            "node": "second"
+          },
+          {
+            "kind": "put_end",
+            "source": "input",
+            "step": -1,
+            "value": null
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 0,
+            "value": 0
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 0,
+            "value": 0
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          }
+        ],
+        "final_state": {
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 2
+          },
+          "next": [],
+          "values": {
+            "value": 2
+          }
+        },
+        "first_result": {
+          "value": 2
+        },
+        "interrupt_before_second": false,
+        "interrupted_checkpoint": {
+          "all_puts_finished_before_return": true,
+          "checkpoint_count": 4,
+          "interrupts": [],
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 2
+          },
+          "next": [],
+          "values": {
+            "value": 2
+          }
+        },
+        "resumed_result": null
+      },
+      "mode": "async"
+    },
+    {
+      "effective_default": false,
+      "interrupted": {
+        "checkpoint_count_at_end": 2,
+        "durability_argument": "exit",
+        "events": [
+          {
+            "kind": "node_start",
+            "node": "first"
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 1,
+            "value": 1
+          },
+          {
+            "kind": "node_start",
+            "node": "second"
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          }
+        ],
+        "final_state": {
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 2
+          },
+          "next": [],
+          "values": {
+            "value": 2
+          }
+        },
+        "first_result": {
+          "value": 1
+        },
+        "interrupt_before_second": true,
+        "interrupted_checkpoint": {
+          "all_puts_finished_before_return": true,
+          "checkpoint_count": 1,
+          "interrupts": [],
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 1
+          },
+          "next": [
+            "second"
+          ],
+          "values": {
+            "value": 1
+          }
+        },
+        "resumed_result": {
+          "value": 2
+        }
+      },
+      "linear": {
+        "checkpoint_count_at_end": 1,
+        "durability_argument": "exit",
+        "events": [
+          {
+            "kind": "node_start",
+            "node": "first"
+          },
+          {
+            "kind": "node_start",
+            "node": "second"
+          },
+          {
+            "kind": "put_begin",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          },
+          {
+            "kind": "put_end",
+            "source": "loop",
+            "step": 2,
+            "value": 2
+          }
+        ],
+        "final_state": {
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 2
+          },
+          "next": [],
+          "values": {
+            "value": 2
+          }
+        },
+        "first_result": {
+          "value": 2
+        },
+        "interrupt_before_second": false,
+        "interrupted_checkpoint": {
+          "all_puts_finished_before_return": true,
+          "checkpoint_count": 1,
+          "interrupts": [],
+          "metadata": {
+            "parents": {},
+            "source": "loop",
+            "step": 2
+          },
+          "next": [],
+          "values": {
+            "value": 2
+          }
+        },
+        "resumed_result": null
+      },
+      "mode": "exit"
+    }
+  ]
+}

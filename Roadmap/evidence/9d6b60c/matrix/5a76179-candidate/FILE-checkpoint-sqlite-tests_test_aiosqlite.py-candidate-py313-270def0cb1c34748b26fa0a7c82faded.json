@@ -1,0 +1,73 @@
+{
+  "attempt": 1,
+  "candidate_sha": "5a761790db6bd27fc1e729a8b98c993bdf62cadc",
+  "candidate_tree": "1a38f221e36223827d144e80ac7602edaf416782",
+  "command": [
+    "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-sqlite-candidate-cp313/bin/python",
+    "-m",
+    "pytest",
+    "-p",
+    "parity.report",
+    "-p",
+    "parity.selector",
+    "-vv",
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--juncture-report",
+    "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-checkpoint-sqlite-tests_test_aiosqlite.py-candidate-py313-270def0cb1c34748b26fa0a7c82faded.jsonl",
+    "--juncture-exact-file",
+    "tests/test_aiosqlite.py",
+    "-m",
+    "not integration",
+    "tests/test_aiosqlite.py"
+  ],
+  "control_sha": "31ee41c37369a16fe4f33603dfca43bb09694920",
+  "control_tree": "502c7dee80d87f3799e7a7b370142f1968bd0c20",
+  "duplicate_nodes": [],
+  "environment": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-checkpoint-sqlite-candidate-cp313",
+  "expected_ids": [
+    "P0741",
+    "P0742",
+    "P0743"
+  ],
+  "expected_nodes": [
+    "tests/test_aiosqlite.py::TestAsyncSqliteSaver::test_asearch",
+    "tests/test_aiosqlite.py::TestAsyncSqliteSaver::test_combined_metadata",
+    "tests/test_aiosqlite.py::TestAsyncSqliteSaver::test_limit_parameter_sql_injection_prevention"
+  ],
+  "file": "tests/test_aiosqlite.py",
+  "finished_at": "2026-12-29T03:16:58.727876+00:00",
+  "lane": "unit",
+  "library": "checkpoint-sqlite",
+  "lock_sha256": "sha256:3211812fc18f9d788d51fefe18c2573c5184f213a0f11bed21d74a12359e775f",
+  "log": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-checkpoint-sqlite-tests_test_aiosqlite.py-candidate-py313-270def0cb1c34748b26fa0a7c82faded.log",
+  "missing_nodes": [],
+  "native_sha": "4487b2d0608b6058cbc69d68091b7c7c790e2600",
+  "native_tree": "7f484378f5213d857bdf96167655279200cc8cd8",
+  "observed_nodes": [
+    "tests/test_aiosqlite.py::TestAsyncSqliteSaver::test_asearch",
+    "tests/test_aiosqlite.py::TestAsyncSqliteSaver::test_combined_metadata",
+    "tests/test_aiosqlite.py::TestAsyncSqliteSaver::test_limit_parameter_sql_injection_prevention"
+  ],
+  "python": "3.13",
+  "python_full_version": "3.13.18",
+  "report": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/5a76179-candidate/FILE-checkpoint-sqlite-tests_test_aiosqlite.py-candidate-py313-270def0cb1c34748b26fa0a7c82faded.jsonl",
+  "requested_side": "candidate",
+  "returncode": 0,
+  "schema": "juncture-pytest-file-run-v1",
+  "side": "candidate",
+  "skipped": 0,
+  "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+  "started_at": "2026-12-29T03:16:57.440771+00:00",
+  "status": "pass",
+  "terminal_records": 3,
+  "terminal_statuses": {
+    "tests/test_aiosqlite.py::TestAsyncSqliteSaver::test_asearch": "passed",
+    "tests/test_aiosqlite.py::TestAsyncSqliteSaver::test_combined_metadata": "passed",
+    "tests/test_aiosqlite.py::TestAsyncSqliteSaver::test_limit_parameter_sql_injection_prevention": "passed"
+  },
+  "unexpected_nodes": [],
+  "unexpected_terminal_nodes": []
+}

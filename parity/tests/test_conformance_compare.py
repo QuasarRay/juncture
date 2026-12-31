@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
-from parity.conformance import main as conformance_main
+from parity import stage
 from parity.conformance import prepare_source
 from parity.conformance_compare import (
     ConformanceMismatch,
@@ -19,8 +21,15 @@ from parity.conformance_compare import (
 )
 
 
+def _candidate_root() -> Path:
+    configured = os.environ.get("JUNCTURE_CANDIDATE_ROOT")
+    if configured:
+        return Path(configured)
+    return stage._role_input(stage._read_manifest(), "candidate")[0]
+
+
 def _candidate_types():
-    root = Path(os.environ["JUNCTURE_CANDIDATE_ROOT"])
+    root = _candidate_root()
     prepare_source(root, "candidate")
     from langgraph.checkpoint.base import BaseCheckpointSaver
     from langgraph.checkpoint.conformance.capabilities import DetectedCapabilities
@@ -80,14 +89,16 @@ def test_extended_inventory_resolves_an_inherited_case() -> None:
 
 
 def test_extended_all_records_product_baseline_without_claiming_a_pass(
-    capsys: pytest.CaptureFixture[str],
     tmp_path: Path,
 ) -> None:
-    root = Path(os.environ["JUNCTURE_CANDIDATE_ROOT"])
+    root = _candidate_root()
     evidence = tmp_path / "extended-memory.json"
 
-    result = conformance_main(
+    result = subprocess.run(
         [
+            sys.executable,
+            "-m",
+            "parity.conformance",
             "--candidate",
             str(root),
             "--backend",
@@ -97,11 +108,14 @@ def test_extended_all_records_product_baseline_without_claiming_a_pass(
             "--all",
             "--output",
             str(evidence),
-        ]
+        ],
+        check=False,
+        cwd=Path(__file__).resolve().parents[2],
+        capture_output=True,
+        text=True,
     )
 
-    assert result == 1
-    capsys.readouterr()
+    assert result.returncode == 1, result.stderr
     report = json.loads(evidence.read_text(encoding="utf-8"))
     assert report["case_count"] == 23
     assert report["baseline_probe_complete"] is True
@@ -144,6 +158,10 @@ def test_extended_baseline_comparison_never_counts_as_a_profile_pass(
                 "exception_type": "NotImplementedError",
                 "exception_message": "",
                 "extended_profile_passed": False,
+                "offline_network": {
+                    "blocked_attempts": [],
+                    "simulated_requests": [],
+                },
             }
         )
     paths = {}
@@ -165,6 +183,15 @@ def test_extended_baseline_comparison_never_counts_as_a_profile_pass(
 
     assert result["baseline_outcomes_match"] is True
     assert result["extended_profile_passed"] is False
+
+    reports["candidate"]["offline_network"]["blocked_attempts"] = [
+        {"operation": "DNS lookup", "host": "example.invalid"}
+    ]
+    paths["candidate"].write_text(
+        json.dumps(reports["candidate"]), encoding="utf-8"
+    )
+    with pytest.raises(ConformanceMismatch, match="blocked outbound access"):
+        compare(paths["candidate"], paths["oracle"])
 
 
 def test_extended_aggregate_reconciles_every_inventory_id(

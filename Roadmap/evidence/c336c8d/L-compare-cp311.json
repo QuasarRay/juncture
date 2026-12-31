@@ -1,0 +1,61 @@
+{
+  "schema": "juncture-first-event-latency-compare-v1",
+  "pair": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "status": "pass",
+  "expected_names": [
+    "pydantic_state_25x300_first_event_latency",
+    "pydantic_state_25x300_first_event_latency_sync",
+    "sequential_1000_first_event_latency",
+    "sequential_1000_first_event_latency_sync"
+  ],
+  "candidate_names": [
+    "pydantic_state_25x300_first_event_latency",
+    "pydantic_state_25x300_first_event_latency_sync",
+    "sequential_1000_first_event_latency",
+    "sequential_1000_first_event_latency_sync"
+  ],
+  "reference_names": [
+    "pydantic_state_25x300_first_event_latency",
+    "pydantic_state_25x300_first_event_latency_sync",
+    "sequential_1000_first_event_latency",
+    "sequential_1000_first_event_latency_sync"
+  ],
+  "same_python_platform_cpu_and_pyperf": true,
+  "same_benchmark_source": true,
+  "same_first_event_shapes": true,
+  "source_provenance_verified": true,
+  "measurements": {
+    "pydantic_state_25x300_first_event_latency": {
+      "candidate_samples": 20,
+      "reference_samples": 20,
+      "candidate_median_ms": 1.3931723476616753,
+      "reference_median_ms": 0.8587945957039267,
+      "candidate_over_reference": 1.6222416333672152
+    },
+    "pydantic_state_25x300_first_event_latency_sync": {
+      "candidate_samples": 20,
+      "reference_samples": 20,
+      "candidate_median_ms": 1.053599441405595,
+      "reference_median_ms": 0.6229880566408497,
+      "candidate_over_reference": 1.6912032745645253
+    },
+    "sequential_1000_first_event_latency": {
+      "candidate_samples": 20,
+      "reference_samples": 20,
+      "candidate_median_ms": 6.548513015616209,
+      "reference_median_ms": 2.4091389843619027,
+      "candidate_over_reference": 2.7181964420166826
+    },
+    "sequential_1000_first_event_latency_sync": {
+      "candidate_samples": 20,
+      "reference_samples": 20,
+      "candidate_median_ms": 6.567459437519574,
+      "reference_median_ms": 2.3732660624915525,
+      "candidate_over_reference": 2.767266401907245
+    }
+  },
+  "candidate_json": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/L-candidate-cp311.json",
+  "reference_json": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/L-reference-cp311.json",
+  "candidate_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/L-candidate-cp311-receipt.json",
+  "reference_receipt": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/L-reference-cp311-receipt.json"
+}

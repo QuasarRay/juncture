@@ -1,0 +1,27 @@
+{
+  "approved_root": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sqlite-reference",
+  "distribution": "langgraph-checkpoint-sqlite",
+  "library": "sqlite",
+  "module": "langgraph.checkpoint.sqlite",
+  "python": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sqlite-reference/bin/python",
+  "report": {
+    "distributions": [
+      {
+        "location": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sqlite-reference/lib/python3.12/site-packages",
+        "name": "langgraph-checkpoint-sqlite",
+        "record_files_checked": 17,
+        "version": "3.2.0"
+      }
+    ],
+    "modules": {
+      "langgraph.checkpoint.sqlite": {
+        "origin": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sqlite-reference/lib/python3.12/site-packages/langgraph/checkpoint/sqlite/__init__.py",
+        "search_locations": [
+          "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sqlite-reference/lib/python3.12/site-packages/langgraph/checkpoint/sqlite"
+        ]
+      }
+    }
+  },
+  "schema": "juncture-paired-wheel-origin-v1",
+  "side": "reference"
+}

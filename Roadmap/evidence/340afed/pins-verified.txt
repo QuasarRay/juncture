@@ -1,0 +1,5 @@
+Candidate: verified 340afed07e1b7e40544f5cfdf6a2e02ecd50a39b
+Native: verified 559c0cefffb58fff6bdabcf52ff7747bfccd9444
+Reference: verified 2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26
+
+All repository trees and declared lockfile digests match Roadmap/parity/pins.json.

@@ -1,0 +1,69 @@
+{
+  "attempt": 1,
+  "candidate_sha": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "candidate_tree": "907ee769f22ef7ca917fbc84e5379bd7123ee043",
+  "command": [
+    "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/sdk-env-candidate/bin/python",
+    "-m",
+    "pytest",
+    "-p",
+    "parity.report",
+    "-p",
+    "parity.selector",
+    "-vv",
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--juncture-report",
+    "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/sdk-integration-candidate/FILE-sdk-py-tests_integration_test_lifecycle.py-candidate-py312-871fe1dbdbc04200977eae7bb4a559d2.jsonl",
+    "--juncture-exact-file",
+    "tests/integration/test_lifecycle.py",
+    "-m",
+    "integration",
+    "tests/integration/test_lifecycle.py"
+  ],
+  "control_sha": "31ee41c37369a16fe4f33603dfca43bb09694920",
+  "control_tree": "502c7dee80d87f3799e7a7b370142f1968bd0c20",
+  "duplicate_nodes": [],
+  "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/sdk-env-candidate",
+  "expected_ids": [
+    "P8227",
+    "P8228"
+  ],
+  "expected_nodes": [
+    "tests/integration/test_lifecycle.py::test_lifecycle_async",
+    "tests/integration/test_lifecycle.py::test_lifecycle_sync"
+  ],
+  "file": "tests/integration/test_lifecycle.py",
+  "finished_at": "2026-12-29T22:52:26.453509+00:00",
+  "lane": "integration",
+  "library": "sdk-py",
+  "lock_sha256": "sha256:01fb0c79bc439409da20c74b8600276abe7509b3ffbc6f5f9b05f43bf6bad6dd",
+  "log": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/sdk-integration-candidate/FILE-sdk-py-tests_integration_test_lifecycle.py-candidate-py312-871fe1dbdbc04200977eae7bb4a559d2.log",
+  "missing_nodes": [],
+  "native_sha": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+  "native_tree": "beeed66df1696416e73838cb9e612f167cf63903",
+  "observed_nodes": [
+    "tests/integration/test_lifecycle.py::test_lifecycle_async",
+    "tests/integration/test_lifecycle.py::test_lifecycle_sync"
+  ],
+  "python": "3.12",
+  "python_full_version": "3.12.16",
+  "report": "/home/astral/AI/juncture/Roadmap/evidence/340afed/clean/sdk-integration-candidate/FILE-sdk-py-tests_integration_test_lifecycle.py-candidate-py312-871fe1dbdbc04200977eae7bb4a559d2.jsonl",
+  "requested_side": "candidate",
+  "returncode": 0,
+  "schema": "juncture-pytest-file-run-v1",
+  "side": "candidate",
+  "skipped": 0,
+  "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+  "started_at": "2026-12-29T22:52:23.391999+00:00",
+  "status": "pass",
+  "terminal_records": 2,
+  "terminal_statuses": {
+    "tests/integration/test_lifecycle.py::test_lifecycle_async": "passed",
+    "tests/integration/test_lifecycle.py::test_lifecycle_sync": "passed"
+  },
+  "unexpected_nodes": [],
+  "unexpected_terminal_nodes": []
+}

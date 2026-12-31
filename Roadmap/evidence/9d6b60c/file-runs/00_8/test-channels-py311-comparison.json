@@ -1,0 +1,19 @@
+{
+  "schema": "juncture-pytest-file-comparison-v1",
+  "file": "tests/test_channels.py",
+  "library": "langgraph",
+  "python": "3.11",
+  "reference_revision": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "candidate_pair": "9d6b60c82670455753227f1e2c83980354e9ccb8",
+  "reference_receipt": "FILE-langgraph-tests_test_channels.py-reference-py311-0f3316358c7e488e80c3aecdc6a05b25.json",
+  "candidate_receipt": "FILE-langgraph-tests_test_channels.py-candidate-py311-4e32141a480d49eaab4696d5013873c3.json",
+  "expected_ids": 39,
+  "reference_terminal_records": 39,
+  "candidate_terminal_records": 39,
+  "reference_status": "pass",
+  "candidate_status": "pass",
+  "same_expected_ids": true,
+  "same_observed_nodes": true,
+  "same_terminal_outcomes": true,
+  "status": "pass"
+}

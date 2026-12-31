@@ -8,6 +8,7 @@ import json
 import re
 import subprocess
 import sys
+import tokenize
 import tomllib
 import warnings
 from collections import Counter
@@ -425,9 +426,22 @@ def compare_file(path, expected, actual):
             f"review changed {policy}"
         ]  # Reviewed separately, never authorize by fingerprint alone.
 
+    def normalized_header(source):
+        source = json.loads('"' + source + '"')
+        return tokenize.untokenize(
+            token
+            for token in tokenize.generate_tokens(io.StringIO(source).readline)
+            if token.type != tokenize.COMMENT
+        ).rstrip()
+
     def tokens(data):
         return [
-            (a["name"], a["kind"], a["guard"], a["contract"])
+            (
+                a["name"],
+                a["kind"],
+                normalized_header(a["guard"]),
+                normalized_header(a["contract"]),
+            )
             for a in declarations(path, data)
         ]
 

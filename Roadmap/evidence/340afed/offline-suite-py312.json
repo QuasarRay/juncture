@@ -1,0 +1,33 @@
+{
+  "schema": "juncture-offline-suite-coverage-v1",
+  "pair": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "python": "3.12.16",
+  "inventory": "../../inventory/pytest.tsv",
+  "inventory_unique_ids": 8976,
+  "unique_inventory_coverage": 8976,
+  "offline_guard": true,
+  "candidate_reference_comparisons_pass": true,
+  "rows": [
+    {"library": "langgraph", "profile": "core-unit", "inventory_ids": 6028, "candidate_passed": 6024, "reference_passed": 6024, "matching_upstream_skips": 4, "comparison": "offline-core-py312/compare-first-complete-run.json"},
+    {"library": "sdk-py", "profile": "unit", "inventory_ids": 711, "candidate_passed": 711, "reference_passed": 711, "comparison": "offline-sdk-unit-py312/compare.json"},
+    {"library": "sdk-py", "profile": "local-agent-server-integration", "inventory_ids": 55, "candidate_passed": 55, "reference_passed": 55, "comparison": "offline-e2e-py312/compare.json"},
+    {"library": "cli", "profile": "unit-and-integration", "inventory_ids": 784, "candidate_passed": 784, "reference_passed": 784, "comparison": "offline-cli-full-corrected/compare.json"},
+    {"library": "checkpoint", "profile": "redis-7", "inventory_ids": 303, "candidate_passed": 303, "reference_passed": 303, "comparison": "offline-packages-py312/checkpoint/compare.json"},
+    {"library": "checkpoint-conformance", "profile": "pytest-wrapper", "inventory_ids": 1, "candidate_passed": 1, "reference_passed": 1, "comparison": "offline-packages-py312/checkpoint-conformance/compare.json"},
+    {"library": "checkpoint-sqlite", "profile": "unit", "inventory_ids": 197, "candidate_passed": 197, "reference_passed": 197, "comparison": "offline-packages-py312/checkpoint-sqlite/compare.json"},
+    {"library": "checkpoint-postgres", "profile": "postgresql-15", "inventory_ids": 436, "candidate_passed": 436, "reference_passed": 436, "comparison": "offline-packages-py312/checkpoint-postgres/postgres15/compare.json"},
+    {"library": "checkpoint-postgres", "profile": "postgresql-16", "additional_profile_ids": 436, "candidate_passed": 436, "reference_passed": 436, "comparison": "offline-packages-py312/checkpoint-postgres/postgres16/compare.json"},
+    {"library": "prebuilt", "profile": "unit", "inventory_ids": 461, "candidate_passed": 461, "reference_passed": 461, "comparison": "offline-packages-py312/prebuilt/compare.json"}
+  ],
+  "exceptions": [
+    "Four upstream core cases remain skipped by their source markers: manual benchmark, licensed deployment integration, CI-timeout tracing case, and type-check-only case. Their companion work is tracked separately from pytest inventory outcomes.",
+    "The M01 type-check companion passes with the cached checker. The unchanged M02 nested-tracing body passes through the local LangSmith multipart simulator, and the unchanged M03 RemoteGraph body passes against the local Agent Server fixture with its documented API adapter. M04 runs all 20 memory and PostgreSQL benchmark rows with the offline socket guard and zero blocked attempts. The hosted deployment contract remains open and these companion probes are not counted as pytest inventory passes."
+  ],
+  "manual_probe_matrices": [
+    "offline-typecheck-interpreter-matrix.json",
+    "offline-nested-tracing-interpreter-matrix.json",
+    "offline-remote-contract-interpreter-matrix.json",
+    "offline-delta-benchmark-compare-py312.json",
+    "sdk-reconnect-interpreter-matrix.json"
+  ]
+}

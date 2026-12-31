@@ -1,0 +1,2 @@
+{"nodeid":"tests/streaming/test_transport_http.py","outcome":"failed","phase":"collection","schema":"juncture-pytest-event-v1","status":"failed","worker_id":"master"}
+{"exit_status":4,"nodeid":"","outcome":"failed","phase":"session","schema":"juncture-pytest-event-v1","status":"failed","worker_id":"master"}

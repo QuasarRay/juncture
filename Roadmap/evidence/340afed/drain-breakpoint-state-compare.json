@@ -1,0 +1,382 @@
+{
+  "generated_uuid_normalization": "checkpoint IDs, task IDs and their checkpoint namespace suffixes are masked; values, next nodes, interrupt lists, task structure and checkpoint metadata are compared",
+  "native_source": "559c0cefffb58fff6bdabcf52ff7747bfccd9444",
+  "outcome": "pass",
+  "pair_commit": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "probe_fixture": "pinned test_runtime.py::_drain_before_breakpoint_builder",
+  "probes": [
+    {
+      "after_resume": {
+        "interrupts": [],
+        "metadata": {
+          "parents": {},
+          "source": "loop",
+          "step": 1
+        },
+        "next": [],
+        "normalized_state_sha256": "892ef96bbd404f09c37204b750ebaaea8e5ebebf496413328f908338caa612b8",
+        "task_names": [],
+        "values": {
+          "first": "done",
+          "second": "done"
+        }
+      },
+      "before_resume": {
+        "child_metadata": {
+          "parents": {
+            "": "<generated-checkpoint>"
+          },
+          "source": "loop",
+          "step": 1
+        },
+        "child_next": [
+          "second"
+        ],
+        "interrupts": [],
+        "metadata": {
+          "parents": {},
+          "source": "loop",
+          "step": 0
+        },
+        "next": [
+          "child"
+        ],
+        "normalized_state_sha256": "5175c5a82d7bd69fb6d1cbcb53e0a44efb1ab59315615515815d2df4e920b3e6",
+        "task_names": [
+          "child"
+        ],
+        "values": {}
+      },
+      "breakpoint": "before",
+      "candidate_native_loaded": true,
+      "candidate_reference_match": true,
+      "child_runs": [
+        "second"
+      ],
+      "durability": "sync",
+      "first_result": null,
+      "reference_native_loaded": false,
+      "resumed_result": {
+        "first": "done",
+        "second": "done"
+      }
+    },
+    {
+      "after_resume": {
+        "interrupts": [],
+        "metadata": {
+          "parents": {},
+          "source": "loop",
+          "step": 1
+        },
+        "next": [],
+        "normalized_state_sha256": "b4d9075bd28674a9e3d5b6b69b0f3dfff2d03fc6742226665781d4924cbb3b7e",
+        "task_names": [],
+        "values": {
+          "first": "done",
+          "second": "done"
+        }
+      },
+      "before_resume": {
+        "child_metadata": {
+          "parents": {
+            "": "<generated-checkpoint>"
+          },
+          "source": "loop",
+          "step": 1
+        },
+        "child_next": [
+          "second"
+        ],
+        "interrupts": [],
+        "metadata": {
+          "parents": {},
+          "source": "loop",
+          "step": 0
+        },
+        "next": [
+          "child"
+        ],
+        "normalized_state_sha256": "feccc4af51d4e15c6d253dd422f29405b25871ae433551970b97ae6d31932154",
+        "task_names": [
+          "child"
+        ],
+        "values": {}
+      },
+      "breakpoint": "before",
+      "candidate_native_loaded": true,
+      "candidate_reference_match": true,
+      "child_runs": [
+        "second"
+      ],
+      "durability": "async",
+      "first_result": null,
+      "reference_native_loaded": false,
+      "resumed_result": {
+        "first": "done",
+        "second": "done"
+      }
+    },
+    {
+      "after_resume": {
+        "interrupts": [],
+        "metadata": {
+          "parents": {},
+          "source": "loop",
+          "step": 1
+        },
+        "next": [],
+        "normalized_state_sha256": "de38ef05ec6ad7bc4437b277de4fa60b84bc7041163b880e44f7381cb12b9b90",
+        "task_names": [],
+        "values": {
+          "first": "done",
+          "second": "done"
+        }
+      },
+      "before_resume": {
+        "child_metadata": {
+          "parents": {
+            "": "<generated-checkpoint>"
+          },
+          "source": "loop",
+          "step": 1
+        },
+        "child_next": [
+          "second"
+        ],
+        "interrupts": [],
+        "metadata": {
+          "parents": {},
+          "source": "loop",
+          "step": 0
+        },
+        "next": [
+          "child"
+        ],
+        "normalized_state_sha256": "72c8620c6bc1eb3f4e0ea11b2d3ac3dd58a08128550d8ce1dc6f2de0bbbfbfaf",
+        "task_names": [
+          "child"
+        ],
+        "values": {}
+      },
+      "breakpoint": "before",
+      "candidate_native_loaded": true,
+      "candidate_reference_match": true,
+      "child_runs": [
+        "second"
+      ],
+      "durability": "exit",
+      "first_result": null,
+      "reference_native_loaded": false,
+      "resumed_result": {
+        "first": "done",
+        "second": "done"
+      }
+    },
+    {
+      "after_resume": {
+        "interrupts": [],
+        "metadata": {
+          "parents": {},
+          "source": "loop",
+          "step": 1
+        },
+        "next": [],
+        "normalized_state_sha256": "892ef96bbd404f09c37204b750ebaaea8e5ebebf496413328f908338caa612b8",
+        "task_names": [],
+        "values": {
+          "first": "done",
+          "second": "done"
+        }
+      },
+      "before_resume": {
+        "child_metadata": {
+          "parents": {
+            "": "<generated-checkpoint>"
+          },
+          "source": "loop",
+          "step": 1
+        },
+        "child_next": [
+          "second"
+        ],
+        "interrupts": [],
+        "metadata": {
+          "parents": {},
+          "source": "loop",
+          "step": 0
+        },
+        "next": [
+          "child"
+        ],
+        "normalized_state_sha256": "5175c5a82d7bd69fb6d1cbcb53e0a44efb1ab59315615515815d2df4e920b3e6",
+        "task_names": [
+          "child"
+        ],
+        "values": {}
+      },
+      "breakpoint": "after",
+      "candidate_native_loaded": true,
+      "candidate_reference_match": true,
+      "child_runs": [
+        "second"
+      ],
+      "durability": "sync",
+      "first_result": null,
+      "reference_native_loaded": false,
+      "resumed_result": {
+        "first": "done",
+        "second": "done"
+      }
+    },
+    {
+      "after_resume": {
+        "interrupts": [],
+        "metadata": {
+          "parents": {},
+          "source": "loop",
+          "step": 1
+        },
+        "next": [],
+        "normalized_state_sha256": "b4d9075bd28674a9e3d5b6b69b0f3dfff2d03fc6742226665781d4924cbb3b7e",
+        "task_names": [],
+        "values": {
+          "first": "done",
+          "second": "done"
+        }
+      },
+      "before_resume": {
+        "child_metadata": {
+          "parents": {
+            "": "<generated-checkpoint>"
+          },
+          "source": "loop",
+          "step": 1
+        },
+        "child_next": [
+          "second"
+        ],
+        "interrupts": [],
+        "metadata": {
+          "parents": {},
+          "source": "loop",
+          "step": 0
+        },
+        "next": [
+          "child"
+        ],
+        "normalized_state_sha256": "feccc4af51d4e15c6d253dd422f29405b25871ae433551970b97ae6d31932154",
+        "task_names": [
+          "child"
+        ],
+        "values": {}
+      },
+      "breakpoint": "after",
+      "candidate_native_loaded": true,
+      "candidate_reference_match": true,
+      "child_runs": [
+        "second"
+      ],
+      "durability": "async",
+      "first_result": null,
+      "reference_native_loaded": false,
+      "resumed_result": {
+        "first": "done",
+        "second": "done"
+      }
+    },
+    {
+      "after_resume": {
+        "interrupts": [],
+        "metadata": {
+          "parents": {},
+          "source": "loop",
+          "step": 1
+        },
+        "next": [],
+        "normalized_state_sha256": "de38ef05ec6ad7bc4437b277de4fa60b84bc7041163b880e44f7381cb12b9b90",
+        "task_names": [],
+        "values": {
+          "first": "done",
+          "second": "done"
+        }
+      },
+      "before_resume": {
+        "child_metadata": {
+          "parents": {
+            "": "<generated-checkpoint>"
+          },
+          "source": "loop",
+          "step": 1
+        },
+        "child_next": [
+          "second"
+        ],
+        "interrupts": [],
+        "metadata": {
+          "parents": {},
+          "source": "loop",
+          "step": 0
+        },
+        "next": [
+          "child"
+        ],
+        "normalized_state_sha256": "72c8620c6bc1eb3f4e0ea11b2d3ac3dd58a08128550d8ce1dc6f2de0bbbfbfaf",
+        "task_names": [
+          "child"
+        ],
+        "values": {}
+      },
+      "breakpoint": "after",
+      "candidate_native_loaded": true,
+      "candidate_reference_match": true,
+      "child_runs": [
+        "second"
+      ],
+      "durability": "exit",
+      "first_result": null,
+      "reference_native_loaded": false,
+      "resumed_result": {
+        "first": "done",
+        "second": "done"
+      }
+    }
+  ],
+  "python": "3.12.16",
+  "reference_source": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "runtime_file": {
+    "candidate_passed": 49,
+    "drain_breakpoint_track_11_ids": [
+      "P6334",
+      "P6335",
+      "P6347",
+      "P6348",
+      "P6349",
+      "P6350",
+      "P6351",
+      "P6352",
+      "P6353",
+      "P6354",
+      "P6355",
+      "P6356",
+      "P6357",
+      "P6358",
+      "P6363",
+      "P6364",
+      "P6370",
+      "P6371",
+      "P6377",
+      "P6378",
+      "P6379",
+      "P6380",
+      "P6381",
+      "P6382"
+    ],
+    "expected_node_count": 49,
+    "outcome_mismatches": 0,
+    "path": "tests/test_runtime.py",
+    "reference_passed": 49,
+    "skipped": 0
+  },
+  "schema": "juncture-drain-breakpoint-compare-v1"
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "juncture-test-dependency-overlay-v1",
+  "package": "checkpoint",
+  "side": "candidate",
+  "python": "3.13",
+  "distribution": "pycryptodome",
+  "version": "4.7.0",
+  "source_lock": "/home/astral/AI/.worktrees/juncture-task-status-candidate/libs/checkpoint/uv.lock",
+  "lock_sha256": "sha256:c68ac44ad4905274fe6166876815115cfc0081f333086bb64de5eecf86bdc5f7",
+  "environment": "/home/astral/AI/juncture/.juncture-parity-work/env-checkpoint-candidate-exact-cp313",
+  "status": "pass"
+}

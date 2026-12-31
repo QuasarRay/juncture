@@ -1,0 +1,149 @@
+{
+  "records": [
+    {
+      "library": "langgraph",
+      "package_source_removed": true,
+      "project_root": "libs/langgraph",
+      "side": "reference",
+      "staged_files": 102,
+      "staged_tree_verified": true,
+      "test_files": 87
+    },
+    {
+      "library": "langgraph-checkpoint",
+      "package_source_removed": true,
+      "project_root": "libs/checkpoint",
+      "side": "reference",
+      "staged_files": 12,
+      "staged_tree_verified": true,
+      "test_files": 7
+    },
+    {
+      "library": "langgraph-checkpoint-conformance",
+      "package_source_removed": true,
+      "project_root": "libs/checkpoint-conformance",
+      "side": "reference",
+      "staged_files": 5,
+      "staged_tree_verified": true,
+      "test_files": 1
+    },
+    {
+      "library": "langgraph-checkpoint-postgres",
+      "package_source_removed": true,
+      "project_root": "libs/checkpoint-postgres",
+      "side": "reference",
+      "staged_files": 17,
+      "staged_tree_verified": true,
+      "test_files": 12
+    },
+    {
+      "library": "langgraph-checkpoint-sqlite",
+      "package_source_removed": true,
+      "project_root": "libs/checkpoint-sqlite",
+      "side": "reference",
+      "staged_files": 16,
+      "staged_tree_verified": true,
+      "test_files": 11
+    },
+    {
+      "library": "langgraph-cli",
+      "package_source_removed": true,
+      "project_root": "libs/cli",
+      "side": "reference",
+      "staged_files": 134,
+      "staged_tree_verified": true,
+      "test_files": 32
+    },
+    {
+      "library": "langgraph-prebuilt",
+      "package_source_removed": true,
+      "project_root": "libs/prebuilt",
+      "side": "reference",
+      "staged_files": 27,
+      "staged_tree_verified": true,
+      "test_files": 21
+    },
+    {
+      "library": "langgraph-sdk",
+      "package_source_removed": true,
+      "project_root": "libs/sdk-py",
+      "side": "reference",
+      "staged_files": 100,
+      "staged_tree_verified": true,
+      "test_files": 72
+    },
+    {
+      "library": "langgraph",
+      "package_source_removed": true,
+      "project_root": "libs/langgraph",
+      "side": "candidate",
+      "staged_files": 102,
+      "staged_tree_verified": true,
+      "test_files": 87
+    },
+    {
+      "library": "langgraph-checkpoint",
+      "package_source_removed": true,
+      "project_root": "libs/checkpoint",
+      "side": "candidate",
+      "staged_files": 12,
+      "staged_tree_verified": true,
+      "test_files": 7
+    },
+    {
+      "library": "langgraph-checkpoint-conformance",
+      "package_source_removed": true,
+      "project_root": "libs/checkpoint-conformance",
+      "side": "candidate",
+      "staged_files": 5,
+      "staged_tree_verified": true,
+      "test_files": 1
+    },
+    {
+      "library": "langgraph-checkpoint-postgres",
+      "package_source_removed": true,
+      "project_root": "libs/checkpoint-postgres",
+      "side": "candidate",
+      "staged_files": 17,
+      "staged_tree_verified": true,
+      "test_files": 12
+    },
+    {
+      "library": "langgraph-checkpoint-sqlite",
+      "package_source_removed": true,
+      "project_root": "libs/checkpoint-sqlite",
+      "side": "candidate",
+      "staged_files": 16,
+      "staged_tree_verified": true,
+      "test_files": 11
+    },
+    {
+      "library": "langgraph-cli",
+      "package_source_removed": true,
+      "project_root": "libs/cli",
+      "side": "candidate",
+      "staged_files": 134,
+      "staged_tree_verified": true,
+      "test_files": 32
+    },
+    {
+      "library": "langgraph-prebuilt",
+      "package_source_removed": true,
+      "project_root": "libs/prebuilt",
+      "side": "candidate",
+      "staged_files": 27,
+      "staged_tree_verified": true,
+      "test_files": 21
+    },
+    {
+      "library": "langgraph-sdk",
+      "package_source_removed": true,
+      "project_root": "libs/sdk-py",
+      "side": "candidate",
+      "staged_files": 100,
+      "staged_tree_verified": true,
+      "test_files": 72
+    }
+  ],
+  "schema": "juncture-stage-matrix-v1"
+}

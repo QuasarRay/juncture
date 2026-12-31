@@ -1,0 +1,86 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/AI/.juncture-parity-work/clean-origin-340afed-cp312/checkpoint-env-candidate",
+  "errors": [
+    "files did not pass: ['tests/test_redis_cache.py']",
+    "missing expected nodes: ['tests/test_redis_cache.py::TestRedisCache::test_async_clear', 'tests/test_redis_cache.py::TestRedisCache::test_async_operations', 'tests/test_redis_cache.py::TestRedisCache::test_basic_set_and_get', 'tests/test_redis_cache.py::TestRedisCache::test_batch_operations', 'tests/test_redis_cache.py::TestRedisCache::test_clear_all', 'tests/test_redis_cache.py::TestRedisCache::test_clear_by_namespace', 'tests/test_redis_cache.py::TestRedisCache::test_corrupted_data_handling', 'tests/test_redis_cache.py::TestRedisCache::test_empty_operations', 'tests/test_redis_cache.py::TestRedisCache::test_key_parsing_edge_cases', 'tests/test_redis_cache.py::TestRedisCache::test_large_data_serialization', 'tests/test_redis_cache.py::TestRedisCache::test_namespace_isolation', 'tests/test_redis_cache.py::TestRedisCache::test_nonexistent_keys', 'tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_async', 'tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_get', 'tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_set', 'tests/test_redis_cache.py::TestRedisCache::test_ttl_behavior']"
+  ],
+  "expected_ids": 303,
+  "failed_files": [
+    "tests/test_redis_cache.py"
+  ],
+  "files": [
+    {
+      "expected": 17,
+      "file": "tests/test_encrypted.py",
+      "observed": 17,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint/candidate/artifacts/FILE-checkpoint-tests_test_encrypted.py-candidate-py312-35e430a3502642f3951155807e5c341c.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 126,
+      "file": "tests/test_jsonplus.py",
+      "observed": 126,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint/candidate/artifacts/FILE-checkpoint-tests_test_jsonplus.py-candidate-py312-dda9aa9599f84bfca4d96dba3f89f66b.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 27,
+      "file": "tests/test_memory.py",
+      "observed": 27,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint/candidate/artifacts/FILE-checkpoint-tests_test_memory.py-candidate-py312-313a60ad4088404d8e76685c1730d091.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "error": "offline network policy failed: /home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint/candidate/artifacts/FILE-checkpoint-tests_test_redis_cache.py-candidate-py312-57b0b38a3875407c9bd734e2b52579cf.offline-network.json",
+      "expected": 16,
+      "file": "tests/test_redis_cache.py",
+      "observed": 0,
+      "status": "fail"
+    },
+    {
+      "expected": 117,
+      "file": "tests/test_store.py",
+      "observed": 117,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint/candidate/artifacts/FILE-checkpoint-tests_test_store.py-candidate-py312-f276994d858d4023b918310ca903c35d.json",
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-30T05:40:51.470796+00:00",
+  "lane": "unit",
+  "library": "checkpoint",
+  "missing_nodes": [
+    "tests/test_redis_cache.py::TestRedisCache::test_async_clear",
+    "tests/test_redis_cache.py::TestRedisCache::test_async_operations",
+    "tests/test_redis_cache.py::TestRedisCache::test_basic_set_and_get",
+    "tests/test_redis_cache.py::TestRedisCache::test_batch_operations",
+    "tests/test_redis_cache.py::TestRedisCache::test_clear_all",
+    "tests/test_redis_cache.py::TestRedisCache::test_clear_by_namespace",
+    "tests/test_redis_cache.py::TestRedisCache::test_corrupted_data_handling",
+    "tests/test_redis_cache.py::TestRedisCache::test_empty_operations",
+    "tests/test_redis_cache.py::TestRedisCache::test_key_parsing_edge_cases",
+    "tests/test_redis_cache.py::TestRedisCache::test_large_data_serialization",
+    "tests/test_redis_cache.py::TestRedisCache::test_namespace_isolation",
+    "tests/test_redis_cache.py::TestRedisCache::test_nonexistent_keys",
+    "tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_async",
+    "tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_get",
+    "tests/test_redis_cache.py::TestRedisCache::test_redis_unavailable_set",
+    "tests/test_redis_cache.py::TestRedisCache::test_ttl_behavior"
+  ],
+  "observed_nodes": 287,
+  "offline": true,
+  "passed_files": 4,
+  "python": "3.12",
+  "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/offline-packages-py312/checkpoint/candidate/artifacts/MATRIX-checkpoint-candidate-py312-unit-6a02bdbf91da4a2e821c65af314f5760.json",
+  "requested_side": "candidate",
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "candidate",
+  "started_at": "2026-12-30T05:40:25.887710+00:00",
+  "status": "fail",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

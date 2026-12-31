@@ -1,0 +1,94 @@
+{
+  "python": "3.14",
+  "results": [
+    {
+      "expected_ids": 303,
+      "lane": "unit",
+      "library": "checkpoint",
+      "observed_nodes": 303,
+      "postgres_version": null,
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py314/checkpoint/reference/artifacts/MATRIX-checkpoint-reference-py314-unit-f8cb5efc6b9c49bea1b867ef2f15e13e.json",
+      "side": "reference",
+      "status": "pass"
+    },
+    {
+      "expected_ids": 1,
+      "lane": "unit",
+      "library": "checkpoint-conformance",
+      "observed_nodes": 1,
+      "postgres_version": null,
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py314/checkpoint-conformance/reference/artifacts/MATRIX-checkpoint-conformance-reference-py314-unit-b7f1ac86ac784c20bd06b011ac74d7f4.json",
+      "side": "reference",
+      "status": "pass"
+    },
+    {
+      "expected_ids": 436,
+      "lane": "unit",
+      "library": "checkpoint-postgres",
+      "observed_nodes": 436,
+      "postgres_version": "15",
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py314/postgres15/reference/artifacts/MATRIX-checkpoint-postgres-reference-py314-unit-fe4fae5289bb483b9df77d10e1b6d390.json",
+      "side": "reference",
+      "status": "pass"
+    },
+    {
+      "expected_ids": 436,
+      "lane": "unit",
+      "library": "checkpoint-postgres",
+      "observed_nodes": 436,
+      "postgres_version": "16",
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py314/postgres16/reference/artifacts/MATRIX-checkpoint-postgres-reference-py314-unit-ed90fe75da7845429624a9facc4a91eb.json",
+      "side": "reference",
+      "status": "pass"
+    },
+    {
+      "expected_ids": 197,
+      "lane": "unit",
+      "library": "checkpoint-sqlite",
+      "observed_nodes": 197,
+      "postgres_version": null,
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py314/checkpoint-sqlite/reference/artifacts/MATRIX-checkpoint-sqlite-reference-py314-unit-29611aca493d429bbec388e02a6cff7a.json",
+      "side": "reference",
+      "status": "pass"
+    },
+    {
+      "expected_ids": 784,
+      "lane": "unit",
+      "library": "cli",
+      "observed_nodes": 784,
+      "postgres_version": null,
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py314/cli/reference/artifacts/MATRIX-cli-reference-py314-unit-6bee1167a39d4f7e94e56dcf7d82cd99.json",
+      "side": "reference",
+      "status": "pass"
+    },
+    {
+      "expected_ids": 459,
+      "lane": "unit",
+      "library": "prebuilt",
+      "observed_nodes": 459,
+      "postgres_version": null,
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py314/prebuilt/reference/artifacts/MATRIX-prebuilt-reference-py314-unit-2a3355e7897e4327865f8fb7290e8efb.json",
+      "side": "reference",
+      "status": "pass"
+    },
+    {
+      "expected_ids": 711,
+      "lane": "unit",
+      "library": "sdk-py",
+      "observed_nodes": 711,
+      "postgres_version": null,
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/package-matrices-py314/sdk-py/reference/artifacts/MATRIX-sdk-py-reference-py314-unit-5b9c78c75bc6448dbac86fd7e32d415e.json",
+      "side": "reference",
+      "status": "pass"
+    }
+  ],
+  "schema": "juncture-downstream-unit-suite-set-v1"
+}

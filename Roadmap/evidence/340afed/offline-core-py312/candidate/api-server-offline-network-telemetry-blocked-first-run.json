@@ -1,0 +1,12 @@
+{
+  "blocked_attempts": [
+    {
+      "host": "kzrlppojinpcyyaipxnb.supabase.co",
+      "operation": "DNS lookup",
+      "pid": 1656391
+    }
+  ],
+  "guard": "loopback-only Python sockets; child Python and package tools offline",
+  "schema": "juncture-offline-network-v1",
+  "status": "fail"
+}

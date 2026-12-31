@@ -1,0 +1,160 @@
+{
+  "duplicate_observed_nodes": [],
+  "environment": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-cli-candidate-cp314",
+  "errors": [],
+  "expected_ids": 784,
+  "failed_files": [],
+  "files": [
+    {
+      "expected": 5,
+      "file": "tests/integration_tests/test_cli.py",
+      "observed": 5,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_integration_tests_test_cli.py-candidate-py314-880e2841550042a78790996e921b02d4.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 64,
+      "file": "tests/unit_tests/cli/test_cli.py",
+      "observed": 64,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_cli_test_cli.py-candidate-py314-877cf463db0844b0b3b6478be3dd1c56.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 169,
+      "file": "tests/unit_tests/cli/test_deploy_command.py",
+      "observed": 169,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_cli_test_deploy_command.py-candidate-py314-a9c2eebdbfef468e8bd794e6949e3ab5.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 21,
+      "file": "tests/unit_tests/cli/test_deploy_monitoring.py",
+      "observed": 21,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_cli_test_deploy_monitoring.py-candidate-py314-10c2cb80162c41ffb51845a1e4da264e.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 2,
+      "file": "tests/unit_tests/cli/test_templates.py",
+      "observed": 2,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_cli_test_templates.py-candidate-py314-e35a17add48d40b9ac1f049254b0088c.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 25,
+      "file": "tests/unit_tests/test_archive.py",
+      "observed": 25,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_test_archive.py-candidate-py314-e5b566b7fee84e78a8a9cb5fb64ddc7a.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 145,
+      "file": "tests/unit_tests/test_config.py",
+      "observed": 145,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_test_config.py-candidate-py314-6ac4dac1b6b1423bae50a5e9149b206e.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 11,
+      "file": "tests/unit_tests/test_dependency_tracking.py",
+      "observed": 11,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_test_dependency_tracking.py-candidate-py314-49b695858ab647b990a73a6e59f72ea7.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 4,
+      "file": "tests/unit_tests/test_deploy_agents.py",
+      "observed": 4,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_test_deploy_agents.py-candidate-py314-ecfbd206855d41d08f4d83a4d5d7b956.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 173,
+      "file": "tests/unit_tests/test_deploy_helpers.py",
+      "observed": 173,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_test_deploy_helpers.py-candidate-py314-ac4e8f975d9943e59cd13e85da789ae0.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 10,
+      "file": "tests/unit_tests/test_deployment_metrics.py",
+      "observed": 10,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_test_deployment_metrics.py-candidate-py314-386c6dd807124303b2e50e413bdfd3ac.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 19,
+      "file": "tests/unit_tests/test_docker.py",
+      "observed": 19,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_test_docker.py-candidate-py314-eef844f01e8d4304a779f14276a74be3.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 1,
+      "file": "tests/unit_tests/test_exec.py",
+      "observed": 1,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_test_exec.py-candidate-py314-6c787d508e054c018499309a94430b33.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 99,
+      "file": "tests/unit_tests/test_host_backend.py",
+      "observed": 99,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_test_host_backend.py-candidate-py314-1a64c2d504644c249f2e37679cd3bca7.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 12,
+      "file": "tests/unit_tests/test_image_reference.py",
+      "observed": 12,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_test_image_reference.py-candidate-py314-9bd01a66e9fe40328ced3ff0d62eae77.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 14,
+      "file": "tests/unit_tests/test_logs_helpers.py",
+      "observed": 14,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_test_logs_helpers.py-candidate-py314-909dae63956f4fdc8401eb48f040a00b.json",
+      "skipped": 0,
+      "status": "pass"
+    },
+    {
+      "expected": 10,
+      "file": "tests/unit_tests/test_util.py",
+      "observed": 10,
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/FILE-cli-tests_unit_tests_test_util.py-candidate-py314-5c9a403e07134f1c9f4142aeef0c4e29.json",
+      "skipped": 0,
+      "status": "pass"
+    }
+  ],
+  "finished_at": "2026-12-28T09:05:22.398540+00:00",
+  "lane": "unit",
+  "library": "cli",
+  "missing_nodes": [],
+  "observed_nodes": 784,
+  "passed_files": 17,
+  "python": "3.14",
+  "receipt": "/home/astral/AI/juncture/Roadmap/evidence/9d6b60c/matrix/cli-cp314-candidate-wheel/MATRIX-cli-candidate-py314-unit-3b45e638ba384d758925916033d37e8e.json",
+  "requested_side": "candidate",
+  "schema": "juncture-pytest-matrix-run-v1",
+  "side": "candidate",
+  "started_at": "2026-12-28T09:03:48.907445+00:00",
+  "status": "pass",
+  "unexpected_nodes": [],
+  "upstream_skip_files": 0
+}

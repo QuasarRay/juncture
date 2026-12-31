@@ -1,0 +1,109 @@
+{
+  "candidate_environments": [
+    {
+      "direct_url": {
+        "archive_info": {},
+        "url": "file:///home/astral/AI/juncture/Roadmap/evidence/e96cf3c/native/wheels/langgraph-1.3.6-cp312-cp312-linux_x86_64.whl"
+      },
+      "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-candidate",
+      "extension": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-candidate/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+      "extension_sha256": "2164fd24054b460a4253ac6a64ca0665753e9919bbbeb4ed94768ec93b9974c7",
+      "version": "1.3.6",
+      "wheel_sha256": "f78463000284f85adf3266fa086f6a63fb00ee8e449c4dac86d5e32db555d63d"
+    },
+    {
+      "direct_url": {
+        "archive_info": {},
+        "url": "file:///home/astral/AI/juncture/Roadmap/evidence/e96cf3c/native/wheels/langgraph-1.3.6-cp312-cp312-linux_x86_64.whl"
+      },
+      "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-prebuilt-candidate",
+      "extension": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-prebuilt-candidate/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+      "extension_sha256": "2164fd24054b460a4253ac6a64ca0665753e9919bbbeb4ed94768ec93b9974c7",
+      "version": "1.3.6",
+      "wheel_sha256": "f78463000284f85adf3266fa086f6a63fb00ee8e449c4dac86d5e32db555d63d"
+    },
+    {
+      "direct_url": {
+        "archive_info": {},
+        "url": "file:///home/astral/AI/juncture/Roadmap/evidence/e96cf3c/native/wheels/langgraph-1.3.6-cp312-cp312-linux_x86_64.whl"
+      },
+      "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-checkpoint-candidate",
+      "extension": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-checkpoint-candidate/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+      "extension_sha256": "2164fd24054b460a4253ac6a64ca0665753e9919bbbeb4ed94768ec93b9974c7",
+      "version": "1.3.6",
+      "wheel_sha256": "f78463000284f85adf3266fa086f6a63fb00ee8e449c4dac86d5e32db555d63d"
+    },
+    {
+      "direct_url": {
+        "archive_info": {},
+        "url": "file:///home/astral/AI/juncture/Roadmap/evidence/e96cf3c/native/wheels/langgraph-1.3.6-cp312-cp312-linux_x86_64.whl"
+      },
+      "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-conformance-candidate",
+      "extension": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-conformance-candidate/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+      "extension_sha256": "2164fd24054b460a4253ac6a64ca0665753e9919bbbeb4ed94768ec93b9974c7",
+      "version": "1.3.6",
+      "wheel_sha256": "f78463000284f85adf3266fa086f6a63fb00ee8e449c4dac86d5e32db555d63d"
+    },
+    {
+      "direct_url": {
+        "archive_info": {},
+        "url": "file:///home/astral/AI/juncture/Roadmap/evidence/e96cf3c/native/wheels/langgraph-1.3.6-cp312-cp312-linux_x86_64.whl"
+      },
+      "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sqlite-candidate",
+      "extension": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sqlite-candidate/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+      "extension_sha256": "2164fd24054b460a4253ac6a64ca0665753e9919bbbeb4ed94768ec93b9974c7",
+      "version": "1.3.6",
+      "wheel_sha256": "f78463000284f85adf3266fa086f6a63fb00ee8e449c4dac86d5e32db555d63d"
+    },
+    {
+      "direct_url": {
+        "archive_info": {},
+        "url": "file:///home/astral/AI/juncture/Roadmap/evidence/e96cf3c/native/wheels/langgraph-1.3.6-cp312-cp312-linux_x86_64.whl"
+      },
+      "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-postgres-candidate",
+      "extension": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-postgres-candidate/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+      "extension_sha256": "2164fd24054b460a4253ac6a64ca0665753e9919bbbeb4ed94768ec93b9974c7",
+      "version": "1.3.6",
+      "wheel_sha256": "f78463000284f85adf3266fa086f6a63fb00ee8e449c4dac86d5e32db555d63d"
+    },
+    {
+      "direct_url": {
+        "archive_info": {},
+        "url": "file:///home/astral/AI/juncture/Roadmap/evidence/e96cf3c/native/wheels/langgraph-1.3.6-cp312-cp312-linux_x86_64.whl"
+      },
+      "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-api-candidate",
+      "extension": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-api-candidate/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+      "extension_sha256": "2164fd24054b460a4253ac6a64ca0665753e9919bbbeb4ed94768ec93b9974c7",
+      "version": "1.3.6",
+      "wheel_sha256": "f78463000284f85adf3266fa086f6a63fb00ee8e449c4dac86d5e32db555d63d"
+    },
+    {
+      "direct_url": {
+        "archive_info": {},
+        "url": "file:///home/astral/AI/juncture/Roadmap/evidence/e96cf3c/native/wheels/langgraph-1.3.6-cp312-cp312-linux_x86_64.whl"
+      },
+      "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sdk-candidate",
+      "extension": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sdk-candidate/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+      "extension_sha256": "2164fd24054b460a4253ac6a64ca0665753e9919bbbeb4ed94768ec93b9974c7",
+      "version": "1.3.6",
+      "wheel_sha256": "f78463000284f85adf3266fa086f6a63fb00ee8e449c4dac86d5e32db555d63d"
+    },
+    {
+      "direct_url": {
+        "archive_info": {},
+        "url": "file:///home/astral/AI/juncture/Roadmap/evidence/e96cf3c/native/wheels/langgraph-1.3.6-cp312-cp312-linux_x86_64.whl"
+      },
+      "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sdk-api-candidate",
+      "extension": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-sdk-api-candidate/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+      "extension_sha256": "2164fd24054b460a4253ac6a64ca0665753e9919bbbeb4ed94768ec93b9974c7",
+      "version": "1.3.6",
+      "wheel_sha256": "f78463000284f85adf3266fa086f6a63fb00ee8e449c4dac86d5e32db555d63d"
+    }
+  ],
+  "extension_member": "langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+  "extension_sha256": "2164fd24054b460a4253ac6a64ca0665753e9919bbbeb4ed94768ec93b9974c7",
+  "pair": "e96cf3c",
+  "schema": "juncture-current-native-wheel-environments-v1",
+  "wheel_path": "/home/astral/AI/juncture/Roadmap/evidence/e96cf3c/native/wheels/langgraph-1.3.6-cp312-cp312-linux_x86_64.whl",
+  "wheel_sha256": "f78463000284f85adf3266fa086f6a63fb00ee8e449c4dac86d5e32db555d63d"
+}

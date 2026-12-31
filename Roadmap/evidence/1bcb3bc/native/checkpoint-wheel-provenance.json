@@ -1,0 +1,12 @@
+{
+  "candidate_commit": "1bcb3bcdfabed63af73bc3ba344ea142c6121036",
+  "candidate_source": "37be7abfe1ed95fe4865763add664405d3af9852",
+  "distribution": "langgraph-checkpoint",
+  "schema": "juncture-source-wheel-verification-v1",
+  "source_file_differences": [],
+  "source_files_verified": 23,
+  "source_tree_prefix": "libs/checkpoint/langgraph",
+  "verification": "Every langgraph/ file in the wheel matches the pinned candidate source byte for byte.",
+  "wheel": "langgraph_checkpoint-4.4.2-py3-none-any.whl",
+  "wheel_sha256": "ae08d6c2296c31463b7054638d730aa6ad00fcb1c2d405574da7e628412d996a"
+}

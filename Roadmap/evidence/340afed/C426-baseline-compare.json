@@ -1,0 +1,14 @@
+{
+  "backend": "postgres",
+  "baseline_case_count": 1,
+  "baseline_outcomes_match": true,
+  "baseline_probe_complete": null,
+  "candidate_commit": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "candidate_report_sha256": "5f6b8c06cfd4c5511ce7ec8a41c4714a1c289de8ceb70b59b73e8f8d6f298da8",
+  "case": "transcript::test_carried_pointer_to_unknown_transcript_is_invalid",
+  "extended_profile_passed": false,
+  "id": "C426",
+  "oracle_commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "oracle_report_sha256": "a6d8309df2144cd83424219541a0984f188bbe34eff0cd6d4f8e0fb6282af0be",
+  "profile": "extended"
+}

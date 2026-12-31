@@ -1,5 +1,6 @@
 import operator
 import sys
+import traceback
 
 import pytest
 from langchain_core.callbacks import (
@@ -30,8 +31,14 @@ from langgraph.channels.named_barrier_value import (
 from langgraph.channels.topic import Topic
 from langgraph.channels.transcript import TranscriptChannel, _written
 from langgraph.channels.untracked_value import UntrackedValue
+from langgraph.checkpoint.base.id import uuid6
 from langgraph.checkpoint.serde.types import _TranscriptRef
-from langgraph.errors import EmptyChannelError, InvalidUpdateError
+from langgraph.errors import (
+    EmptyChannelError,
+    ErrorCode,
+    InvalidUpdateError,
+    create_error_message,
+)
 from langgraph.graph.message import REMOVE_ALL_MESSAGES, add_messages
 from langgraph.types import Overwrite
 
@@ -49,8 +56,43 @@ def _profile_native_calls(frame, event, argument):
 sys.setprofile(_profile_native_calls)
 
 
-def native_count():
+def native_count(function_name=None):
+    if function_name is not None:
+        return _NATIVE_CALLS.count(function_name)
     return len(_NATIVE_CALLS)
+
+
+def test_native_error_message_matches_reference_contract():
+    before = native_count("errors_create_error_message")
+
+    message = create_error_message(
+        message="A concise test message.",
+        error_code=ErrorCode.INVALID_CONCURRENT_GRAPH_UPDATE,
+    )
+
+    assert message == (
+        "A concise test message.\n"
+        "For troubleshooting, visit: "
+        "https://docs.langchain.com/oss/python/langgraph/"
+        "errors/INVALID_CONCURRENT_GRAPH_UPDATE"
+    )
+    assert native_count("errors_create_error_message") == before + 1
+
+
+def test_uuid6_checkpoint_identifiers_use_native_field_encoding():
+    before = native_count("uuid6_int")
+
+    first = uuid6(node=0x0001_0000_0000_0001, clock_seq=-1)
+    second = uuid6(node=0xABCD_EF12_3456, clock_seq=0x7FFF)
+
+    assert first.version == 6
+    assert first.variant == "specified in RFC 4122"
+    assert first.node == 1
+    assert first.clock_seq == 0x3FFF
+    assert second.node == 0xABCD_EF12_3456
+    assert second.clock_seq == 0x3FFF
+    assert second.time > first.time
+    assert native_count("uuid6_int") == before + 2
 
 
 def test_upstream_last_value_contract_runs_through_native():
@@ -58,28 +100,49 @@ def test_upstream_last_value_contract_runs_through_native():
     before = native_count()
 
     assert channel.update([]) is False
-    assert native_count() == before + 1
+    assert native_count() == before + 2
     with pytest.raises(EmptyChannelError):
         channel.get()
-    assert native_count() == before + 2
+    assert native_count() == before + 3
 
     values = [3]
     assert channel.update(values) is True
-    assert native_count() == before + 3
+    assert native_count() == before + 5
     assert channel.get() == 3
-    assert native_count() == before + 4
+    assert native_count() == before + 6
 
     previous = channel.value
     with pytest.raises(InvalidUpdateError):
         channel.update([5, 6])
     assert channel.value is previous
-    assert native_count() == before + 5
+    assert native_count() == before + 8
 
     assert channel.update([4]) is True
     assert channel.checkpoint() == 4
     resumed = LastValue(int, "numbers").from_checkpoint(channel.checkpoint())
     assert resumed.get() == 4
-    assert native_count() == before + 7
+    assert native_count() == before + 11
+
+
+def test_last_value_error_preserves_python_exception_contract():
+    channel = LastValue(int, "numbers")
+
+    with pytest.raises(InvalidUpdateError) as raised:
+        channel.update([5, 6])
+
+    error = raised.value
+    assert type(error) is InvalidUpdateError
+    expected_message = (
+        "At key 'numbers': Can receive only one value per step. Use an Annotated key to handle multiple values.\n"
+        "For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE"
+    )
+    assert error.args == (expected_message,)
+    assert error.__cause__ is None
+    assert error.__context__ is None
+    assert any(
+        frame.name == "update" and frame.filename.endswith("/channels/last_value.py")
+        for frame in traceback.extract_tb(error.__traceback__)
+    )
 
 
 def test_last_value_after_finish_contract_runs_through_native():
@@ -234,7 +297,7 @@ def test_binary_operator_contract_runs_through_native():
     with pytest.raises(InvalidUpdateError):
         channel.update([Overwrite(8), Overwrite(9)])
     assert channel.get() == 8
-    assert native_count() == before + 13
+    assert native_count() == before + 18
 
     failure = RuntimeError("reducer failed")
 
@@ -248,7 +311,7 @@ def test_binary_operator_contract_runs_through_native():
         partial.update([1, 2])
     assert caught.value is failure
     assert partial.value == 1
-    assert native_count() == before + 14
+    assert native_count() == before + 20
 
 
 def test_binary_operator_overwrite_decoder_runs_through_native():
@@ -263,7 +326,7 @@ def test_binary_operator_overwrite_decoder_runs_through_native():
 
     assert channel.update([2, {OVERWRITE: 10}, 99]) is True
     assert channel.get() == 10
-    assert native_count() == before + 6
+    assert native_count() == before + 7
 
 
 def test_named_barrier_contract_runs_through_native():
@@ -378,7 +441,7 @@ def test_delta_channel_contract_runs_through_native():
         is None
     )
     assert channel.get() == ["base", "z"]
-    assert native_count() == before + 23
+    assert native_count() == before + 27
 
 
 @pytest.mark.parametrize(
@@ -397,7 +460,7 @@ def test_native_values_preserve_identity_without_conflating_missing(value):
     assert channel.is_available() is True
     assert channel.get() is value
     assert channel.checkpoint() is value
-    assert native_count() == before + 3
+    assert native_count() == before + 6
 
 
 def test_add_messages_merge_runs_through_native_and_preserves_contract():
@@ -1071,7 +1134,11 @@ def test_state_schema_order_uses_unbounded_native_field_table():
     before = native_count()
     graph = StateGraph(schema)
 
-    assert _NATIVE_CALLS[before:] == ["state_schema_is_valid", "state_field_table"]
+    assert _NATIVE_CALLS[before:] == [
+        "state_schema_is_valid",
+        *("state_select_managed_value" for _ in fields),
+        "state_field_table",
+    ]
     assert list(graph.channels) == list(fields)
 
     ordered, changed = sys.modules["_langgraph_native"].state_field_table(
@@ -1103,8 +1170,10 @@ def test_state_required_annotations_unwrap_through_native():
     assert _NATIVE_CALLS[before:] == [
         "state_schema_is_valid",
         "state_unwrap_required_annotation",
+        "state_select_managed_value",
         "state_select_binop_reducer",
         "state_unwrap_required_annotation",
+        "state_select_managed_value",
         "state_field_table",
     ]
     assert isinstance(graph.channels["merged"], BinaryOperatorAggregate)
@@ -1128,7 +1197,10 @@ def test_state_annotated_reducer_selection_runs_through_native():
     assert isinstance(channel, BinaryOperatorAggregate)
     assert channel.operator is operator.add
     assert channel.key == "value"
-    assert _NATIVE_CALLS[before:] == ["state_select_binop_reducer"]
+    assert _NATIVE_CALLS[before:] == [
+        "state_select_managed_value",
+        "state_select_binop_reducer",
+    ]
 
     def invalid_reducer(value):
         return value
@@ -1136,7 +1208,9 @@ def test_state_annotated_reducer_selection_runs_through_native():
     with pytest.raises(ValueError, match="Invalid reducer signature"):
         _get_channel("invalid", Annotated[int, invalid_reducer])
     assert _NATIVE_CALLS[before:] == [
+        "state_select_managed_value",
         "state_select_binop_reducer",
+        "state_select_managed_value",
         "state_select_binop_reducer",
     ]
 
@@ -1214,7 +1288,11 @@ def test_invalid_state_graph_warns_before_schema_mapping():
 
     assert len(caught) == 1
     assert graph.state_schema == ("not", "a", "schema")
-    assert _NATIVE_CALLS[before:] == ["state_schema_is_valid", "state_field_table"]
+    assert _NATIVE_CALLS[before:] == [
+        "state_schema_is_valid",
+        "state_select_managed_value",
+        "state_field_table",
+    ]
 
 
 def test_state_schema_roles_keep_private_fields_out_of_public_output():

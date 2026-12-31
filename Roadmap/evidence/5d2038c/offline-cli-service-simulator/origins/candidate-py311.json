@@ -1,0 +1,27 @@
+{
+  "approved_root": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py311/cli-env-candidate",
+  "interpreter": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py311/cli-env-candidate/bin/python",
+  "python": "3.11",
+  "report": {
+    "distributions": [
+      {
+        "location": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py311/cli-env-candidate/lib/python3.11/site-packages",
+        "name": "langgraph-cli",
+        "record_files_checked": 32,
+        "version": "0.5.2"
+      }
+    ],
+    "modules": {
+      "langgraph_cli": {
+        "origin": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py311/cli-env-candidate/lib/python3.11/site-packages/langgraph_cli/__init__.py",
+        "search_locations": [
+          "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py311/cli-env-candidate/lib/python3.11/site-packages/langgraph_cli"
+        ]
+      }
+    }
+  },
+  "schema": "juncture-cli-service-origin-v1",
+  "side": "candidate",
+  "wheel": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/wheelhouse-api-candidate/langgraph_cli-0.5.2-py3-none-any.whl",
+  "wheel_sha256": "43d78f1871a9989b4de25d40cce557d04f685ff831c04f56db2343b820b59901"
+}

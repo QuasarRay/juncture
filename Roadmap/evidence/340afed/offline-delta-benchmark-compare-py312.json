@@ -1,0 +1,12 @@
+{
+  "candidate_rows": 20,
+  "errors": [],
+  "expected_rows_per_side": 20,
+  "pair": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "python": "3.12",
+  "reference_rows": 20,
+  "scenario_keys_match": true,
+  "schema": "juncture-offline-delta-benchmark-compare-v1",
+  "status": "pass",
+  "test_file_sha256": "7705540677875807c9fb7e6410b14e6a9d938c7d2983a7bac78cad0a4fb92200"
+}

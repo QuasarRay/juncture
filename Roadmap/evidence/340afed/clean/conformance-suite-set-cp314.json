@@ -1,0 +1,102 @@
+{
+  "profiles": [
+    {
+      "backend": "memory",
+      "callbacks": 120,
+      "failed": 0,
+      "passed": 120,
+      "postgres_version": null,
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/conformance-callbacks-py314/candidate-memory.json",
+      "side": "candidate",
+      "skipped": 3,
+      "status": "pass"
+    },
+    {
+      "backend": "sqlite",
+      "callbacks": 69,
+      "failed": 0,
+      "passed": 69,
+      "postgres_version": null,
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/conformance-callbacks-py314/candidate-sqlite.json",
+      "side": "candidate",
+      "skipped": 4,
+      "status": "pass"
+    },
+    {
+      "backend": "postgres",
+      "callbacks": 77,
+      "failed": 0,
+      "passed": 77,
+      "postgres_version": "15",
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/conformance-callbacks-py314/candidate-postgres15.json",
+      "side": "candidate",
+      "skipped": 3,
+      "status": "pass"
+    },
+    {
+      "backend": "postgres",
+      "callbacks": 77,
+      "failed": 0,
+      "passed": 77,
+      "postgres_version": "16",
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/conformance-callbacks-py314/candidate-postgres16.json",
+      "side": "candidate",
+      "skipped": 3,
+      "status": "pass"
+    },
+    {
+      "backend": "memory",
+      "callbacks": 120,
+      "failed": 0,
+      "passed": 120,
+      "postgres_version": null,
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/conformance-callbacks-py314/reference-memory.json",
+      "side": "reference",
+      "skipped": 3,
+      "status": "pass"
+    },
+    {
+      "backend": "sqlite",
+      "callbacks": 69,
+      "failed": 0,
+      "passed": 69,
+      "postgres_version": null,
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/conformance-callbacks-py314/reference-sqlite.json",
+      "side": "reference",
+      "skipped": 4,
+      "status": "pass"
+    },
+    {
+      "backend": "postgres",
+      "callbacks": 77,
+      "failed": 0,
+      "passed": 77,
+      "postgres_version": "15",
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/conformance-callbacks-py314/reference-postgres15.json",
+      "side": "reference",
+      "skipped": 3,
+      "status": "pass"
+    },
+    {
+      "backend": "postgres",
+      "callbacks": 77,
+      "failed": 0,
+      "passed": 77,
+      "postgres_version": "16",
+      "python": "3.14",
+      "receipt": "/home/astral/AI/juncture/Roadmap/evidence/340afed/conformance-callbacks-py314/reference-postgres16.json",
+      "side": "reference",
+      "skipped": 3,
+      "status": "pass"
+    }
+  ],
+  "python": "3.14",
+  "schema": "juncture-product-conformance-suite-set-v1"
+}

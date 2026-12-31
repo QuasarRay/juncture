@@ -1,0 +1,36 @@
+{
+  "collection_probe": {
+    "failure_records": 1,
+    "return_code": 2
+  },
+  "deselection_probe": {
+    "deselected": 1,
+    "return_code": 0
+  },
+  "phase_probe": {
+    "records": 15,
+    "return_code": 1,
+    "terminal_statuses": [
+      "failed",
+      "passed",
+      "skipped"
+    ]
+  },
+  "raw_reports": [
+    "pytest-report-phases.jsonl",
+    "pytest-report-collection.jsonl",
+    "pytest-report-deselection.jsonl",
+    "pytest-report-workers.jsonl",
+    "pytest-report-workers.gw0.jsonl",
+    "pytest-report-workers.gw1.jsonl"
+  ],
+  "schema": "juncture-pytest-report-probes-v1",
+  "xdist_probe": {
+    "records": 49,
+    "return_code": 0,
+    "worker_ids": [
+      "gw0",
+      "gw1"
+    ]
+  }
+}

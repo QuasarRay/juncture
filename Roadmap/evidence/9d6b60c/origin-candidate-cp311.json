@@ -1,0 +1,21 @@
+{
+  "report": {
+    "distributions": [
+      {
+        "location": "/home/astral/.cache/juncture-test-envs/roadmap-00_3-candidate-langgraph-cp311/lib/python3.11/site-packages",
+        "name": "langgraph",
+        "record_files_checked": 90,
+        "version": "1.3.6"
+      }
+    ],
+    "modules": {
+      "langgraph": {
+        "origin": null,
+        "search_locations": [
+          "/home/astral/.cache/juncture-test-envs/roadmap-00_3-candidate-langgraph-cp311/lib/python3.11/site-packages/langgraph"
+        ]
+      }
+    }
+  },
+  "status": "verified"
+}

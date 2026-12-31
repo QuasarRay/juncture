@@ -1,0 +1,57 @@
+{
+  "schema": "juncture-sdk-integration-local-api-env-v1",
+  "side": "candidate",
+  "source_sha": "bb8df8f797b2f1cf98136d3ecef61a23af327f89",
+  "python": "3.14.10",
+  "api_mode": "langgraph dev",
+  "api_environment": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-cli-candidate-cp314",
+  "api_core_environment": "/home/astral/.cache/juncture-test-envs/roadmap-00_8-core-service-candidate-cp314",
+  "api_packages": [
+    {
+      "name": "langgraph-api",
+      "version": "0.20.1"
+    },
+    {
+      "name": "langgraph-cli",
+      "version": "0.5.2"
+    },
+    {
+      "name": "langchain",
+      "version": "1.7.1"
+    },
+    {
+      "name": "langchain-core",
+      "version": "1.9.7"
+    },
+    {
+      "name": "deepagents",
+      "version": "0.7.58"
+    },
+    {
+      "name": "langchain-protocol",
+      "version": "0.0.22"
+    },
+    {
+      "name": "langsmith",
+      "version": "0.18.3"
+    }
+  ],
+  "extra_constraints": [
+    "langchain>=1.3.0",
+    "deepagents>=0.6.2"
+  ],
+  "integration_app_source": "/home/astral/AI/.worktrees/juncture-langgraph-transcript/libs/sdk-py/integration",
+  "integration_app_runtime": "isolated copy outside candidate and reference source trees",
+  "service_group": "sdk-integration",
+  "redis_host_port": 6380,
+  "postgres_host_port": 5443,
+  "feature_flags": {
+    "FF_OPTIMIZED_STREAMING": "true"
+  },
+  "result": {
+    "skips": 0,
+    "sdk_py_integration_ids": 55,
+    "api_base": "http://127.0.0.1:2024",
+    "files": 19
+  }
+}

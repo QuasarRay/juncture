@@ -1,0 +1,10 @@
+{
+  "side": "candidate",
+  "node": "v26.15.0",
+  "jest": "30.5.2",
+  "ts_jest": "29.4.15",
+  "locked_typescript": "6.0.3",
+  "unit_exit": 0,
+  "integration_exit": 0,
+  "status": "pass"
+}

@@ -1,0 +1,7 @@
+{"markers":[],"nodeid":"test_selection.py::test_drop","outcome":"deselected","parameters":{},"phase":"deselection","schema":"juncture-pytest-event-v1","status":"deselected","worker_id":"master"}
+{"markers":[],"nodeid":"test_selection.py::test_keep","outcome":"collected","parameters":{},"phase":"collection","schema":"juncture-pytest-event-v1","status":"collected","worker_id":"master"}
+{"attempt":1,"duration_seconds":0.00015278501086868346,"markers":[],"nodeid":"test_selection.py::test_keep","outcome":"passed","parameters":{},"phase":"setup","schema":"juncture-pytest-event-v1","status":"passed","wasxfail":null,"worker_id":"master"}
+{"attempt":1,"duration_seconds":6.546999793499708e-05,"markers":[],"nodeid":"test_selection.py::test_keep","outcome":"passed","parameters":{},"phase":"call","schema":"juncture-pytest-event-v1","status":"passed","wasxfail":null,"worker_id":"master"}
+{"attempt":1,"duration_seconds":5.8621022617444396e-05,"markers":[],"nodeid":"test_selection.py::test_keep","outcome":"passed","parameters":{},"phase":"teardown","schema":"juncture-pytest-event-v1","status":"passed","wasxfail":null,"worker_id":"master"}
+{"attempt":1,"markers":[],"nodeid":"test_selection.py::test_keep","outcome":"passed","parameters":{},"phase":"terminal","phases":{"call":"passed","setup":"passed","teardown":"passed"},"schema":"juncture-pytest-event-v1","status":"passed","worker_id":"master"}
+{"exit_status":0,"nodeid":"","outcome":"passed","phase":"session","schema":"juncture-pytest-event-v1","status":"passed","worker_id":"master"}

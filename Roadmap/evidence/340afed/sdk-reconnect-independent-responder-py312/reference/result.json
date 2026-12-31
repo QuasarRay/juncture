@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "asserted_semantics": {
+        "dedup_drops": 0,
+        "final_items": [
+          "streamed",
+          "tool",
+          "asked",
+          "sub"
+        ],
+        "observed_snapshot": true
+      },
+      "id": "S013",
+      "mode": "async",
+      "observations": {
+        "dedup_drops": 0,
+        "dedup_yields": 2,
+        "final_items": [
+          "streamed",
+          "tool",
+          "asked",
+          "sub"
+        ],
+        "snapshots_before_drop": 2
+      },
+      "return_code": 0,
+      "status": "pass",
+      "stderr": "s013.err.log",
+      "stdout": "s013.out.log"
+    },
+    {
+      "asserted_semantics": {
+        "dedup_drops": 0,
+        "final_items": [
+          "streamed",
+          "tool",
+          "asked",
+          "sub"
+        ],
+        "observed_snapshot": true
+      },
+      "id": "S014",
+      "mode": "sync",
+      "observations": {
+        "dedup_drops": 0,
+        "dedup_yields": 0,
+        "final_items": [
+          "streamed",
+          "tool",
+          "asked",
+          "sub"
+        ],
+        "snapshots_before_drop": 1
+      },
+      "return_code": 0,
+      "status": "pass",
+      "stderr": "s014.err.log",
+      "stdout": "s014.out.log"
+    }
+  ],
+  "error": null,
+  "external_network_attempts": 0,
+  "fixture_adapter": "independent local stream observes and answers the durable interrupt after the primary SSE handle closes",
+  "offline_network_events": [],
+  "pair_commit": "340afed07e1b7e40544f5cfdf6a2e02ecd50a39b",
+  "python": "3.12",
+  "runtime": "inmem",
+  "schema": "juncture-sdk-reconnect-independent-responder-v1",
+  "side": "reference",
+  "status": "pass",
+  "test_body": "pinned test_reconnect.py copied unchanged",
+  "test_reconnect_sha256": "a56753ad2032a717c313e907fd1c01bea5b0a8b912516895a41223a41c12a9c0"
+}

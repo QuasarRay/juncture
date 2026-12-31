@@ -1,0 +1,27 @@
+{
+  "approved_root": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-prebuilt-reference",
+  "distribution": "langgraph-prebuilt",
+  "library": "prebuilt",
+  "module": "langgraph.prebuilt",
+  "python": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-prebuilt-reference/bin/python",
+  "report": {
+    "distributions": [
+      {
+        "location": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-prebuilt-reference/lib/python3.12/site-packages",
+        "name": "langgraph-prebuilt",
+        "record_files_checked": 16,
+        "version": "1.2.0"
+      }
+    ],
+    "modules": {
+      "langgraph.prebuilt": {
+        "origin": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-prebuilt-reference/lib/python3.12/site-packages/langgraph/prebuilt/__init__.py",
+        "search_locations": [
+          "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-prebuilt-reference/lib/python3.12/site-packages/langgraph/prebuilt"
+        ]
+      }
+    }
+  },
+  "schema": "juncture-paired-wheel-origin-v1",
+  "side": "reference"
+}

@@ -1,0 +1,72 @@
+{
+  "attempt": 1,
+  "candidate_sha": "1bcb3bcdfabed63af73bc3ba344ea142c6121036",
+  "candidate_tree": "9eb2b5c9f8b04fcf306d5913fd0139d24f38527c",
+  "command": [
+    "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-candidate/bin/python",
+    "-m",
+    "pytest",
+    "-p",
+    "parity.report",
+    "-p",
+    "parity.selector",
+    "-vv",
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--juncture-report",
+    "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/offline-core-py312/candidate/artifacts/FILE-langgraph-tests_test_parent_command.py-candidate-py312-b09b636c71c14f938edd98c973fd44a1.jsonl",
+    "--juncture-exact-file",
+    "tests/test_parent_command.py",
+    "-p",
+    "parity.offline",
+    "-m",
+    "not integration",
+    "--snapshot-warn-unused",
+    "tests/test_parent_command.py"
+  ],
+  "control_sha": "31ee41c37369a16fe4f33603dfca43bb09694920",
+  "control_tree": "502c7dee80d87f3799e7a7b370142f1968bd0c20",
+  "duplicate_nodes": [],
+  "environment": "/home/astral/AI/.juncture-parity-artifacts/uuid6-5d2038c-py312/env-candidate",
+  "expected_ids": [
+    "P3949"
+  ],
+  "expected_nodes": [
+    "tests/test_parent_command.py::test_parent_command_from_nested_subgraph"
+  ],
+  "file": "tests/test_parent_command.py",
+  "finished_at": "2026-12-30T18:42:32.525559+00:00",
+  "lane": "unit",
+  "library": "langgraph",
+  "lock_sha256": "sha256:55140d05c43b4beadd54ae1db9d4eca55408d6e82b6929bb9dca0a90f3399501",
+  "log": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/offline-core-py312/candidate/artifacts/FILE-langgraph-tests_test_parent_command.py-candidate-py312-b09b636c71c14f938edd98c973fd44a1.log",
+  "missing_nodes": [],
+  "native_sha": "39c8ffb432e2d2d709a674e213ec1531f67881f1",
+  "native_tree": "ecaf626e72cb5b2f64f8f51c89344c22c662b7f7",
+  "observed_nodes": [
+    "tests/test_parent_command.py::test_parent_command_from_nested_subgraph"
+  ],
+  "offline": true,
+  "offline_blocked_attempts": [],
+  "offline_network_report": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/offline-core-py312/candidate/artifacts/FILE-langgraph-tests_test_parent_command.py-candidate-py312-b09b636c71c14f938edd98c973fd44a1.offline-network.json",
+  "offline_simulated_requests": [],
+  "python": "3.12",
+  "python_full_version": "3.12.16",
+  "report": "/home/astral/AI/juncture/Roadmap/evidence/1bcb3bc/offline-core-py312/candidate/artifacts/FILE-langgraph-tests_test_parent_command.py-candidate-py312-b09b636c71c14f938edd98c973fd44a1.jsonl",
+  "requested_side": "candidate",
+  "returncode": 0,
+  "schema": "juncture-pytest-file-run-v1",
+  "side": "candidate",
+  "skipped": 0,
+  "source_sha": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "source_tree": "124f1c4dc424a9cc35cf1ef958c70ed004c13d4c",
+  "started_at": "2026-12-30T18:42:31.589291+00:00",
+  "status": "pass",
+  "terminal_records": 1,
+  "terminal_statuses": {
+    "tests/test_parent_command.py::test_parent_command_from_nested_subgraph": "passed"
+  },
+  "unexpected_nodes": [],
+  "unexpected_terminal_nodes": []
+}

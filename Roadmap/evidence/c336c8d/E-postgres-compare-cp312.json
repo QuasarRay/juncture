@@ -1,0 +1,27 @@
+{
+  "schema": "juncture-docstring-example-compare-v1",
+  "pair": "c336c8dbd3008e124ef0ccc0fe93d92fce177b7e",
+  "group": "postgres",
+  "status": "matched-baseline",
+  "expected_ids": [
+    "E001",
+    "E002",
+    "E003",
+    "E004",
+    "E005"
+  ],
+  "candidate_pass_count": 0,
+  "candidate_fail_count": 5,
+  "reference_pass_count": 0,
+  "reference_fail_count": 5,
+  "ids_match": true,
+  "outcome_matches": {
+    "E001": true,
+    "E002": true,
+    "E003": true,
+    "E004": true,
+    "E005": true
+  },
+  "candidate": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/E-candidate-postgres-cp312.json",
+  "reference": "/home/astral/AI/juncture/Roadmap/evidence/c336c8d/E-reference-postgres-cp312.json"
+}

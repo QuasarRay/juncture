@@ -1,0 +1,9 @@
+{
+  "calls": 2,
+  "missing_payload_error": "ImportError: Juncture native extension is not installed",
+  "missing_payload_exit": 1,
+  "native_path": "/tmp/juncture-wheel-order-cp312-forward/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+  "native_sha256": "0041e739d735366d43058bc98d1d65ccef8d1d6b180b35ca28c149eb37e687e1",
+  "operation": "managed_is_value",
+  "pid": 1238504
+}

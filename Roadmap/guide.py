@@ -333,7 +333,7 @@ def show(row, titles, contexts, point, version):
 
 def verify_prompts():
     titles, contexts, index = load()
-    require(len(index) == 23717, "Prompt count changed")
+    require(len(index) == 23718, "Prompt count changed")
     for key, row in index.items():
         out = io.StringIO()
         with redirect_stdout(out):

@@ -1,0 +1,20 @@
+{
+  "function_module": "langgraph.types",
+  "function_signature": "(adapter: 'TypeAdapter[Any]', value: 'Any') -> 'Any'",
+  "invalid_error_classified": true,
+  "invalid_error_type": "ValidationError",
+  "native_calls": [
+    {
+      "value_type": "str"
+    },
+    {
+      "value_type": "str"
+    },
+    {
+      "value_type": "NoneType"
+    }
+  ],
+  "native_extension": "/home/astral/AI/.venv-juncture-strict-resume-cp312/lib/python3.12/site-packages/langgraph/.native/_langgraph_native.cpython-312-x86_64-linux-gnu.so",
+  "unrelated_error_propagated_unmarked": true,
+  "valid_result": 7
+}
