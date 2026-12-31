@@ -1,64 +1,54 @@
 from __future__ import annotations
 
 import datetime
-import importlib.machinery
-import importlib.util
-import os
-import pathlib
-import sys
 import threading
 from collections.abc import Mapping, Sequence
-from typing import Any
 
 from langgraph.cache.base import BaseCache, FullKey, Namespace, ValueT
 from langgraph.checkpoint.serde.base import SerializerProtocol
 
 
-def _load_native() -> Any | None:
-    name = "_langgraph_native"
-    native = sys.modules.get(name)
-    if native is not None:
-        return native
-    library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
-    if library is None:
-        import langgraph
-
-        library = next(
-            (
-                str(native_dir / f"{name}{suffix}")
-                for root in langgraph.__path__
-                for native_dir in (
-                    pathlib.Path(root) / ".native",
-                    pathlib.Path(root) / "channels",
-                )
-                for suffix in importlib.machinery.EXTENSION_SUFFIXES
-                if (native_dir / f"{name}{suffix}").is_file()
-            ),
-            None,
-        )
-    if library is None:
-        return None
-    spec = importlib.util.spec_from_file_location(name, library)
-    if spec is None or spec.loader is None:
-        return None
-    native = importlib.util.module_from_spec(spec)
-    sys.modules[name] = native
-    try:
-        spec.loader.exec_module(native)
-    except BaseException:
-        sys.modules.pop(name, None)
-        raise
-    return native
-
-
 class InMemoryCache(BaseCache[ValueT]):
     def __init__(self, *, serde: SerializerProtocol | None = None):
         super().__init__(serde=serde)
-        native = _load_native()
+        import importlib.machinery
+        import importlib.util
+        import os
+        import pathlib
+        import sys
+
+        name = "_langgraph_native"
+        native = sys.modules.get(name)
+        if native is None:
+            library = os.environ.get("JUNCTURE_NATIVE_LIBRARY")
+            if library is None:
+                import langgraph
+
+                library = next(
+                    (
+                        str(native_dir / f"{name}{suffix}")
+                        for root in langgraph.__path__
+                        for native_dir in (
+                            pathlib.Path(root) / ".native",
+                            pathlib.Path(root) / "channels",
+                        )
+                        for suffix in importlib.machinery.EXTENSION_SUFFIXES
+                        if (native_dir / f"{name}{suffix}").is_file()
+                    ),
+                    None,
+                )
+            if library is not None:
+                spec = importlib.util.spec_from_file_location(name, library)
+                if spec is not None and spec.loader is not None:
+                    native = importlib.util.module_from_spec(spec)
+                    sys.modules[name] = native
+                    try:
+                        spec.loader.exec_module(native)
+                    except BaseException:
+                        sys.modules.pop(name, None)
+                        raise
         native_cache_type = getattr(native, "_NativeInMemoryCache", None)
-        self._native: Any | None = (
-            native_cache_type(self.serde) if native_cache_type is not None else None
-        )
+        self._native = native_cache_type(self.serde) if native_cache_type is not None else None
         if self._native is None:
             self._cache: dict[Namespace, dict[str, tuple[str, bytes, float | None]]] = {}
             self._lock = threading.RLock()
